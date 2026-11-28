@@ -23,10 +23,9 @@ a{color:var(--mut);font-size:13px;display:inline-block;margin-top:14px}
 <body>
 <form class="k" id="f" autocomplete="off">
   <h1>RITA</h1>
-  <p>Saha Rehberi · RITA yönetici parolanızı girin (RITA’ya yönetici olarak girdiyseniz sormaz).</p>
+  <p>Saha Rehberi · RITA yönetici parolanızı girin.</p>
   <label for="pw">Parola</label>
   <input id="pw" type="password" autocomplete="current-password" required>
-  <div class="r"><input id="hat" type="checkbox" checked><label for="hat" style="margin:0;font-weight:400">Bu cihazda hatırla</label></div>
   <button id="b" type="submit">Aç</button>
   <div class="h" id="h" role="alert"></div>
   <a href="../">‹ RITA'ya dön</a>
@@ -44,17 +43,16 @@ a{color:var(--mut);font-size:13px;display:inline-block;margin-top:14px}
         return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(j.s),iterations:j.it,hash:'SHA-256'},bk,{name:'AES-GCM',length:256},false,['decrypt'])}).then(function(k){
         return crypto.subtle.decrypt({name:'AES-GCM',iv:b64(j.i)},k,b64(j.c))})}).then(function(d){
       var html=new TextDecoder().decode(d);
-      try{if(document.getElementById('hat').checked)localStorage.setItem(A,p)}catch(e){}
       document.open();document.write(html);document.close();
     }).catch(function(e){
       b.disabled=false;
-      if(sessiz){try{localStorage.removeItem(A)}catch(x){}h.textContent='';return}
       h.textContent=e&&e.message==='dosya'?'Dosya yüklenemedi. İnternet bağlantısını kontrol edin.':'Parola hatalı.';pw.select();
     });
   }
   f.addEventListener('submit',function(ev){ev.preventDefault();if(pw.value)ac(pw.value,false)});
-  var kayit=null;try{kayit=localStorage.getItem(A)}catch(e){}
-  if(kayit)ac(kayit,true);else pw.focus();
+  /* her açılışta parola sorulur; eski sürümün cihazda bıraktığı kayıt silinir */
+  try{localStorage.removeItem(A)}catch(e){}
+  pw.focus();
 })();
 </script>
 </body></html>
