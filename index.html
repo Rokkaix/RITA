@@ -744,7 +744,7 @@ const RDB={collection:c=>({onSnapshot(cb){RL[c]=cb;if(RSTORE)rEmit(c);else rLoad
   add:d=>rWrite(c,'y'+Date.now().toString(36),d,'set')})};
 async function ritaDb(){return window.RITA_STANDALONE?RDB:null}
 /* yeni sürüm denetimi: açılışta, uygulama öne gelince ve 10 dakikada bir; yeni sürüm varsa yenilenir */
-const SURUM='RITA 24.15';let SURUM_YENI=false;
+const SURUM='RITA 24.16';let SURUM_YENI=false;
 async function surumBak(){if(!window.RITA_STANDALONE)return;try{const r=await fetch('./?sv='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const SURUM='([^']+)'/);
   if(m&&m[1]!==SURUM&&!SURUM_YENI){SURUM_YENI=true;try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
     const kos=()=>{if(!busy()){location.reload()}else setTimeout(kos,4000)};const b=document.createElement('div');b.className='surum-bar';b.innerHTML='<span>Yeni sürüm hazır ('+m[1]+'). Yenileniyor…</span><button type="button">Şimdi yenile</button>';b.querySelector('button').onclick=()=>location.reload();document.body.appendChild(b);setTimeout(kos,2500)}}catch(e){}}
@@ -2253,7 +2253,7 @@ function enter(r){role=r;$('login').hidden=true;$('app').hidden=false;tab='ucus'
 $('lgform').addEventListener('submit',async e=>{e.preventDefault();const u=$('lg-u').value.trim().toLowerCase(),p=$('lg-p').value;
   if(!u||!p){$('lgerr').textContent='Kullanıcı adı ve şifreyi girin.';return}
   let h='';try{h=await sha('ubay|'+u+'|'+p)}catch(err){$('lgerr').textContent='Bu tarayıcı güvenli girişi desteklemiyor.';return}
-  if(u===ADMIN_USER&&h===(D.cred||ADMIN_HASH)){enter('admin');toast('Yönetici olarak giriş yapıldı')}else {$('lgerr').textContent='Kullanıcı adı veya şifre hatalı.';$('lgform').classList.add('hata');$('lg-p').select()}});
+  if(u===ADMIN_USER&&h===(D.cred||ADMIN_HASH)){try{localStorage.setItem('rita-saha-p',p)}catch(x){}enter('admin');toast('Yönetici olarak giriş yapıldı')}else {$('lgerr').textContent='Kullanıcı adı veya şifre hatalı.';$('lgform').classList.add('hata');$('lg-p').select()}});
 ['lg-u','lg-p'].forEach(i=>$(i).addEventListener('input',()=>{$('lgform').classList.remove('hata');$('lgerr').textContent=''}));
 $('lg-staff').addEventListener('click',()=>{enter('staff');toast('Personel modu: veriler yalnızca görüntülenir')});
 /* ana ekrandaki RITA (iPhone'da Safari'den ayrı hafıza): kurulum bağlantısıyla Görevlerim'i bağla */
