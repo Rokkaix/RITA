@@ -87,6 +87,17 @@ bu işi hızlandırmak ve doğru yapmak için vardır. Yeni özellik eklerken ö
 - RITA 24.10 (25.11.2026, 41 ilin vali kararnamesi aktarımı sırasında bulunan hatalar): görev değişikliği işlenirken (`chShared` → `chShared0` + son geçiş) yeni görevi TEK aktif görevi olan kişinin sırası ve upgrade karşılığı yeni göreve göre olur (eskiden `Math.min` ile eski görevin sırası/upgrade'i kalıyordu: Ağrı Valisi → AFAD Başkanı vali sırasında kalıyordu); makamın sırası önce kurum kataloğundan (`gmFind`), eski görevlinin sırası yalnız İLK unvanı o makamsa alınır; "Eski …" makamlı kayıtta "Eski Eski" yazılmaz; `tur:'vefat'` → unvana "Vefat (gg.aa.yyyy)", sıra değişmez. Kurum kataloğunda AFAD Başkanı sırası 92 → 115 (rical 115. madde).
 - Koltuk kuralı: rical business/ön; eşi/refakat ricalin yanında; **maiyet ve koruma her zaman ekonomide** (bloke koltuk verilmez), yalnız "maiyet upgrade notu" varsa business'ta yer kalırsa.
 
+## Orkestra kuralı (ajan ekibi, 28.11.2026; kaynak: Rues Community "Yapay Zekâ Orkestrası", RITA'ya uyarlandı)
+- Ajanlar `.claude/agents/`: denetci (bağımsız kontrol, ONAY/DUZELT), gelistirici, arastirmaci, yukleyici (ucuz mekanik iş), tasarimci, video-ureticisi, derin-akil (yalnız danışman, dosya yazmaz).
+- Ana oturum şeftir: işi böler, brif yazar (GÖREV · SENİN DOSYALARIN · DOKUNMA · ÖNCE OKU · DOĞRULAMA · BİTTİ TANIMI · DÖRT KOMŞU · RAPOR), sonuçları birleştirir, sade Türkçe raporlar. Kendi işini kendi onaylamaz: riskli işte denetçiye baktırır.
+- KULLANIM HAKKI ÖNCELİKLİ (kullanıcı 24.11.2026: "haklarımız tükenmesin"): küçük ve orta işi (tek dosya, düzeltme, veri aktarımı, bakım turu) şef KENDİSİ yapar, ajan açmaz (her ajan soğuk başlar, ayrı kota harcar). Ajan yalnız: büyük/paralel iş, ya da RİCAL SIRASI, KOLTUK KURALI, yolcu verisi, güvenlik/sır gibi yüksek riskli değişiklikte denetçi (bir tur; DÜZELT sonrası en çok bir kısmi tur). Kullanıcı "ekip/ajan kullan" ya da "tam denetim" derse tam kullanılır.
+- Model: yukleyici haiku; gelistirici/arastirmaci/denetci sonnet (yolcu verisi, rical sırası, güvenlik riskinde denetçi opus); tasarimci opus; derin-akil en güçlü model, yalnız danışman (iş başına en çok 2 soru, kısa soru, kısa cevap).
+- Dal: RITA'da tek yayın dalı `claude/bn-depo-usage-issue-3ucip6`; ajanlar ayrı dal/worktree açmaz, ana dala birleştirmez; push yalnız şef.
+- Doğrulama: aynı test aynı kodda iki kez koşulmaz; düşen test tek başına bir kez daha koşulur; "başarılı" denmeden çıkış kodu görülür; çalışamıyorsan (erişim, veri yok) söylenir.
+- Dört komşu (her brif ve raporda): kim kullanıyor, ikizi nerede, karşı parça güncellendi mi, sessiz hata başarı gibi görünüyor mu? Düzeltilmeyen komşu raporda "bakiye".
+- Konuşulan iş kullanıcı "boşver" demedikçe bırakılmaz. Yasak: force push, reset --hard, rebase, clean -fd, .env okuma.
+- RITA'nın bu dosyadaki tüm kuralları (rical sırası, kimlik kuralı, yolcu verisi, emoji yok) ajanlar için de geçerlidir; brifte "ÖNCE OKU: .claude/CLAUDE.md" yazılır.
+
 ## Modül 2 — Operasyon ve personel atama (sunucusuz, kullanıcı kararı 17.11.2026)
 - "Atama" sekmesi yalnız yöneticide. Personel (ad, telefon) ve atamalar YALNIZ yönetici cihazında (`D.PER`, `D.GOR`, localStorage); asla `data/` ya da depoya yazılmaz.
 - Görev WhatsApp'tan tek dokunuşla (`wa.me`) gider. Kısa bağlantı: VIP kartları AES-GCM ile şifrelenip `data/gorev/<id>.json`'a yazılır (yönetici GitHub anahtarıyla), bağlantı `/g/?<id>#<anahtar>` (anahtar sunucuya gitmez); 3 günden eski dosyalar silinir. Anahtar yoksa uzun `#g=` bağlantısı. `/g/` sayfası WhatsApp önizlemesi için OG etiketli.
