@@ -744,7 +744,7 @@ const RDB={collection:c=>({onSnapshot(cb){RL[c]=cb;if(RSTORE)rEmit(c);else rLoad
   add:d=>rWrite(c,'y'+Date.now().toString(36),d,'set')})};
 async function ritaDb(){return window.RITA_STANDALONE?RDB:null}
 /* yeni sürüm denetimi: açılışta, uygulama öne gelince ve 10 dakikada bir; yeni sürüm varsa yenilenir */
-const SURUM='RITA 24.13';let SURUM_YENI=false;
+const SURUM='RITA 24.14';let SURUM_YENI=false;
 async function surumBak(){if(!window.RITA_STANDALONE)return;try{const r=await fetch('./?sv='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const SURUM='([^']+)'/);
   if(m&&m[1]!==SURUM&&!SURUM_YENI){SURUM_YENI=true;try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
     const kos=()=>{if(!busy()){location.reload()}else setTimeout(kos,4000)};const b=document.createElement('div');b.className='surum-bar';b.innerHTML='<span>Yeni sürüm hazır ('+m[1]+'). Yenileniyor…</span><button type="button">Şimdi yenile</button>';b.querySelector('button').onclick=()=>location.reload();document.body.appendChild(b);setTimeout(kos,2500)}}catch(e){}}
@@ -2120,6 +2120,7 @@ const A={
  flightAddNo(d){A.flightAdd();setTimeout(()=>{const e=$('f-fn');if(e)e.value=d.k||''},30)},
  qcGelmez(d){const no=flNo(D.cur);QCK.elle=QCK.elle||{};const E=QCK.elle[no]=QCK.elle[no]||{};if(E[d.k])delete E[d.k];else E[d.k]=1;const f=D.F.find(x=>flNo(x)===no);if(f)QCK.imza[f]=null;canliGunluk(no,(E[d.k]?'Elle “gelmiyor” işaretlendi: ':'“Gelmiyor” geri alındı: ')+String(d.k).split('|').slice(0,2).join(' '));canliUygula(no);render()},
  qcKopya(d){try{navigator.clipboard.writeText(d.k).then(()=>toast(d.k+' kopyalandı'),()=>toast(d.k))}catch(e){toast(d.k)}},
+ sahaAc(){window.open('saha/','_blank','noopener')},
  qcSayfa(d){QCK.ls=QCK.ls||{};QCK.ls[flNo(D.cur)]=+d.k||1;render()},
  yerimiYapistir(){if(!navigator.clipboard||!navigator.clipboard.readText){toast('Bu tarayıcı panoyu okuyamıyor; Ctrl+V ile yapıştırın');return}navigator.clipboard.readText().then(t=>{if(!yerimiMetin(t))toast('Panoda Quick Check verisi yok. Önce Quick Check’te RITA yer imine dokunun.')},()=>toast('Pano izni verilmedi'))},
  useBlk(d,el){D.useBlk=el.checked?1:0;if(assigned())assign();save();render();toast(el.checked?'Bloke koltuklar rical için kullanılabilir':'Bloke koltuklar kullanılmayacak')},
@@ -2512,7 +2513,7 @@ function menuHtml(){if(!role||role==='gorev')return'';const adm=isAdmin(),bugun=
   const ucl=vipF.slice(0,6).map(f=>{const P=D.P[f],u=P.filter(p=>ustMu(p.rank)).length;return'<button type="button" class="mn-u'+(f===D.cur&&tab==='ucus'?' on':'')+'" data-a="meUcus" data-f="'+esc(f)+'"><span>'+esc(f.split(' ')[0])+' · '+esc(((hatOf(f)||'').split('-')[1])||'')+' '+esc(f.split(' ').pop())+'</span><i>'+P.length+' VIP'+(u?' · '+u+' üst düzey':'')+'</i></button>'}).join('');
   return'<div class="mn-b">OPERASYON</div>'+o('uc','Uçuşlar','data-a="ckGit" data-k="ucus"',tab==='ucus',vipF.length?vipF.length+' VIP':'',ucl?'<div class="mn-ul">'+ucl+'</div>':'')
    +(adm?o('at','Atama','data-a="ckGit" data-k="ops"',tab==='ops',atBek||''):'')
-   +'<div class="mn-b">REHBER</div>'+o('rc','Devlet protokolü','data-a="ckGit" data-k="rical"',tab==='rical')+o('ku','Kurumsal','data-a="ckGit" data-k="kurum"',tab==='kurum')+o('c9','CIC90 upgrade','data-a="ckGit" data-k="c90"',tab==='c90')+o('nt','Notlar','data-a="ckGit" data-k="not"',tab==='not')
+   +'<div class="mn-b">REHBER</div>'+o('rc','Devlet protokolü','data-a="ckGit" data-k="rical"',tab==='rical')+o('ku','Kurumsal','data-a="ckGit" data-k="kurum"',tab==='kurum')+o('c9','CIC90 upgrade','data-a="ckGit" data-k="c90"',tab==='c90')+o('nt','Notlar','data-a="ckGit" data-k="not"',tab==='not')+o('ku','Saha rehberi','data-a="sahaAc"',false)
    +(adm?'<div class="mn-b">YÖNETİM</div>'+o('oz','Genel bakış','data-a="ckGit" data-k="ayar" data-y="ozet"',on('ayar','ozet'),uy||'')+o('dg','Görev değişiklikleri','data-a="ckGit" data-k="ayar" data-y="degisim"',on('ayar','degisim')||tab==='gunluk')+o('ft','VIP fotoğrafları','data-a="ckGit" data-k="ayar" data-y="foto"',on('ayar','foto'))+o('ay','Ayarlar','data-a="ckGit" data-k="ayar" data-y="ayar"',on('ayar','ayar')||on('ayar','ucak')||on('ayar','asistan')||on('ayar','onay'))
      :o('ay','Hesap','data-a="ckGit" data-k="ayar"',tab==='ayar'))}
 function menuEk(){return''}
