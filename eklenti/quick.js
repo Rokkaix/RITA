@@ -120,6 +120,13 @@ function ayarUygula(A) {
     return null;
   }
 
+  /* Aşağı ok (offload): yolcu uçuşa gelmeyecek; check-in sayılmaz, RITA'ya yolcu olarak alınmaz. */
+  function offloadMi(td, tr) {
+    const P = [];
+    if (td) td.querySelectorAll("img,svg,i,span,input,a").forEach((x) => P.push(String(x.getAttribute("src") || "").split("/").pop().split("?")[0], x.getAttribute("title") || "", x.getAttribute("alt") || "", typeof x.className === "string" ? x.className : ""));
+    return /offl|off-?load|unload|down|asagi|aşağı|dusur|düşür|denied|\u2193|\u21d3|\u21e3/i.test(P.join(" ")) || /[\u2193\u21d3\u21e3\u2b07]/.test(String((tr && tr.textContent) || ""));
+  }
+
   function checkinMi(td) {
     if (!td) return false;
     if (td.querySelector("img,svg,i,span[class*='check' i],span[class*='ok' i]")) return true;
@@ -153,7 +160,8 @@ function ayarUygula(A) {
         soyad: soyad.toUpperCase().slice(0, 40),
         adBas: ad ? ad.trim().charAt(0).toUpperCase() : "",   /* yalnız ad baş harfi */
         koltuk: koltukNormal(hucreMetni(td[h.klt])),
-        ci: h.cl != null ? checkinMi(td[h.cl]) : false,
+        off: h.cl != null ? offloadMi(td[h.cl], td[h.cl].parentElement) : false,
+        ci: h.cl != null ? checkinMi(td[h.cl]) && !offloadMi(td[h.cl], td[h.cl].parentElement) : false,
         sinif: /^[A-Z]$/.test(sinif) ? sinif : "",
         not: not.slice(0, 300)
       };
@@ -216,6 +224,7 @@ function ayarUygula(A) {
         const a = A[k], b = B[k];
         if (!a) { F.push({ tip: "eklendi", k, yolcu: b }); continue; }
         if (a.koltuk !== b.koltuk) F.push({ tip: "koltuk", k, soyad: b.soyad, eski: a.koltuk, yeni: b.koltuk });
+        if (!!a.off !== !!b.off) F.push({ tip: "off", k, soyad: b.soyad, eski: !!a.off, yeni: !!b.off });
         if (a.ci !== b.ci) F.push({ tip: "checkin", k, soyad: b.soyad, eski: a.ci, yeni: b.ci });
         if (a.not !== b.not) F.push({ tip: "not", k, soyad: b.soyad, eski: a.not, yeni: b.not });
         if (a.sinif !== b.sinif) F.push({ tip: "sinif", k, soyad: b.soyad, eski: a.sinif, yeni: b.sinif });

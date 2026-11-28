@@ -3,7 +3,7 @@
    tools/build_site.py bu dosyayı tek satıra indirip site/yerimi sayfasına "javascript:" bağlantısı olarak koyar.
    Kurallar: yalnız blok yorum, her deyim noktalı virgülle biter (tek satıra indirilebilsin). */
 (function () {
-  var SURUM = 8, RITA = "https://rokkaix.github.io", ADRES = RITA + "/RITA/#qc";
+  var SURUM = 9, RITA = "https://rokkaix.github.io", ADRES = RITA + "/RITA/#qc";
   var demo = location.origin === RITA && /\/RITA\/yerimi\/deneme/.test(location.pathname);
   if (location.hostname !== "checkin.thy.com" && !demo) { alert("RITA: Bu düğme yalnız Quick Check sayfasında çalışır."); return; }
   if (/Login\.aspx/i.test(location.href) || document.querySelector("input[type=password]")) { alert("RITA: Giriş sayfasında çalışmaz. Önce uçuşu açın."); return; }
@@ -16,7 +16,7 @@
   /* Sayfa numarası (VIP listesi birden çok sayfa olabilir): ASP.NET sayfalayıcı bağlantıları "Page$2"; o anki sayfa bağlantısız (span) yazılır. */
   var sayfaBul = function (b) {
     var pl = b.querySelectorAll('a[href*="Page$"]'); if (!pl.length) return { sayfa: 0, toplam: 0 };
-    var nums = [], daha = 0; Array.prototype.forEach.call(pl, function (a) { var t = metin(a); if (/^\d{1,2}$/.test(t)) nums.push(+t); else if (/^\.\.\.$|^>|^»/.test(t)) daha = 1; });
+    var nums = [], daha = 0; Array.prototype.forEach.call(pl, function (a) { var t = metin(a); if (/^\d{1,2}$/.test(t)) nums.push(+t); else if (/^\.\.+$|^[>›»]/.test(t)) daha = 1; });
     var kap = pl[0].closest("table") || pl[0].parentElement, cur = 0;
     Array.prototype.forEach.call(kap.querySelectorAll("span,b,strong,td"), function (s) { if (!cur && !s.querySelector("a") && !s.closest("a") && s.children.length === 0 && /^\s*\d{1,2}\s*$/.test(s.textContent)) cur = +metin(s); });
     if (!cur) return { sayfa: 0, toplam: 0 };
@@ -24,7 +24,7 @@
   };
   /* Tek tarama: YALNIZ OKUR (hiçbir şeye tıklamaz, yazmaz) */
   var tara = function () {
-    var ucus = null, yolcular = null, koltuklar = null, kn = 0, sy = { sayfa: 0, toplam: 0 };
+    var ucus = null, yolcular = null, koltuklar = null, kn = 0, sy = { sayfa: 0, toplam: 0 }, SIM = {};
     belgeTopla().forEach(function (b) {
       var gm = String((b.body && (b.body.innerText || b.body.textContent)) || "").match(/U[çc]u[şs]\s*:\s*(TK\s?\d{2,5})\s*\/\s*(\d{1,2}[A-ZĞÜŞİÖÇ]{3})/i);
       if (gm && !ucus) { ucus = { no: "TK" + String(parseInt(gm[1].replace(/\D/g, ""), 10)), tarih: gm[2].toUpperCase() }; var kp = String((b.body && (b.body.innerText || b.body.textContent)) || "").match(/Kap[ıi]\s*:\s*([A-Z0-9]{1,6})\b/i); if (kp) ucus.kapi = kp[1].toUpperCase(); }
@@ -42,8 +42,13 @@
           var soyad = metin(td[h.soyad]).replace(/[^A-Za-zÇĞİÖŞÜçğıöşü' -]/g, "").trim(); if (!soyad) return;
           var not = h.c != null ? metin(td[h.c]) : ""; if (sade(not).indexOf("!VIP!") < 0) return;
           var ad = h.ad != null ? metin(td[h.ad]) : "", sn = h.s != null ? metin(td[h.s]).toUpperCase().slice(0, 1) : "", gk = h.gk != null ? metin(td[h.gk]).slice(0, 6) : "";
-          var c = h.cl != null ? td[h.cl] : null, ci = !!c && (!!c.querySelector("img,svg,i") || /✔|✓|√|\bOK\b|^Y$/i.test(metin(c)));
-          var y = { soyad: soyad.toUpperCase().slice(0, 40), adBas: ad ? ad.charAt(0).toUpperCase() : "", koltuk: kol(metin(td[h.klt])), ci: ci, sinif: /^[A-Z]$/.test(sn) ? sn : "", not: not.slice(0, 300) };
+          /* CI hücresindeki simgenin kimliği (dosya adı, başlık, sınıf; yolcu bilgisi değil). Aşağı ok = offload: yolcu uçuşa gelmeyecek, check-in sayılmaz. */
+          var c = h.cl != null ? td[h.cl] : null, sim = "";
+          if (c) { var P = []; Array.prototype.forEach.call(c.querySelectorAll("img,svg,i,span,input,a"), function (x) { P.push(String(x.getAttribute("src") || "").split("/").pop().split("?")[0], x.getAttribute("title") || "", x.getAttribute("alt") || "", typeof x.className === "string" ? x.className : ""); }); sim = P.join(" ").replace(/\s+/g, " ").trim().toLowerCase().slice(0, 60); }
+          var off = /offl|off-?load|unload|down|asagi|aşağı|dusur|düşür|denied|\u2193|\u21d3|\u21e3/i.test(sim) || /[\u2193\u21d3\u21e3\u2b07]/.test(String(tr.textContent || ""));
+          var ci = !!c && !off && (!!c.querySelector("img,svg,i") || /✔|✓|√|\bOK\b|^Y$/i.test(metin(c)));
+          if (sim) SIM[sim] = (SIM[sim] || 0) + 1;
+          var y = { soyad: soyad.toUpperCase().slice(0, 40), adBas: ad ? ad.charAt(0).toUpperCase() : "", koltuk: kol(metin(td[h.klt])), ci: ci, off: off, sim: sim, sinif: /^[A-Z]$/.test(sn) ? sn : "", not: not.slice(0, 300) };
           /* Quick Check satır numarası (1–10, 11–20…): sayfalar arası sıra ve sayfa ayrımı için; sayfa numarası okunamasa da çalışır */
           for (var q = 0; q < Math.min(3, td.length); q++) { var sn2 = metin(td[q]); if (/^\d{1,3}$/.test(sn2)) { y.no = +sn2; break; } }
           y.k = [y.soyad, y.adBas, gk].join("|"); say[y.k] = (say[y.k] || 0) + 1; if (say[y.k] > 1) y.k += "#" + say[y.k];
@@ -85,7 +90,7 @@
       }
     }
     var ilkNo = 0; if (yolcular) yolcular.forEach(function (y) { if (y.no && (!ilkNo || y.no < ilkNo)) ilkNo = y.no; });
-    var msg = { kaynak: "yerimi", surum: SURUM, tur: "tam", demo: demo ? 1 : 0, ucus: ucus, yolcular: yolcular, koltuklar: koltuklar, sayfa: sy.sayfa, toplam: sy.toplam, ilkNo: ilkNo, beklenen: bek, zaman: Date.now() };
+    var msg = { kaynak: "yerimi", surum: SURUM, tur: "tam", demo: demo ? 1 : 0, ucus: ucus, yolcular: yolcular, koltuklar: koltuklar, sayfa: sy.sayfa, toplam: sy.toplam, ilkNo: ilkNo, beklenen: bek, simler: Object.keys(SIM).slice(0, 12).map(function (k) { return [k, SIM[k]]; }), zaman: Date.now() };
     var ozet = (ucus ? ucus.no + ": " : "") + (yolcular ? yolcular.length + " VIP" + (sy.sayfa ? " (sayfa " + sy.sayfa + (sy.toplam ? "/" + sy.toplam : "") + ")" : "") : "liste yok") + ", " + (koltuklar ? kn + " koltuk" : "koltuk haritası yok");
     return { msg: msg, ozet: ozet };
   };

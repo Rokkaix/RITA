@@ -179,6 +179,7 @@ body.gorev .tabs,body.gorev #tabs,body.gorev #rita-kur{display:none!important}
 button.seatbadge{border:0;cursor:pointer}
 .seat{position:relative}.seat .slk{position:absolute;left:-3px;bottom:-4px;width:9px;height:11px;pointer-events:none}
 .qct{width:100%;border-collapse:collapse;font-size:12px}.qct th{background:#eef2fb;color:#1f2a55;text-align:left;font-weight:700;padding:5px 6px;border-bottom:1px solid var(--line);white-space:nowrap}.qct td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:top}.qct td.cm{min-width:180px;color:#344054}.qct td.mono,.qct td:last-child{white-space:nowrap}.qct td:last-child{min-width:64px}.qct tr.ust td{background:#fff4ec}.qct tr.yok td{color:#98a2b3;font-style:italic;background:#fafafa}.qct .ci{color:#c01f2f;font-weight:800}.qct .qok{color:#067647;font-weight:700}.qct .qmv{color:#1f3a8a;font-weight:800}.qct .al{font-size:10.5px;color:#667085}
+.qct tr.gz td{color:#98a2b3;text-decoration:line-through;text-decoration-color:#d0d5dd}.qct tr.gz td:last-child{text-decoration:none}.gzt{display:inline-block;font-size:11px;font-weight:600;color:#b42318;background:#fef3f2;border:1px solid #fecdca;border-radius:6px;padding:1px 6px;white-space:nowrap}
 .qcbar .h{margin-bottom:8px}.qcn{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:0}.qcus{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}.qcu{display:flex;align-items:stretch;flex:0 0 auto;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}.qcu>button{border:0;background:none;font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}.qcu>button:first-child{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:7px 10px;min-height:40px;text-align:left}.qcu b{font-size:13px}.qcu small{font-size:11px;color:var(--muted);white-space:nowrap}.qcu .x{padding:0 10px;color:#98a2b3;border-left:1px solid var(--line);font-size:12px;min-width:34px}.qcu .x:hover{color:var(--crim);background:#fafafa}.qcu.on{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy);background:#f3f6fb}.qcu.on b{color:var(--navy)}
 .ucols{display:flex;flex-direction:column;gap:12px}.ucol{display:flex;flex-direction:column;gap:12px;min-width:0}
 .lgd{margin:6px 0 0}.lgd summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--muted);padding:4px 0}.blkl{display:block;width:100%;margin-top:6px;font-size:12px;line-height:1.45}.blkl input{vertical-align:middle;margin-right:6px}.blkl b{display:inline}
@@ -742,7 +743,7 @@ const RDB={collection:c=>({onSnapshot(cb){RL[c]=cb;if(RSTORE)rEmit(c);else rLoad
   add:d=>rWrite(c,'y'+Date.now().toString(36),d,'set')})};
 async function ritaDb(){return window.RITA_STANDALONE?RDB:null}
 /* yeni sürüm denetimi: açılışta, uygulama öne gelince ve 10 dakikada bir; yeni sürüm varsa yenilenir */
-const SURUM='RITA 24.10';let SURUM_YENI=false;
+const SURUM='RITA 24.11';let SURUM_YENI=false;
 async function surumBak(){if(!window.RITA_STANDALONE)return;try{const r=await fetch('./?sv='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const SURUM='([^']+)'/);
   if(m&&m[1]!==SURUM&&!SURUM_YENI){SURUM_YENI=true;try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
     const kos=()=>{if(!busy()){location.reload()}else setTimeout(kos,4000)};const b=document.createElement('div');b.className='surum-bar';b.innerHTML='<span>Yeni sürüm hazır ('+m[1]+'). Yenileniyor…</span><button type="button">Şimdi yenile</button>';b.querySelector('button').onclick=()=>location.reload();document.body.appendChild(b);setTimeout(kos,2500)}}catch(e){}}
@@ -1568,7 +1569,8 @@ function opxIsle(K){K=K||{};const V=OPX.map((o,i)=>[o,i]).filter(([o])=>o.rol===
    Her otomatik işlem "Canlı günlük"e yazılır; veri kaydedilmez (sayfa kapanınca silinir). */
 const CKOL={bos:0,'bos-son':3,dolu:1,bloke:2,soft:4};
 function canliGecerli(m){const st=(x,n)=>typeof x==='string'&&x.length<=n,kol=x=>x===''||/^\d{1,2}[A-K]$/.test(x);
-  const yg=y=>y&&st(y.k,90)&&st(y.soyad,40)&&st(y.adBas,1)&&st(y.koltuk,3)&&kol(y.koltuk)&&typeof y.ci==='boolean'&&st(y.sinif,1)&&st(y.not,300);
+  const yg=y=>y&&st(y.k,90)&&st(y.soyad,40)&&st(y.adBas,1)&&st(y.koltuk,3)&&kol(y.koltuk)&&typeof y.ci==='boolean'&&st(y.sinif,1)&&st(y.not,300)&&(y.off==null||typeof y.off==='boolean')&&(y.sim==null||st(y.sim,60));
+  if(m.simler!=null&&!(Array.isArray(m.simler)&&m.simler.length<=12&&m.simler.every(x=>Array.isArray(x)&&st(x[0],60)&&Number.isInteger(x[1]))))return false;
   if(!m||!['merhaba','tam','fark','nabiz','baglantiKoptu','kapandi','tani'].includes(m.tur))return false;
   if(m.tur==='tani'){const b=m.bilgi;return!!b&&typeof b==='object'&&st(b.uyari,160)&&st(b.cerceve||'',80)&&(!b.basliklar||(Array.isArray(b.basliklar)&&b.basliklar.length<=30&&b.basliklar.every(x=>st(x,12))))}
   if(m.ucus!=null&&!(m.ucus&&/^TK\d{1,5}$/.test(m.ucus.no)&&st(m.ucus.tarih,6)))return false;
@@ -1597,6 +1599,7 @@ function canliMesaj(m){
     else if(f.tip==='sira'&&Array.isArray(f.sira))d.sira=f.sira.filter(k=>d.yolcular.has(k));
     else if(f.tip==='koltukDurum'&&/^\d{1,2}[A-K]$/.test(f.koltuk))d.koltuklar[f.koltuk]=f.yeni;
     else if(y&&f.tip==='koltuk'){y.koltuk=f.yeni;canliGunluk(no,ad+': check-in koltuğu '+(f.eski||'—')+' → '+(f.yeni||'—'))}
+    else if(y&&f.tip==='off'){y.off=!!f.yeni;if(f.yeni)y.ci=false;canliGunluk(no,ad+': '+(f.yeni?'offload edildi (uçuşa gelmeyecek)':'offload kaldırıldı'))}
     else if(y&&f.tip==='checkin'){y.ci=!!f.yeni;canliGunluk(no,ad+': '+(f.yeni?'check-in yapıldı':'check-in geri alındı'))}
     else if(y&&f.tip==='not'){y.not=String(f.yeni||'');canliGunluk(no,ad+': VIP notu değişti')}});
   clearTimeout(QCK['z'+no]);QCK['z'+no]=setTimeout(()=>canliUygula(no),700);canliDurumYaz()}
@@ -1619,10 +1622,11 @@ if(RBC){RBC.onmessage=e=>{const m=e.data;if(!m||typeof m!=='object')return;
   try{RBC.postMessage({tur:'iste'})}catch(e){}}
 try{if(!window.name)window.name='rita_qc'}catch(e){}
 function yerimiAl(m,ack){if(!m||m.tur!=='tam'||!canliGecerli(m)){toast('Quick Check verisi okunamadı');return false}const m0=m;
+  if(Array.isArray(m.simler)&&m.simler.length&&m.ucus&&m.ucus.no){const k=tkNo(m.ucus.no),im=m.simler.map(x=>x[0]).sort().join(',');QCK.simI=QCK.simI||{};if(QCK.simI[k]!==im){QCK.simI[k]=im;canliGunluk(k,'Check-in sütunu simgeleri: '+m.simler.map(x=>(x[0]||'?')+' ×'+x[1]).join(' · '))}}
   if(+m.surum>=8&&!m._bc){QCK.ymN=Date.now();QCK.ymK=0;QCK.ymUyar=0;if(m.ucus&&m.ucus.no)QCK.ymNo=tkNo(m.ucus.no)}
   const imza=JSON.stringify([m.ucus,m.yolcular,m.koltuklar]);if(ack)ack();if(imza===YERIMI_SON)return true;YERIMI_SON=imza;
   if(!m.ucus||!m.ucus.no){toast('Quick Check sayfasında uçuş numarası bulunamadı');return false}
-  if(!(+m.surum>=8)&&!window._ymEski){window._ymEski=1;setTimeout(()=>toast('Yer imi eski sürüm: rokkaix.github.io/RITA/yerimi sayfasından bir kez yeniden kurun'),1600)}
+  if(!(+m.surum>=9)&&!window._ymEski){window._ymEski=1;setTimeout(()=>toast('Yer imi eski sürüm: rokkaix.github.io/RITA/yerimi sayfasından bir kez yeniden kurun'),1600)}
   if(tkNo(m.ucus.no)!==m.ucus.no)m=Object.assign({},m,{ucus:Object.assign({},m.ucus,{no:tkNo(m.ucus.no)})});
   const no=m.ucus.no;
   /* Çok sayfalı VIP listesi: Quick Check'in satır numarası (1–10, 11–20…) esas — sayfa numarası okunamasa da
@@ -1700,6 +1704,9 @@ function kabinOgren(K,tip){const R={};Object.keys(K).forEach(k=>{const m=/^(\d{1
 function kabinOgrenUygula(f,no,K){const o=kabinOgren(K,((D.AC||{})[no]||{}).tip);if(!o)return false;D.KD=D.KD||{};const e=D.KD[f],key=x=>JSON.stringify([x.b,x.e,x.biz,x.last,x.atla,x.yok]);
   if(e&&key(e)===key(o)){e.t=o.t;return false}
   D.KD[f]=o;const bz=o.b.replace(/ /g,' | ');canliGunluk(no,'Kabin düzeni Quick Check haritasından alındı: business 1–'+o.biz+' ('+bz+'), ekonomi '+(o.biz+1)+'–'+o.last+(o.yok?', olmayan koltuklar: '+o.yok:'')+(o.atla?', olmayan sıra: '+o.atla:''));return true}
+/* uçuşa gelmeyecek VIP satırı: Quick Check'te offload (aşağı ok) ya da açıklamada "uçmayacak" / "TK xxxx uçtu" (başka uçuşla gitti). RITA'ya yolcu olarak alınmaz, listede nedeniyle görünür. */
+function gelmez(y,no){if(!y)return'';if(y.off)return'Offload';const t=sadeTr(String(y.not||'')).toUpperCase();if(/OFF ?LOAD|OFFLOD/.test(t))return'Offload';if(/U[CÇ]M[AI]YACAK|GELM[EI]YECEK|IPTAL EDILDI/.test(t))return'Uçmayacak';if(/D[UÜ]S[UÜ]LD[UÜ]|D[UÜ]S[UÜ]R[UÜ]LD[UÜ]/.test(t))return'Düşüldü';
+  const m=t.match(/\bTK\s?0*(\d{1,4})\s*(?:ILE\s+)?U[CÇ]TU\b/);if(m&&'TK'+m[1]!==tkNo(no))return'TK'+m[1]+' ile uçtu';return''}
 function canliUygula(no){const d=QCK.durum[no];if(!d)return;const f=D.F.find(x=>flNo(x)===no);
   if(!f){/* RITA listesinde yok (dış hat, 6 saatten uzak vb.): Quick Check'te açık uçuş kendiliğinden eklenir */
     const u=Object.values((LIVE&&LIVE.ucuslar)||{}).find(x=>x.no===no),key=no+' '+(u&&u.hat?u.hat+' ':'')+(u&&u.kalkis?u.kalkis:new Date().toTimeString().slice(0,5));
@@ -1707,13 +1714,13 @@ function canliUygula(no){const d=QCK.durum[no];if(!d)return;const f=D.F.find(x=>
     if(u&&u.sehir){D.SH=D.SH||{};D.SH[key]=u.sehir}
     canliGunluk(no,no+' RITA listesinde yoktu; Quick Check’te açık olduğu için uçuş listesine eklendi'+(u?'':' (hat ve saat sorgulanıyor)'));save();if(!u)qcUcusTamamla(no,key);return canliUygula(no)}
   qcuKaydet(f);if(!QCK.oto)return;const eski=D.cur;D.cur=f;
-  try{const Y=d.sira.map(k=>d.yolcular.get(k)).filter(Boolean),imza0=JSON.stringify(Y.map(y=>[y.soyad,y.adBas,y.not,y.sinif,y.koltuk])),duz=kabinOgrenUygula(f,no,d.koltuklar),imza=imza0+(duz?'|duzen'+Date.now():'');
+  try{const Y0=d.sira.map(k=>d.yolcular.get(k)).filter(Boolean),Gz=Y0.filter(y=>gelmez(y,no)),Y=Y0.filter(y=>!gelmez(y,no)),imza0=JSON.stringify(Y.map(y=>[y.soyad,y.adBas,y.not,y.sinif,y.koltuk,!!y.ci]))+'|g'+Gz.length,duz=kabinOgrenUygula(f,no,d.koltuklar),imza=imza0+(duz?'|duzen'+Date.now():'');
     /* koltuk durumları */
     const KK=Object.keys(d.koltuklar);if(KK.length){const S=seats();KK.forEach(k=>{const v=CKOL[d.koltuklar[k]];if(v===undefined)return;if(v)S[k]=v;else delete S[k]});Y.forEach(y=>{if(y.koltuk&&!y.ci&&sBos(S[y.koltuk]))S[y.koltuk]=1});/* VIP'in Quick Check koltuğu başka VIP'e verilmez (koltuk değiş tokuşu yok); check-in yapmamışsa kendisine açık sayılır (assign: own) *//* VIP'in kendi koltuğu ona açık */QCK.S.add(f)}
     if(QCK.imza[f]!==imza){/* yolcu listesi değişti: yeniden eşleştir ve yerleştir */
       OPX=Y.map((y,i)=>({ci:!!y.ci,soy:y.soyad,ad:'',ini:y.adBas,sinif:y.sinif,koltuk:y.koltuk,yorum:yorumAl(sadeTr(y.not))||'',vip:true,grup:(String(y.k).split('|')[2]||'').replace(/[#~].*$/,'').replace(/[^A-Z0-9]/gi,'')||('t'+i),ham:y.not,sira:''}));opxRoles();
       const r=opxIsle({canli:1});QCK.imza[f]=imza;
-      const U=OPX.filter(o=>o.ust).map(o=>o.m.x.n);canliGunluk(no,'Otomatik işlendi: '+r.rical+' rical, '+r.ekN+' ilave VIP'+(KK.length?' · '+KK.length+' koltuk':'')+' · rical sırasına göre yerleştirildi'+(U.length?' · ÜST DÜZEY teyit bekliyor: '+U.join(', '):''))}
+      const U=OPX.filter(o=>o.ust).map(o=>o.m.x.n);canliGunluk(no,'Otomatik işlendi: '+r.rical+' rical, '+r.ekN+' ilave VIP'+(Gz.length?' · uçuşa gelmeyecek '+Gz.length+' kayıt alınmadı ('+Gz.map(y=>y.soyad+' '+(y.adBas||'')+': '+gelmez(y,no)).join('; ')+')':'')+(KK.length?' · '+KK.length+' koltuk':'')+' · rical sırasına göre yerleştirildi'+(U.length?' · ÜST DÜZEY teyit bekliyor: '+U.join(', '):''))}
     else{reassign();save()}}
   finally{D.cur=eski}
   if(tab==='ucus'&&!document.querySelector('#veil:not([hidden])'))render()}
@@ -1737,7 +1744,7 @@ function qcListe(){const no=flNo(D.cur),d=QCK.durum[no],s=(QCK.sy||{})[no];if(!d
   const pg=Array.from({length:np},(_,i)=>i+1).map(n=>{const tam=!byNo.size||Array.from({length:Math.min(ps,bek-(n-1)*ps)},(_,j)=>(n-1)*ps+j+1).every(i=>byNo.has(i));return'<button type="button" class="qcpg'+(n===sf?' on':'')+(tam?'':' eks')+'" data-a="qcSayfa" data-k="'+n+'" aria-label="Sayfa '+n+(tam?'':' eksik')+'">'+n+'</button>'}).join('');
   return'<section class="panel qcl"><h2 class="h">QUICK CHECK · VIP COMMENTLİ YOLCU LİSTESİ<span class="sp"></span><span class="tag">'+Y.length+(s&&s.bek?' / '+s.bek:'')+' VIP</span></h2>'
    +'<div style="overflow-x:auto"><table class="qct"><thead><tr><th>#</th><th>Klt</th><th>CI</th><th>S</th><th>Soyad</th><th>Ad</th><th>Açıklama</th><th>RITA</th></tr></thead><tbody>'
-   +satir.map(y=>{if(y.yok)return'<tr class="yok"><td>'+y.no+'</td><td colspan="7">bu satır henüz alınmadı — Quick Check’te bu sayfaya geçin</td></tr>';const r=rita(y),ci=!!y.ci;
+   +satir.map(y=>{if(y.yok)return'<tr class="yok"><td>'+y.no+'</td><td colspan="7">bu satır henüz alınmadı — Quick Check’te bu sayfaya geçin</td></tr>';const g=gelmez(y,no);if(g)return'<tr class="gz"><td>'+(y.no||'')+'</td><td class="mono">'+esc(y.koltuk||'')+'</td><td></td><td>'+esc(y.sinif||'')+'</td><td><b>'+esc(y.soyad)+'</b></td><td>'+esc(y.adBas||'')+'</td><td class="cm">'+esc(String(y.not||'').replace(/\s+/g,' '))+'</td><td><span class="gzt">'+esc(g)+' · alınmadı</span></td></tr>';const r=rita(y),ci=!!y.ci;
      return'<tr'+(r&&r.p&&r.p.rank<UST_RANK+0.5?' class="ust"':'')+'><td>'+(y.no||'')+'</td><td class="mono">'+esc(y.koltuk||'')+'</td><td>'+(ci?'<span class="ci">✔</span>':'')+'</td><td>'+esc(y.sinif||'')+'</td><td><b>'+esc(y.soyad)+'</b></td><td>'+esc(y.adBas||'')+'</td><td class="cm">'+esc(String(y.not||'').replace(/\s+/g,' '))+'</td><td class="mono">'
        +(r&&r.k?(r.k===y.koltuk?'<span class="qok">'+esc(r.k)+(ci?' ✔':'')+'</span>':'<span class="qmv">→ '+esc(r.k)+'</span>')+(r.p&&r.k===y.koltuk&&(r.p.alt||r.p.hedef)?'<div class="al">olması gereken: '+esc(r.p.alt||r.p.hedef)+(r.p.alt?' (boş)':' (dolu)')+'</div>':''):'—')+'</td></tr>'}).join('')
    +'</tbody></table></div><div class="qcpgs">'+pg+'</div>'
