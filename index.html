@@ -688,7 +688,7 @@ function load(){let o=null;try{o=JSON.parse(localStorage.getItem(KEY)||'null')}c
 /* Canlı (Quick Check eklentisi) verisi YALNIZ bellekte: kaydederken canlı yolcular, canlı koltuklar ve canlı listeler çıkarılır */
 var QCK={durum:{},gunluk:[],son:0,oto:true,S:new Set(),imza:{},yok:{}};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(D,function(k,v){if(this===D&&v&&typeof v==='object'){
-  if(k==='P')return Object.fromEntries(Object.entries(v).map(([f,L])=>[f,Array.isArray(L)?L.filter(p=>!p.canli):L]));
+  if(k==='P')return Object.fromEntries(Object.entries(v).map(([f,L])=>[f,Array.isArray(L)?L.filter(p=>!p.canli).map(p=>{if(!p.canliDok)return p;const c=Object.assign({},p);['qid','qsoy','bagli','bagOn','qc','qck','ci','sinif','compFix','msFix','canliDok'].forEach(x=>delete c[x]);return c}):L]));
   if(k==='S'&&QCK.S.size)return Object.fromEntries(Object.entries(v).filter(([f])=>!QCK.S.has(f)));
   if(k==='YL')return Object.fromEntries(Object.entries(v).filter(([f,x])=>!(x&&x.canli)));
   /* business kontrol işaretleri: canlı (kaydedilmeyen) yolcularınki de kaydedilmez */
@@ -1126,18 +1126,18 @@ document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='kr-in'&&e.ke
 /* ---------- Değişiklik defteri: Quick Check'teki her yeni veri önceki hâliyle karşılaştırılır (yalnız bellekte) ---------- */
 const OLAD={yeni:'YENİ',cikti:'ÇIKTI',koltuk:'KOLTUK',not:'AÇIKLAMA',ci:'CHECK-IN'},OLON={yeni:5,cikti:4,koltuk:3,not:2,ci:1};
 function qcFark(f,no,d){QCK.snap=QCK.snap||{};QCK.snapT=QCK.snapT||{};QCK.olay=QCK.olay||{};const Y=d.sira.map(k=>d.yolcular.get(k)).filter(Boolean),S={};
-  Y.forEach(y=>{S[y.k]={k:y.koltuk||'',ci:!!y.ci,n:String(y.not||'').replace(/\s+/g,' ').trim(),g:gelmez(y,no)||'',ad:(y.soyad||'')+(y.adBas?' '+y.adBas+'.':'')}});
+  const kN=k=>String(k).replace(/~\d+$/,'');Y.forEach(y=>{S[kN(y.k)]={k:y.koltuk||'',ci:!!y.ci,n:String(y.not||'').replace(/\s+/g,' ').trim(),g:gelmez(y,no)||'',ad:(y.soyad||'')+(y.adBas?' '+y.adBas+'.':'')}});
   const sy=(QCK.sy||{})[no],tam=!(sy&&qcEksik(sy)),O=QCK.snap[f],oT=QCK.snapT[f];QCK.snap[f]=S;QCK.snapT[f]=tam;if(!O)return;
   const L=QCK.olay[f]=QCK.olay[f]||[],t=Date.now(),yeni=[],ek=(tip,q,ad,det)=>{const e={id:'o'+t.toString(36)+'-'+L.length+'-'+yeni.length,t,tip,q,ad,det,gor:tip==='ci'?1:0};yeni.push(e)};
   Object.keys(S).forEach(q=>{const a=O[q],b=S[q];if(!a){if(oT)ek('yeni',q,b.ad,(b.g?'listeye eklendi · '+b.g:'son dakika eklendi')+(b.k?' · '+b.k:''));return}
-    if(!a.g&&b.g)ek('cikti',q,b.ad,b.g);else if(a.g&&!b.g)ek('yeni',q,b.ad,'yeniden uçuşa alındı');
+    if(!a.g&&b.g){ek('cikti',q,b.ad,b.g);if(/^Elle/.test(b.g))yeni[yeni.length-1].gor=1}else if(a.g&&!b.g)ek('yeni',q,b.ad,'yeniden uçuşa alındı');
     if(a.k!==b.k)ek('koltuk',q,b.ad,(a.k||'—')+' → '+(b.k||'—'));
     if(!a.ci&&b.ci)ek('ci',q,b.ad,'check-in yaptı'+(b.k?' · '+b.k:''));
     if(a.n!==b.n&&b.n)ek('not',q,b.ad,'açıklama: '+b.n.slice(0,90))});
   if(tam)Object.keys(O).forEach(q=>{if(!S[q])ek('cikti',q,O[q].ad,'Quick Check listesinden çıktı')});
   if(!yeni.length)return;L.unshift(...yeni);if(L.length>200)L.length=200;
   canliGunluk(no,'Değişiklik: '+yeni.map(e=>OLAD[e.tip]+' '+e.ad+(e.tip==='koltuk'?' '+e.det:'')).join(', '))}
-function rozet(f,Q){const L=((QCK.olay||{})[f]||[]).filter(e=>!e.gor&&Q.includes(e.q));if(!L.length)return'';const e=L.sort((a,b)=>OLON[b.tip]-OLON[a.tip])[0];return' <span class="tag rz rz-'+e.tip+'" title="'+esc(e.det)+'">'+OLAD[e.tip]+'</span>'}
+function rozet(f,Q){Q=Q.map(k=>String(k||'').replace(/~\d+$/,''));const L=((QCK.olay||{})[f]||[]).filter(e=>!e.gor&&Q.includes(e.q));if(!L.length)return'';const e=L.sort((a,b)=>OLON[b.tip]-OLON[a.tip])[0];return' <span class="tag rz rz-'+e.tip+'" title="'+esc(e.det)+'">'+OLAD[e.tip]+'</span>'}
 function olayHtml(){const f=D.cur,no=flNo(f);if(!QCK.durum[no]||!(QCK.snap||{})[f])return'';const L=((QCK.olay||{})[f]||[]).filter(e=>!e.gor),say=k=>L.filter(e=>e.tip===k).length;
   const ozet=['yeni','cikti','koltuk','not'].filter(k=>say(k)).map(k=>say(k)+' '+({yeni:'yeni',cikti:'çıktı',koltuk:'koltuk değişti',not:'açıklama değişti'})[k]).join(' · ');
   if(!L.length)return'<section class="panel olay bos"><h2 class="h">DEĞİŞİKLİKLER<span class="sp"></span><span class="tag stG">yeni değişiklik yok</span></h2></section>';
@@ -1150,14 +1150,14 @@ function bagUygula(no){const B=(QCK.bag||{})[no];if(!B)return;OPX.forEach(o=>{co
   else if(b.tur==='maiyet'||b.tur==='koruma'){o.rol=b.tur;o.bag=ri}
   else if(b.tur==='cocuk'&&eskiCbBb(Rr.m.x)){o.rol='r113';o.yak={tur:'cocuk',ref:Rr.m.x,grup:null};o.bag=-1}
   else{o.rol='maiyet';o.bag=-1;o.yakNot=''}})}
-function bagOneri(f){const no=flNo(f),B=((QCK.bag||{})[no])||{},P=(D.P[f]||[]).filter(p=>p.canli),Rl=P.filter(p=>p.qid&&!p.ek&&p.qsoy),out=[];
+function bagOneri(f){const no=flNo(f),B=((QCK.bag||{})[no])||{},P=(D.P[f]||[]).filter(p=>p.canli),Rl=(D.P[f]||[]).filter(p=>p.qid&&!p.ek&&p.qsoy),out=[];
   P.filter(p=>p.ek&&p.qid&&!B[p.qid]).forEach(p=>{const s=norm(p.qsoy),c=norm(p.qc||'').split(' ');Rl.forEach(r=>{const rs=norm(r.qsoy);let ned='';if(rs&&rs===s)ned='aynı soyad';else if(rs.length>2&&c.includes(rs))ned='açıklamada '+r.qsoy+' geçiyor';if(ned)out.push({p,r,ned})})});return out}
-function grupHtml(){const f=D.cur,no=flNo(f);if(!QCK.durum[no])return'';const P=(D.P[f]||[]).filter(p=>p.canli),Oo=bagOneri(f),G=P.filter(p=>!p.ek&&(p.bagli||[]).length),Eb=P.filter(p=>p.ek&&p.bagOn);
+function grupHtml(){const f=D.cur,no=flNo(f);if(!QCK.durum[no])return'';const P=(D.P[f]||[]).filter(p=>p.canli||p.canliDok),Oo=bagOneri(f),G=P.filter(p=>!p.ek&&(p.bagli||[]).length),Eb=P.filter(p=>!(p.bagli)&&p.bagOn);
   if(!Oo.length&&!G.length&&!Eb.length)return'';const RL={es:'Eşi',maiyet:'Maiyet',koruma:'Koruma'},TR={es:'Eşi',cocuk:'Çocuğu',yakin:'Yakını',maiyet:'Maiyet',koruma:'Koruma'};
   const oner=Oo.map(o=>'<div class="rg-o"><div><b>'+esc(o.p.n)+'</b>'+(o.p.qck?' · '+esc(o.p.qck):'')+' <span class="tag stU">ilave VIP</span><small>Sn '+esc(o.r.n)+' ile '+esc(o.ned)+'. Bağlansın mı?</small></div><div class="rg-b">'
     +['es','cocuk','yakin','maiyet','koruma'].map(t=>'<button type="button" class="btn sm" data-a="bagOnay" data-q="'+esc(o.p.qid)+'" data-r="'+esc(o.r.qid)+'" data-t="'+t+'">'+TR[t]+'</button>').join('')+'<button type="button" class="btn sm rg-h" data-a="bagOnay" data-q="'+esc(o.p.qid)+'" data-r="" data-t="yok">Bağlama</button></div></div>').join('');
   const grp=G.map(p=>'<div class="rg-r"><div class="rg-n"><b>'+esc(p.n)+'</b>'+(p.seat?' · '+esc(p.seat):'')+rozet(f,[p.qid])+'</div><div class="rg-c">'+(p.bagli||[]).map(b=>'<span class="rg-g">'+esc(RL[b.rol]||b.rol)+' · '+esc(b.ad)+(b.k?' · '+esc(b.k):'')+(b.ci?' ✓':'')+rozet(f,[b.q])+(b.on?' <i>onaylı</i> <button type="button" class="rg-x" data-a="bagAyir" data-q="'+esc(b.q)+'" title="Bağlantıyı kaldır">✕</button>':'')+'</span>').join('')+'</div></div>').join('');
-  const eb=Eb.map(p=>'<div class="rg-r"><div class="rg-c"><span class="rg-g">'+esc(TR[p.bagOn.tur]||'Bağlı')+' · '+esc(p.n)+(p.seat?' · '+esc(p.seat):'')+' → Sn '+esc(p.bagOn.ad)+' <i>onaylı · rical değil, upgrade yok</i> <button type="button" class="rg-x" data-a="bagAyir" data-q="'+esc(p.qid)+'" title="Bağlantıyı kaldır">✕</button></span></div></div>').join('');
+  const eb=Eb.map(p=>'<div class="rg-r"><div class="rg-c"><span class="rg-g">'+esc(TR[p.bagOn.tur]||'Bağlı')+' · '+esc(p.n)+(p.seat?' · '+esc(p.seat):'')+' → Sn '+esc(p.bagOn.ad)+' <i>onaylı · '+(p.rank===113?'rical 113. madde, upgrade yok':'rical değil, upgrade yok')+'</i> <button type="button" class="rg-x" data-a="bagAyir" data-q="'+esc(p.qid)+'" title="Bağlantıyı kaldır">✕</button></span></div></div>').join('');
   return'<section class="panel rgp"><h2 class="h">RİCAL GRUPLARI<span class="sp"></span>'+(Oo.length?'<span class="tag stU">'+Oo.length+' bağlantı onay bekliyor</span>':'<span class="tag stG">onay bekleyen yok</span>')+'</h2>'
    +(Oo.length?'<p class="note" style="margin:0 0 6px">Kesin bağlantılar (aynı PNR/grup kodu, açıklamada “EŞİ”) kendiliğinden kurulur. Aşağıdakiler yalnız tahmin: onaylamadan bağlanmaz.</p>'+oner:'')+grp+eb+'</section>'}
 function bagYeniden(no){const f=D.F.find(x=>flNo(x)===no);if(f)QCK.imza[f]=null;canliUygula(no);render()}
@@ -1628,14 +1628,14 @@ function opxIsle(K){K=K||{};const capA=z=>String(z||'').toLowerCase().replace(/(
   D.P[D.cur]=ppl().filter(p=>!p.ek&&!(K.canli&&p.canli&&!p.elle));
   const dest=(String(hatOf(D.cur)||'').split('-')[1]||'').toUpperCase(),up=!!K.up;let yeni=0,gun=0;
   V.forEach(([o,i])=>{const x=o.m.x,es=OPX.filter(z=>z.rol==='es'&&z.bag===i).length,mai=OPX.filter(z=>(z.rol==='maiyet'||z.rol==='koruma')&&z.bag===i),kor=mai.filter(z=>z.rol==='koruma').length;
-    let p=ppl().find(q=>nk(q.n)===nk(x.n));if(!p){p={key:norm(x.n),id:'p'+Date.now()+i,n:x.n,sub:x.t,rank:x.r,up:x.u||'',o:x.o||'',pax:1,t:Date.now(),canli:K.canli?1:0};ppl().push(p);yeni++}else gun++;
+    let p=ppl().find(q=>nk(q.n)===nk(x.n));if(p&&K.canli&&!p.canli)p.canliDok=1;if(!p){p={key:norm(x.n),id:'p'+Date.now()+i,n:x.n,sub:x.t,rank:x.r,up:x.u||'',o:x.o||'',pax:1,t:Date.now(),canli:K.canli?1:0};ppl().push(p);yeni++}else gun++;
     p.pax=1+es;p.mai=mai.length;if(K.canli){p.qid=o.qid||'';p.qsoy=o.soy||'';p.bagli=OPX.filter(z=>z.bag===i&&z!==o&&['es','maiyet','koruma'].includes(z.rol)).map(z=>({q:z.qid,ad:capA((z.soy||'')+(z.ad||z.ini?' '+(z.ad||z.ini):'')),rol:z.rol,k:z.koltuk||'',ci:!!z.ci,on:!!z.bagOn}))}if(o.yorum)p.qc=o.yorum;if(o.koltuk)p.qck=o.koltuk;p.ci=o.ci?1:0;p.sinif=o.sinif||'';if(K.canli&&o.sinif==='C'&&!p.up)p.up=BBILET;
     /* canlı: check-in yapmış eş/refakat ve maiyetin Quick Check koltukları korunur */p.compFix=K.canli?OPX.filter(z=>z.rol==='es'&&z.bag===i&&z.ci&&z.koltuk).map(z=>z.koltuk):[];p.msFix=K.canli?mai.filter(z=>z.ci&&z.koltuk).map(z=>z.koltuk):[];if(o.ust&&K.teyit){D.TEY=D.TEY||{};(D.TEY[D.cur]=D.TEY[D.cur]||{})[nk(x.n)]=Date.now()}p.maiUp=!!up;p.mtur=kor&&kor===mai.length?'Koruma':kor?'Maiyet ve koruma':'Maiyet';
     if(o.varis&&dest&&o.varis!==dest&&o.varis!=='IST')p.bagDev=o.varis+' (devam uçuşu, numarasını kontrol edin)'});
   /* ricalin tek başına uçan eşi: ricalin bandında hemen ardından, CIC90 "ve eşi" upgrade’i · eski CB/BB yakını: 113. madde, upgrade yok */
     OPX.forEach((o,i)=>{if(o.rol!=='esr'&&o.rol!=='r113')return;const y=o.yak||{},ref=y.ref,g=y.grup,ad=capA((o.ad||o.ini)?(o.ad||o.ini)+' '+o.soy:o.soy);
     if(o.rol==='esr'){const r=ref?ref.r:g?g.r:999,u=ref?(ref.u||upFor(ref.t||'')):g?g.u:'';ppl().push({key:norm(ad)+'-es'+i,id:'pr'+Date.now()+'-'+i,n:ad,sub:(ref?'Sn '+ref.n+'’in eşi · '+(ref.t||''):g.t+' eşi')+(o.yorum?' · '+o.yorum:''),rank:r+0.001,up:u?'Eşi · '+u:'',o:'',pax:1,t:Date.now()+i,qid:o.qid||'',qc:o.yorum||'',qck:o.koltuk||'',ci:o.ci?1:0,sinif:o.sinif||'',canli:K.canli?1:0});yeni++}
-    else{ppl().push({key:norm(ad)+'-113'+i,id:'pr'+Date.now()+'-'+i,n:ad,sub:'Sn '+(ref?ref.n:'')+' yakını · Rical 113 (eski CB/BB ana, baba, eş, çocukları)'+(o.yorum?' · '+o.yorum:''),rank:113,up:'',o:'',pax:1,t:Date.now()+i,qid:o.qid||'',qc:o.yorum||'',qck:o.koltuk||'',ci:o.ci?1:0,sinif:o.sinif||'',canli:K.canli?1:0});yeni++}});
+    else{ppl().push({key:norm(ad)+'-113'+i,id:'pr'+Date.now()+'-'+i,n:ad,sub:'Sn '+(ref?ref.n:'')+' yakını · Rical 113 (eski CB/BB ana, baba, eş, çocukları)'+(o.yorum?' · '+o.yorum:''),rank:113,up:'',o:'',pax:1,t:Date.now()+i,qid:o.qid||'',bagOn:o.bagOn||null,qc:o.yorum||'',qck:o.koltuk||'',ci:o.ci?1:0,sinif:o.sinif||'',canli:K.canli?1:0});yeni++}});
   /* ismi rical listesinde olmayan ilave VIP (protokol görevlisi, koruma, maiyet): ekonomiye, upgrade’siz, ricallerden sonra (rank 999) */
   const cap=s=>(t=>/[ÇĞİÖŞÜ]/.test(t)?t.toLocaleLowerCase('tr'):t.toLowerCase())(String(s||'')).replace(/(^|[ -])([a-zçğıöşü])/g,(mm,a,bb)=>a+bb.toLocaleUpperCase('tr'));let ek=0,ekN=0;
   OPX.forEach(o=>{if(!(o.rol==='maiyet'||o.rol==='koruma'))return;const par=OPX[o.bag];if(par&&par.rol==='rical'&&par.m)return;
@@ -1743,7 +1743,7 @@ function qcBar(){const L=(D.QCU||[]).filter(x=>D.F.includes(x.f));if(!L.length)r
 /* Quick Check'ten açılan uçuş: geliş/gidiş süzgeci uçuşa göre ayarlanır (geliş uçuşu listede gizli kalmasın) */
 function qcAc(f){if(!f)return;D.cur=f;tab='ucus';window._yon=gelisMi(f)?'gelis':'gidis';window._hf='';window._hq=''}
 /* uçuş anahtarını değiştir (hat ve saat sonradan öğrenilince); uçuşa bağlı tüm kayıtlar taşınır */
-function flRename(a,b){if(!a||!b||a===b||D.F.includes(b))return false;D.F=D.F.map(x=>x===a?b:x);Object.keys(D).forEach(x=>{const o=D[x];if(o&&typeof o==='object'&&!Array.isArray(o)&&Object.prototype.hasOwnProperty.call(o,a)){o[b]=o[a];delete o[a]}});
+function flRename(a,b){if(!a||!b||a===b||D.F.includes(b))return false;D.F=D.F.map(x=>x===a?b:x);['snap','snapT','olay','imza','yap'].forEach(x=>{const o=QCK[x];if(o&&Object.prototype.hasOwnProperty.call(o,a)){o[b]=o[a];delete o[a]}});Object.keys(D).forEach(x=>{const o=D[x];if(o&&typeof o==='object'&&!Array.isArray(o)&&Object.prototype.hasOwnProperty.call(o,a)){o[b]=o[a];delete o[a]}});
   (D.QCU||[]).forEach(x=>{if(x.f===a)x.f=b});if(D.cur===a)D.cur=b;D.F.sort((x,y)=>x.split(' ').pop().localeCompare(y.split(' ').pop()));return true}
 /* uçuş verisinde olmayan uçuşun hattını ve saatini (gidiş ya da İstanbul'a geliş) canlı uçuş servisinden tamamla */
 function qcUcusTamamla(no,key){if(typeof BILDIRIM_URL==='undefined'||!BILDIRIM_URL)return;const gun=new Date(Date.now()+3*36e5).toISOString().slice(0,10);
