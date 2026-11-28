@@ -744,7 +744,7 @@ const RDB={collection:c=>({onSnapshot(cb){RL[c]=cb;if(RSTORE)rEmit(c);else rLoad
   add:d=>rWrite(c,'y'+Date.now().toString(36),d,'set')})};
 async function ritaDb(){return window.RITA_STANDALONE?RDB:null}
 /* yeni sürüm denetimi: açılışta, uygulama öne gelince ve 10 dakikada bir; yeni sürüm varsa yenilenir */
-const SURUM='RITA 24.14';let SURUM_YENI=false;
+const SURUM='RITA 24.15';let SURUM_YENI=false;
 async function surumBak(){if(!window.RITA_STANDALONE)return;try{const r=await fetch('./?sv='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const SURUM='([^']+)'/);
   if(m&&m[1]!==SURUM&&!SURUM_YENI){SURUM_YENI=true;try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
     const kos=()=>{if(!busy()){location.reload()}else setTimeout(kos,4000)};const b=document.createElement('div');b.className='surum-bar';b.innerHTML='<span>Yeni sürüm hazır ('+m[1]+'). Yenileniyor…</span><button type="button">Şimdi yenile</button>';b.querySelector('button').onclick=()=>location.reload();document.body.appendChild(b);setTimeout(kos,2500)}}catch(e){}}
@@ -1078,7 +1078,7 @@ const REHBER=['rical','kurum','c90','not'],ALT=()=>TABS().filter(([k])=>!['kurum
 const SAYFA={ucus:'Uçuş',rical:'Rehber · Devlet',kurum:'Rehber · Kurumsal',c90:'Rehber · CIC90',not:'Rehber · Notlar',ops:'Atama',ayar:'Yönetim',gunluk:'Değişiklik günlüğü'};
 function render(){if(role==='gorev')return GOREVP?gorevCiz():PK?pkCiz():undefined;$('tabs').innerHTML=ALT().map(([k,l])=>'<button type="button" role="tab" data-a="tab" data-k="'+k+'" aria-selected="'+(tab===k||(k==='rical'&&REHBER.includes(tab)))+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[k]+'</svg>'+l+'</button>').join('')+'<div class="mn-yan">'+menuHtml()+'</div>';
   $('topfl').textContent=tab!=='ucus'?(SAYFA[tab]||''):!D.cur?'Sefer seçilmedi':D.cur.split(' ')[0]+(hatOf(D.cur)?' · '+hatOf(D.cur).replace('-',' → '):'')+' · '+D.cur.split(' ').pop();$('role').textContent=isAdmin()?'YÖNETİCİ':'PERSONEL';$('role').className='role'+(isAdmin()?' adm':'');
-  $('view').dataset.tab=tab;if(tab==='ops'&&!isAdmin())tab='ucus';{const v=$('view');if(tab!==window._sonTab){v.classList.remove('gir');void v.offsetWidth;v.classList.add('gir');window._sonTab=tab}}({ucus:vUcus,rical:vRical,kurum:vKurum,not:vNot,c90:vC90,ayar:vAyar,gunluk:vGunluk,ops:vOps})[tab]();if(REHBER.includes(tab))$('view').insertAdjacentHTML('afterbegin','<nav class="rn" aria-label="Rehber">'+[['rical','Devlet'],['kurum','Kurumsal'],['c90','CIC90'],['not','Notlar']].map(([k,l])=>'<button type="button" data-a="tab" data-k="'+k+'" aria-pressed="'+(tab===k)+'">'+l+'</button>').join('')+'</nav>');bilgiKatla($('view'));gkOtoGuncelle();heroCiz()}
+  $('view').dataset.tab=tab;if(tab==='ops'&&!isAdmin())tab='ucus';{const v=$('view');if(tab!==window._sonTab){v.classList.remove('gir');void v.offsetWidth;v.classList.add('gir');window._sonTab=tab}}({ucus:vUcus,rical:vRical,kurum:vKurum,not:vNot,c90:vC90,ayar:vAyar,gunluk:vGunluk,ops:vOps})[tab]();if(REHBER.includes(tab))$('view').insertAdjacentHTML('afterbegin','<nav class="rn" aria-label="Rehber">'+[['rical','Devlet'],['kurum','Kurumsal'],['c90','CIC90'],['not','Notlar']].map(([k,l])=>'<button type="button" data-a="tab" data-k="'+k+'" aria-pressed="'+(tab===k)+'">'+l+'</button>').join('')+'<button type="button" data-a="sahaAc" aria-pressed="false">Saha Rehberi</button>'+'</nav>');bilgiKatla($('view'));gkOtoGuncelle();heroCiz()}
 /* sade görünüm: uzun açıklamalar "Nasıl çalışır?" altında katlı durur */
 function bilgiKatla(kok){kok.querySelectorAll('p.note').forEach(n=>{if(n.closest('details')||n.textContent.length<150||n.querySelector('input,button,select'))return;
   const d=document.createElement('details');d.className='bilgi';d.innerHTML='<summary>Nasıl çalışır?</summary>';n.parentNode.insertBefore(d,n);d.appendChild(n)})}
@@ -2489,7 +2489,7 @@ function heroHtml(){const bugun=new Date().toISOString().slice(0,10),now=new Dat
    +'<div class="hero-c">'+(isAdmin()&&V.length?'<button type="button" class="hc'+(bek?' uy':'')+'" data-a="tab" data-k="ops"><b>'+bek+'</b><span>atama bekliyor</span></button>':'')
    +(sira?'<button type="button" class="hc" data-a="flight" data-f="'+esc(sira[0])+'"><b>'+esc(sira[0].split(' ')[0])+'</b><span>sıradaki · '+esc(kalan)+'</span></button>':'')
    +(isAdmin()?'<button type="button" class="hc" data-a="tab" data-k="ops"><b>Atama</b><span>görev panosu</span></button>':'')
-   +'<button type="button" class="hc" data-a="tab" data-k="c90"><b>CIC90</b><span>upgrade ek-1</span></button></div></div></section>'}
+   +'<button type="button" class="hc" data-a="tab" data-k="c90"><b>CIC90</b><span>upgrade ek-1</span></button><button type="button" class="hc" data-a="sahaAc"><b>Saha Rehberi</b><span>salon · kart · GOM · telefon</span></button></div></div></section>'}
 function heroAraGit(){tab='rical';seg.rical='kisi';q.ri='';render();document.querySelector('main').scrollTop=0;setTimeout(()=>{const i=document.querySelector('#view [data-q=\"ri\"]');if(i)i.focus()},80)}
 function heroCiz(){const h=$('hero');if(!h)return;const goster=role!=='gorev'&&tab==='ucus';h.hidden=!goster;if(goster)h.innerHTML=heroHtml()}
 /* Operasyon menüsü: ana sekmelerin altında hızlı erişim — günün VIP'li uçuşları (tek tıkla açılır, VIP sayısı ve
