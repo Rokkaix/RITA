@@ -141,6 +141,8 @@ function ayarUygula(A) {
 
   function yolculariOku() {
     const satirlar = Array.from(document.querySelectorAll(CONFIG.satirSecici));
+    /* VIP listesi ("VIP (.VIP)", "VIP Commentli") açıksa her satır VIP sayılır; açıklama boş olabilir */
+    const vipListe = /VIP\s*\(\s*\.?\s*VIP\s*\)|VIP\s*Comment/i.test(document.body.innerText || "");
     if (!satirlar.length) return null;
     const S = sutunBul(satirlar);
     if (!S) { log("bu çerçevede yolcu listesi başlığı yok"); if (/Yolcu Listesi|Soyad/i.test(document.body.innerText || "")) tani("liste-basligi-bulunamadi"); return null; }
@@ -152,7 +154,7 @@ function ayarUygula(A) {
       const soyad = hucreMetni(td[h.soyad]).replace(/[^A-Za-zÇĞİÖŞÜçğıöşü' -]/g, "").trim();
       if (!soyad) continue;
       const not = h.c != null ? hucreMetni(td[h.c]) : "";
-      if (CONFIG.yalnizVip && !sade(not).includes(sade(CONFIG.vipIsareti))) continue;
+      if (CONFIG.yalnizVip && !sade(not).includes(sade(CONFIG.vipIsareti)) && !vipListe) continue;
       const ad = h.ad != null ? hucreMetni(td[h.ad]) : "";
       const sinif = h.s != null ? hucreMetni(td[h.s]).toUpperCase().slice(0, 1) : "";
       const gk = h.gk != null ? hucreMetni(td[h.gk]).slice(0, 6) : "";
