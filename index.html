@@ -34,13 +34,20 @@
 .kr-k{flex:none;width:54px;border:0;border-right:1px solid var(--line);background:#f5f7fb;font:inherit;font-weight:800;font-size:14px;color:#1d3461;cursor:pointer;font-variant-numeric:tabular-nums}.kr-k.yok{font-weight:500;font-size:11px;color:#98a2b3}.kr-r.ok .kr-k{background:#e3f4e9}
 .kr-ric{margin:2px 0 10px;padding:9px 12px;border-radius:12px;background:#fdf2f3;border:1px solid #f1c4ca;font-size:13px;color:#5b1520}.kr-ric span{display:inline-block;margin:3px 6px 0 0;padding:2px 9px;border-radius:12px;background:#fff;border:1px solid #f1c4ca}.kr-ric span.u{background:#9b1c2e;color:#fff;border-color:#9b1c2e}
 .kb-h{font-size:11px;letter-spacing:.08em;color:#667085;margin:18px 0 6px;font-weight:700}.kb-c{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.kb-c .field{width:auto;flex:1 1 180px;min-width:0}.kb-dl{display:flex;align-items:center;gap:4px;font-size:12px;color:#475467}.kb-dl .field{width:64px;flex:none}
-.kb-u{margin:12px auto 6px;max-width:340px;border:1px solid var(--line);border-radius:120px 120px 22px 22px;padding:46px 8px 12px;background:#fafbfd}
+.kb-st{position:relative;max-width:540px;margin:14px auto 6px;overflow-x:clip}
+.kb-u{position:relative;margin:0 18%;border:1.5px solid #b9c2cf;border-bottom:0;border-radius:50% 50% 0 0/150px 150px 0 0;padding:58px 8px 6px;background:#fbfcfe}
+.kb-ck{position:absolute;top:18px;left:32%;width:36%;fill:#8d9bb0}
+.kb-r{position:relative}.kb-w{position:absolute;top:0;width:28%;fill:#dfe4ec;stroke:#b9c2cf;stroke-width:.8;vector-effect:non-scaling-stroke;pointer-events:none}.kb-w rect{fill:#c3cbd7}.kb-w.l{right:calc(100% + 9px)}.kb-w.r{left:calc(100% + 9px);transform:scaleX(-1)}
+.kb-d{position:absolute;width:5px;height:15px;border-radius:2px;background:#9aa6b8;display:block}.kb-u>.kb-d{top:34px}.kb-d.l{left:-12px}.kb-d.r{right:-12px}.kb-r .kb-d{top:2px}.kb-d.x{background:#e08a2c;height:12px}.kb-d.on{background:#1d3461}
+.kb-d b{position:absolute;right:9px;top:1px;white-space:nowrap;font-size:9.5px;font-style:normal;color:#1d3461;font-weight:700}
+.kb-rd{position:relative;height:18px}.kb-rd .kb-d{top:2px}.kb-ay{position:relative}.kb-ay .kb-d{top:2px}
+.kb-tl{display:block;width:100%;height:70px;margin-top:-1px}.kb-tl polygon{fill:#dfe4ec;stroke:#b9c2cf;stroke-width:1;vector-effect:non-scaling-stroke}.kb-tl .g{fill:#fbfcfe}.kb-tl line{stroke:#9aa6b8;stroke-width:2;vector-effect:non-scaling-stroke}
+.kb-lg .kb-d{position:static;width:5px;height:12px}
 .kb-r{display:flex;align-items:center;margin:2px 0}.kb-n{width:18px;flex:none;font-size:9px;color:#98a2b3;text-align:center;font-variant-numeric:tabular-nums}.kb-r.x .kb-n{color:#d9822b;font-weight:800}
 .kb-g{display:flex;gap:2px;min-width:0}.kb-a{width:12px;flex:none}
 .kb-s{flex:1;min-width:0;height:19px;border-radius:4px 4px 6px 6px;background:#e4e7ec;font-size:8.5px;font-weight:800;display:flex;align-items:center;justify-content:center;color:#fff;overflow:hidden;font-style:normal}.kb-r.b .kb-s{height:25px;background:#d7dce6}
 .kb-s.v,.kb-r.b .kb-s.v{background:#c9952b;box-shadow:inset 0 0 0 1px #a8781c}.kb-s.v.r,.kb-r.b .kb-s.v.r{box-shadow:inset 0 0 0 2px #9b1c2e}.kb-s.v.g{opacity:.45}.kb-s.yk{visibility:hidden}.kb-r.hd .kb-s{background:none;color:#98a2b3;height:12px;font-size:9px;box-shadow:none}
 .kb-ay{text-align:center;font-size:9px;letter-spacing:.1em;color:#98a2b3;margin:6px 0 4px;border-top:1px dashed #d0d5dd;padding-top:4px}
-.kb-kp{font-size:10px;font-weight:700;color:#1d3461;margin:0 0 6px -8px;padding-left:6px;border-left:3px solid #1d3461}.kb-kp.alt{margin:6px 0 0 -8px}
 .kb-lg{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;font-size:11px;color:#475467}.kb-lg span{display:flex;align-items:center;gap:4px}.kb-lg .kb-s{flex:none;width:14px;height:12px}
 .kb-sr{margin-top:10px;font-size:12.5px}.kb-sr ol{margin:6px 0 0;padding-left:22px}.kb-sr li{display:flex;gap:8px;align-items:baseline;padding:3px 0;border-bottom:1px solid var(--line)}.kb-sr li span{flex:1;font-weight:600}.kb-sr li small{color:#667085}.kb-sr li b{font-variant-numeric:tabular-nums}.kb-sr li.g{opacity:.55}.kb-sr li{display:list-item}.kb-sr li>*{margin-right:8px}
 .kb-ns{margin-top:8px;font-size:12px;color:#475467}.kb-ns summary{cursor:pointer;font-weight:600}
@@ -787,7 +794,7 @@ const RDB={collection:c=>({onSnapshot(cb){RL[c]=cb;if(RSTORE)rEmit(c);else rLoad
   add:d=>rWrite(c,'y'+Date.now().toString(36),d,'set')})};
 async function ritaDb(){return window.RITA_STANDALONE?RDB:null}
 /* yeni sürüm denetimi: açılışta, uygulama öne gelince ve 10 dakikada bir; yeni sürüm varsa yenilenir */
-const SURUM='RITA 25.6';let SURUM_YENI=false;
+const SURUM='RITA 25.7';let SURUM_YENI=false;
 async function surumBak(){if(!window.RITA_STANDALONE)return;try{const r=await fetch('./?sv='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const SURUM='([^']+)'/);
   if(m&&m[1]!==SURUM&&!SURUM_YENI){SURUM_YENI=true;try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
     const kos=()=>{if(!busy()){location.reload()}else setTimeout(kos,4000)};const b=document.createElement('div');b.className='surum-bar';b.innerHTML='<span>Yeni sürüm hazır ('+m[1]+'). Yenileniyor…</span><button type="button">Şimdi yenile</button>';b.querySelector('button').onclick=()=>location.reload();document.body.appendChild(b);setTimeout(kos,2500)}}catch(e){}}
@@ -1184,6 +1191,10 @@ function krCikis(P){const K=KR(),d=Math.min(100,Math.max(10,+K.dol||85))/100,iki
   const n=P.R.map(x=>x.S.length*d),tot=n.reduce((a,b)=>a+b,0);let on=0;const pre=n.map(v=>{const o=on;on+=v;return o});
   P.R.forEach((x,i)=>{const fr=!iki||pre[i]+n[i]/2<=tot/2,ah=fr?pre[i]:tot-pre[i]-n[i],ds=fr?i:P.R.length-1-i;
     x.S.forEach(s=>M.set(s.id,{t:60+ah*y+KRDK[s.tp]+ds,kapi:fr?'ön':'arka',tp:s.tp,ah:Math.round(ah)}))});return M}
+/* Kanadın üstten yeri: tipte kanat (W) sıraları varsa onlar, yoksa acil çıkış sıraları, yoksa gövdenin ortası; yükseklik sıra sayısına göre */
+function krKanat(P){const R=P.R.map(x=>x.r),c=P.c;let w=(c.kn||[]).filter(r=>R.includes(r));if(!w.length)w=(c.x||[]).filter(r=>R.includes(r)&&r>c.biz);
+  let a,b;if(w.length){a=Math.min(...w);b=Math.max(...w)}else{const e=R.filter(r=>r>c.biz),n=e.length;a=e[Math.floor(n*0.3)]||R[0];b=e[Math.floor(n*0.5)]||a}
+  const n=Math.max(3,R.filter(r=>r>=a&&r<=b).length);return{r:a,h:Math.round(n*21*1.85)}}
 const krDk=t=>'~'+Math.max(1,Math.round(t/60))+' dk';
 function krCikisMap(){const P=krPlan();return P?krCikis(P):null}
 function krKabin(){const K=KR(),P=krPlan(),T=krTipler(),own=K.f&&D.F.includes(K.f)&&((D.KD||{})[K.f]||acOf(K.f));
@@ -1194,12 +1205,16 @@ function krKabin(){const K=KR(),P=krPlan(),T=krTipler(),own=K.f&&D.F.includes(K.
   const M=krCikis(P),L=KR().l,byK=new Map();L.forEach(x=>{if(x.k)byK.set(x.k,x)});const tum=new Set();P.R.forEach(x=>x.S.forEach(s=>tum.add(s.id)));
   const ini=n=>String(n||'').split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toLocaleUpperCase('tr');
   const hd=x=>{const eq=x.g.length===P.eg.length;return'<div class="kb-r hd"><span class="kb-n"></span>'+x.g.map((G,gi)=>(gi?'<i class="kb-a"></i>':'')+'<div class="kb-g" style="flex:'+(eq?P.eg[gi]:1)+' 1 0">'+G.map(l=>'<span class="kb-s">'+l+'</span>').join('')+'</div>').join('')+'<span class="kb-n"></span></div>'};
-  let bz=false;const rows=P.R.map((x,i)=>{let pre=i?'':hd(x);if(!x.b&&!bz&&P.R[0].b){bz=true;pre='<div class="kb-ay">EKONOMİ</div>'+hd(x)}
-    const eq=x.g.length===P.eg.length;return pre+'<div class="kb-r'+(x.b?' b':'')+(x.x?' x':'')+'"><span class="kb-n">'+x.r+'</span>'+x.g.map((G,gi)=>(gi?'<i class="kb-a"></i>':'')+'<div class="kb-g" style="flex:'+(eq?P.eg[gi]:1)+' 1 0">'+G.map(l=>{const id=x.r+l;if((P.c.yok||[]).includes(id))return'<span class="kb-s yk"></span>';
+  const W=krKanat(P),gen=P.eg.length>2,iki=K.kapi==='iki';
+  const kn=h=>['l','r'].map(t=>'<svg class="kb-w '+t+'" style="height:'+h+'px" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="100,0 0,70 0,84 100,46"/><rect x="50" y="14" width="11" height="30" rx="3"/></svg>').join('');
+  let bz=false;const rows=P.R.map((x,i)=>{let pre=i?'':hd(x);if(!x.b&&!bz&&P.R[0].b){bz=true;pre='<div class="kb-ay">'+(gen?'<i class="kb-d l"></i><i class="kb-d r"></i>':'')+'EKONOMİ</div>'+hd(x)}
+    const eq=x.g.length===P.eg.length;return pre+'<div class="kb-r'+(x.b?' b':'')+(x.x?' x':'')+'">'+(x.r===W.r?kn(W.h):'')+(x.x?'<i class="kb-d x l"></i><i class="kb-d x r"></i>':'')+'<span class="kb-n">'+x.r+'</span>'+x.g.map((G,gi)=>(gi?'<i class="kb-a"></i>':'')+'<div class="kb-g" style="flex:'+(eq?P.eg[gi]:1)+' 1 0">'+G.map(l=>{const id=x.r+l;if((P.c.yok||[]).includes(id))return'<span class="kb-s yk"></span>';
       const p=byK.get(id),e=M.get(id),km=p&&krKim(p);return'<span class="kb-s'+(p?' v':'')+(km?' r':'')+(p&&p.g?' g':'')+'" title="'+esc(id+' · '+KRTA[e.tp]+(p?' · '+p.n+' · çıkış '+krDk(e.t)+' · '+e.kapi+' kapı':''))+'">'+(p?esc(ini(p.n)):'')+'</span>'}).join('')+'</div>').join('')+'<span class="kb-n">'+x.r+'</span></div>'}).join('');
   const V=L.filter(x=>x.k&&M.has(x.k)).map(x=>[x,M.get(x.k)]).sort((a,b)=>a[1].t-b[1].t),dis=L.filter(x=>x.k&&!tum.has(x.k)),ks=L.filter(x=>!x.k).length;
-  h+='<div class="kb-u"><div class="kb-kp">Ön kapı</div>'+rows+(K.kapi==='iki'?'<div class="kb-kp alt">Arka kapı</div>':'')+'</div>'
-   +'<div class="kb-lg"><span><i class="kb-s v"></i>Listedeki yolcu (VIP)</span><span><i class="kb-s v r"></i>Rical</span><span><i class="kb-s v g"></i>Geldi</span><span><i class="kb-s"></i>Diğer koltuk</span></div>';
+  h+='<div class="kb-st"><div class="kb-u"><svg class="kb-ck" viewBox="0 0 60 14" aria-hidden="true"><path d="M5 12 Q30 -3 55 12 L49 13 Q30 4 11 13Z"/></svg><i class="kb-d on l"><b>Ön kapı</b></i><i class="kb-d r"></i>'+rows
+   +'<div class="kb-rd"><i class="kb-d l'+(iki?' on':'')+'">'+(iki?'<b>Arka kapı</b>':'')+'</i><i class="kb-d r"></i></div></div>'
+   +'<svg class="kb-tl" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><polygon class="g" points="18,0 82,0 54,32 46,32"/><polygon points="34,12 6,26 6,31 44,26"/><polygon points="66,12 94,26 94,31 56,26"/><line x1="50" y1="2" x2="50" y2="33"/></svg></div>'
+   +'<div class="kb-lg"><span><i class="kb-s v"></i>Listedeki yolcu (VIP)</span><span><i class="kb-s v r"></i>Rical</span><span><i class="kb-s v g"></i>Geldi</span><span><i class="kb-s"></i>Diğer koltuk</span><span><i class="kb-d on"></i>Çıkış kapısı</span><span><i class="kb-d"></i>Kapı</span><span><i class="kb-d x"></i>Acil çıkış</span></div>';
   if(V.length)h+='<div class="kb-sr"><b>Tahmini çıkış sırası</b> · ilk '+krDk(V[0][1].t)+', son '+krDk(V[V.length-1][1].t)+'<ol>'+V.map(([x,e])=>'<li'+(x.g?' class="g"':'')+'><span>'+esc(x.n)+'</span><small>'+esc(x.k)+' · '+KRTA[e.tp]+' · '+e.kapi+' kapı</small><b>'+krDk(e.t)+'</b></li>').join('')+'</ol></div>';
   if(dis.length)h+='<p class="note" style="margin:6px 0 0">Bu uçak tipinde olmayan koltuk: '+dis.map(x=>esc(x.k+' ('+x.n+')')).join(', ')+'. Koltuğu ya da uçak tipini kontrol edin.</p>';
   if(ks)h+='<p class="note" style="margin:4px 0 0">'+ks+' kişinin koltuğu girilmemiş; listede koltuk kutusuna dokunarak ekleyin.</p>';
