@@ -31,7 +31,9 @@ ok('çelişkili öneri yok',await p.evaluate(()=>!ppl().some(q=>q.rs&&ppl().some
 K=Object.fromEntries(['1A','1B','1E','1F','2B','2E','2F','3B','3E','3F','4A','4B','4E','4F','3A'].map(k=>[k,'dolu']));await al(msg(Y.slice(5).map(y=>y.no===9?Object.assign({},y,{koltuk:'12C'}):y),2,{takip:1}));
 const up=await p.evaluate(()=>[...document.querySelectorAll('#pax .pwu')].map(e=>e.textContent).join(' | '));ok('business dolu uyarısı',/Business dolu/.test(up),up);
 await p.click('[data-a="bhDuzen"]');await p.waitForTimeout(400);ok('business hakkına göre ayarla',await p.evaluate(()=>!!D.BH[D.cur]&&!!window._rdSon));
-const ix=await p.evaluate(()=>{const O=ordered();return O[1].id});await p.evaluate(id=>A.mvUp({id}),ix);await p.waitForTimeout(200);const n1=await p.evaluate(()=>ordered()[0].n);await al(msg(Y.slice(5),2,{takip:1}));ok('sıra elle değişimi canlı güncellemede korunur',await p.evaluate(()=>ordered()[0].n)===n1,n1);
+const n0=await p.evaluate(()=>ordered()[0].n),ix=await p.evaluate(()=>ordered()[1].id);await p.evaluate(id=>A.mvUp({id}),ix);await p.waitForTimeout(200);const n1=await p.evaluate(()=>ordered()[0].n);ok('sıra elle değişti',n1!==n0,n0+' → '+n1);await al(msg(Y.slice(5),2,{takip:1}));ok('sıra elle değişimi canlı güncellemede korunur',await p.evaluate(()=>ordered()[0].n)===n1,n1);
 await p.click('[data-a="paxF"][data-k="up"]');await p.waitForTimeout(200);ok('süzgeç: upgrade bekleyen',await p.evaluate(()=>document.querySelectorAll('#pax .li.pr').length)>0);
+await p.evaluate(()=>{delete D.BH[D.cur];A.ricalDuzen()});await p.waitForTimeout(300);await p.click('[data-a="planKilit"]');await p.waitForTimeout(200);const kl0=await yer();await al(msg(Y.slice(5).map(y=>y.no===10?Object.assign({},y,{koltuk:'9F'}):y),2,{takip:1}));const kl1=await yer();ok('plan kilidi check-in yapmış VIP’i de tutar',JSON.stringify(kl0)===JSON.stringify(kl1),JSON.stringify(kl1));await p.click('[data-a="planKilit"]');
+await p.evaluate(()=>{tab='ops';render()});await p.waitForTimeout(300);
 const ls=await p.evaluate(()=>localStorage.getItem('priora')||'');ok('localStorage’da canlı yolcu yok',!/yilmaz|kaya m|g1\|/i.test(ls));
 console.log('err',er);await b.close()})();

@@ -23,7 +23,7 @@ TESTLER = [
     ('Yer imi takibi', 'ytakip.js', 200, lambda o: 'KALDI' not in o and 'hatalar: yok' in o),
     ('Quick Check defteri', 'defter.js', 150, lambda o: 'err []' in o and 'pax2' in o),
     ('Plan kilidi', 'kilit.js', 150, lambda o: 'err []' in o and 'QC adı sayısı: 0' in o),
-    ('Rical ve koltuk', 'rical.js', 150, lambda o: 'err []' in o and 'HATA' not in o and o.count('OK ') >= 14),
+    ('Rical ve koltuk', 'rical.js', 150, lambda o: 'err []' in o and 'HATA' not in o and o.count('OK ') >= 16),
     ('Karşılama fotoğrafı', 'karsilama.js', 300, lambda o: 'err []' in o and o.count('isim okundu') >= 2 and '3A Veli Can' in o),
 ]
 
