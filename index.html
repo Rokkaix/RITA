@@ -30,6 +30,7 @@
 .tag.el{background:#eef4ff!important;color:#1d3461!important;font-size:9.5px!important;font-weight:800!important;letter-spacing:.6px}.tag.kl{background:#1d3461!important;color:#fff!important;font-size:10.5px!important;margin-right:6px}.kln{margin:0 0 8px;color:#1d3461}
 .el-l{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}.el-b{font-size:11px;font-weight:700;letter-spacing:1px;color:#667085;margin-bottom:4px}.el-r{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:13px}.el-r>span:nth-child(2){flex:1}.el-r small{display:block;font-size:11.5px;color:#667085}.el-r .rg-x{border:0;background:none;color:#98a2b3;cursor:pointer;font-size:13px;padding:4px 8px}.el-r .rg-x:hover{color:#b42318}
 .kr-uc{display:flex;gap:8px;margin-top:8px}.kr-uc select{flex:1}.kr-n small{display:block;font-size:11.5px;font-weight:500;color:#667085;margin-top:1px}
+.kr-foto{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}.kr-foto label{cursor:pointer;flex:none}.kr-foto .note{margin:0;font-size:12.5px;flex:1;min-width:200px}
 </style></head><body>
 <title>RITA</title>
 
@@ -768,7 +769,7 @@ const RDB={collection:c=>({onSnapshot(cb){RL[c]=cb;if(RSTORE)rEmit(c);else rLoad
   add:d=>rWrite(c,'y'+Date.now().toString(36),d,'set')})};
 async function ritaDb(){return window.RITA_STANDALONE?RDB:null}
 /* yeni sürüm denetimi: açılışta, uygulama öne gelince ve 10 dakikada bir; yeni sürüm varsa yenilenir */
-const SURUM='RITA 25.2';let SURUM_YENI=false;
+const SURUM='RITA 25.3';let SURUM_YENI=false;
 async function surumBak(){if(!window.RITA_STANDALONE)return;try{const r=await fetch('./?sv='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const SURUM='([^']+)'/);
   if(m&&m[1]!==SURUM&&!SURUM_YENI){SURUM_YENI=true;try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
     const kos=()=>{if(!busy()){location.reload()}else setTimeout(kos,4000)};const b=document.createElement('div');b.className='surum-bar';b.innerHTML='<span>Yeni sürüm hazır ('+m[1]+'). Yenileniyor…</span><button type="button">Şimdi yenile</button>';b.querySelector('button').onclick=()=>location.reload();document.body.appendChild(b);setTimeout(kos,2500)}}catch(e){}}
@@ -1107,6 +1108,37 @@ function render(){if(role==='gorev')return GOREVP?gorevCiz():PK?pkCiz():undefine
   $('topfl').textContent=tab!=='ucus'?(SAYFA[tab]||''):!D.cur?'Sefer seçilmedi':D.cur.split(' ')[0]+(hatOf(D.cur)?' · '+hatOf(D.cur).replace('-',' → '):'')+' · '+D.cur.split(' ').pop();$('role').textContent=isAdmin()?'YÖNETİCİ':'PERSONEL';$('role').className='role'+(isAdmin()?' adm':'');
   $('view').dataset.tab=tab;if(tab==='ops'&&!isAdmin())tab='ucus';{const v=$('view');if(tab!==window._sonTab){v.classList.remove('gir');void v.offsetWidth;v.classList.add('gir');window._sonTab=tab}}({ucus:vUcus,kars:vKars,rical:vRical,kurum:vKurum,not:vNot,c90:vC90,ayar:vAyar,gunluk:vGunluk,ops:vOps})[tab]();if(REHBER.includes(tab))$('view').insertAdjacentHTML('afterbegin','<nav class="rn" aria-label="Rehber">'+[['rical','Devlet'],['kurum','Kurumsal'],['c90','CIC90'],['not','Notlar']].map(([k,l])=>'<button type="button" data-a="tab" data-k="'+k+'" aria-pressed="'+(tab===k)+'">'+l+'</button>').join('')+'<button type="button" data-a="sahaAc" aria-pressed="false">Soren</button>'+'</nav>');bilgiKatla($('view'));gkOtoGuncelle();heroCiz()}
 
+
+/* ---------- Karşılama: Quick Check / TROYA yolcu listesi fotoğrafından isim okuma (cihazda, hiçbir yere gönderilmez) ---------- */
+const krBuyuk=t=>{t=String(t||'').replace(/\s+/g,' ').trim();const tr=/[ÇĞİÖŞÜçğıöşü]/.test(t);return(tr?t.toLocaleLowerCase('tr'):t.toLowerCase()).replace(/(^|[ -])([a-zçğıöşü])/g,(m,a,b)=>a+(tr?b.toLocaleUpperCase('tr'):b.toUpperCase()))};
+function krSatirlar(words){const W=words.filter(w=>w.t&&w.t.trim()).map(w=>Object.assign({},w,{t:w.t.trim(),xc:(w.x0+w.x1)/2,yc:(w.y0+w.y1)/2,h:w.y1-w.y0}));
+  const so=W.find(w=>/^soya[dt][ıi]?$/i.test(w.t)||/^surname$/i.test(w.t));if(!so)return null;
+  const ayni=w=>Math.abs(w.yc-so.yc)<so.h*0.8,hdr=W.filter(ayni).sort((a,b)=>a.x0-b.x0),ad=hdr.find(w=>w.x0>so.x1&&/^(ad[ıi]?|name|isim)$/i.test(w.t));if(!ad)return null;
+  const sonra=hdr.find(w=>w.x0>ad.x1+4),xS0=so.x0-so.h*0.6,xA0=ad.x0-so.h*0.5,xA1=sonra?sonra.x0-so.h*0.4:ad.x1+(ad.x0-so.x0)*1.6;
+  const alt=W.filter(w=>w.yc>so.yc+so.h*0.7).sort((a,b)=>a.yc-b.yc),sat=[];
+  alt.forEach(w=>{const r=sat.find(r=>Math.abs(r.y-w.yc)<so.h*0.75);if(r){r.w.push(w);r.y=(r.y+w.yc)/2}else sat.push({y:w.yc,w:[w]})});
+  const har=t=>t.toUpperCase().replace(/[^A-ZÇĞİÖŞÜ ]/g,'').trim();const out=[];
+  sat.forEach(r=>{const S=har(r.w.filter(w=>w.xc>=xS0&&w.xc<xA0).sort((a,b)=>a.x0-b.x0).map(w=>w.t).join(' ')),N=har(r.w.filter(w=>w.xc>=xA0&&w.xc<xA1).sort((a,b)=>a.x0-b.x0).map(w=>w.t).join(' '));
+    if(S.replace(/ /g,'').length>=2&&/[AEIOUÖÜ]/.test(S))out.push(krBuyuk((N?N+' ':'')+S))});out.G={x0:xS0,x1:xA1,xm:xA0,y0:so.y1+2,y1:sat.length?Math.max(...sat[sat.length-1].w.map(w=>w.y1))+4:so.y1+2,h:so.h};return out}
+function krTroya(text){const out=[];String(text||'').toUpperCase().split(/\n/).forEach(l=>{const re=/([A-ZÇĞİÖŞÜ]{2,}(?: [A-ZÇĞİÖŞÜ]{2,})?)\/([A-ZÇĞİÖŞÜ]{2,}(?: [A-ZÇĞİÖŞÜ]{2,})*)/g;let m;while((m=re.exec(l))){const ad=m[2].replace(/\s*\b(MR|MRS|MS|MSTR|MISS|CHD|INF|DR|PROF)\b.*$/,'').replace(/(MR|MRS|MS|MSTR|MISS)$/,'').trim();if(ad.length>=2)out.push(krBuyuk(ad+' '+m[1]))}});return out}
+async function krYakin(cv,w,G){const x0=Math.max(0,Math.round(G.x0)),x1=Math.min(cv.width,Math.round(G.x1)),y0=Math.max(0,Math.round(G.y0)),y1=Math.min(cv.height,Math.round(G.y1));if(!(x1-x0>8&&y1-y0>8))return null;
+  const k=Math.min(3,3000/Math.max(x1-x0,y1-y0)),c=document.createElement('canvas');c.width=Math.round((x1-x0)*k);c.height=Math.round((y1-y0)*k);const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(cv,x0,y0,x1-x0,y1-y0,0,0,c.width,c.height);
+  await w.setParameters({tessedit_pageseg_mode:'6',tessedit_char_whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZ '});const q=await w.recognize(c);await w.setParameters({tessedit_char_whitelist:''});
+  const W=q.data.words.map(x=>({t:x.text,xc:(x.bbox.x0+x.bbox.x1)/2/k+x0,yc:(x.bbox.y0+x.bbox.y1)/2/k+y0,x0:x.bbox.x0})).filter(x=>x.t&&x.t.trim()).sort((a,b)=>a.yc-b.yc),sat=[];
+  W.forEach(x=>{const r=sat.find(r=>Math.abs(r.y-x.yc)<G.h*0.75);if(r)r.w.push(x);else sat.push({y:x.yc,w:[x]})});
+  return sat.map(r=>{const S=r.w.filter(x=>x.xc<G.xm).sort((a,b)=>a.x0-b.x0).map(x=>x.t).join(' ').replace(/[^A-Z ]/g,'').trim(),N=r.w.filter(x=>x.xc>=G.xm).sort((a,b)=>a.x0-b.x0).map(x=>x.t).join(' ').replace(/[^A-Z ]/g,'').trim();return S.replace(/ /g,'').length>=2&&/[AEIOU]/.test(S)?krBuyuk((N?N+' ':'')+S):''}).filter(Boolean)}
+async function krFoto(files){files=[...(files||[])].filter(f=>/^image\//.test(f.type));if(!files.length)return;const pe=$('kr-fd');const yaz=t=>{if(pe)pe.textContent=t};
+  try{yaz('Okuma aracı hazırlanıyor (ilk seferde biraz sürer)…');const w=await ocrWorker();let hep=[];
+    for(let i=0;i<files.length;i++){const on=(files.length>1?'Fotoğraf '+(i+1)+'/'+files.length+': ':'');yaz(on+'okunuyor…');
+      const img=await new Promise((ok,no)=>{const u=URL.createObjectURL(files[i]),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);ok(im)};im.onerror=no;im.src=u});
+      const cv=ocrPrep(img);await w.setParameters({tessedit_pageseg_mode:'6',tessedit_char_whitelist:'',preserve_interword_spaces:'1'});const r=await w.recognize(cv);
+      const A=r.data.words.map(x=>({t:x.text,x0:x.bbox.x0,y0:x.bbox.y0,x1:x.bbox.x1,y1:x.bbox.y1}));let L=krSatirlar(A);if(L&&L.length&&L.G){yaz(on+'isimler büyütülüp yeniden okunuyor…');const L2=await krYakin(cv,w,L.G);if(L2&&L2.length>=L.length*0.8)L=L2}if(!L||!L.length)L=krTroya(r.data.text);hep=hep.concat(L||[])}
+    const var0=new Set(KR().l.map(x=>norm(x.n))),gor=new Set(),Y=hep.filter(n=>{const k=norm(n);if(!k||gor.has(k))return false;gor.add(k);return true}),yeni=Y.filter(n=>!var0.has(norm(n)));
+    if(!Y.length){yaz('İsim okunamadı. Quick Check’te “Soyad” ve “Ad” sütun başlıkları ya da TROYA’da “SOYAD/AD” satırları görünecek şekilde, ekranı düz ve net çekin.');return}
+    const i0=$('kr-in');if(i0){i0.value=(i0.value.trim()?i0.value.trim()+'\n':'')+yeni.join('\n');i0.rows=Math.min(12,Math.max(3,i0.value.split('\n').length));i0.focus()}
+    yaz(Y.length+' isim okundu'+(Y.length-yeni.length?' ('+(Y.length-yeni.length)+' tanesi zaten listede)':'')+'. Kutudaki isimleri kontrol edin, yanlış harf varsa düzeltin ve “Ekle”ye basın.')}
+  catch(e){yaz('Okunamadı: fotoğrafı yeniden deneyin ('+String(e&&e.message||e).slice(0,80)+').')}}
+document.addEventListener('change',e=>{if(e.target.id==='kr-ff'&&e.target.files&&e.target.files.length){const f=[...e.target.files];e.target.value='';krFoto(f)}});
 /* ---------- Karşılama: grup yolcu takibi (yalnız bu cihazda) ---------- */
 let KRF='hep',KRQ='';
 function KR(){if(!D.KRS||!Array.isArray(D.KRS.l))D.KRS={ad:'',l:[]};return D.KRS}
@@ -1122,7 +1154,7 @@ function vKars(){const K=KR(),UF=D.F.filter(f=>(D.P[f]||[]).length);
   $('view').innerHTML='<section class="panel kr"><h2 class="h">KARŞILAMA<span class="sp"></span>'+(K.l.length?'<button class="btn sm" data-a="krTemizle" type="button">Listeyi temizle</button>':'')+'</h2>'
    +'<input class="field kr-ad" id="kr-ad" placeholder="Uçuş / grup adı (isteğe bağlı) · örn. TK2125 ESB grubu" value="'+esc(K.ad||'')+'" autocomplete="off">'
    +'<div id="kr-ust">'+krUst()+'</div>'
-   +'<div class="kr-ekle"><textarea class="field" id="kr-in" rows="2" placeholder="Ad Soyad yazıp Enter · toplu ekleme: her satıra bir kişi" autocomplete="off"></textarea><button class="btn pri" data-a="krEkle" type="button">Ekle</button></div>'
+   +'<div class="kr-ekle"><textarea class="field" id="kr-in" rows="2" placeholder="Ad Soyad yazıp Enter · toplu ekleme: her satıra bir kişi" autocomplete="off"></textarea><button class="btn pri" data-a="krEkle" type="button">Ekle</button></div>'+'<div class="kr-foto"><label class="btn sm" for="kr-ff">Fotoğraftan ekle</label><input type="file" id="kr-ff" accept="image/*" multiple hidden><span class="note" id="kr-fd">Quick Check ya da TROYA yolcu listesinin fotoğrafını çekin; bilgisayarda ekran görüntüsünü Ctrl+V ile yapıştırabilirsiniz.</span></div>'
    +(UF.length?'<div class="kr-uc"><select class="field" id="kr-uc" aria-label="VIP’li uçuş">'+UF.map(f=>'<option value="'+esc(f)+'"'+(f===D.cur?' selected':'')+'>'+esc(f.split(' ')[0])+' · '+esc((hatOf(f)||'').replace('-',' → '))+' · '+esc(f.split(' ').pop())+' · '+(D.P[f]||[]).length+' VIP</option>').join('')+'</select><button class="btn sm" data-a="krVip" type="button">Uçuştan ekle</button></div><p class="note" style="margin:4px 0 0">VIP’ler rical sırasıyla, eşleri, maiyet ve korumaları adlarıyla eklenir; tekrar basınca yalnız yeni gelenler eklenir.</p>':'')
    +'<div class="kr-ara"><input class="field" id="kr-q" type="search" placeholder="Bu listede ara · ad, soyad ya da baş harfler (örn. ma = Mehmet Aydın)" value="'+esc(KRQ)+'" autocomplete="off"><div class="kr-f">'+[['hep','Tümü'],['bek','Bekleniyor'],['gel','Geldi']].map(([k,l])=>'<button type="button" data-a="krFil" data-k="'+k+'" aria-pressed="'+(KRF===k)+'">'+l+'</button>').join('')+'</div></div>'
    +'<div id="kr-l" class="kr-l">'+krListe()+'</div>'
@@ -1938,7 +1970,7 @@ async function opxImage(files){files=[].concat(files);const pe=$('opxp'),t0s=Dat
   const t0=$('opxt').value.trim(),top=(t0?t0+'\n':'')+hep;$('opxt').value=top;window._opxN=(window._opxN||0)+files.length;opxRun(top);const ek=$('opxfl');if(ek)ek.textContent='Bir sayfa daha ekle ('+window._opxN+' okundu)';
   pe.textContent='Toplam '+window._opxN+' fotoğraf okundu ('+Math.round((Date.now()-t0s)/1000)+' sn).'+(window._koltukSonuc>0?' Aynı görüntüdeki koltuk haritası da okundu: '+window._koltukSonuc+' koltuk Quick Check-in renkleriyle uçuşa işlendi.':window._koltukSonuc===-1?' Koltuk haritası net okunamadı; “Koltuk haritası fotoğrafı” ile ayrıca deneyin.':'')+' İsimleri tabloda kontrol edin; yanlış okunan harfleri “Okunan metin”de düzeltip “Metni oku”ya basabilirsiniz. Başka sayfa varsa “Bir sayfa daha ekle”.'}catch(e){pe.textContent='Okunamadı: fotoğrafı yeniden çekin ya da metni yapıştırın.'}}
 /* Bilgisayar: ekran görüntüsünü Ctrl+V ile yapıştır ya da sürükleyip bırak (yolcu listesi + koltuk haritası aynı görüntüde olabilir) */
-function gorselAl(files){files=[...(files||[])].filter(f=>/^image\//.test(f.type));if(!files.length)return false;if(!D.cur){toast('Önce bir uçuş seçin');return true}
+function gorselAl(files){files=[...(files||[])].filter(f=>/^image\//.test(f.type));if(!files.length)return false;if(tab==='kars'){krFoto(files);return true}if(!D.cur){toast('Önce bir uçuş seçin');return true}
   if(!$('opxf')&&!$('opxt'))A.opxOpen();setTimeout(()=>opxImage(files),150);return true}
 document.addEventListener('paste',e=>{{const tx=e.clipboardData&&e.clipboardData.getData('text/plain');if(tx&&yerimiMetin(tx)){e.preventDefault();return}}const t=e.target;if(t&&(t.tagName==='TEXTAREA'||t.tagName==='INPUT')&&!(e.clipboardData&&[...e.clipboardData.items].some(i=>i.kind==='file')))return;
   const F=[...((e.clipboardData&&e.clipboardData.items)||[])].filter(i=>i.kind==='file').map(i=>i.getAsFile()).filter(Boolean);if(F.length&&isAdmin()&&gorselAl(F))e.preventDefault()});
