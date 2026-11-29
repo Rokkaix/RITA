@@ -6,7 +6,11 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'rehber'))
 from tbmm import name_fix, tr_title
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(R, 'data', 'tbmm.json')
-s = subprocess.run(['curl', '-sL', '-m', '90', '-A', 'Mozilla/5.0', 'https://tbmm.gov.tr/milletvekili/AllList'], capture_output=True, text=True).stdout
+s = ''
+for _u in ('https://www.tbmm.gov.tr/milletvekili/AllList', 'https://tbmm.gov.tr/milletvekili/AllList'):
+    s = subprocess.run(['curl', '-sL', '-m', '90', '-A', 'Mozilla/5.0', _u], capture_output=True, text=True).stdout
+    if 'list-group-item' in s:
+        break
 mv, il = [], None
 for m in re.finditer(r'<li class="list-group-item ([^"]*)"[^>]*>(.*?)</li>', s, re.S):
     cls, body = m.group(1), m.group(2)

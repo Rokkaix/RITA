@@ -100,6 +100,26 @@
    "durum": "tamam",
    "sonuc": "Düzeltme gerekmedi. Tek küçük hedef 'Bloke açılabilir' kutusu (22 px), yazısıyla birlikte dokunulabildiği için bırakıldı.",
    "bitti": "2026-11-23 08:18"
+  },
+  {
+   "id": "d202611291022a",
+   "t": "2026-11-29T10:22",
+   "tur": "denetim",
+   "kisi": "TBMM listesi",
+   "metin": "data/tbmm.json 27.11.2026 08:34’ten beri güncellenmiyor (2 günü geçti).",
+   "durum": "yapilamadi",
+   "sonuc": "TBMM sitesine bağlantı kopuyor; okuyucu okuyamayınca sessizce çıkıyordu. tools/canli_tbmm.py önce www.tbmm.gov.tr’yi deneyecek şekilde güncellendi; sonuç bir sonraki otomatik çalışmada görülecek. Milletvekili adları rehberde mevcut, uygulama etkilenmez.",
+   "bitti": "2026-11-29T10:22"
+  },
+  {
+   "id": "d202611291022b",
+   "t": "2026-11-29T10:22",
+   "tur": "denetim",
+   "kisi": "Uçak tipi",
+   "metin": "data/ucuslar.json’da tanımsız uçak tipi: 77X (Boeing 777 kargo).",
+   "durum": "tamam",
+   "sonuc": "Kargo uçağı (yolcu kabini yok); kabin düzeni eklenmesine gerek yok, öneri olarak kaydedildi.",
+   "bitti": "2026-11-29T10:22"
   }
  ]
 }
