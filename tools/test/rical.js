@@ -11,7 +11,7 @@ const ok=(ad,v,x)=>console.log((v?'OK ':'HATA ')+ad+(x!=null?' · '+x:''));
 const yer=()=>p.evaluate(()=>Object.fromEntries(ppl().map(q=>[q.n,(q.seat||'-')+(q.comp&&q.comp.length?'+'+q.comp:'')])));
 const id=n=>p.evaluate(n=>ppl().find(q=>q.n.includes(n)).id,n);
 const al=async(m)=>{await p.evaluate(m=>yerimiAl(m),m);await p.waitForTimeout(1300);await p.evaluate(()=>{tab='ucus';render()})};
-await al(msg(Y.slice(0,5),1));await al(msg(Y.slice(5),2,{takip:1}));
+await al(msg(Y.slice(0,5),1));/* yer imi gibi: sayfa 2'de birikmiş satırlar da gelir */await al(msg(Y.slice(0,5).concat(Y.slice(5)),2,{takip:1}));
 const qs=await p.evaluate(()=>{const o=qcSay(D.cur);return o.top+'/'+o.gz+'/'+o.ak+'/'+JSON.stringify(o.rol)});
 ok('sayım (toplam/gelmeyecek/aktif)',qs.startsWith('10/2/8/')&&/"Rical":4/.test(qs)&&/"Eşi":1/.test(qs)&&/"Koruma":1/.test(qs)&&/"İlave VIP":2/.test(qs),qs);
 ok('aynı adlı iki yolcu ayrı sayfada',await p.evaluate(()=>ppl().filter(q=>/Yilmaz A/i.test(q.n)).length)===2);

@@ -3,7 +3,7 @@
    tools/build_site.py bu dosyayı tek satıra indirip site/yerimi sayfasına "javascript:" bağlantısı olarak koyar.
    Kurallar: yalnız blok yorum, her deyim noktalı virgülle biter (tek satıra indirilebilsin). */
 (function () {
-  var SURUM = 10, RITA = "https://rokkaix.github.io", ADRES = RITA + "/RITA/#qc";
+  var SURUM = 11, RITA = "https://rokkaix.github.io", ADRES = RITA + "/RITA/#qc";
   var demo = location.origin === RITA && /\/RITA\/yerimi\/deneme/.test(location.pathname);
   if (location.hostname !== "checkin.thy.com" && !demo) { alert("RITA: Bu düğme yalnız Quick Check sayfasında çalışır."); return; }
   if (/Login\.aspx/i.test(location.href) || document.querySelector("input[type=password]")) { alert("RITA: Giriş sayfasında çalışmaz. Önce uçuşu açın."); return; }
@@ -83,7 +83,8 @@
         var uk = ucus.no + "/" + ucus.tarih;
         if (!o || o.u !== uk || Date.now() - (o.t || 0) > 3 * 3600 * 1000) o = { u: uk, t: Date.now(), r: {} };
         var yeniK = {}; yolcular.forEach(function (y) { yeniK[y.k] = y.no; });
-        Object.keys(o.r).forEach(function (n) { var e = o.r[n]; if (yeniK[e.k] != null && yeniK[e.k] !== e.no) delete o.r[n]; });
+        /* aynı anahtar başka satırda: yalnız koltuk, açıklama ve check-in aynıysa aynı kişidir (yer değiştirmiş); farklıysa adaş, ikisi de kalır */
+        Object.keys(o.r).forEach(function (n) { var e = o.r[n], y = yolcular.filter(function (z) { return z.k === e.k && z.no !== e.no; })[0]; if (y && (y.koltuk || "") === (e.koltuk || "") && String(y.not || "") === String(e.not || "") && !!y.ci === !!e.ci && !yolcular.some(function (z) { return z.no === e.no; })) delete o.r[n]; });
         yolcular.forEach(function (y) { o.r[y.no] = y; });
         if (bek) Object.keys(o.r).forEach(function (n) { if (+n > bek) delete o.r[n]; });
         o.t = Date.now();
