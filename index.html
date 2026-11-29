@@ -787,7 +787,7 @@ const RDB={collection:c=>({onSnapshot(cb){RL[c]=cb;if(RSTORE)rEmit(c);else rLoad
   add:d=>rWrite(c,'y'+Date.now().toString(36),d,'set')})};
 async function ritaDb(){return window.RITA_STANDALONE?RDB:null}
 /* yeni sürüm denetimi: açılışta, uygulama öne gelince ve 10 dakikada bir; yeni sürüm varsa yenilenir */
-const SURUM='RITA 26.0';let SURUM_YENI=false;
+const SURUM='RITA 26.1';let SURUM_YENI=false;
 async function surumBak(){if(!window.RITA_STANDALONE)return;try{const r=await fetch('./?sv='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const SURUM='([^']+)'/);
   if(m&&m[1]!==SURUM&&!SURUM_YENI){SURUM_YENI=true;try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
     const kos=()=>{if(!busy()){location.reload()}else setTimeout(kos,4000)};const b=document.createElement('div');b.className='surum-bar';b.innerHTML='<span>Yeni sürüm hazır ('+m[1]+'). Yenileniyor…</span><button type="button">Şimdi yenile</button>';b.querySelector('button').onclick=()=>location.reload();document.body.appendChild(b);setTimeout(kos,2500)}}catch(e){}}
@@ -1186,12 +1186,11 @@ function krPlan(){const c=krCfg();if(!c||!c.el||!c.el.length)return null;const R
   return{c,R,eg,kor:Math.max(1,eg.length-1)}}
 /* Model: kapı açılışı + köprü 60 sn; önünüzdeki (kapıya daha yakın sıralardaki) yolcu başına tek koridorda 2,2 sn, iki koridorda 1,5 sn;
    koltuktan çıkış koridor 0 / orta 6 / pencere 11 sn; sıra başına yürüme 1 sn. İki kapıda kabin yolcu sayısına göre ikiye bölünür, arka yarı arka kapıdan iner. */
-/* Bagaj: az = çoğu yolcu bagajsız; normal; yoğun = dolu uçak, üst dolaplardan bavul indirenler (arka sıralar uzar) */
-const KRBG={az:[1.8,0],normal:[2.4,5],yogun:[3.4,12]};
-function krCikis(P){const K=KR(),d=Math.min(100,Math.max(10,+K.dol||95))/100,iki=K.kapi==='iki',bg=KRBG[K.bag]||KRBG.normal,y=bg[0]*(P.kor>1?.65:1),M=new Map();
+/* Her yolcunun üst dolapta el bagajı olduğu varsayılır: önündeki her yolcu bagajını indirirken koridor bekler (yolcu başına 3 sn), kendi bagajı ~10 sn */
+function krCikis(P){const K=KR(),d=Math.min(100,Math.max(10,+K.dol||95))/100,iki=K.kapi==='iki',y=3*(P.kor>1?.65:1),M=new Map();
   const n=P.R.map(x=>x.S.length*d),tot=n.reduce((a,b)=>a+b,0);let on=0;const pre=n.map(v=>{const o=on;on+=v;return o});
   P.R.forEach((x,i)=>{const fr=!iki||pre[i]+n[i]/2<=tot/2,ah=fr?pre[i]:tot-pre[i]-n[i],ds=fr?i:P.R.length-1-i;
-    x.S.forEach(s=>M.set(s.id,{t:60+ah*y+KRDK[s.tp]+bg[1]+ds,kapi:fr?'ön':'arka',tp:s.tp,ah:Math.round(ah)}))});return M}
+    x.S.forEach(s=>M.set(s.id,{t:60+ah*y+KRDK[s.tp]+10+ds,kapi:fr?'ön':'arka',tp:s.tp,ah:Math.round(ah)}))});return M}
 /* Karşılama kabin silueti: uçak tipine göre gövde, kanat, uç kanatçık, motor ve kapı yerleşimi (temsilî, ölçeksiz).
    kp: ek kapı çiftleri ('bz' = business/ekonomi arası, sayı = kabin sıralarının oranı); uc: kanat ucu (win: winglet, spl: çift uçlu winglet, shk: sharklet, rak: geriye çekik uç, cur: kıvrık uç) */
 const KBP={
@@ -1223,7 +1222,7 @@ function krCikisMap(){const P=krPlan();return P?krCikis(P):null}
 function krKabin(){const K=KR(),P=krPlan(),T=krTipler(),own=K.f&&D.F.includes(K.f)&&((D.KD||{})[K.f]||acOf(K.f));
   let h='<div class="kb-c"><select class="field" id="kr-tip" aria-label="Uçak tipi"><option value="">Uçak tipi seçin</option>'+(own?'<option value="@"'+(K.tip==='@'?' selected':'')+'>'+esc(flNo(K.f))+' · uçuşun kendi düzeni</option>':'')+T.map(([t,a])=>'<option value="'+esc(t)+'"'+(K.tip===t?' selected':'')+'>'+esc(t)+' · '+esc(a)+'</option>').join('')+'</select>'
    +'<select class="field" id="kr-kp" aria-label="İniş kapısı"><option value="on">Ön kapı (köprü)</option><option value="iki"'+(K.kapi==='iki'?' selected':'')+'>Ön + arka kapı</option></select>'
-   +'<label class="kb-dl">Doluluk <input class="field" id="kr-dl" type="number" min="10" max="100" step="5" value="'+(+K.dol||95)+'">%</label><select class="field" id="kr-bg" aria-label="Kabin bagajı">'+[['az','Bagaj az'],['normal','Bagaj normal'],['yogun','Bagaj yoğun (üst dolap)']].map(([k,l])=>'<option value="'+k+'"'+((K.bag||'normal')===k?' selected':'')+'>'+l+'</option>').join('')+'</select></div>';
+   +'<label class="kb-dl">Doluluk <input class="field" id="kr-dl" type="number" min="10" max="100" step="5" value="'+(+K.dol||95)+'">%</label></div>';
   if(!P)return h+'<p class="note" style="margin:6px 0 0">Uçak tipini seçin; yolcuların koltukları uçak üzerinde ve tahmini çıkış süreleri burada görünür.</p>';
   const ti=K.tip==='@'?((acOf(K.f)||{}).tip||''):K.tip,fa=krAile(ti,P),B=KBP[fa],KP=krKapilar(P,B,fa),iki=K.kapi==='iki';
   const M=krCikis(P),Lk=KR().l,byK=new Map();Lk.forEach(x=>{if(x.k)byK.set(x.k,x)});const tum=new Set();P.R.forEach(x=>x.S.forEach(s=>tum.add(s.id)));
@@ -1266,8 +1265,8 @@ function krKabin(){const K=KR(),P=krPlan(),T=krTipler(),own=K.f&&D.F.includes(K.
    +(V.length?'<ol class="kb-sr">'+V.map(([x,e],i)=>'<li'+(x.g?' class="g"':'')+'><i>'+(i+1)+'</i><span>'+esc(x.n)+'</span><small>'+esc(x.k)+' · '+KRTA[e.tp]+' · '+e.kapi+'</small><b>'+krDk(e.t)+'</b></li>').join('')+'</ol>':'<p class="note" style="margin:4px 0 0">Koltuğu girilen yolcu yok.</p>')
    +(dis.length?'<p class="kb-w2">Bu tipte olmayan koltuk: '+dis.map(x=>esc(x.k+' ('+x.n+')')).join(', ')+'</p>':'')
    +(ks?'<p class="kb-w2 n">'+ks+' kişinin koltuğu girilmemiş.</p>':'')+'</div></div>';
-  return h+'<details class="kb-ns"><summary>Nasıl hesaplanır?</summary><p>Kapı açılması ve köprü yaklaşık 1 dakika; kapıya daha yakın sıralarda oturanlar (doluluk oranına göre) önce iner, tek koridorda yolcu başına yaklaşık 2,4 saniye (bagaj az 1,8, yoğun 3,4), çift koridorda bunun yaklaşık üçte ikisi; ortadaki koltuk yaklaşık 6, pencere yaklaşık 11 saniye ekler; her sıra yürüyüşe yaklaşık 1 saniye ekler. Ön + arka kapıda kabin ikiye bölünür. Uçak çizimi temsilîdir, ölçekli değildir. Bagaj yoğunsa (dolu uçak, üst dolaplardan bavul indirilirken) yolcu başına süre uzar. Süre aralık olarak verilir. Numaralar tahmini çıkış sırasıdır. Koltuğa dokunmak: yolcu varsa geldi/bekleniyor, boşsa o koltuğa yolcu ekler.</p></details>'}
-document.addEventListener('change',e=>{const id=e.target.id;if(id!=='kr-tip'&&id!=='kr-kp'&&id!=='kr-dl'&&id!=='kr-bg')return;const K=KR();if(id==='kr-tip')K.tip=e.target.value;else if(id==='kr-kp')K.kapi=e.target.value;else if(id==='kr-bg')K.bag=e.target.value;else K.dol=Math.min(100,Math.max(10,+e.target.value||95));save();krYenile()});
+  return h+'<details class="kb-ns"><summary>Nasıl hesaplanır?</summary><p>Kapı açılması ve köprü yaklaşık 1 dakika; kapıya daha yakın sıralarda oturanlar (doluluk oranına göre) önce iner, her yolcunun üst dolapta el bagajı olduğu varsayılır: önünüzdeki her yolcu bagajını indirirken yaklaşık 3 saniye (çift koridorda yaklaşık 2), kendi bagajınızı indirmek yaklaşık 10 saniye; ortadaki koltuk yaklaşık 6, pencere yaklaşık 11 saniye ekler; her sıra yürüyüşe yaklaşık 1 saniye ekler. Ön + arka kapıda kabin ikiye bölünür. Uçak çizimi temsilîdir, ölçekli değildir. Süre aralık olarak verilir. Numaralar tahmini çıkış sırasıdır. Koltuğa dokunmak: yolcu varsa geldi/bekleniyor, boşsa o koltuğa yolcu ekler.</p></details>'}
+document.addEventListener('change',e=>{const id=e.target.id;if(id!=='kr-tip'&&id!=='kr-kp'&&id!=='kr-dl')return;const K=KR();if(id==='kr-tip')K.tip=e.target.value;else if(id==='kr-kp')K.kapi=e.target.value;else K.dol=Math.min(100,Math.max(10,+e.target.value||95));save();krYenile()});
 
 /* Karşılama: listedeki kişi rehberde DEVLET ricali mi? (tam ad eşleşmesi; aynı adlı birden çok kayıt varsa "adaş" uyarısı) */
 const KRIX=new WeakMap();
@@ -2818,7 +2817,7 @@ Object.assign(A,{
  krFil(d){KRF=d.k;krYenile()},
  krQEkle(){krHizli()},
  krYerEkle(d){const v=prompt(d.k+' · bu koltuktaki yolcunun adı soyadı','');if(!v||!v.trim())return;const r=krEkleMetin(v.trim()+' '+d.k);krYenile();toast(r.n?v.trim()+' ('+d.k+') eklendi':'Bu kişi zaten listede')},
- krTemizle(){const K=KR();if(!K.l.length)return;if(!confirm('Karşılama listesindeki '+K.l.length+' kişi silinsin mi? (6 saniye içinde geri alabilirsiniz)'))return;const yedek={ad:K.ad,l:K.l.slice()};D.KRS={ad:'',l:[],tip:K.tip,kapi:K.kapi,dol:K.dol,bag:K.bag,f:K.f};KRQ='';KRF='hep';save();vKars();toast('Liste temizlendi',()=>{D.KRS=yedek;save();vKars()})},
+ krTemizle(){const K=KR();if(!K.l.length)return;if(!confirm('Karşılama listesindeki '+K.l.length+' kişi silinsin mi? (6 saniye içinde geri alabilirsiniz)'))return;const yedek={ad:K.ad,l:K.l.slice()};D.KRS={ad:'',l:[],tip:K.tip,kapi:K.kapi,dol:K.dol,f:K.f};KRQ='';KRF='hep';save();vKars();toast('Liste temizlendi',()=>{D.KRS=yedek;save();vKars()})},
  krVip(){const f=(($('kr-uc')||{}).value)||D.cur;const P=(f&&D.P[f])||[];if(!P.length)return toast('Bu uçuşta VIP yok');const r=krEkleKisi(krUcusKisi(f)),K=KR();K.f=f;if(!K.tip){const t=(acOf(f)||{}).tip;K.tip=(D.KD||{})[f]?'@':(t&&ttGet(t)?t:'')}if(!KR().ad)KR().ad=f.split(' ')[0]+' · '+((hatOf(f)||'').replace('-',' → '));save();vKars();toast(r.n+' kişi eklendi (VIP ve bağlıları)'+(r.c?' · '+r.c+' zaten listede':''))},
  olayGor(d){const L=(QCK.olay||{})[D.cur]||[];L.forEach(e=>{if(d.k==='hep'||e.id===d.k)e.gor=1});render()},
  bagOnay(d){const no=flNo(D.cur);QCK.bag=QCK.bag||{};(QCK.bag[no]=QCK.bag[no]||{})[d.q]=d.t==='yok'?{tur:'yok'}:{ri:d.r,tur:d.t};canliGunluk(no,d.t==='yok'?'Bağlantı önerisi kapatıldı':'Bağlantı onaylandı ('+({es:'Eşi',cocuk:'Çocuğu',yakin:'Yakını',maiyet:'Maiyet',koruma:'Koruma'})[d.t]+')');bagYeniden(no);toast(d.t==='yok'?'Öneri kapatıldı':'Bağlandı · yerleşim yenilendi')},
