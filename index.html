@@ -806,7 +806,7 @@ const RDB={collection:c=>({onSnapshot(cb){RL[c]=cb;if(RSTORE)rEmit(c);else rLoad
   add:d=>rWrite(c,'y'+Date.now().toString(36),d,'set')})};
 async function ritaDb(){return window.RITA_STANDALONE?RDB:null}
 /* yeni sürüm denetimi: açılışta, uygulama öne gelince ve 10 dakikada bir; yeni sürüm varsa yenilenir */
-const SURUM='RITA 26.9';let SURUM_YENI=false;
+const SURUM='RITA 27.0';let SURUM_YENI=false;
 async function surumBak(){if(!window.RITA_STANDALONE)return;try{const r=await fetch('./?sv='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const SURUM='([^']+)'/);
   if(m&&m[1]!==SURUM&&!SURUM_YENI){SURUM_YENI=true;try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
     const kos=()=>{if(!busy()){location.reload()}else setTimeout(kos,4000)};const b=document.createElement('div');b.className='surum-bar';b.innerHTML='<span>Yeni sürüm hazır ('+m[1]+'). Yenileniyor…</span><button type="button">Şimdi yenile</button>';b.querySelector('button').onclick=()=>location.reload();document.body.appendChild(b);setTimeout(kos,2500)}}catch(e){}}
@@ -1325,7 +1325,7 @@ function krKabin(){const K=KR(),P=krPlan(),T=krTipler(),own=K.f&&D.F.includes(K.
    +(V.length?'<ol class="kb-sr">'+V.map(([x,e],i)=>'<li'+(x.g?' class="g"':'')+'><i>'+(i+1)+'</i><span>'+esc(x.n)+'</span><small>'+esc(x.k)+' · '+KRTA[e.tp]+' · '+e.kapi+'</small><b>'+krDk(e.t)+'</b></li>').join('')+'</ol>':'<p class="note" style="margin:4px 0 0">Koltuğu girilen yolcu yok.</p>')
    +(dis.length?'<p class="kb-w2">Bu tipte olmayan koltuk: '+dis.map(x=>esc(x.k+' ('+x.n+')')).join(', ')+'</p>':'')
    +(ks?'<p class="kb-w2 n">'+ks+' kişinin koltuğu girilmemiş.</p>':'')+'</div></div>';
-  return h+'<details class="kb-ns"><summary>Nasıl hesaplanır?</summary><p>Kapı açılışı ~1 dk · öndeki her yolcu ~3 sn (el bagajı) · orta koltuk +6 sn, pencere +11 sn. Çizim temsilîdir.</p></details>'}
+  return h}
 document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('kb-dt')){KR().kbAc=e.target.open?1:0;save()}},true);
 document.addEventListener('change',e=>{const id=e.target.id;if(id!=='kr-tip'&&id!=='kr-kp'&&id!=='kr-dl')return;const K=KR();if(id==='kr-tip')K.tip=e.target.value;else if(id==='kr-kp')K.kapi=e.target.value;else K.dol=Math.min(100,Math.max(10,+e.target.value||95));save();krYenile()});
 
@@ -1446,9 +1446,8 @@ function grupHtml(){const f=D.cur,no=flNo(f);if(!QCK.durum[no])return'';const P=
   return'<section class="panel rgp"><h2 class="h">RİCAL GRUPLARI<span class="sp"></span>'+(Oo.length?'<span class="tag stU">'+Oo.length+' bağlantı onay bekliyor</span>':'<span class="tag stG">onay bekleyen yok</span>')+'</h2>'
    +(Oo.length?'<p class="note" style="margin:0 0 6px">Tahmini bağlantılar · onay gerekir</p>'+oner:'')+grp+eb+'</section>'}
 function bagYeniden(no){const f=D.F.find(x=>flNo(x)===no);if(f)QCK.imza[f]=null;canliUygula(no);render()}
-/* sade görünüm: uzun açıklamalar "Nasıl çalışır?" altında katlı durur */
-function bilgiKatla(kok){kok.querySelectorAll('p.note').forEach(n=>{if(n.closest('details')||n.textContent.length<150||n.querySelector('input,button,select'))return;
-  const d=document.createElement('details');d.className='bilgi';d.innerHTML='<summary>Nasıl çalışır?</summary>';n.parentNode.insertBefore(d,n);d.appendChild(n)})}
+/* sade görünüm: uzun açıklama paragrafları gösterilmez */
+function bilgiKatla(kok){kok.querySelectorAll('p.note').forEach(n=>{if(n.closest('details')||n.textContent.length<150||n.querySelector('input,button,select,a'))return;n.remove()})}
 /* aynı kişi bir uçuşa iki kez eklenemez */
 /* Upgrade / business hakkı notu: business yerleşimini yönetici elle kontrol eder;
    sistem hakkı ve kaynağını not olarak bildirir, "Kontrol ettim" koltukla birlikte saklanır (koltuk değişirse yeniden kontrol). */
