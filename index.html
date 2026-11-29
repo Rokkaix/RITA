@@ -610,6 +610,7 @@ button,a,.li,.chip,.fchip,.seat,.qs,label{touch-action:manipulation;-webkit-tap-
 .pwu{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.pwu span{font-size:11px;font-weight:600;color:#b42318;background:#fef3f2;border:1px solid #fecdca;border-radius:6px;padding:1px 6px}
 .pmv{display:flex;gap:4px;margin-top:5px}.pmv button{border:1px solid var(--line);background:var(--surface);border-radius:6px;font-size:11px;padding:2px 7px;color:var(--muted);cursor:pointer;min-height:24px}.pmv button[aria-pressed=true]{background:var(--navy-soft);color:var(--ink,#1f2937)}
 .pst{display:flex;flex-direction:column;align-items:center;gap:2px}.qcf{font-size:10px;color:#b54708;font-weight:600;white-space:nowrap}
+.swapbar.ups{background:#f4f8ff;border-color:#bcd3f3;align-items:flex-start}.swapbar.ups.on{background:#ecfdf3;border-color:#abefc6}.ups .upl{display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:4px;font-size:12px;color:var(--muted)}.ups .upl .u{color:#067647}.ups .upl b{color:var(--ink,#1f2937)}
 .swapbar.rd{background:#f0f7ff;border-color:#bcd3f3;align-items:flex-start}
 .qsay{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:var(--muted);margin:0 0 8px}.qsay span{white-space:nowrap}.qsay b{color:var(--ink,#1f2937)}.qsay .g b{color:#b42318}.qsay .a b{color:#067647}.qsay .e{color:#b42318;font-weight:600}
 .pfl{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px}.pfl .chip{padding:4px 10px;min-height:28px;font-size:11.5px}.pfl .chip i{font-style:normal;opacity:.7;margin-left:4px}
@@ -735,7 +736,7 @@ function load(){let o=null;try{o=JSON.parse(localStorage.getItem(KEY)||'null')}c
   if(!D.m8){const ph=JSON.stringify(Object.fromEntries(Object.entries(photo()).sort()));Object.keys(D.S).forEach(f=>{if(JSON.stringify(Object.fromEntries(Object.entries(D.S[f]).sort()))===ph)D.S[f]={}});D.m8=1;Object.values(D.P).forEach(L=>L.forEach(p=>{p.seat=null;p.comp=[]}))}}
 /* Canlı (Quick Check eklentisi) verisi YALNIZ bellekte: kaydederken canlı yolcular, canlı koltuklar ve canlı listeler çıkarılır */
 var QCK={durum:{},gunluk:[],son:0,oto:true,S:new Set(),imza:{},yok:{}};
-function save(){try{localStorage.setItem(KEY,JSON.stringify(D,function(k,v){if(this===D&&v&&typeof v==='object'){
+function save(){if(window._simOn)return;try{localStorage.setItem(KEY,JSON.stringify(D,function(k,v){if(this===D&&v&&typeof v==='object'){
   if(k==='P')return Object.fromEntries(Object.entries(v).map(([f,L])=>[f,Array.isArray(L)?L.filter(p=>!p.canli).map(p=>{if(!p.canliDok&&!p.kcomp&&!p.kms)return p;const c=Object.assign({},p);delete c.kcomp;delete c.kms;if(!p.canliDok)return c;['_esQ','esN','esAyri','qid','qsoy','bagli','bagOn','qc','qck','ci','sinif','compFix','msFix','canliDok'].forEach(x=>delete c[x]);return c}):L]));
   if(k==='S'&&QCK.S.size)return Object.fromEntries(Object.entries(v).filter(([f])=>!QCK.S.has(f)));
   if(k==='KRS'&&v&&Array.isArray(v.l))return Object.assign({},v,{l:v.l.filter(x=>!x.c)});
@@ -814,7 +815,7 @@ const RDB={collection:c=>({onSnapshot(cb){RL[c]=cb;if(RSTORE)rEmit(c);else rLoad
   add:d=>rWrite(c,'y'+Date.now().toString(36),d,'set')})};
 async function ritaDb(){return window.RITA_STANDALONE?RDB:null}
 /* yeni sürüm denetimi: açılışta, uygulama öne gelince ve 10 dakikada bir; yeni sürüm varsa yenilenir */
-const SURUM='RITA 27.4';let SURUM_YENI=false;
+const SURUM='RITA 27.5';let SURUM_YENI=false;
 async function surumBak(){if(!window.RITA_STANDALONE)return;try{const r=await fetch('./?sv='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const SURUM='([^']+)'/);
   if(m&&m[1]!==SURUM&&!SURUM_YENI){SURUM_YENI=true;try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
     const kos=()=>{if(!busy()){location.reload()}else setTimeout(kos,4000)};const b=document.createElement('div');b.className='surum-bar';b.innerHTML='<span>Yeni sürüm hazır ('+m[1]+'). Yenileniyor…</span><button type="button">Şimdi yenile</button>';b.querySelector('button').onclick=()=>location.reload();document.body.appendChild(b);setTimeout(kos,2500)}}catch(e){}}
@@ -1011,14 +1012,31 @@ const rowOf=k=>parseInt(k,10);
 /* eski kayıtlı yolcularda boş kalan upgrade notu rehberdeki güncel karşılıkla tamamlanır (yönetici elle değiştirdiyse dokunulmaz) */
 let _PIX=null,_PIXP=null;const pIdx=()=>{const L=people();if(_PIXP!==L){_PIXP=L;_PIX=new Map();L.forEach(x=>{if(!x.u)return;const k=nk(x.n);(_PIX.get(k)||_PIX.set(k,[]).get(k)).push(x)})}return _PIX};
 function upTamam(P){P.forEach(p=>{if(p.up||p.ek||p.upEl||!(p.rank<300))return;const L=pIdx().get(nk(p.n))||[],x=L.find(x=>Math.floor(x.r)===Math.floor(p.rank))||(L.length===1?L[0]:null);if(x)p.up=x.u})}
-function assign(){kilitOnce();elleKoltukUygula();elleUygula();assign_();esKontrol();kilitSonra()}
+function assign(){assignCore();upSimHesap()}
+function assignCore(){kilitOnce();elleKoltukUygula();elleUygula();assign_();esKontrol();kilitSonra()}
+/* Business upgrade simülasyonu: upgrade hakkı olup ekonomide kalan varsa, business'taki VIP olmayan yolcuların koltukları ve
+   bilet ayırması serbest sayılarak plan yeniden hesaplanır (kaydedilmez, kilit görüntüsü korunur); gerçek plan aynen geri kurulur. */
+const upgAcik=f=>!!(D.UPG||{})[f||D.cur];
+function upSimHesap(){const f=D.cur,P=ppl();P.forEach(p=>{p.upHedef=''});window._upSim=null;if(upgAcik(f)||!P.some(p=>p.up&&!p.ek&&p.seat&&p.cab==='E'))return;
+  const kf=QCK.kfix&&QCK.kfix[f]?JSON.stringify(QCK.kfix[f]):null,yer=p=>({s:p.seat||'',c:(p.comp||[]).join(' '),b:p.cab}),once=new Map(P.map(p=>[p.id,yer(p)]));let sim=null;
+  window._simOn=1;window._simUp=1;
+  try{assignCore();sim=new Map(ppl().map(p=>[p.id,Object.assign(yer(p),{y:(p.ytas||[]).slice()})]))}
+  finally{window._simUp=0;try{assignCore()}finally{window._simOn=0;if(kf!=null){QCK.kfix[f]=JSON.parse(kf)}}}
+  const L=[],tas=new Set();ppl().forEach(p=>{const a=once.get(p.id),b=sim&&sim.get(p.id);if(!a||!b)return;(b.y||[]).forEach(k=>tas.add(k));if(a.s===b.s&&a.c===b.c)return;
+    L.push({id:p.id,n:p.n,a:a.s+(a.c?' +'+a.c:''),b:b.s+(b.c?' +'+b.c:''),up:a.b==='E'&&b.b==='B',in:a.b==='B'&&b.b==='E'});if(p.up&&!p.ek&&a.b==='E'&&b.b==='B')p.upHedef=b.s});
+  if(L.some(x=>x.up))window._upSim={f,L,tas:[...tas]}}
+function upSimHtml(){const u=window._upSim,f=D.cur;if(upgAcik(f))return'<div class="swapbar ups on"><span><b>Business upgrade uygulandı.</b> Upgrade hakkı olanlar business’ta; VIP olmayan yolcuların koltukları serbest sayıldı.</span><button class="btn sm" data-a="upgYap" type="button">Geri al</button></div>';
+  if(!u||u.f!==f)return'';const U=u.L.filter(x=>x.up),D2=u.L.filter(x=>!x.up);
+  return'<div class="swapbar ups"><div><b>Business upgrade simülasyonu</b> · '+U.length+' yolcu business’a geçebilir'+(u.tas.length?' · taşınacak yolcu koltuğu: '+esc(u.tas.join(' ')):'')
+   +'<div class="upl">'+U.map(x=>'<span class="u">'+esc(x.n)+' '+esc(x.a)+' → <b>'+esc(x.b)+'</b></span>').join('')+D2.map(x=>'<span>'+esc(x.n)+' '+esc(x.a)+' → <b>'+esc(x.b)+'</b></span>').join('')+'</div></div>'
+   +'<button class="btn sm pri" data-a="upgYap" type="button">Business upgrade yap</button></div>'}
 /* Check-in koltuğu sabitlemez: VIP'lerin (ve eş/maiyetlerinin) Quick Check koltukları yerleşimde serbest sayılır,
    herkes rical sırasına göre yerleşir; Quick Check'te değişmesi gerekenler "Quick Check'te yapılacaklar"da listelenir. */
 const CI_SABIT=false;
 function assign_(){upTamam(ppl());ppl().forEach(p=>{p.rs='';p.rdYer=0});const f=D.cur,P=ppl();if(CI_SABIT)return assign0(0);
   const S=seats(),yed=JSON.stringify(S);let n=0;P.forEach(p=>{if(!p.canli)return;[p.qck,...(p.compFix||[]),...(p.msFix||[]),...(p.bagli||[]).map(b=>b.k)].forEach(k=>{if(k&&S[k]!=null){delete S[k];n++}})});
   /* iç hat: business'ta VIP olmayan yolcunun (check-in yapmış olsa da) koltuğu da boş sayılır; ricale verilirse "yolcu taşınmalı" */
-  const Y=new Set();if(trApt(digerApt(f))){const c=cfg();range(1,c.biz).forEach(k=>{if(sTur(S[k])==='dolu'){Y.add(k);delete S[k];n++}})}
+  const Y=new Set();if(trApt(digerApt(f))||upgAcik(f)||window._simUp){const c=cfg();range(1,c.biz).forEach(k=>{if(sTur(S[k])==='dolu'){Y.add(k);delete S[k];n++}})}
   try{assign0(0)}finally{P.forEach(p=>{p.ytas=[p.seat,...(p.comp||[])].filter(k=>k&&Y.has(k))});if(n){D.S[f]=JSON.parse(yed);save()}}}
 function assign0(IDEAL){if(D.ACX)delete D.ACX[D.cur];
   const S=seats(),c=cfg(),used=new Set(),P=byRank(),ub=D.useBlk!==0,free=k=>(sBos(S[k])||(ub&&sBlk(S[k])))&&!used.has(k),son=k=>sTur(S[k])==='son'?1:0,/* kademe: 0 boş · 1 en son verilecek · 2 soft bloke · 3 diğer bloke — her kademe içinde önden arkaya */tier=k=>{const t=sTur(S[k]);return t==='bos'?0:t==='son'?1:S[k]===4?2:3},ord=A=>A.map((k,i)=>[k,i]).sort((a,b)=>tier(a[0])-tier(b[0])||a[1]-b[1]).map(x=>x[0]),freeOn=k=>free(k)&&!son(k),take=k=>{used.add(k);return k};
@@ -1040,7 +1058,7 @@ function assign0(IDEAL){if(D.ACX)delete D.ACX[D.cur];
   /*    eşli/refakatçili yolcu: business'ta sonraki herkese yer kalıyorsa yan yana koltuk birlikte ayrılır */
   const rowGroups=rowGrp;
   const upQ=P.filter(p=>!p.seat&&p.up).map((p,i)=>[p,i]).sort((a,b)=>(ustMu(b[0].rank)&&!b[0].ek)-(ustMu(a[0].rank)&&!a[0].ek)||a[1]-b[1]).map(x=>x[0]);
-  upQ.forEach((p,qi)=>{const nt=D.N[keyOf(p)],n=(p.pax||1)-1,freeB=BIZ.filter(k=>freeBz(k)||own(p,k)),rest=upQ.length-qi-1;const cK=(D.BH||{})[D.cur]?0:upQ.slice(qi+1).filter(x=>x.sinif==='C'&&!x.seat).length;
+  upQ.forEach((p,qi)=>{const nt=D.N[keyOf(p)],n=(p.pax||1)-1,freeB=BIZ.filter(k=>freeBz(k)||own(p,k)),rest=upQ.length-qi-1;const cK=(D.BH||{})[D.cur]||upgAcik()||window._simUp?0:upQ.slice(qi+1).filter(x=>x.sinif==='C'&&!x.seat).length;
     /* business bileti (C) olanlara yer ayrılır: biletli yolcu ekonomiye düşmez, upgrade hakkıyla gelen yalnız kalan koltuğu alır */
     if(p.sinif!=='C'&&!(ustMu(p.rank)&&!p.ek)){if(freeB.length-cK<=0)return}
     if(n>=1&&!(nt&&nt.sp)&&freeB.length-1-(p.esN?(p.sinif==='C'||ustMu(p.rank)&&!p.ek?0:cK):rest)>=n){const cand=[];[...new Set(BIZ.map(rowOf))].forEach(r=>rowGroups(r).forEach(g=>{const f=g.filter(freeBz);if(f.length>=n+1)cand.push({f,r})}));
@@ -1494,7 +1512,7 @@ function bagliSatir(p){const L=[],es=[],mai=[];(p.bagli||[]).forEach(b=>{if(b.ro
   const M=p.ms||[],m=+p.mai||0;mai.forEach((e,i)=>L.push((e.rol==='koruma'?'Koruma':'Maiyet')+' · '+esc(e.ad)+(M[i]?' · <b>'+esc(M[i])+'</b>':'')+x(e)));
   if(m>mai.length)L.push((p.mtur||'Maiyet')+' '+(m-mai.length)+(M.length>mai.length?' · <b>'+esc(M.slice(mai.length).join(' '))+'</b>':''));
   return L.length?'<div class="bgl">'+L.map(t=>'<span>'+t+'</span>').join('')+'</div>':''}
-function paxUyari(p){const u=[];if(!p.seat)u.push('Boş koltuk yok');if(p.blk&&p.blk.length)u.push('Bloke açılmalı: '+p.blk.join(' '));if(p.esAyri)u.push('Eşi ayrı: '+p.esAyri);if((p.ytas||[]).length)u.push(p.ytas.join(' ')+' koltuğunda yolcu var · Quick Check’te taşınmalı');if(p.seat&&p.up&&!p.ek&&p.cab==='E')u.push(p.esEko?'Business’ta yan yana yer yok · eşiyle ekonomide':'Business dolu');if(p.fix&&p.seat&&p.fix!==p.seat)u.push(p.fix+' verilemedi');if((p.pax||1)-1>(p.comp||[]).length&&p.seat)u.push('Refakate koltuk yok');if(+p.mai>(p.ms||[]).length)u.push('Maiyete koltuk yok');
+function paxUyari(p){const u=[];if(!p.seat)u.push('Boş koltuk yok');if(p.blk&&p.blk.length)u.push('Bloke açılmalı: '+p.blk.join(' '));if(p.esAyri)u.push('Eşi ayrı: '+p.esAyri);if((p.ytas||[]).length)u.push(p.ytas.join(' ')+' koltuğunda yolcu var · Quick Check’te taşınmalı');if(p.seat&&p.up&&!p.ek&&p.cab==='E')u.push(p.esEko?'Business’ta yan yana yer yok · eşiyle ekonomide':'Business dolu'+(p.upHedef?' · boşalırsa '+p.upHedef:''));if(p.fix&&p.seat&&p.fix!==p.seat)u.push(p.fix+' verilemedi');if((p.pax||1)-1>(p.comp||[]).length&&p.seat)u.push('Refakate koltuk yok');if(+p.mai>(p.ms||[]).length)u.push('Maiyete koltuk yok');
   return u.length?'<div class="pwu">'+u.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>':''}
 function paxSatir(p,i,any){const qd=p.qck&&p.seat&&p.qck!==p.seat;
   return'<div class="li pr'+(ustMu(p.rank)?' ust':'')+'"><span class="ord">'+(i+1)+'</span>'+rkHtml(p.rank,p.o)+'<span class="tx"><button type="button" class="hit" data-a="pax" data-id="'+p.id+'"><span class="nm">'+esc(p.n)+'</span>'+(p.canli&&p.qid?rozet(D.cur,[p.qid].concat((p.bagli||[]).map(b=>b.q))):'')+(p.elleId?' <span class="tag el">ELLE</span>':'')+(ustMu(p.rank)?' <span class="tag ustt">ÜST DÜZEY</span>':'')+(p.up&&!p.ek?' <span class="tag up" title="'+esc(upKaynak(p.up)+' · '+p.up)+'">UPGRADE</span>':'')+(c9of(p)?' <span class="tag c9">CIC90 '+esc(c9of(p))+'</span>':'')+(p.over!=null?' <span class="tag">SIRA ELLE</span>':'')+(p.sw?' <span class="tag">KOLTUK ELLE</span>':'')+(p.sub?'<br><span class="ti">'+esc(p.sub)+'</span>':'')
@@ -1505,7 +1523,8 @@ function paxSatir(p,i,any){const qd=p.qck&&p.seat&&p.qck!==p.seat;
 function paxHtml(){const O=ordered();if(!O.length)return'<p class="empty">Bu seferde henüz yolcu yok. Yukarıdan isim veya unvan yazarak ekleyin.</p>';
   const any=assigned();let g=-1,h='';
   if(window._sw){const a=findP(window._sw);if(a)h+='<div class="swapbar"><span><b>Yer değiştirme:</b> '+esc(a.n)+' ('+esc(a.seat)+') seçildi. Diğer yolcunun koltuğuna ya da haritada boş bir koltuğa dokunun.</span><button class="btn sm" data-a="swapCancel" type="button">Vazgeç</button></div>'}
-  {const r=window._rdSon;if(r&&r.f===D.cur&&Date.now()-r.t<6e5)h+='<div class="swapbar rd"><span><b>'+((D.BH||{})[D.cur]?'Business hakkına göre ayarlandı':'Rical sırasına göre ayarlandı')+':</b> '+(r.L.length?r.L.map(x=>esc(x.n)+' '+esc(x.a||'—')+' → <b>'+esc(x.b||'—')+'</b>').join(' · '):'değişiklik yok, yerleşim zaten rical sırasında')+'</span><button class="btn sm" data-a="rdKapat" type="button">Kapat</button></div>'}
+  h+=upSimHtml();
+  {const r=window._rdSon;if(r&&r.f===D.cur&&Date.now()-r.t<6e5)h+='<div class="swapbar rd"><span><b>'+(r.ad||((D.BH||{})[D.cur]?'Business hakkına göre ayarlandı':'Rical sırasına göre ayarlandı'))+':</b> '+(r.L.length?r.L.map(x=>esc(x.n)+' '+esc(x.a||'—')+' → <b>'+esc(x.b||'—')+'</b>').join(' · '):'değişiklik yok, yerleşim zaten rical sırasında')+'</span><button class="btn sm" data-a="rdKapat" type="button">Kapat</button></div>'}
   {const nU=O.filter(p=>p.up&&!p.ek),nB=nU.filter(p=>p.cab==='B'),nK=nB.filter(p=>!bkOk(p)).length;if(nU.length)h+='<div class="swapbar" style="background:#f3f4f6;border-color:#e5e7eb"><span><b>Upgrade hakkı:</b> '+nU.length+' / '+O.length+' yolcu'+(nU.some(p=>p.cab==='E')?' · '+nU.filter(p=>p.cab==='E').length+' yolcu ekonomide (business dolu)':'')+(b=>' · <b>Business:</b> '+b.vip+' VIP · '+b.dolu+' yolcu · '+b.blk+' bloke · '+b.bos+' boş')(bizDurum())+'</span></div>'}
   const pf=window._pf||'',PFL=[['','Tümü'],['ri','Rical'],['up','Upgrade bekleyen'],['bg','Eş / maiyet / koruma'],['ck','Çakışma']];
   if(O.length>=3)h+='<div class="pfl" role="group" aria-label="Süzgeç">'+PFL.map(([k,l])=>'<button type="button" class="chip" data-a="paxF" data-k="'+k+'" aria-pressed="'+(pf===k)+'">'+l+'<i>'+O.filter(p=>paxFit(p,k)).length+'</i></button>').join('')+'</div>';
@@ -2455,6 +2474,10 @@ const A={
    window._rdSon={f,t:Date.now(),L};save();render();
    toast(L.length?L.length+' yolcunun koltuğu rical sırasına göre değişti':'Değişiklik yok: yerleşim rical sırasına uygun',()=>{D.P[f]=JSON.parse(geri);MFX(f);QCK.mfix[f]=JSON.parse(mf0);if(rd0)D.RD[f]=1;else delete D.RD[f];window._rdSon=null;assign();save();render()})},
  rdKapat(){window._rdSon=null;render()},
+ upgYap(){const f=D.cur;if(kilitli())return toast('Plan kilitli: önce “Kilidi aç”a basın');D.UPG=D.UPG||{};const acik=upgAcik(f),geri=JSON.stringify(D.P[f]),yer=p=>[p.seat||'',(p.comp||[]).join(',')],once=new Map(ppl().map(p=>[p.id,yer(p)]));
+   if(acik)delete D.UPG[f];else D.UPG[f]=1;assign();const L=[];ppl().forEach(p=>{const o=once.get(p.id),y=yer(p);if(!o||(o[0]===y[0]&&o[1]===y[1]))return;L.push({n:p.n,a:o[0]+(o[1]?' +'+o[1]:''),b:y[0]+(y[1]?' +'+y[1]:'')})});
+   window._rdSon={f,t:Date.now(),L,ad:acik?'Business upgrade geri alındı':'Business upgrade yapıldı'};save();render();
+   toast((acik?'Business upgrade geri alındı':'Business upgrade yapıldı')+' · '+L.length+' koltuk değişti',()=>{D.P[f]=JSON.parse(geri);if(acik)D.UPG[f]=1;else delete D.UPG[f];assign();save();render()})},
  bhDuzen(){const f=D.cur;if(kilitli())return toast('Plan kilitli: önce “Kilidi aç”a basın');D.BH=D.BH||{};const once=!!D.BH[f];if(once)delete D.BH[f];else D.BH[f]=1;A.ricalDuzen();const u=undoFn;if(u)undoFn=()=>{if(once)D.BH[f]=1;else delete D.BH[f];u()}},
  paxF(d){window._pf=window._pf===d.k?'':d.k;render()},
  async isGonder(){const tur=$('is-tur').value,m=$('is-m').value.trim(),k=$('is-kisi').value.trim();if(!m&&!k)return toast('Ne yapılacağını yazın');try{await isEkle(tur,m,k);render();toast('Gönderildi; 2 saat içinde işlenir')}catch(e){toast('Gönderilemedi: '+e.message)}},
