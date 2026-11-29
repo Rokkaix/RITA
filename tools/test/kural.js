@@ -33,4 +33,15 @@ const nd=await p.evaluate(()=>(document.querySelector('#sheet')||{}).textContent
 await p.evaluate(()=>closeSheet());
 // varsayılana dön
 await p.evaluate(()=>{D.KUR={disSerbest:true};tab='ayar';YS='kural';render()});await p.click('[data-a="kuralVars"]');await p.waitForTimeout(300);ok('varsayılana dön',await p.evaluate(()=>!Object.keys(D.KUR).length));
+// önizleme iz bırakmaz: atanmamış uçuşa koltuk verilmez, atanmış uçuş birebir aynı kalır
+await p.evaluate(()=>{const k='TK9992 IST-ESB 23:59';if(!D.F.includes(k))D.F.push(k);D.P[k]=[{key:'deneme kisi',id:'pz1',n:'Deneme Kişi',sub:'',rank:21,up:'TBMM Üyeleri ve Eşleri',o:'',pax:1,t:1}];save()});
+const once=await p.evaluate(()=>JSON.stringify(D.P[D.F.find(f=>flNo(f)==='TK9991')].map(q=>[q.n,q.seat,q.comp])));
+await p.evaluate(()=>{tab='ayar';YS='kural';render()});await p.click('input[data-a="kuralDegis"][data-k="ciSabit"]');await p.waitForTimeout(300);await p.evaluate(()=>closeSheet());
+ok('önizleme atanmamış uçuşa koltuk vermez',await p.evaluate(()=>!D.P['TK9992 IST-ESB 23:59'][0].seat));
+ok('önizleme sonrası plan birebir aynı',once===await p.evaluate(()=>JSON.stringify(D.P[D.F.find(f=>flNo(f)==='TK9991')].map(q=>[q.n,q.seat,q.comp]))));
+// kalıcılık: sayfa yenilenince kurallar, saha kaydı, sorunlar ve düzen seçimi durur
+await p.evaluate(()=>{D.KUR={disSerbest:true};D.SAHA={'x':{g:'2026-11-29',f:'TK9991',no:'TK9991',vip:1,rical:1,t:1}};D.SRN=[{id:'s1',t:1,k:'x',f:'TK9991',no:'TK9991',not:'n',ozet:'o',durum:'acik'}];D.duz='eski';save()});
+await p.reload();await p.waitForTimeout(900);await p.evaluate(()=>enter('admin'));await p.waitForTimeout(300);
+ok('sayfa yenilenince kayıtlar duruyor',await p.evaluate(()=>!!(D.KUR&&D.KUR.disSerbest&&D.SAHA&&D.SAHA.x&&D.SRN&&D.SRN.length&&D.duz==='eski')));
+await p.evaluate(()=>{D.KUR={};D.duz='yeni';D.SAHA={};D.SRN=[];save()});
 console.log('err',er);await b.close()})();
