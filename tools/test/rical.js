@@ -16,7 +16,7 @@ const qs=await p.evaluate(()=>{const o=qcSay(D.cur);return o.top+'/'+o.gz+'/'+o.
 ok('sayım (toplam/gelmeyecek/aktif)',qs.startsWith('10/2/8/')&&/"Rical":4/.test(qs)&&/"Eşi":1/.test(qs)&&/"Koruma":1/.test(qs)&&/"İlave VIP":2/.test(qs),qs);
 ok('aynı adlı iki yolcu ayrı sayfada',await p.evaluate(()=>ppl().filter(q=>/Yilmaz A/i.test(q.n)).length)===2);
 let y=await yer();const bz=k=>/^[1-4][A-F]/.test(k||'');ok('check-in sabitlemez: bakanlar rical sırasıyla business’ta',['Mustafa Çiftçi','Murat Kurum','Yusuf Tekin','Yaşar Güler'].every(n=>bz(y[n])),JSON.stringify(y));
-ok('Quick Check’te yapılacaklar listesi',await p.evaluate(()=>document.querySelectorAll('.yap .yp').length)>0);
+ok('Quick Check’te yapılacaklar listesi',await p.evaluate(()=>{window._ut='qc';render();const n=document.querySelectorAll('.yap .yp').length;window._ut='plan';render();return n})>0);
 const es=s=>{const m=s.match(/^(\d+)([A-K])\+(\d+)([A-K])$/);return m&&m[1]===m[3]};
 ok('eşi yanında',es(y['Mustafa Çiftçi']),y['Mustafa Çiftçi']);
 await p.evaluate(async([a,c])=>{A.swapSel({id:a});A.swapSel({id:c})},[await id('Çiftçi'),await id('Tekin')]);const y2=await yer();

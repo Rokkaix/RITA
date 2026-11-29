@@ -19,7 +19,7 @@ await p.click('[data-a="upgYap"]');await p.waitForTimeout(400);const y1=await ye
 ok('Business upgrade yap: hakkı olanlar business’ta',/\/B$/.test(y1['Abdullah Güler'])&&/\/B$/.test(y1['Şamil Ayrım']),JSON.stringify(y1));
 ok('hedef koltuklar uygulanan planla aynı',y1['Abdullah Güler'].startsWith(y0['Abdullah Güler'].split('hedef ')[1])&&y1['Şamil Ayrım'].startsWith(y0['Şamil Ayrım'].split('hedef ')[1]));
 const uy=await p.evaluate(()=>[...document.querySelectorAll('#pax .pwu')].map(e=>e.textContent).join(' | '));ok('yolcu taşınmalı uyarısı',/Quick Check’te taşınmalı/.test(uy),uy);
-const yap=await p.evaluate(()=>(document.querySelector('.yap')||{}).textContent||'');ok('Quick Check’te yapılacaklar',/yolcu taşınmalı/.test(yap));
+const yap=await p.evaluate(()=>{window._ut='qc';render();const t=(document.querySelector('.yap')||{}).textContent||'';window._ut='plan';render();return t});ok('Quick Check’te yapılacaklar',/yolcu taşınmalı/.test(yap));
 await al2();async function al2(){await p.evaluate(m=>yerimiAl(m),{tur:'tam',surum:11,demo:1,takip:1,ucus:{no:'TK9991',tarih:'29NOV'},yolcular:Y,koltuklar:K,beklenen:4});await p.waitForTimeout(1500)}
 ok('canlı güncellemede upgrade korunur',JSON.stringify(await yer())===JSON.stringify(y1));
 await p.click('[data-a="upgYap"]');await p.waitForTimeout(400);ok('geri al: eski plan',JSON.stringify(await yer())===JSON.stringify(y0));

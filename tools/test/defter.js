@@ -14,7 +14,7 @@ await p.evaluate(m=>yerimiAl(m),msg(Y2,4));await p.waitForTimeout(1500);
 console.log('olaylar:',await p.evaluate(()=>((QCK.olay||{})[D.cur]||[]).map(e=>e.tip+' '+e.ad+' '+e.det+(e.gor?' (görüldü)':'')).join(' | ')));
 await p.evaluate(()=>{tab='ucus';render()});await p.waitForTimeout(400);
 await p.screenshot({path:OUT+'/fark1.png',fullPage:false});
-const el=await p.$('.panel.olay');if(el)await el.screenshot({path:OUT+'/fark_olay.png'});const g=await p.$('.panel.rgp');if(g)await g.screenshot({path:OUT+'/fark_grp.png'});
+await p.evaluate(()=>{window._ut='qc';render()});await p.waitForTimeout(200);const el=await p.$('.panel.olay');if(el)await el.screenshot({path:OUT+'/fark_olay.png'});const g=await p.$('.panel.rgp');if(g)await g.screenshot({path:OUT+'/fark_grp.png'});
 console.log('liste rozetleri:',await p.evaluate(()=>[...document.querySelectorAll('#pax .li.pr')].map(e=>e.querySelector('.nm').textContent+'['+[...e.querySelectorAll('.rz')].map(z=>z.textContent).join(',')+']').join(' ')));
 // onayla: Eşi
 await p.click('[data-a="bagOnay"][data-t="es"]');await p.waitForTimeout(800);
