@@ -814,7 +814,7 @@ const RDB={collection:c=>({onSnapshot(cb){RL[c]=cb;if(RSTORE)rEmit(c);else rLoad
   add:d=>rWrite(c,'y'+Date.now().toString(36),d,'set')})};
 async function ritaDb(){return window.RITA_STANDALONE?RDB:null}
 /* yeni sürüm denetimi: açılışta, uygulama öne gelince ve 10 dakikada bir; yeni sürüm varsa yenilenir */
-const SURUM='RITA 27.2';let SURUM_YENI=false;
+const SURUM='RITA 27.3';let SURUM_YENI=false;
 async function surumBak(){if(!window.RITA_STANDALONE)return;try{const r=await fetch('./?sv='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const SURUM='([^']+)'/);
   if(m&&m[1]!==SURUM&&!SURUM_YENI){SURUM_YENI=true;try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
     const kos=()=>{if(!busy()){location.reload()}else setTimeout(kos,4000)};const b=document.createElement('div');b.className='surum-bar';b.innerHTML='<span>Yeni sürüm hazır ('+m[1]+'). Yenileniyor…</span><button type="button">Şimdi yenile</button>';b.querySelector('button').onclick=()=>location.reload();document.body.appendChild(b);setTimeout(kos,2500)}}catch(e){}}
@@ -1026,7 +1026,7 @@ function assign0(IDEAL){if(D.ACX)delete D.ACX[D.cur];
   const own=(p,k)=>!!p&&p.canli&&!p.ci&&p.qck===k&&!used.has(k);
   /* BUSINESS: bloke koltuk her zaman kaldırılır — boş, en son verilecek ve bloke koltuklar eşit, rical önden arkaya oturur */
   const freeBz=k=>(sBos(S[k])||sBlk(S[k]))&&!used.has(k);
-  P.forEach(p=>{p.seat=null;p.comp=[];p.ms=[];p.mnote='';p.cab='';p.why='';p.wc='n';p.fixNote='';p.kadNot=0});
+  P.forEach(p=>{p.esEko=0;p.seat=null;p.comp=[];p.ms=[];p.mnote='';p.cab='';p.why='';p.wc='n';p.fixNote='';p.kadNot=0});
   /* 1) elle sabitlenen koltuklar */
   P.forEach(p=>{p.ciYer=0;p.alt='';p.onDolu=0;if(p.fix&&valid.has(p.fix)&&!used.has(p.fix)){p.seat=take(p.fix);p.fixed=1}else p.fixed=0});
   /* 1b) Quick Check'te CHECK-IN YAPMIŞ VIP (ve eşi/maiyeti) koltuğunda kalır — kimsenin yeri değiştirilmez, iki VIP birbirinin yerine önerilmez */
@@ -1043,6 +1043,8 @@ function assign0(IDEAL){if(D.ACX)delete D.ACX[D.cur];
     if(p.sinif!=='C'&&!(ustMu(p.rank)&&!p.ek)){if(freeB.length-cK<=0)return}
     if(n>=1&&!(nt&&nt.sp)&&freeB.length-1-(p.esN?(p.sinif==='C'||ustMu(p.rank)&&!p.ek?0:cK):rest)>=n){const cand=[];[...new Set(BIZ.map(rowOf))].forEach(r=>rowGroups(r).forEach(g=>{const f=g.filter(freeBz);if(f.length>=n+1)cand.push({f,r})}));
     cand.sort((x,y)=>x.r-y.r);if(cand.length){const f=cand[0].f;p.seat=take(f[0]);p.comp=f.slice(1,n+1).map(take);return}}
+    /* eşli rical: business'ta yan yana yer yoksa (üst düzey değilse) eşiyle birlikte ekonominin önünde yan yana */
+    if(p.esN&&n>=1&&!(ustMu(p.rank)&&!p.ek)){p.esEko=1;return}
     const k=prefPick(freeB,nt&&nt.sp);if(k)p.seat=take(k)});
   /* 3) business'taki asıl yolcunun refakatçileri: kalan business yeri tüm refakatçilere yetiyorsa yan koltuklara */
   P.forEach(p=>{const n=(p.pax||1)-1-(p.comp||[]).length;if(n<=0||!p.seat||rowOf(p.seat)>c.biz)return;const left=BIZ.filter(freeBz);if(left.length<n)return;
@@ -1490,7 +1492,7 @@ function bagliSatir(p){const L=[],es=[],mai=[];(p.bagli||[]).forEach(b=>{if(b.ro
   const M=p.ms||[],m=+p.mai||0;mai.forEach((e,i)=>L.push((e.rol==='koruma'?'Koruma':'Maiyet')+' · '+esc(e.ad)+(M[i]?' · <b>'+esc(M[i])+'</b>':'')+x(e)));
   if(m>mai.length)L.push((p.mtur||'Maiyet')+' '+(m-mai.length)+(M.length>mai.length?' · <b>'+esc(M.slice(mai.length).join(' '))+'</b>':''));
   return L.length?'<div class="bgl">'+L.map(t=>'<span>'+t+'</span>').join('')+'</div>':''}
-function paxUyari(p){const u=[];if(!p.seat)u.push('Boş koltuk yok');if(p.blk&&p.blk.length)u.push('Bloke açılmalı: '+p.blk.join(' '));if(p.esAyri)u.push('Eşi ayrı: '+p.esAyri);if(p.seat&&p.up&&!p.ek&&p.cab==='E')u.push('Business dolu');if(p.fix&&p.seat&&p.fix!==p.seat)u.push(p.fix+' verilemedi');if((p.pax||1)-1>(p.comp||[]).length&&p.seat)u.push('Refakate koltuk yok');if(+p.mai>(p.ms||[]).length)u.push('Maiyete koltuk yok');
+function paxUyari(p){const u=[];if(!p.seat)u.push('Boş koltuk yok');if(p.blk&&p.blk.length)u.push('Bloke açılmalı: '+p.blk.join(' '));if(p.esAyri)u.push('Eşi ayrı: '+p.esAyri);if(p.seat&&p.up&&!p.ek&&p.cab==='E')u.push(p.esEko?'Business’ta yan yana yer yok · eşiyle ekonomide':'Business dolu');if(p.fix&&p.seat&&p.fix!==p.seat)u.push(p.fix+' verilemedi');if((p.pax||1)-1>(p.comp||[]).length&&p.seat)u.push('Refakate koltuk yok');if(+p.mai>(p.ms||[]).length)u.push('Maiyete koltuk yok');
   return u.length?'<div class="pwu">'+u.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>':''}
 function paxSatir(p,i,any){const qd=p.qck&&p.seat&&p.qck!==p.seat;
   return'<div class="li pr'+(ustMu(p.rank)?' ust':'')+'"><span class="ord">'+(i+1)+'</span>'+rkHtml(p.rank,p.o)+'<span class="tx"><button type="button" class="hit" data-a="pax" data-id="'+p.id+'"><span class="nm">'+esc(p.n)+'</span>'+(p.canli&&p.qid?rozet(D.cur,[p.qid].concat((p.bagli||[]).map(b=>b.q))):'')+(p.elleId?' <span class="tag el">ELLE</span>':'')+(ustMu(p.rank)?' <span class="tag ustt">ÜST DÜZEY</span>':'')+(p.up&&!p.ek?' <span class="tag up" title="'+esc(upKaynak(p.up)+' · '+p.up)+'">UPGRADE</span>':'')+(c9of(p)?' <span class="tag c9">CIC90 '+esc(c9of(p))+'</span>':'')+(p.over!=null?' <span class="tag">SIRA ELLE</span>':'')+(p.sw?' <span class="tag">KOLTUK ELLE</span>':'')+(p.sub?'<br><span class="ti">'+esc(p.sub)+'</span>':'')
@@ -1918,10 +1920,14 @@ function yakinlik(s){const t=norm(s),m=t.match(/(.*?)\b(esi|kardesi|oglu|kizi|co
   return{tur,ref,grup}}
 const eskiCbBb=x=>{if(!x)return false;const t=norm(x.t||'');return /eski/.test(t)&&/cumhurbaskan|basbakan/.test(t)&&!/yardimci|mustesar|danisman/.test(t)};
 function opxTip(s){s=norm(s);if(/kardes|\besi\b|oglu|kizi|cocugu|annesi|babasi|yakini|refakatcisi/.test(s))return'yakin';if(/koruma|\bemn\b|emniyet|polis|\bprg\b/.test(s))return'koruma';if(/maiyet|\bmai\b|protokol|ozel kalem|katip|goruntu|musavir|danisman|sofor|sekreter|refakat|gorevli|ekibi|heyet|\bgazi\b|misafir|gn mud|genel mudur/.test(s))return'maiyet';return''}
+/* ayrı PNR'den gelen eş ("TARIM BAKANI ESI", "SIVAS MV ESI"): aynı uçuştaki ricale bağlanır — önce aynı soyad (birden çoksa açıklamadaki makam kelimesiyle), sonra açıklamadaki makam kelimeleri tek bir ricalin unvanında geçiyorsa */
+function esRical(L,o){const R=L.map((z,j)=>[z,j]).filter(([z])=>z.rol==='rical'&&z.m),t=norm(o.yorum||o.ham||''),on=(t.split(/\besi\b/)[0]||'').replace(/\b(sn|sayin|vip|bakani?|bakanin|mv|milletvekili|milletvekilinin|in|nin|un|nun)\b/g,' ').split(/[^a-z]+/).filter(w=>w.length>2);
+  const unv=z=>norm((z.m.x.t||'')+' '+(z.yorum||''));const S=R.filter(([z])=>norm(z.soy)===norm(o.soy));if(S.length===1)return S[0][1];if(S.length>1){const b=S.find(([z])=>on.some(w=>unv(z).includes(w)));return b?b[1]:-1}
+  if(!on.length)return-1;const U=R.filter(([z])=>on.every(w=>unv(z).includes(w)));return U.length===1?U[0][1]:-1}
 function opxRoles(){const L=OPX;L.forEach(o=>{o.m=paxMatch(o);o.vtip=opxTip(o.yorum||o.ham||'');o.yak=o.vtip==='yakin'?yakinlik(o.yorum||o.ham||''):null});const vipG={};L.forEach((o,i)=>{if(o.m&&o.m.s>=0.65&&!(o.vtip&&!o.ad)&&o.vtip!=='yakin'){o.rol='rical';(vipG[o.grup]=vipG[o.grup]||[]).push(i)}});
   L.forEach(o=>{if(o.rol)return;const vs=vipG[o.grup];
     if(vs&&vs.length){const v=L[vs[0]];o.bag=vs[0];o.rol=(norm(o.soy)===norm(v.soy)&&!(o.yak&&o.yak.tur!=='es'))||(o.yak&&o.yak.tur==='es')?'es':(o.vtip==='koruma'?'koruma':'maiyet')}
-    else if(o.yak){const y=o.yak,ri=y.ref?L.findIndex(z=>z.rol==='rical'&&z.m&&(z.m.x===y.ref||nk(z.m.x.n)===nk(y.ref.n))):-1;
+    else if(o.yak){const y=o.yak;let ri=y.ref?L.findIndex(z=>z.rol==='rical'&&z.m&&(z.m.x===y.ref||nk(z.m.x.n)===nk(y.ref.n))):-1;if(ri<0&&y.tur==='es')ri=esRical(L,o);
       if(y.tur==='es'&&ri>=0){o.rol='es';o.bag=ri}
       else if(y.tur==='es'&&(y.ref||y.grup)){o.rol='esr';o.bag=-1}
       else if((y.tur==='cocuk'||y.tur==='ebeveyn'||y.tur==='es')&&eskiCbBb(y.ref)){o.rol='r113';o.bag=-1}
