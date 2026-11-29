@@ -618,6 +618,8 @@ button,a,.li,.chip,.fchip,.seat,.qs,label{touch-action:manipulation;-webkit-tap-
 .us-u{display:flex;gap:8px;align-items:baseline}.us-u b{font-size:15px}.us-u span{font-size:12.5px;color:var(--muted)}.us-d{border:1px solid var(--line);background:none;border-radius:7px;font-size:11.5px;padding:2px 8px;color:var(--muted);cursor:pointer}.us-s{display:flex;gap:12px;align-items:center;font-size:12.5px;color:var(--muted)}.us-s b{color:var(--ink,#1f2937);font-size:14px}.us-s .tu b{color:#b54708}.us-s .kr b{color:#b42318}
 .udk{display:flex;flex-direction:column;gap:4px;margin:0 0 10px}.udk-i{text-align:left;border:1px solid var(--line);border-left-width:3px;border-radius:8px;padding:6px 10px;font-size:12.5px;background:var(--surface,#fff);cursor:pointer}.udk-i.k{border-left-color:#d92d20;color:#b42318}.udk-i.t{border-left-color:#f79009;color:#93370d}.udk-i.g{border-left-color:#98a2b3;color:var(--muted)}
 .usek{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0 0 10px}.us-t{border:0;background:none;padding:9px 14px;font-size:13.5px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer}.us-t[aria-selected=true]{color:var(--crim,#8b1a2b);border-bottom-color:var(--crim,#8b1a2b)}.us-t i{font-style:normal;margin-left:6px;background:#fef0c7;color:#93370d;border-radius:9px;padding:0 6px;font-size:11px}
+.kr-g{margin:12px 0 4px;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}.kr-r{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}.kr-r input{margin-top:3px;width:18px;height:18px;flex:none}.kr-r span{flex:1;font-size:13px}.kr-r small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.kd-l{max-height:240px;overflow:auto;font-size:12.5px;border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.nd-t{width:100%;border-collapse:collapse;font-size:13px}.nd-t th{text-align:left;color:var(--muted);font-weight:600;padding:5px 10px 5px 0;vertical-align:top;white-space:nowrap;width:1%}.nd-t td{padding:5px 0;border-top:1px solid var(--line)}.nd-t tr:first-child td{border-top:0}
 .swapbar.rd{background:#f0f7ff;border-color:#bcd3f3;align-items:flex-start}
 .qsay{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:var(--muted);margin:0 0 8px}.qsay span{white-space:nowrap}.qsay b{color:var(--ink,#1f2937)}.qsay .g b{color:#b42318}.qsay .a b{color:#067647}.qsay .e{color:#b42318;font-weight:600}
 .pfl{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px}.pfl .chip{padding:4px 10px;min-height:28px;font-size:11.5px}.pfl .chip i{font-style:normal;opacity:.7;margin-left:4px}
@@ -822,7 +824,7 @@ const RDB={collection:c=>({onSnapshot(cb){RL[c]=cb;if(RSTORE)rEmit(c);else rLoad
   add:d=>rWrite(c,'y'+Date.now().toString(36),d,'set')})};
 async function ritaDb(){return window.RITA_STANDALONE?RDB:null}
 /* yeni sürüm denetimi: açılışta, uygulama öne gelince ve 10 dakikada bir; yeni sürüm varsa yenilenir */
-const SURUM='RITA 28.2';let SURUM_YENI=false;
+const SURUM='RITA 28.3';let SURUM_YENI=false;
 async function surumBak(){if(!window.RITA_STANDALONE)return;try{const r=await fetch('./?sv='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const SURUM='([^']+)'/);
   if(m&&m[1]!==SURUM&&!SURUM_YENI){SURUM_YENI=true;try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
     const kos=()=>{if(!busy()){location.reload()}else setTimeout(kos,4000)};const b=document.createElement('div');b.className='surum-bar';b.innerHTML='<span>Yeni sürüm hazır ('+m[1]+'). Yenileniyor…</span><button type="button">Şimdi yenile</button>';b.querySelector('button').onclick=()=>location.reload();document.body.appendChild(b);setTimeout(kos,2500)}}catch(e){}}
@@ -1042,13 +1044,24 @@ function upSimHtml(){const f=D.cur,u=window._upSim&&window._upSim.f===f?window._
    +'<div class="upl">'+Up.map(x=>'<span class="u">'+esc(x.n)+' '+esc(x.a)+' → <b>'+esc(x.b)+'</b></span>').join('')+Dg.map(x=>'<span>'+esc(x.n)+' '+esc(x.a)+' → <b>'+esc(x.b)+'</b></span>').join('')
    +kal.map(p=>'<span>'+esc(p.n)+' '+esc(p.seat||'—')+' · business boşalırsa <b>'+p.upSira+'. sırada</b></span>').join('')+'</div></div>'
    +(Up.length?'<button class="btn sm pri" data-a="upgYap" type="button">Business upgrade yap</button>':'')+'</div>'}
-/* Check-in koltuğu sabitlemez: VIP'lerin (ve eş/maiyetlerinin) Quick Check koltukları yerleşimde serbest sayılır,
-   herkes rical sırasına göre yerleşir; Quick Check'te değişmesi gerekenler "Quick Check'te yapılacaklar"da listelenir. */
-const CI_SABIT=false;
-function assign_(){upTamam(ppl());ppl().forEach(p=>{p.rs='';p.rdYer=0});const f=D.cur,P=ppl();if(CI_SABIT)return assign0(0);
-  const S=seats(),yed=JSON.stringify(S);let n=0;P.forEach(p=>{if(!p.canli)return;[p.qck,...(p.compFix||[]),...(p.msFix||[]),...(p.bagli||[]).map(b=>b.k)].forEach(k=>{if(k&&S[k]!=null){delete S[k];n++}})});
-  /* iç hat: business'ta VIP olmayan yolcunun (check-in yapmış olsa da) koltuğu da boş sayılır; ricale verilirse "yolcu taşınmalı" */
-  const Y=new Set();if(trApt(digerApt(f))||upgAcik(f)||window._simUp){const c=cfg();range(1,c.biz).forEach(k=>{if(sTur(S[k])==='dolu'){Y.add(k);delete S[k];n++}})}
+/* Operasyon kuralları (Yönetim → Kurallar). Varsayılanlar bugünkü saha kararlarıdır; yetkili değiştirir, kod değişmez. */
+const KURAL_VARS={ciSabit:false,icSerbest:true,disSerbest:false,biletAyir:true,esEko:true,korumaOnde:true};
+const KURALLAR=[
+  ['ciSabit','Check-in yapan VIP koltuğunda kalır','Kapalıyken check-in yapmış VIP de rical sırasına göre yeniden yerleşir.','Genel'],
+  ['biletAyir','Business bileti olan ilave VIP’e koltuk ayrılır','Kapalıyken business önce upgrade hakkı olan ricallere verilir.','Genel'],
+  ['esEko','Business’ta yan yana yer yoksa eşli rical ekonomide eşiyle oturur','Üst düzey her durumda business’ta kalır. Kapalıyken rical business’ta, eşi ayrı oturur.','Genel'],
+  ['korumaOnde','Korumalar aile sayılmaz, öndeki ilk boş koltuklara','Kapalıyken aynı PNR’deki ilave VIP’ler yan yana boş koltuk aranarak yerleşir.','Genel'],
+  ['icSerbest','İç hat: business’taki VIP olmayan yolcunun koltuğu ricale verilebilir','Yolcu Quick Check’te taşınır; satırda “yolcu taşınmalı” uyarısı çıkar.','İç hat'],
+  ['disSerbest','Dış hat: business’taki VIP olmayan yolcunun koltuğu ricale verilebilir','Kapalıyken dış hatta bu koltuklar yalnız “Business upgrade yap” ile serbest sayılır.','Dış hat']];
+const kur=()=>Object.assign({},KURAL_VARS,D.KUR||{});
+const ciSabit=()=>!!kur().ciSabit;
+const bizSerbest=f=>trApt(digerApt(f))?!!kur().icSerbest:!!kur().disSerbest;
+function assign_(){upTamam(ppl());ppl().forEach(p=>{p.rs='';p.rdYer=0});const f=D.cur,P=ppl(),S=seats(),yed=JSON.stringify(S),V=new Set();let n=0;
+  P.forEach(p=>{if(!p.canli)return;[p.qck,...(p.compFix||[]),...(p.msFix||[]),...(p.bagli||[]).map(b=>b.k)].forEach(k=>{if(k)V.add(k)})});
+  /* check-in koltuğu sabit değilse VIP'lerin (ve eş/maiyetlerinin) Quick Check koltukları yerleşimde serbest sayılır */
+  if(!ciSabit())V.forEach(k=>{if(S[k]!=null){delete S[k];n++}});
+  /* business'ta VIP olmayan yolcunun koltuğu (kurala göre iç/dış hat, ya da Business upgrade yap): boş sayılır; ricale verilirse "yolcu taşınmalı" */
+  const Y=new Set();if(bizSerbest(f)||upgAcik(f)||window._simUp){const c=cfg();range(1,c.biz).forEach(k=>{if(!V.has(k)&&sTur(S[k])==='dolu'){Y.add(k);delete S[k];n++}})}
   try{assign0(0)}finally{P.forEach(p=>{p.ytas=[p.seat,...(p.comp||[])].filter(k=>k&&Y.has(k))});if(n){D.S[f]=JSON.parse(yed);save()}}}
 function assign0(IDEAL){if(D.ACX)delete D.ACX[D.cur];
   const S=seats(),c=cfg(),used=new Set(),P=byRank(),ub=D.useBlk!==0,free=k=>(sBos(S[k])||(ub&&sBlk(S[k])))&&!used.has(k),son=k=>sTur(S[k])==='son'?1:0,/* kademe: 0 boş · 1 en son verilecek · 2 soft bloke · 3 diğer bloke — her kademe içinde önden arkaya */tier=k=>{const t=sTur(S[k]);return t==='bos'?0:t==='son'?1:S[k]===4?2:3},ord=A=>A.map((k,i)=>[k,i]).sort((a,b)=>tier(a[0])-tier(b[0])||a[1]-b[1]).map(x=>x[0]),freeOn=k=>free(k)&&!son(k),take=k=>{used.add(k);return k};
@@ -1062,7 +1075,7 @@ function assign0(IDEAL){if(D.ACX)delete D.ACX[D.cur];
   /* 1) elle sabitlenen koltuklar */
   P.forEach(p=>{p.ciYer=0;p.alt='';p.onDolu=0;if(p.fix&&valid.has(p.fix)&&!used.has(p.fix)){p.seat=take(p.fix);p.fixed=1}else p.fixed=0});
   /* 1b) Quick Check'te CHECK-IN YAPMIŞ VIP (ve eşi/maiyeti) koltuğunda kalır — kimsenin yeri değiştirilmez, iki VIP birbirinin yerine önerilmez */
-  P.forEach(p=>{if(!p.canli||IDEAL||!CI_SABIT)return;if(!p.fixed&&p.ci&&p.qck&&valid.has(p.qck)&&!used.has(p.qck)){p.seat=take(p.qck);p.fixed=1;p.ciYer=1}
+  P.forEach(p=>{if(!p.canli||IDEAL||!ciSabit())return;if(!p.fixed&&p.ci&&p.qck&&valid.has(p.qck)&&!used.has(p.qck)){p.seat=take(p.qck);p.fixed=1;p.ciYer=1}
     (p.compFix||[]).forEach(k=>{if(valid.has(k)&&!used.has(k))p.comp.push(take(k))});p._msFix=(p.msFix||[]).filter(k=>valid.has(k)&&!used.has(k)).map(take)});
   /* 1c) plan kilidi: eşin/refakatin ve maiyetin kilitli koltukları sahibine ayrılır */
   P.forEach(p=>{if(IDEAL)return;if(!p.canli)p._msFix=[];if(p.kcomp)p.kcomp.forEach(k=>{if(valid.has(k)&&!used.has(k))p.comp.push(take(k))});if(p.kms)p._msFix=(p._msFix||[]).concat(p.kms.filter(k=>valid.has(k)&&!used.has(k)).map(take))});
@@ -1070,13 +1083,13 @@ function assign0(IDEAL){if(D.ACX)delete D.ACX[D.cur];
   /*    eşli/refakatçili yolcu: business'ta sonraki herkese yer kalıyorsa yan yana koltuk birlikte ayrılır */
   const rowGroups=rowGrp;
   const upQ=P.filter(p=>!p.seat&&p.up).map((p,i)=>[p,i]).sort((a,b)=>(ustMu(b[0].rank)&&!b[0].ek)-(ustMu(a[0].rank)&&!a[0].ek)||a[1]-b[1]).map(x=>x[0]);
-  upQ.forEach((p,qi)=>{const nt=D.N[keyOf(p)],n=(p.pax||1)-1,freeB=BIZ.filter(k=>freeBz(k)||own(p,k)),rest=upQ.length-qi-1;const cK=(D.BH||{})[D.cur]||upgAcik()||window._simUp?0:upQ.slice(qi+1).filter(x=>x.sinif==='C'&&!x.seat).length;
+  upQ.forEach((p,qi)=>{const nt=D.N[keyOf(p)],n=(p.pax||1)-1,freeB=BIZ.filter(k=>freeBz(k)||own(p,k)),rest=upQ.length-qi-1;const cK=(D.BH||{})[D.cur]||upgAcik()||window._simUp||!kur().biletAyir?0:upQ.slice(qi+1).filter(x=>x.sinif==='C'&&!x.seat).length;
     /* business bileti (C) olanlara yer ayrılır: biletli yolcu ekonomiye düşmez, upgrade hakkıyla gelen yalnız kalan koltuğu alır */
     if(p.sinif!=='C'&&!(ustMu(p.rank)&&!p.ek)){if(freeB.length-cK<=0)return}
     if(n>=1&&!(nt&&nt.sp)&&freeB.length-1-(p.esN?(p.sinif==='C'||ustMu(p.rank)&&!p.ek?0:cK):rest)>=n){const cand=[];[...new Set(BIZ.map(rowOf))].forEach(r=>rowGroups(r).forEach(g=>{const f=g.filter(freeBz);if(f.length>=n+1)cand.push({f,r})}));
     cand.sort((x,y)=>x.r-y.r);if(cand.length){const f=cand[0].f;p.seat=take(f[0]);p.comp=f.slice(1,n+1).map(take);return}}
     /* eşli rical: business'ta yan yana yer yoksa (üst düzey değilse) eşiyle birlikte ekonominin önünde yan yana */
-    if(p.esN&&n>=1&&!(ustMu(p.rank)&&!p.ek)){p.esEko=1;return}
+    if(kur().esEko&&p.esN&&n>=1&&!(ustMu(p.rank)&&!p.ek)){p.esEko=1;return}
     const k=prefPick(freeB,nt&&nt.sp);if(k)p.seat=take(k)});
   /* 3) business'taki asıl yolcunun refakatçileri: kalan business yeri tüm refakatçilere yetiyorsa yan koltuklara */
   P.forEach(p=>{const n=(p.pax||1)-1-(p.comp||[]).length;if(n<=0||!p.seat||rowOf(p.seat)>c.biz)return;const left=BIZ.filter(freeBz);if(left.length<n)return;
@@ -1100,9 +1113,9 @@ function assign0(IDEAL){if(D.ACX)delete D.ACX[D.cur];
   const ekoGrup=p=>p.seat?0:(p.up&&!p.ek)?1:(!p.ek&&p.rank<999)?2:3;
   P.map((p,i)=>[p,i]).sort((a,b)=>ekoGrup(a[0])-ekoGrup(b[0])||a[1]-b[1]).forEach(([p])=>{if(ekoGrup(p)<3)ekoYer(p)});
   /* ilave VIP'ler: aynı grup/PNR (aile) ise ricallerden sonra, öndeki ilk boş yan yana bloğa birlikte */
-  {const G={};P.forEach(p=>{if(p.ek&&!p.seat&&p.grupK&&p.ektip!=='koruma')(G[p.grupK]=G[p.grupK]||[]).push(p)});
+  {const G={};P.forEach(p=>{if(p.ek&&!p.seat&&p.grupK&&(p.ektip!=='koruma'||!kur().korumaOnde))(G[p.grupK]=G[p.grupK]||[]).push(p)});
    /* aile yan yana yalnız öndeki ilk boş koltuğa yakınsa (en çok bir sıra geride); değilse herkes öndeki boşlara tek tek — korumalar aile sayılmaz */
-   Object.values(G).forEach(L=>{if(L.length<2)return;const fr=k=>sBos(S[k])&&!son(k)&&!used.has(k),b=block(L.length,c,fr),ilk=range(c.biz+1,c.last).find(fr);if(b.length<L.length||!ilk||rowOf(b[0])>rowOf(ilk)+1)return;b.forEach(take);L.forEach((p,i)=>{p.seat=b[i];p.aile=L.length})})}
+   Object.values(G).forEach(L=>{if(L.length<2)return;const fr=k=>sBos(S[k])&&!son(k)&&!used.has(k),b=block(L.length,c,fr),ilk=range(c.biz+1,c.last).find(fr);if(b.length<L.length||!ilk||(kur().korumaOnde&&rowOf(b[0])>rowOf(ilk)+1))return;b.forEach(take);L.forEach((p,i)=>{p.seat=b[i];p.aile=L.length})})}
   P.forEach(p=>{if(ekoGrup(p)===3)ekoYer(p)});
   /* 5) maiyet ve korumalar: tüm rical yolcuları yerleştikten sonra EKONOMİYE (öne yakın, yan yana).
         Bloke koltuklar ricale ayrıldığı için maiyete verilmez. Yalnız "maiyet upgrade" notu varsa business'ta yer kalırsa oraya. */
@@ -1428,8 +1441,8 @@ document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='kr-in'&&e.ke
 
 /* ---------- Plan kilidi: kilitliyken mevcut yerleşim korunur, yeni gelenler kalan boş koltuklara yerleşir ---------- */
 const kilitli=f=>!!((D.KLT||{})[f||D.cur]);
-function ciKoltuk(){const C=new Set();if(!CI_SABIT)return C;ppl().forEach(p=>{if(!p.canli)return;if(p.ci&&p.qck)C.add(p.qck);(p.compFix||[]).forEach(k=>C.add(k));(p.msFix||[]).forEach(k=>C.add(k))});return C}
-function kilitOnce(){const f=D.cur;if(!kilitli(f))return;QCK.kfix=QCK.kfix||{};if(!QCK.kfix[f])kilitSonra();const S=QCK.kfix[f]||{},C=ciKoltuk();ppl().forEach(p=>{const own=p.canli&&p.ci&&p.qck?p.qck:'';if(p.kfx&&p.fix&&C.has(p.fix)&&p.fix!==own){p.fix=null;delete p.kfx}delete p.kcomp;delete p.kms;if(CI_SABIT&&p.canli&&p.ci)return;const v=S[p.qid||p.key];if(!v)return;if(v.s&&!p.fix&&!C.has(v.s)){p.fix=v.s;p.kfx=1}const bos=k=>!C.has(k);if(v.c&&v.c.length)p.kcomp=v.c.filter(bos);if(v.m&&v.m.length)p.kms=v.m.filter(bos)})}
+function ciKoltuk(){const C=new Set();if(!ciSabit())return C;ppl().forEach(p=>{if(!p.canli)return;if(p.ci&&p.qck)C.add(p.qck);(p.compFix||[]).forEach(k=>C.add(k));(p.msFix||[]).forEach(k=>C.add(k))});return C}
+function kilitOnce(){const f=D.cur;if(!kilitli(f))return;QCK.kfix=QCK.kfix||{};if(!QCK.kfix[f])kilitSonra();const S=QCK.kfix[f]||{},C=ciKoltuk();ppl().forEach(p=>{const own=p.canli&&p.ci&&p.qck?p.qck:'';if(p.kfx&&p.fix&&C.has(p.fix)&&p.fix!==own){p.fix=null;delete p.kfx}delete p.kcomp;delete p.kms;if(ciSabit()&&p.canli&&p.ci)return;const v=S[p.qid||p.key];if(!v)return;if(v.s&&!p.fix&&!C.has(v.s)){p.fix=v.s;p.kfx=1}const bos=k=>!C.has(k);if(v.c&&v.c.length)p.kcomp=v.c.filter(bos);if(v.m&&v.m.length)p.kms=v.m.filter(bos)})}
 function kilitSonra(){const f=D.cur;if(!kilitli(f))return;QCK.kfix=QCK.kfix||{};const S={};ppl().forEach(p=>{if(p.seat)S[p.qid||p.key]={s:p.seat,c:(p.comp||[]).slice(),m:(p.ms||[]).slice()}});QCK.kfix[f]=S}
 /* ---------- Elle koltuk: canlı yolcular her Quick Check verisinde yeniden kurulur; elle verilen koltuk bellekte (QCK.mfix) tutulur ve yeniden uygulanır ---------- */
 const kimlik=p=>p.qid||p.key;
@@ -1533,7 +1546,7 @@ function paxUyari(p){const u=[],k=t=>u.push(['k',t]),y=t=>u.push(['t',t]);if(!p.
 function paxSatir(p,i,any){const qd=p.qck&&p.seat&&p.qck!==p.seat;
   return'<div class="li pr'+(ustMu(p.rank)?' ust':'')+'"><span class="ord">'+(i+1)+'</span>'+rkHtml(p.rank,p.o)+'<span class="tx"><button type="button" class="hit" data-a="pax" data-id="'+p.id+'"><span class="nm">'+esc(p.n)+'</span>'+(p.canli&&p.qid?rozet(D.cur,[p.qid].concat((p.bagli||[]).map(b=>b.q))):'')+(p.elleId?' <span class="tag el">ELLE</span>':'')+(ustMu(p.rank)?' <span class="tag ustt">ÜST DÜZEY</span>':'')+(p.up&&!p.ek?' <span class="tag up" title="'+esc(upKaynak(p.up)+' · '+p.up)+'">UPGRADE</span>':'')+(c9of(p)?' <span class="tag c9">CIC90 '+esc(c9of(p))+'</span>':'')+(p.over!=null?' <span class="tag">SIRA ELLE</span>':'')+(p.sw?' <span class="tag">KOLTUK ELLE</span>':'')+(p.sub?'<br><span class="ti">'+esc(p.sub)+'</span>':'')
     +(c=>c?'<div class="chw"><b>GÖREV DEĞİŞİKLİĞİ</b> '+esc(fmtD(c.tarih))+' · '+esc(c.makam)+(nk(c.eski||'')===nk(p.n)?' görevinden ayrıldı'+(c.yeni?' (yerine '+esc(c.yeni)+')':''):' görevine geldi')+'</div>':'')(chFor(p.n)[0])+noteLine(p.n)+(p.fn?'<div class="fnote"><b>UÇUŞ NOTU</b> '+esc(p.fn)+'</div>':'')+'</button>'+bagliSatir(p)+(any?paxUyari(p):'')
-    +adm('<span class="pmv"><button type="button" data-a="mvUp" data-id="'+p.id+'" aria-label="Sırayı yukarı al" title="Sırayı yukarı al">▲</button><button type="button" data-a="mvDn" data-id="'+p.id+'" aria-label="Sırayı aşağı al" title="Sırayı aşağı al">▼</button><button type="button" data-a="swapSel" data-id="'+p.id+'" aria-label="Yer değiştir" title="Başka yolcuyla ya da boş koltukla yer değiştir"'+(window._sw===p.id?' aria-pressed="true"':'')+'>⇄ Yer değiştir</button></span>')+'</span>'
+    +adm('<span class="pmv"><button type="button" data-a="mvUp" data-id="'+p.id+'" aria-label="Sırayı yukarı al" title="Sırayı yukarı al">▲</button><button type="button" data-a="mvDn" data-id="'+p.id+'" aria-label="Sırayı aşağı al" title="Sırayı aşağı al">▼</button><button type="button" data-a="swapSel" data-id="'+p.id+'" aria-label="Yer değiştir" title="Başka yolcuyla ya da boş koltukla yer değiştir"'+(window._sw===p.id?' aria-pressed="true"':'')+'>⇄ Yer değiştir</button><button type="button" data-a="neden" data-id="'+p.id+'" aria-label="Neden bu koltuk">Neden?</button></span>')+'</span>'
     +'<span class="pst"><button type="button" class="seatbadge'+(p.seat?(p.cab==='E'?' e':''):' none')+(window._sw===p.id?' sel':'')+'" data-a="swapSel" data-id="'+p.id+'" aria-label="Koltuğu değiştir">'+(p.seat?esc(p.seat):'<small style="font-size:9px;line-height:1.1">koltuk<br>yok</small>')+'</button>'+(qd?'<small class="qcf" title="Quick Check’teki koltuk">QC '+esc(p.qck)+'</small>':'')+'</span>'
     +adm('<button type="button" class="pxcik" data-a="paxCikar" data-id="'+p.id+'" aria-label="'+esc(p.n)+' listeden çıkar" title="Listeden çıkar">✕</button>')+'</div>'}
 function paxHtml(){const O=ordered();if(!O.length)return'<p class="empty">Bu seferde henüz yolcu yok. Yukarıdan isim veya unvan yazarak ekleyin.</p>';
@@ -2228,12 +2241,15 @@ function sahaKaydet(f){const no=flNo(f),o=qcSay(f),P=(D.P[f]||[]);if(!o&&!P.leng
 function sahaOzet(f){const eski=D.cur;D.cur=f;try{const no=flNo(f),c=cfg(),P=ordered(),o=qcSay(f),ic=trApt(digerApt(f)),L=[];
   L.push('Uçuş: '+no+' · '+(hatOf(f)||'hat yok')+' · '+(ic?'iç hat':'dış hat')+' · '+((acOf(f)||{}).tip||'tip yok')+' · business '+c.biz+' sıra, son sıra '+c.last+((D.KD||{})[f]?' (Quick Check haritası)':''));
   if(o)L.push('Quick Check: toplam '+o.top+(o.bek?' / '+o.bek:'')+' · gelmeyecek '+o.gz+' · aktif '+o.ak+' ('+QROL.filter(k=>o.rol[k]).map(k=>k+' '+o.rol[k]).join(', ')+')'+(o.eks?' · eksik '+o.eks:''));
-  L.push('Kurallar: check-in koltuğu '+(CI_SABIT?'sabit':'sabit değil')+' · '+(ic?'iç hat business serbest':'dış hat')+((D.BH||{})[f]?' · business hakkına göre':'')+(upgAcik(f)?' · business upgrade uygulandı':'')+(kilitli(f)?' · plan kilitli':''));
+  L.push('Kurallar: check-in koltuğu '+(ciSabit()?'sabit':'sabit değil')+' · '+(ic?'iç hat':'dış hat')+(bizSerbest(f)?' · business serbest':'')+(kur().biletAyir?'':' · bilet ayrımı yok')+((D.BH||{})[f]?' · business hakkına göre':'')+(upgAcik(f)?' · business upgrade uygulandı':'')+(kilitli(f)?' · plan kilitli':''));
   L.push('Yerleşim (ad yok):');
   P.forEach((p,i)=>{const r=p.ek?'İlave ('+(p.ektip||'')+')':'R'+Math.floor(p.rank)+(ustMu(p.rank)?' üst düzey':''),b=[];if((p.comp||[]).length)b.push('eş/refakat '+p.comp.join(' '));if((p.ms||[]).length)b.push('maiyet '+p.ms.join(' '));
     const u=[];if(!p.seat)u.push('koltuk yok');if(p.esAyri)u.push('eşi ayrı');if(p.up&&!p.ek&&p.cab==='E')u.push('business dolu');if((p.blk||[]).length)u.push('bloke');if((p.ytas||[]).length)u.push('yolcu taşınmalı');if(p.fix)u.push('elle '+p.fix);if(p.over!=null)u.push('sıra elle');
     L.push((i+1)+'. '+r+(p.up&&!p.ek?' · upgrade':'')+(p.ci?' · check-in':'')+' · QC '+(p.qck||'—')+' → '+(p.seat||'—')+(b.length?' · '+b.join(' · '):'')+(u.length?' · ['+u.join(', ')+']':''))});
   L.push('RITA '+SURUM.replace(/^RITA /,'')+' · '+new Date().toLocaleString('tr-TR'));return L.join('\n')}finally{D.cur=eski}}
+function kuralHtml(){const K=kur(),gr=[...new Set(KURALLAR.map(x=>x[3]))];
+  return'<section class="panel"><h2 class="h">OPERASYON KURALLARI<span class="sp"></span><button class="btn sm" data-a="kuralVars" type="button">Varsayılana dön</button></h2>'
+   +gr.map(g=>'<div class="kr-g">'+g+'</div>'+KURALLAR.filter(x=>x[3]===g).map(([k,t,a])=>'<label class="kr-r"><input type="checkbox" data-a="kuralDegis" data-k="'+k+'"'+(K[k]?' checked':'')+'><span><b>'+esc(t)+'</b><small>'+esc(a)+'</small></span>'+(K[k]!==KURAL_VARS[k]?'<i class="tag stU">değiştirildi</i>':'')+'</label>').join('')).join('')+'</section>'}
 function sahaHtml(){const K=Object.values(D.SAHA||{}).sort((a,b)=>b.t-a.t),S=(D.SRN||[]).slice().sort((a,b)=>b.t-a.t),dz=S.filter(x=>x.durum==='duzeltildi').length,ilk=K.length?K[K.length-1].g:'';
   const ozet=K.length?K.length+' uçuş'+(ilk?' ('+ilk.split('-').reverse().join('.')+' itibarıyla)':'')+' · '+K.reduce((s,x)=>s+(x.vip||0),0)+' VIP · '+K.reduce((s,x)=>s+(x.rical||0),0)+' rical · '+S.length+' sorun bildirildi · '+dz+' düzeltildi':'Henüz kayıt yok.';
   return'<section class="panel"><h2 class="h">SAHA KAYDI<span class="sp"></span>'+(K.length?'<button class="btn sm" data-a="sahaRapor" type="button">Raporu kopyala</button>':'')+'</h2><p class="sk-oz">'+esc(ozet)+'</p>'
@@ -2542,6 +2558,27 @@ const A={
    window._rdSon={f,t:Date.now(),L};save();render();
    toast(L.length?L.length+' yolcunun koltuğu rical sırasına göre değişti':'Değişiklik yok: yerleşim rical sırasına uygun',()=>{D.P[f]=JSON.parse(geri);MFX(f);QCK.mfix[f]=JSON.parse(mf0);if(rd0)D.RD[f]=1;else delete D.RD[f];window._rdSon=null;assign();save();render()})},
  rdKapat(){window._rdSon=null;render()},
+ neden(d){const p=findP(d.id);if(!p)return;const c=cfg(),f=D.cur,K=kur(),L=[],bz=k=>k&&rowOf(k)<=c.biz;
+   L.push(['Rical',p.ek?'Rical listesinde değil · '+(gorevKisa({yorum:p.qc||'',rol:p.ektip})||'İlave VIP')+' · ricallerden sonra':'Madde '+Math.floor(p.rank)+(ustMu(p.rank)?' · üst düzey (her durumda business)':'')+(p.over!=null?' · sıra elle değiştirildi':'')]);
+   L.push(['Upgrade',p.up&&!p.ek?upKaynak(p.up)+' · '+String(p.up).replace(/^CIC90 · |^Eşi · /,''):'Hakkı yok · ekonomide öndeki ilk boş koltuk']);
+   L.push(['Koltuk',p.seat?p.seat+' · '+(bz(p.seat)?'business':'ekonomi')+(p.qck?' · Quick Check’te '+p.qck:''):'Verilemedi']);
+   L.push(['Gerekçe',String(p.why||'').replace(/ · VIP olarak olması gereken koltuk: [0-9A-K]+ \((boş|dolu)\)/,'')||'—']);
+   if((p.comp||[]).length)L.push(['Eşi / refakat',p.comp.join(' ')+(p.esAyri?' · yanında değil':' · yanında')]);
+   if((p.ms||[]).length)L.push(['Maiyet / koruma',p.ms.join(' ')+' · ekonomide (kural)']);
+   if(p.fix)L.push(['Elle',p.fix+(p.sw?' · yer değişimi':'')+(p.kfx?' · plan kilidi':'')]);
+   L.push(['Kurallar',[trApt(digerApt(f))?'iç hat':'dış hat',K.ciSabit?'check-in koltuğu sabit':'check-in koltuğu sabit değil',bizSerbest(f)?'business’taki yolcu taşınabilir':'business’taki yolcu taşınmaz',upgAcik(f)?'business upgrade uygulandı':'',(D.BH||{})[f]?'business hakkına göre':''].filter(Boolean).join(' · ')]);
+   sheet('<h2>'+esc(p.n)+'</h2><table class="nd-t">'+L.map(([a,b])=>'<tr><th>'+esc(a)+'</th><td>'+esc(b)+'</td></tr>').join('')+'</table>'+paxUyari(p))},
+ kuralDegis(d,el){const k=d.k,yeni=!kur()[k],F=D.F.filter(f=>(D.P[f]||[]).length),L=[];
+   /* önizleme: kural değişince VIP'li uçuşlarda kimin koltuğu değişir (kaydedilmez) */
+   const eski=D.cur,es=JSON.stringify(D.KUR||{});window._simOn=1;
+   try{F.forEach(f=>{D.cur=f;const kf=QCK.kfix&&QCK.kfix[f]?JSON.stringify(QCK.kfix[f]):null,y=p=>(p.seat||'—')+((p.comp||[]).length?'+'+p.comp.join(','):''),once=new Map(ppl().map(p=>[p.id,y(p)]));
+     D.KUR=Object.assign({},JSON.parse(es),{[k]:yeni});assignCore();ppl().forEach(p=>{const a=once.get(p.id),b=y(p);if(a!==b)L.push(flNo(f)+' · '+p.n+' '+a+' → '+b)});
+     D.KUR=JSON.parse(es);if(kf!=null)QCK.kfix[f]=JSON.parse(kf);assignCore()})}
+   finally{D.KUR=JSON.parse(es);D.cur=eski;window._simOn=0}
+   if(el)el.checked=!yeni;window._kd={k,yeni};const t=(KURALLAR.find(x=>x[0]===k)||[])[1]||k;
+   sheet('<h2>Kural değişikliği</h2><p style="margin:0 0 8px"><b>'+esc(t)+'</b>: '+(yeni?'açılacak':'kapatılacak')+'</p>'+(L.length?'<p class="note" style="margin:0 0 6px">'+L.length+' yolcunun koltuğu değişir:</p><div class="kd-l">'+L.slice(0,40).map(x=>'<div>'+esc(x)+'</div>').join('')+(L.length>40?'<div>… +'+(L.length-40)+'</div>':'')+'</div>':'<p class="note" style="margin:0">Açık uçuşlarda koltuk değişmez.</p>')+'<div class="row-btns" style="margin-top:10px"><button class="btn pri" data-a="kuralUygula" type="button">Uygula</button></div>')},
+ kuralUygula(){const x=window._kd;if(!x)return;D.KUR=Object.assign({},D.KUR||{},{[x.k]:x.yeni});if(D.KUR[x.k]===KURAL_VARS[x.k])delete D.KUR[x.k];window._kd=null;const eski=D.cur;D.F.filter(f=>(D.P[f]||[]).length).forEach(f=>{D.cur=f;if(assigned())assign()});D.cur=eski;save();closeSheet();render();toast('Kural uygulandı')},
+ kuralVars(){if(!Object.keys(D.KUR||{}).length)return toast('Kurallar zaten varsayılan');const es=D.KUR;D.KUR={};const eski=D.cur;D.F.filter(f=>(D.P[f]||[]).length).forEach(f=>{D.cur=f;if(assigned())assign()});D.cur=eski;save();render();toast('Varsayılan kurallar',()=>{D.KUR=es;save();render()})},
  utSec(d){if(!d.k)return;window._ut=d.k;render();const e=document.querySelector('.usek');if(e)e.scrollIntoView({block:'start'})},
  duzDegis(){D.duz=D.duz==='yeni'?'eski':'yeni';save();render();toast(D.duz==='yeni'?'Yeni düzen':'Eski düzen')},
  sorunAc(){const f=D.cur;if(!f)return;window._sbOz=sahaOzet(f);sheet('<h2>Sorun bildir</h2><label class="lbl" for="sb-not">Kısa not</label><textarea class="field" id="sb-not" rows="3" placeholder="Örn. koruma 25. sıraya atıldı, önde boş koltuk vardı"></textarea><details class="sb-d"><summary>Gönderilecek bilgi · yolcu adı yok</summary><pre class="sb-p">'+esc(window._sbOz)+'</pre></details><div class="row-btns" style="margin-top:10px"><button class="btn pri" data-a="sorunKaydet" type="button">Kaydet ve kopyala</button></div>');setTimeout(()=>{const t=$('sb-not');if(t)t.focus()},50)},
@@ -2802,8 +2839,8 @@ function asistanYon(){const L=((ISLER&&ISLER.isler)||[]).slice().reverse(),ad={b
 let YS='ozet';
 function ysCiz(P){const AL=alerts(),on=(AL.reh||0)+(AL.dg||0)+sfPend().length,fs=fotoSay();
   const M=[['ozet','Genel bakış',AL.n?AL.n+' uyarı':'Uyarı yok',AL.n],['onay','Onay bekleyenler',on?on+' kayıt onay bekliyor':'Bekleyen yok',on],['degisim','Görev değişiklikleri',allCh().length+' kayıt',0],
-    ['foto','VIP fotoğrafları',fs.yok+' kişi fotoğrafsız',0],['asistan','İş takibi',(()=>{const b=((ISLER&&ISLER.isler)||[]).filter(x=>x.durum==='bekliyor'||x.durum==='yapiliyor').length;return b?b+' iş sürüyor':'Arka planda yardımcı'})(),0],['saha','Saha kaydı',(()=>{const n=Object.keys(D.SAHA||{}).length,a=(D.SRN||[]).filter(x=>x.durum!=='duzeltildi').length;return n+' uçuş'+(a?' · '+a+' açık sorun':'')})(),0],['ucak','Hatlar ve uçak tipleri','Kabin düzenleri',0],['ayar','Ayarlar ve güvenlik','Anahtar, şifre, yedek',0]];
-  const body=YS==='asistan'?asistanYon():YS==='saha'?sahaHtml():YS==='foto'?fotoYon():YS==='onay'&&!P.onay?'<section class="panel"><p class="empty">Onay bekleyen kayıt yok. Yeni rehber, doğrulama ve sefer bilgileri geldiğinde burada görünür.</p></section>':P[YS]||'';
+    ['foto','VIP fotoğrafları',fs.yok+' kişi fotoğrafsız',0],['asistan','İş takibi',(()=>{const b=((ISLER&&ISLER.isler)||[]).filter(x=>x.durum==='bekliyor'||x.durum==='yapiliyor').length;return b?b+' iş sürüyor':'Arka planda yardımcı'})(),0],['kural','Kurallar',(()=>{const K=kur(),n=Object.keys(KURAL_VARS).filter(k=>K[k]!==KURAL_VARS[k]).length;return n?n+' kural değiştirildi':'Varsayılan'})(),0],['saha','Saha kaydı',(()=>{const n=Object.keys(D.SAHA||{}).length,a=(D.SRN||[]).filter(x=>x.durum!=='duzeltildi').length;return n+' uçuş'+(a?' · '+a+' açık sorun':'')})(),0],['ucak','Hatlar ve uçak tipleri','Kabin düzenleri',0],['ayar','Ayarlar ve güvenlik','Anahtar, şifre, yedek',0]];
+  const body=YS==='asistan'?asistanYon():YS==='saha'?sahaHtml():YS==='kural'?kuralHtml():YS==='foto'?fotoYon():YS==='onay'&&!P.onay?'<section class="panel"><p class="empty">Onay bekleyen kayıt yok. Yeni rehber, doğrulama ve sefer bilgileri geldiğinde burada görünür.</p></section>':P[YS]||'';
   $('view').innerHTML='<nav class="ysm" aria-label="Yönetim menüsü">'+M.map(m=>'<button type="button" class="ysb'+(m[3]?' hot':'')+'" data-a="ysSec" data-k="'+m[0]+'" aria-pressed="'+(YS===m[0])+'"><b>'+m[1]+'</b><span>'+esc(m[2])+'</span></button>').join('')+'</nav>'+body;
   if(YS==='foto')fotoBagla()}
 /* ---------- VIP fotoğrafları (yönetici) ---------- */
@@ -3032,7 +3069,7 @@ function menuHtml(){if(!role||role==='gorev')return'';const adm=isAdmin(),bugun=
   return'<div class="mn-b">OPERASYON</div>'+o('uc','Uçuşlar','data-a="ckGit" data-k="ucus"',tab==='ucus',vipF.length?vipF.length+' VIP':'',ucl?'<div class="mn-ul">'+ucl+'</div>':'')+o('ka','Karşılama','data-a="ckGit" data-k="kars"',tab==='kars',(c=>c.t?c.g+'/'+c.t:'')(krSay()))
    +(adm?o('at','Atama','data-a="ckGit" data-k="ops"',tab==='ops',atBek||''):'')
    +'<div class="mn-b">REHBER</div>'+o('rc','Devlet protokolü','data-a="ckGit" data-k="rical"',tab==='rical')+o('ku','Kurumsal','data-a="ckGit" data-k="kurum"',tab==='kurum')+o('c9','CIC90 upgrade','data-a="ckGit" data-k="c90"',tab==='c90')+o('nt','Notlar','data-a="ckGit" data-k="not"',tab==='not')+o('ku','Soren','data-a="sahaAc"',false)
-   +(adm?'<div class="mn-b">YÖNETİM</div>'+o('oz','Genel bakış','data-a="ckGit" data-k="ayar" data-y="ozet"',on('ayar','ozet'),uy||'')+o('dg','Görev değişiklikleri','data-a="ckGit" data-k="ayar" data-y="degisim"',on('ayar','degisim')||tab==='gunluk')+o('ft','VIP fotoğrafları','data-a="ckGit" data-k="ayar" data-y="foto"',on('ayar','foto'))+o('oz','Saha kaydı','data-a="ckGit" data-k="ayar" data-y="saha"',on('ayar','saha'),(D.SRN||[]).filter(x=>x.durum!=='duzeltildi').length||'')+o('ay','Ayarlar','data-a="ckGit" data-k="ayar" data-y="ayar"',on('ayar','ayar')||on('ayar','ucak')||on('ayar','asistan')||on('ayar','onay'))
+   +(adm?'<div class="mn-b">YÖNETİM</div>'+o('oz','Genel bakış','data-a="ckGit" data-k="ayar" data-y="ozet"',on('ayar','ozet'),uy||'')+o('dg','Görev değişiklikleri','data-a="ckGit" data-k="ayar" data-y="degisim"',on('ayar','degisim')||tab==='gunluk')+o('ft','VIP fotoğrafları','data-a="ckGit" data-k="ayar" data-y="foto"',on('ayar','foto'))+o('ay','Kurallar','data-a="ckGit" data-k="ayar" data-y="kural"',on('ayar','kural'))+o('oz','Saha kaydı','data-a="ckGit" data-k="ayar" data-y="saha"',on('ayar','saha'),(D.SRN||[]).filter(x=>x.durum!=='duzeltildi').length||'')+o('ay','Ayarlar','data-a="ckGit" data-k="ayar" data-y="ayar"',on('ayar','ayar')||on('ayar','ucak')||on('ayar','asistan')||on('ayar','onay'))
      :o('ay','Hesap','data-a="ckGit" data-k="ayar"',tab==='ayar'))}
 function menuEk(){return''}
 function cekmeceAc(){const say=k=>k==='ops'?(D.F.filter(f=>(D.P[f]||[]).length&&!GOR().some(a=>a.f===f&&a.gun===new Date().toISOString().slice(0,10))).length||''):k==='ayar'&&isAdmin()?(alerts().n||''):'';
