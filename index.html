@@ -815,7 +815,7 @@ const RDB={collection:c=>({onSnapshot(cb){RL[c]=cb;if(RSTORE)rEmit(c);else rLoad
   add:d=>rWrite(c,'y'+Date.now().toString(36),d,'set')})};
 async function ritaDb(){return window.RITA_STANDALONE?RDB:null}
 /* yeni sürüm denetimi: açılışta, uygulama öne gelince ve 10 dakikada bir; yeni sürüm varsa yenilenir */
-const SURUM='RITA 27.5';let SURUM_YENI=false;
+const SURUM='RITA 27.6';let SURUM_YENI=false;
 async function surumBak(){if(!window.RITA_STANDALONE)return;try{const r=await fetch('./?sv='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const SURUM='([^']+)'/);
   if(m&&m[1]!==SURUM&&!SURUM_YENI){SURUM_YENI=true;try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
     const kos=()=>{if(!busy()){location.reload()}else setTimeout(kos,4000)};const b=document.createElement('div');b.className='surum-bar';b.innerHTML='<span>Yeni sürüm hazır ('+m[1]+'). Yenileniyor…</span><button type="button">Şimdi yenile</button>';b.querySelector('button').onclick=()=>location.reload();document.body.appendChild(b);setTimeout(kos,2500)}}catch(e){}}
@@ -1017,7 +1017,7 @@ function assignCore(){kilitOnce();elleKoltukUygula();elleUygula();assign_();esKo
 /* Business upgrade simülasyonu: upgrade hakkı olup ekonomide kalan varsa, business'taki VIP olmayan yolcuların koltukları ve
    bilet ayırması serbest sayılarak plan yeniden hesaplanır (kaydedilmez, kilit görüntüsü korunur); gerçek plan aynen geri kurulur. */
 const upgAcik=f=>!!(D.UPG||{})[f||D.cur];
-function upSimHesap(){const f=D.cur,P=ppl();P.forEach(p=>{p.upHedef=''});window._upSim=null;if(upgAcik(f)||kilitli(f)||!P.some(p=>p.up&&!p.ek&&p.seat&&p.cab==='E'))return;
+function upSimHesap(){const f=D.cur,P=ppl();P.forEach(p=>{p.upHedef='';p.upSira=0});window._upSim=null;{let i=0;byRank().forEach(p=>{if(p.up&&!p.ek&&p.cab!=='B')p.upSira=++i})}if(upgAcik(f)||kilitli(f)||!P.some(p=>p.up&&!p.ek&&p.seat&&p.cab==='E'))return;
   const kf=QCK.kfix&&QCK.kfix[f]?JSON.stringify(QCK.kfix[f]):null,yer=p=>({s:p.seat||'',c:(p.comp||[]).join(' '),b:p.cab}),once=new Map(P.map(p=>[p.id,yer(p)]));let sim=null;
   window._simOn=1;window._simUp=1;
   try{assignCore();sim=new Map(ppl().map(p=>[p.id,Object.assign(yer(p),{y:(p.ytas||[]).slice()})]))}
@@ -1025,11 +1025,16 @@ function upSimHesap(){const f=D.cur,P=ppl();P.forEach(p=>{p.upHedef=''});window.
   const L=[],tas=new Set();ppl().forEach(p=>{const a=once.get(p.id),b=sim&&sim.get(p.id);if(!a||!b)return;(b.y||[]).forEach(k=>tas.add(k));if(a.s===b.s&&a.c===b.c)return;
     L.push({id:p.id,n:p.n,a:a.s+(a.c?' +'+a.c:''),b:b.s+(b.c?' +'+b.c:''),up:a.b==='E'&&b.b==='B',in:a.b==='B'&&b.b==='E'});if(p.up&&!p.ek&&a.b==='E'&&b.b==='B')p.upHedef=b.s});
   if(L.some(x=>x.up))window._upSim={f,L,tas:[...tas]}}
-function upSimHtml(){const u=window._upSim,f=D.cur;if(upgAcik(f))return'<div class="swapbar ups on"><span><b>Business upgrade uygulandı.</b> Upgrade hakkı olanlar business’ta; VIP olmayan yolcuların koltukları serbest sayıldı.</span><button class="btn sm" data-a="upgYap" type="button">Geri al</button></div>';
-  if(!u||u.f!==f)return'';const U=u.L.filter(x=>x.up),D2=u.L.filter(x=>!x.up);
-  return'<div class="swapbar ups"><div><b>Business upgrade simülasyonu</b> · '+U.length+' yolcu business’a geçebilir'+(u.tas.length?' · taşınacak yolcu koltuğu: '+esc(u.tas.join(' ')):'')
-   +'<div class="upl">'+U.map(x=>'<span class="u">'+esc(x.n)+' '+esc(x.a)+' → <b>'+esc(x.b)+'</b></span>').join('')+D2.map(x=>'<span>'+esc(x.n)+' '+esc(x.a)+' → <b>'+esc(x.b)+'</b></span>').join('')+'</div></div>'
-   +'<button class="btn sm pri" data-a="upgYap" type="button">Business upgrade yap</button></div>'}
+function upSimHtml(){const f=D.cur,u=window._upSim&&window._upSim.f===f?window._upSim:null,U=ppl().filter(p=>p.up&&!p.ek);if(!U.length)return'';
+  const nB=U.filter(p=>p.cab==='B').length,W=byRank().filter(p=>p.up&&!p.ek&&p.cab!=='B'),bas='<b>Business upgrade simülasyonu</b> · upgrade hakkı '+U.length+' · business’ta '+nB+' · bekleyen '+W.length;
+  if(upgAcik(f))return'<div class="swapbar ups on"><span>'+bas+'<br>Business upgrade uygulandı.</span><button class="btn sm" data-a="upgYap" type="button">Geri al</button></div>';
+  if(kilitli(f)&&W.length)return'<div class="swapbar ups"><span>'+bas+'<br>Plan kilitli: simülasyon için kilidi açın.</span></div>';
+  if(!W.length)return'<div class="swapbar ups on"><span>'+bas+' · hepsi business’ta ✓</span></div>';
+  const Up=u?u.L.filter(x=>x.up):[],Dg=u?u.L.filter(x=>!x.up):[],gec=new Set(Up.map(x=>x.id)),kal=W.filter(p=>!gec.has(p.id));
+  return'<div class="swapbar ups"><div>'+bas+(u&&u.tas.length?' · taşınacak yolcu koltuğu: '+esc(u.tas.join(' ')):'')
+   +'<div class="upl">'+Up.map(x=>'<span class="u">'+esc(x.n)+' '+esc(x.a)+' → <b>'+esc(x.b)+'</b></span>').join('')+Dg.map(x=>'<span>'+esc(x.n)+' '+esc(x.a)+' → <b>'+esc(x.b)+'</b></span>').join('')
+   +kal.map(p=>'<span>'+esc(p.n)+' '+esc(p.seat||'—')+' · business boşalırsa <b>'+p.upSira+'. sırada</b></span>').join('')+'</div></div>'
+   +(Up.length?'<button class="btn sm pri" data-a="upgYap" type="button">Business upgrade yap</button>':'')+'</div>'}
 /* Check-in koltuğu sabitlemez: VIP'lerin (ve eş/maiyetlerinin) Quick Check koltukları yerleşimde serbest sayılır,
    herkes rical sırasına göre yerleşir; Quick Check'te değişmesi gerekenler "Quick Check'te yapılacaklar"da listelenir. */
 const CI_SABIT=false;
@@ -1512,7 +1517,7 @@ function bagliSatir(p){const L=[],es=[],mai=[];(p.bagli||[]).forEach(b=>{if(b.ro
   const M=p.ms||[],m=+p.mai||0;mai.forEach((e,i)=>L.push((e.rol==='koruma'?'Koruma':'Maiyet')+' · '+esc(e.ad)+(M[i]?' · <b>'+esc(M[i])+'</b>':'')+x(e)));
   if(m>mai.length)L.push((p.mtur||'Maiyet')+' '+(m-mai.length)+(M.length>mai.length?' · <b>'+esc(M.slice(mai.length).join(' '))+'</b>':''));
   return L.length?'<div class="bgl">'+L.map(t=>'<span>'+t+'</span>').join('')+'</div>':''}
-function paxUyari(p){const u=[];if(!p.seat)u.push('Boş koltuk yok');if(p.blk&&p.blk.length)u.push('Bloke açılmalı: '+p.blk.join(' '));if(p.esAyri)u.push('Eşi ayrı: '+p.esAyri);if((p.ytas||[]).length)u.push(p.ytas.join(' ')+' koltuğunda yolcu var · Quick Check’te taşınmalı');if(p.seat&&p.up&&!p.ek&&p.cab==='E')u.push(p.esEko?'Business’ta yan yana yer yok · eşiyle ekonomide':'Business dolu'+(p.upHedef?' · boşalırsa '+p.upHedef:''));if(p.fix&&p.seat&&p.fix!==p.seat)u.push(p.fix+' verilemedi');if((p.pax||1)-1>(p.comp||[]).length&&p.seat)u.push('Refakate koltuk yok');if(+p.mai>(p.ms||[]).length)u.push('Maiyete koltuk yok');
+function paxUyari(p){const u=[];if(!p.seat)u.push('Boş koltuk yok');if(p.blk&&p.blk.length)u.push('Bloke açılmalı: '+p.blk.join(' '));if(p.esAyri)u.push('Eşi ayrı: '+p.esAyri);if((p.ytas||[]).length)u.push(p.ytas.join(' ')+' koltuğunda yolcu var · Quick Check’te taşınmalı');if(p.seat&&p.up&&!p.ek&&p.cab==='E')u.push(p.esEko?'Business’ta yan yana yer yok · eşiyle ekonomide':'Business dolu'+(p.upHedef?' · boşalırsa '+p.upHedef:p.upSira?' · boşalırsa '+p.upSira+'. sırada':''));if(p.fix&&p.seat&&p.fix!==p.seat)u.push(p.fix+' verilemedi');if((p.pax||1)-1>(p.comp||[]).length&&p.seat)u.push('Refakate koltuk yok');if(+p.mai>(p.ms||[]).length)u.push('Maiyete koltuk yok');
   return u.length?'<div class="pwu">'+u.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>':''}
 function paxSatir(p,i,any){const qd=p.qck&&p.seat&&p.qck!==p.seat;
   return'<div class="li pr'+(ustMu(p.rank)?' ust':'')+'"><span class="ord">'+(i+1)+'</span>'+rkHtml(p.rank,p.o)+'<span class="tx"><button type="button" class="hit" data-a="pax" data-id="'+p.id+'"><span class="nm">'+esc(p.n)+'</span>'+(p.canli&&p.qid?rozet(D.cur,[p.qid].concat((p.bagli||[]).map(b=>b.q))):'')+(p.elleId?' <span class="tag el">ELLE</span>':'')+(ustMu(p.rank)?' <span class="tag ustt">ÜST DÜZEY</span>':'')+(p.up&&!p.ek?' <span class="tag up" title="'+esc(upKaynak(p.up)+' · '+p.up)+'">UPGRADE</span>':'')+(c9of(p)?' <span class="tag c9">CIC90 '+esc(c9of(p))+'</span>':'')+(p.over!=null?' <span class="tag">SIRA ELLE</span>':'')+(p.sw?' <span class="tag">KOLTUK ELLE</span>':'')+(p.sub?'<br><span class="ti">'+esc(p.sub)+'</span>':'')
