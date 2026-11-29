@@ -737,7 +737,7 @@ function load(){let o=null;try{o=JSON.parse(localStorage.getItem(KEY)||'null')}c
 /* Canlı (Quick Check eklentisi) verisi YALNIZ bellekte: kaydederken canlı yolcular, canlı koltuklar ve canlı listeler çıkarılır */
 var QCK={durum:{},gunluk:[],son:0,oto:true,S:new Set(),imza:{},yok:{}};
 function save(){if(window._simOn)return;try{localStorage.setItem(KEY,JSON.stringify(D,function(k,v){if(this===D&&v&&typeof v==='object'){
-  if(k==='P')return Object.fromEntries(Object.entries(v).map(([f,L])=>[f,Array.isArray(L)?L.filter(p=>!p.canli).map(p=>{if(!p.canliDok&&!p.kcomp&&!p.kms)return p;const c=Object.assign({},p);delete c.kcomp;delete c.kms;if(!p.canliDok)return c;['_esQ','esN','esAyri','qid','qsoy','bagli','bagOn','qc','qck','ci','sinif','compFix','msFix','canliDok'].forEach(x=>delete c[x]);return c}):L]));
+  if(k==='P')return Object.fromEntries(Object.entries(v).map(([f,L])=>[f,Array.isArray(L)?L.filter(p=>!p.canli).map(p=>{if(!p.canliDok&&!p.kcomp&&!p.kms)return p;const c=Object.assign({},p);delete c.kcomp;delete c.kms;if(!p.canliDok)return c;['ytas','upHedef','esEko','_esQ','esN','esAyri','qid','qsoy','bagli','bagOn','qc','qck','ci','sinif','compFix','msFix','canliDok'].forEach(x=>delete c[x]);return c}):L]));
   if(k==='S'&&QCK.S.size)return Object.fromEntries(Object.entries(v).filter(([f])=>!QCK.S.has(f)));
   if(k==='KRS'&&v&&Array.isArray(v.l))return Object.assign({},v,{l:v.l.filter(x=>!x.c)});
   if(k==='YL')return Object.fromEntries(Object.entries(v).filter(([f,x])=>!(x&&x.canli)));
@@ -1017,11 +1017,11 @@ function assignCore(){kilitOnce();elleKoltukUygula();elleUygula();assign_();esKo
 /* Business upgrade simülasyonu: upgrade hakkı olup ekonomide kalan varsa, business'taki VIP olmayan yolcuların koltukları ve
    bilet ayırması serbest sayılarak plan yeniden hesaplanır (kaydedilmez, kilit görüntüsü korunur); gerçek plan aynen geri kurulur. */
 const upgAcik=f=>!!(D.UPG||{})[f||D.cur];
-function upSimHesap(){const f=D.cur,P=ppl();P.forEach(p=>{p.upHedef=''});window._upSim=null;if(upgAcik(f)||!P.some(p=>p.up&&!p.ek&&p.seat&&p.cab==='E'))return;
+function upSimHesap(){const f=D.cur,P=ppl();P.forEach(p=>{p.upHedef=''});window._upSim=null;if(upgAcik(f)||kilitli(f)||!P.some(p=>p.up&&!p.ek&&p.seat&&p.cab==='E'))return;
   const kf=QCK.kfix&&QCK.kfix[f]?JSON.stringify(QCK.kfix[f]):null,yer=p=>({s:p.seat||'',c:(p.comp||[]).join(' '),b:p.cab}),once=new Map(P.map(p=>[p.id,yer(p)]));let sim=null;
   window._simOn=1;window._simUp=1;
   try{assignCore();sim=new Map(ppl().map(p=>[p.id,Object.assign(yer(p),{y:(p.ytas||[]).slice()})]))}
-  finally{window._simUp=0;try{assignCore()}finally{window._simOn=0;if(kf!=null){QCK.kfix[f]=JSON.parse(kf)}}}
+  finally{window._simUp=0;if(kf!=null)QCK.kfix[f]=JSON.parse(kf);try{assignCore()}finally{window._simOn=0}}
   const L=[],tas=new Set();ppl().forEach(p=>{const a=once.get(p.id),b=sim&&sim.get(p.id);if(!a||!b)return;(b.y||[]).forEach(k=>tas.add(k));if(a.s===b.s&&a.c===b.c)return;
     L.push({id:p.id,n:p.n,a:a.s+(a.c?' +'+a.c:''),b:b.s+(b.c?' +'+b.c:''),up:a.b==='E'&&b.b==='B',in:a.b==='B'&&b.b==='E'});if(p.up&&!p.ek&&a.b==='E'&&b.b==='B')p.upHedef=b.s});
   if(L.some(x=>x.up))window._upSim={f,L,tas:[...tas]}}
