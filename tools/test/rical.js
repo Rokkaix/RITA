@@ -29,7 +29,7 @@ ok('ayarla: değişiklik listesi, ikinci basışta değişiklik yok',L1>0&&L2===
 ok('çelişkili öneri yok',await p.evaluate(()=>!ppl().some(q=>q.rs&&ppl().some(o=>o!==q&&(o.seat===q.rs||(o.comp||[]).includes(q.rs))&&sortKey(o)<=sortKey(q)))));
 // business tamamen dolu: upgrade hakkı olan ekonomide, alternatif notu
 K=Object.fromEntries(['1A','1B','1E','1F','2B','2E','2F','3B','3E','3F','4A','4B','4E','4F','3A'].map(k=>[k,'dolu']));await al(msg(Y.slice(5).map(y=>y.no===9?Object.assign({},y,{koltuk:'12C'}):y),2,{takip:1}));
-const up=await p.evaluate(()=>[...document.querySelectorAll('#pax .pwu')].map(e=>e.textContent).join(' | '));ok('business dolu uyarısı',/Business dolu/.test(up),up);
+const up=await p.evaluate(()=>[...document.querySelectorAll('#pax .pwu')].map(e=>e.textContent).join(' | '));ok('iç hat: business dolu olsa da ricaller business’ta, yolcu taşınmalı',/yolcu var · Quick Check’te taşınmalı/.test(up)&&await p.evaluate(()=>ppl().filter(q=>!q.ek).every(q=>q.cab==='B')),up);
 await p.click('[data-a="bhDuzen"]');await p.waitForTimeout(400);ok('business hakkına göre ayarla',await p.evaluate(()=>!!D.BH[D.cur]&&!!window._rdSon));
 const n0=await p.evaluate(()=>ordered()[0].n),ix=await p.evaluate(()=>ordered()[1].id);await p.evaluate(id=>A.mvUp({id}),ix);await p.waitForTimeout(200);const n1=await p.evaluate(()=>ordered()[0].n);ok('sıra elle değişti',n1!==n0,n0+' → '+n1);await al(msg(Y.slice(5),2,{takip:1}));ok('sıra elle değişimi canlı güncellemede korunur',await p.evaluate(()=>ordered()[0].n)===n1,n1);
 await p.click('[data-a="paxF"][data-k="up"]');await p.waitForTimeout(200);ok('süzgeç: upgrade bekleyen',await p.evaluate(()=>document.querySelectorAll('#pax .li.pr').length)>0);
