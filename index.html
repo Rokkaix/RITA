@@ -815,7 +815,7 @@ const RDB={collection:c=>({onSnapshot(cb){RL[c]=cb;if(RSTORE)rEmit(c);else rLoad
   add:d=>rWrite(c,'y'+Date.now().toString(36),d,'set')})};
 async function ritaDb(){return window.RITA_STANDALONE?RDB:null}
 /* yeni sürüm denetimi: açılışta, uygulama öne gelince ve 10 dakikada bir; yeni sürüm varsa yenilenir */
-const SURUM='RITA 27.6';let SURUM_YENI=false;
+const SURUM='RITA 27.7';let SURUM_YENI=false;
 async function surumBak(){if(!window.RITA_STANDALONE)return;try{const r=await fetch('./?sv='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const SURUM='([^']+)'/);
   if(m&&m[1]!==SURUM&&!SURUM_YENI){SURUM_YENI=true;try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
     const kos=()=>{if(!busy()){location.reload()}else setTimeout(kos,4000)};const b=document.createElement('div');b.className='surum-bar';b.innerHTML='<span>Yeni sürüm hazır ('+m[1]+'). Yenileniyor…</span><button type="button">Şimdi yenile</button>';b.querySelector('button').onclick=()=>location.reload();document.body.appendChild(b);setTimeout(kos,2500)}}catch(e){}}
@@ -1093,8 +1093,9 @@ function assign0(IDEAL){if(D.ACX)delete D.ACX[D.cur];
   const ekoGrup=p=>p.seat?0:(p.up&&!p.ek)?1:(!p.ek&&p.rank<999)?2:3;
   P.map((p,i)=>[p,i]).sort((a,b)=>ekoGrup(a[0])-ekoGrup(b[0])||a[1]-b[1]).forEach(([p])=>{if(ekoGrup(p)<3)ekoYer(p)});
   /* ilave VIP'ler: aynı grup/PNR (aile) ise ricallerden sonra, öndeki ilk boş yan yana bloğa birlikte */
-  {const G={};P.forEach(p=>{if(p.ek&&!p.seat&&p.grupK)(G[p.grupK]=G[p.grupK]||[]).push(p)});
-   Object.values(G).forEach(L=>{if(L.length<2)return;const fr=k=>sBos(S[k])&&!son(k)&&!used.has(k),b=block(L.length,c,fr);if(b.length<L.length)return;b.forEach(take);L.forEach((p,i)=>{p.seat=b[i];p.aile=L.length})})}
+  {const G={};P.forEach(p=>{if(p.ek&&!p.seat&&p.grupK&&p.ektip!=='koruma')(G[p.grupK]=G[p.grupK]||[]).push(p)});
+   /* aile yan yana yalnız öndeki ilk boş koltuğa yakınsa (en çok bir sıra geride); değilse herkes öndeki boşlara tek tek — korumalar aile sayılmaz */
+   Object.values(G).forEach(L=>{if(L.length<2)return;const fr=k=>sBos(S[k])&&!son(k)&&!used.has(k),b=block(L.length,c,fr),ilk=range(c.biz+1,c.last).find(fr);if(b.length<L.length||!ilk||rowOf(b[0])>rowOf(ilk)+1)return;b.forEach(take);L.forEach((p,i)=>{p.seat=b[i];p.aile=L.length})})}
   P.forEach(p=>{if(ekoGrup(p)===3)ekoYer(p)});
   /* 5) maiyet ve korumalar: tüm rical yolcuları yerleştikten sonra EKONOMİYE (öne yakın, yan yana).
         Bloke koltuklar ricale ayrıldığı için maiyete verilmez. Yalnız "maiyet upgrade" notu varsa business'ta yer kalırsa oraya. */

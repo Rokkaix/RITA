@@ -27,6 +27,7 @@ TESTLER = [
     ('Eşler yan yana', 'es.js', 120, lambda o: 'err []' in o and 'HATA' not in o and o.count('OK ') >= 4),
     ('Business upgrade simülasyonu', 'upg.js', 150, lambda o: 'err []' in o and 'HATA' not in o and o.count('OK ') >= 11),
     ('Upgrade simülasyonu ESB', 'upgesb.js', 150, lambda o: 'err []' in o and 'HATA' not in o and o.count('OK ') >= 7),
+    ('Korumalar önde', 'koruma.js', 90, lambda o: 'err []' in o and 'HATA' not in o and 'OK ' in o),
     ('Karşılama fotoğrafı', 'karsilama.js', 300, lambda o: 'err []' in o and o.count('isim okundu') >= 2 and '3A Veli Can' in o),
 ]
 
