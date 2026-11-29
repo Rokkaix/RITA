@@ -815,7 +815,7 @@ const RDB={collection:c=>({onSnapshot(cb){RL[c]=cb;if(RSTORE)rEmit(c);else rLoad
   add:d=>rWrite(c,'y'+Date.now().toString(36),d,'set')})};
 async function ritaDb(){return window.RITA_STANDALONE?RDB:null}
 /* yeni sürüm denetimi: açılışta, uygulama öne gelince ve 10 dakikada bir; yeni sürüm varsa yenilenir */
-const SURUM='RITA 27.8';let SURUM_YENI=false;
+const SURUM='RITA 27.9';let SURUM_YENI=false;
 async function surumBak(){if(!window.RITA_STANDALONE)return;try{const r=await fetch('./?sv='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const SURUM='([^']+)'/);
   if(m&&m[1]!==SURUM&&!SURUM_YENI){SURUM_YENI=true;try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
     const kos=()=>{if(!busy()){location.reload()}else setTimeout(kos,4000)};const b=document.createElement('div');b.className='surum-bar';b.innerHTML='<span>Yeni sürüm hazır ('+m[1]+'). Yenileniyor…</span><button type="button">Şimdi yenile</button>';b.querySelector('button').onclick=()=>location.reload();document.body.appendChild(b);setTimeout(kos,2500)}}catch(e){}}
@@ -1373,7 +1373,7 @@ function krRicalUst(){const A=KR().l,L=A.map(x=>[x,krKim(x)]).filter(z=>z[1]),Y=
   return'<div class="kr-ric">'+(S.length?'<b>Listede '+S.length+' rical bulunmaktadır.</b> '+S.map(([x,k])=>'<span'+(ustMu(k.p.r)?' class="u"':'')+'>'+esc(k.p.n)+' · '+esc(krMakam(k.p))+(x.k?' · '+esc(x.k):'')+(x.g?' · geldi':'')+'</span>').join(''):'')
    +(Y.length?'<b class="yk">Rical yakını: '+Y.length+'</b> '+Y.map(x=>'<span>'+esc(x.n)+' · Sn '+esc(x.yk)+(x.k?' · '+esc(x.k):'')+'</span>').join(''):'')
 +'</div>'}
-function krListe(){const T=toks(KRQ),A=KR().l,L=krSira(A.filter(x=>(KRF==='hep'||(KRF==='gel'?x.g:!x.g))&&krEsle(x,T)));
+function krListe(){const T=toks(KRQ),A=KR().l,L0=krSira(A.filter(x=>(KRF==='hep'||(KRF==='gel'?x.g:!x.g))&&krEsle(x,T))),L=L0.filter(x=>!x.g).concat(L0.filter(x=>x.g));/* gelenler her zaman en sona */
   if(!A.length)return'<p class="note" style="margin:10px 0 0">Liste boş.</p>';
   if(!L.length)return'<p class="note" style="margin:10px 0 0">'+(T.length?'Aramaya uyan yolcu yok. '+(krAyir(KRQ).ad.length>=3?'<button type="button" class="btn sm" data-a="krQEkle">“'+esc(KRQ.trim())+'” ekle</button>':''):KRF==='bek'?'Bekleyen yolcu kalmadı. Hepsi geldi.':'Bu görünümde yolcu yok.')+'</p>';
   const KC=krCikisMap();
