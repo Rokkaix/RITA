@@ -19,9 +19,9 @@ let y=await yer();const bz=k=>/^[1-4][A-F]/.test(k||'');ok('check-in sabitlemez:
 ok('Quick Check’te yapılacaklar listesi',await p.evaluate(()=>{window._ut='qc';render();const n=document.querySelectorAll('.adim .adl li').length;window._ut='plan';render();return n})>0);
 const es=s=>{const m=s.match(/^(\d+)([A-K])\+(\d+)([A-K])$/);return m&&m[1]===m[3]};
 ok('eşi yanında',es(y['Mustafa Çiftçi']),y['Mustafa Çiftçi']);
-await p.evaluate(async([a,c])=>{A.swapSel({id:a});A.swapSel({id:c})},[await id('Çiftçi'),await id('Tekin')]);const y2=await yer();
+await p.evaluate(async([a,c])=>{A.swapSel({id:a});A.swapSel({id:c})},[await id('Güler'),await id('Tekin')]);const y2=await yer();
 await al(msg(Y.slice(5).map(y=>y.no===9?Object.assign({},y,{koltuk:'11C'}):y),2,{takip:1}));const y3=await yer();
-ok('elle yer değişimi canlı güncellemeden sonra korunur',y2['Yusuf Tekin']===y3['Yusuf Tekin']&&y3['Yusuf Tekin']===y['Mustafa Çiftçi'].split('+')[0],y2['Yusuf Tekin']+' / '+y3['Yusuf Tekin']);
+ok('elle yer değişimi canlı güncellemeden sonra korunur',y2['Yusuf Tekin']===y3['Yusuf Tekin']&&y3['Yusuf Tekin']===y['Yaşar Güler'],y2['Yusuf Tekin']+' / '+y3['Yusuf Tekin']);
 ok('eş ayrıldıysa uyarı',es(y3['Mustafa Çiftçi'])||await p.evaluate(()=>!!ppl().find(q=>q.n==='Mustafa Çiftçi').esAyri),y3['Mustafa Çiftçi']);
 await p.click('[data-a="ricalDuzen"]');await p.waitForTimeout(400);const L1=await p.evaluate(()=>window._rdSon.L.length),y4=await yer();
 await p.click('[data-a="ricalDuzen"]');await p.waitForTimeout(400);const L2=await p.evaluate(()=>window._rdSon.L.length);
