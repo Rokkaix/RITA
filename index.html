@@ -94,6 +94,7 @@
 .ucd-i[hidden]{display:none}.ucd-i b{font-size:14px}.ucd-i span{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ucd-i i{font-style:normal;font-size:11px;font-weight:700;color:#a3192e}
 .ucd-i.on{border-color:var(--navy);box-shadow:inset 3px 0 0 var(--navy)}
 .qct .qgy{margin-top:4px;font-family:inherit;font-size:10.5px;color:#98a2b3;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}.qct .qgy:hover{color:#b42318}
+.tn-on{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.tn-i{position:relative}.tn-i img{height:70px;border:1px solid var(--line);border-radius:6px}.tn-i button{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;border:0;background:#b42318;color:#fff;font-size:11px;padding:0}
 </style></head><body>
 <title>RITA</title>
 
@@ -861,7 +862,7 @@ const RDB={collection:c=>({onSnapshot(cb){RL[c]=cb;if(RSTORE)rEmit(c);else rLoad
   add:d=>rWrite(c,'y'+Date.now().toString(36),d,'set')})};
 async function ritaDb(){return window.RITA_STANDALONE?RDB:null}
 /* yeni sürüm denetimi: açılışta, uygulama öne gelince ve 10 dakikada bir; yeni sürüm varsa yenilenir */
-const SURUM='RITA 28.8';let SURUM_YENI=false;
+const SURUM='RITA 28.9';let SURUM_YENI=false;
 async function surumBak(){if(!window.RITA_STANDALONE)return;try{const r=await fetch('./?sv='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const SURUM='([^']+)'/);
   if(m&&m[1]!==SURUM&&!SURUM_YENI){SURUM_YENI=true;try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
     const kos=()=>{if(!busy()){location.reload()}else setTimeout(kos,4000)};const b=document.createElement('div');b.className='surum-bar';b.innerHTML='<span>Yeni sürüm hazır ('+m[1]+'). Yenileniyor…</span><button type="button">Şimdi yenile</button>';b.querySelector('button').onclick=()=>location.reload();document.body.appendChild(b);setTimeout(kos,2500)}}catch(e){}}
@@ -2378,7 +2379,7 @@ async function opxImage(files){files=[].concat(files);const pe=$('opxp'),t0s=Dat
   const t0=$('opxt').value.trim(),top=(t0?t0+'\n':'')+hep;$('opxt').value=top;window._opxN=(window._opxN||0)+files.length;opxRun(top);const ek=$('opxfl');if(ek)ek.textContent='Bir sayfa daha ekle ('+window._opxN+' okundu)';
   pe.textContent='Toplam '+window._opxN+' fotoğraf okundu ('+Math.round((Date.now()-t0s)/1000)+' sn).'+(window._koltukSonuc>0?' Aynı görüntüdeki koltuk haritası da okundu: '+window._koltukSonuc+' koltuk Quick Check-in renkleriyle uçuşa işlendi.':window._koltukSonuc===-1?' Koltuk haritası net okunamadı; “Koltuk haritası fotoğrafı” ile ayrıca deneyin.':'')+' İsimleri tabloda kontrol edin; yanlış okunan harfleri “Okunan metin”de düzeltip “Metni oku”ya basabilirsiniz. Başka sayfa varsa “Bir sayfa daha ekle”.'}catch(e){pe.textContent='Okunamadı: fotoğrafı yeniden çekin ya da metni yapıştırın.'}}
 /* Bilgisayar: ekran görüntüsünü Ctrl+V ile yapıştır ya da sürükleyip bırak (yolcu listesi + koltuk haritası aynı görüntüde olabilir) */
-function gorselAl(files){files=[...(files||[])].filter(f=>/^image\//.test(f.type));if(!files.length)return false;if(tab==='kars'){krFoto(files);return true}if(!D.cur){toast('Önce bir uçuş seçin');return true}
+function gorselAl(files){files=[...(files||[])].filter(f=>/^image\//.test(f.type));if(!files.length)return false;if($('tn-not')){taniResim(files);return true}if(tab==='kars'){krFoto(files);return true}if(!D.cur){toast('Önce bir uçuş seçin');return true}
   if(!$('opxf')&&!$('opxt'))A.opxOpen();setTimeout(()=>opxImage(files),150);return true}
 document.addEventListener('paste',e=>{{const tx=e.clipboardData&&e.clipboardData.getData('text/plain');if(tx&&yerimiMetin(tx)){e.preventDefault();return}}const t=e.target;if(t&&(t.tagName==='TEXTAREA'||t.tagName==='INPUT')&&!(e.clipboardData&&[...e.clipboardData.items].some(i=>i.kind==='file')))return;
   const F=[...((e.clipboardData&&e.clipboardData.items)||[])].filter(i=>i.kind==='file').map(i=>i.getAsFile()).filter(Boolean);if(F.length&&isAdmin()&&gorselAl(F))e.preventDefault()});
@@ -2621,7 +2622,9 @@ const A={
    sheet('<h2>Kural değişikliği</h2><p style="margin:0 0 8px"><b>'+esc(t)+'</b>: '+(yeni?'açılacak':'kapatılacak')+'</p>'+(L.length?'<p class="note" style="margin:0 0 6px">'+L.length+' yolcunun koltuğu değişir:</p><div class="kd-l">'+L.slice(0,40).map(x=>'<div>'+esc(x)+'</div>').join('')+(L.length>40?'<div>… +'+(L.length-40)+'</div>':'')+'</div>':'<p class="note" style="margin:0">Açık uçuşlarda koltuk değişmez.</p>')+'<div class="row-btns" style="margin-top:10px"><button class="btn pri" data-a="kuralUygula" type="button">Uygula</button></div>')},
  kuralUygula(){const x=window._kd;if(!x)return;D.KUR=Object.assign({},D.KUR||{},{[x.k]:x.yeni});if(D.KUR[x.k]===KURAL_VARS[x.k])delete D.KUR[x.k];window._kd=null;const eski=D.cur;D.F.filter(f=>(D.P[f]||[]).length).forEach(f=>{D.cur=f;if(assigned())assign()});D.cur=eski;save();closeSheet();render();toast('Kural uygulandı')},
  kuralVars(){if(!Object.keys(D.KUR||{}).length)return toast('Kurallar zaten varsayılan');const es=D.KUR;D.KUR={};const eski=D.cur;D.F.filter(f=>(D.P[f]||[]).length).forEach(f=>{D.cur=f;if(assigned())assign()});D.cur=eski;save();render();toast('Varsayılan kurallar',()=>{D.KUR=es;const e2=D.cur;D.F.filter(f=>(D.P[f]||[]).length).forEach(f=>{D.cur=f;if(assigned())assign()});D.cur=e2;save();render()})},
- taniGonder(){taniGonder()},
+ taniGonder(){taniAc()},
+ tnGonder(){taniGonder()},
+ tnSil(d){window._tnImg.splice(+d.k,1);taniOnz()},
  hdAc(){window._hd=!window._hd;render()},
  ucDeg(){const L=D.F.slice().sort((a,b)=>(a.split(' ').pop()).localeCompare(b.split(' ').pop()));const r=f=>{const a=f.split(' '),t=acOf(f),n=(D.P[f]||[]).length;return'<button type="button" class="ucd-i'+(f===D.cur?' on':'')+'" data-a="flight" data-f="'+esc(f)+'" data-s="'+esc(norm(f+' '+sehirOf(f)))+'"><b>'+esc(a[0])+'</b><span>'+esc((hatOf(f)||'').replace('-',' → '))+' · '+esc(a[a.length-1])+(t?' · '+esc(t.tip):'')+'</span>'+(n?'<i>'+n+' VIP</i>':'')+'</button>'};
   sheet('<h2 class="h">UÇUŞ DEĞİŞTİR</h2><input class="field" id="ucd-q" placeholder="Uçuş no ya da şehir" autocomplete="off"><div class="ucd">'+L.map(r).join('')+'</div>');
@@ -2879,9 +2882,14 @@ function taniPaket(){const f=D.cur,no=flNo(f),d=QCK.durum[no],J=x=>{try{return J
    qc:J(d),sy:J((QCK.sy||{})[no]),rol:J((QCK.rol||{})[f]),olay:J((QCK.olay||{})[f]),elle:J((QCK.elle||{})[f]),mfix:J((QCK.mfix||{})[f]),mover:J((QCK.mover||{})[f]),bag:J((QCK.bag||{})[f]),
    kilit:!!(D.KLT||{})[f],bh:!!(D.BH||{})[f],upg:!!(D.UPG||{})[f],ek:J((D.EK||{})[f]),koltuk:J((D.S||{})[f]),yolcu:J(ppl()),sira:ordered().map(p=>p.id),
    gunluk:QCK.gunluk.filter(g=>!g.f||g.f===f).slice(0,120).map(g=>({t:new Date(g.t).toTimeString().slice(0,8),m:g.m}))}}
+function taniAc(){window._tnImg=[];sheet('<h2 class="h">TANI GÖNDER</h2><textarea class="field" id="tn-not" rows="2" placeholder="Sorun (kısa)"></textarea><div class="row-btns" style="margin:8px 0"><label class="btn sm">Ekran görüntüsü seç<input type="file" id="tn-f" accept="image/*" multiple hidden></label><span class="note" style="margin:0">ya da Ctrl+V</span></div><div id="tn-on" class="tn-on"></div><div class="row-btns"><button class="btn pri" data-a="tnGonder" type="button">Gönder</button></div>');
+  $('tn-f').onchange=e=>taniResim(e.target.files)}
+async function taniResim(files){for(const f of [...files].slice(0,4)){try{const im=await createImageBitmap(f),r=Math.min(1,1800/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);window._tnImg.push(c.toDataURL('image/jpeg',0.82))}catch(e){}}if(window._tnImg.length>4)window._tnImg.length=4;taniOnz()}
+function taniOnz(){const e=$('tn-on');if(e)e.innerHTML=window._tnImg.map((u,i)=>'<span class="tn-i"><img src="'+u+'" alt=""><button type="button" data-a="tnSil" data-k="'+i+'" aria-label="Kaldır">✕</button></span>').join('')}
 async function taniGonder(){const tok=ghTok();if(!D.cur)return;if(!tok){toast('GitHub anahtarı yok');return}
   const id='T'+new Date().toISOString().slice(5,16).replace(/[-T:]/g,'')+'-'+rb64(crypto.getRandomValues(new Uint8Array(2))).replace(/[^A-Za-z0-9]/g,'x');
-  try{const{dosya}=await gkSifrele(taniPaket(),taniAnahtar());
+  const not=($('tn-not')||{}).value||'',img=(window._tnImg||[]).slice();toast('Gönderiliyor…');
+  try{const P=taniPaket();P.not=not;P.resim=img;const{dosya}=await gkSifrele(P,taniAnahtar());
     const r=await fetch('https://api.github.com/repos/'+GHR.owner+'/'+GHR.repo+'/contents/data/tani/'+id+'.json',{method:'PUT',headers:{Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'},body:JSON.stringify({message:'Tanı '+id,content:btoa(JSON.stringify(dosya)),branch:GHR.branch})});
     if(!r.ok)throw new Error(r.status);let ilk=0;try{ilk=!localStorage.getItem('rita-tani-v');localStorage.setItem('rita-tani-v','1')}catch(e){}
     sheet('<h2 class="h">TANI GÖNDERİLDİ</h2><p style="font-size:22px;font-weight:700;letter-spacing:.04em;margin:6px 0">'+esc(id)+'</p><p class="note" style="margin:0">Bu kodu ve sorunu kısaca yazın.</p>'+(ilk?'<p class="note">İlk gönderim: anahtarı da iletin.</p><p class="mono" style="word-break:break-all;font-size:13px">'+esc(taniAnahtar())+'</p>':'<details><summary class="note">Anahtar</summary><p class="mono" style="word-break:break-all;font-size:13px">'+esc(taniAnahtar())+'</p></details>'));
