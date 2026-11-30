@@ -867,7 +867,7 @@ const RDB={collection:c=>({onSnapshot(cb){RL[c]=cb;if(RSTORE)rEmit(c);else rLoad
   add:d=>rWrite(c,'y'+Date.now().toString(36),d,'set')})};
 async function ritaDb(){return window.RITA_STANDALONE?RDB:null}
 /* yeni sürüm denetimi: açılışta, uygulama öne gelince ve 10 dakikada bir; yeni sürüm varsa yenilenir */
-const SURUM='RITA 29.3';let SURUM_YENI=false;
+const SURUM='RITA 29.4';let SURUM_YENI=false;
 async function surumBak(){if(!window.RITA_STANDALONE)return;try{const r=await fetch('./?sv='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const SURUM='([^']+)'/);
   if(m&&m[1]!==SURUM&&!SURUM_YENI){SURUM_YENI=true;try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
     const kos=()=>{if(!busy()){location.reload()}else setTimeout(kos,4000)};const b=document.createElement('div');b.className='surum-bar';b.innerHTML='<span>Yeni sürüm hazır ('+m[1]+'). Yenileniyor…</span><button type="button">Şimdi yenile</button>';b.querySelector('button').onclick=()=>location.reload();document.body.appendChild(b);setTimeout(kos,2500)}}catch(e){}}
@@ -1650,6 +1650,12 @@ function ucusDikkat(){const f=D.cur,P=ppl(),o=qcSay(f),no=flNo(f),u=[],say=fn=>P
   if(yeni)ek('t',yeni+' yeni Quick Check değişikliği','qc');
   if(bag)ek('t',bag+' bağlantı onay bekliyor','qc');
   if(o&&o.gz)ek('g',o.gz+' kayıt uçuşa gelmeyecek (alınmadı)','qc');
+  {const d=QCK.durum[no];if(d){const var_=new Set();P.forEach(p=>{if(p.qid)var_.add(p.qid);(p.bagli||[]).forEach(b=>b.q&&var_.add(b.q))});
+    const eks=d.sira.map(k=>d.yolcular.get(k)).filter(y=>y&&!gelmez(y,no)&&!var_.has(y.k));if(eks.length)ek('k',eks.length+' Quick Check kaydı RITA listesinde yok: '+eks.slice(0,3).map(y=>y.soyad+(y.adBas?' '+y.adBas:'')).join(', '),'qc');
+    const RX=/\b(MV|MILLETVEKIL\w*|BAKAN\w*|VALI\w*|BASKAN\w*|GENERAL|ORGENERAL|HAKIM|SAVCI\w*|BUYUKELCI\w*|REKTOR\w*|KAYMAKAM\w*)\b/;
+    const sup=P.filter(p=>p.ek&&!p.bagOn&&!/YAKIN|OGLU|KIZI|ESI|MAI|KORUMA|EMN/.test(norm(p.qc||'').toUpperCase())&&RX.test(norm(p.qc||'').toUpperCase()));
+    if(sup.length)ek('t','Rical olabilir, rehberde eşleşmedi: '+sup.slice(0,3).map(p=>p.n).join(', '),'plan');
+    const ay=P.filter(p=>(p.sub||'').startsWith('Aynı adla')).length+P.reduce((n,p)=>n+(p.bagli||[]).filter(b=>/~|#/.test(b.q||'')&&b.rol==='maiyet').length,0);if(ay)ek('t','Aynı adla iki Quick Check kaydı · kontrol edin','qc')}}
   return u}
 function ucusYeni(YOLCU,RICAL,HARITA){const f=D.cur,P=ppl(),a=f.split(' '),t=acOf(f),U=ucusDikkat(),sek=window._ut||'plan',no=flNo(f),qcVar=!!QCK.durum[no];
   const ric=P.filter(p=>!p.ek&&+p.rank<300).length,yap=P.filter(p=>p.canli&&p.seat&&p.qck&&p.seat!==p.qck).length,kis=P.reduce((s,p)=>s+(p.pax||1)+(+p.mai||0),0);

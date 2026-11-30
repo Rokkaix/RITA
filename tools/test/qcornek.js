@@ -1,0 +1,20 @@
+/* Quick Check gerçek ekran örüntüleri (adlar rehberdeki kamu görevlileri, yolcu verisi değil): aynı adlı iki satır + eşi, 8 harfte kesilmiş soyad, "<soyad> MAI" maiyet, numarasız sahte satır, offload. Yerel sunucuda (_site), depoya yazmaz. */
+const BASE=process.env.BASE||'http://localhost:8765';
+const{chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1366,height:1000}});const er=[];p.on('pageerror',e=>er.push(e.message));p.on('dialog',d=>d.accept());
+await p.goto(BASE+'/');await p.waitForTimeout(900);await p.evaluate(()=>enter('admin'));await p.waitForTimeout(500);
+const R=(no,soy,ad,k,s,not,o)=>Object.assign({no,k:soy+'|'+ad+'|',soyad:soy,adBas:ad,koltuk:k,ci:true,sinif:s,not,off:false,sim:'check.png'},o||{});
+const Y=[R(1,'DOGRU','A','1E','C','!UPGR! OTO !VIP! 28 DNM MV'),R(2,'DOGRU','S','1F','C','!UPGR! OTO !VIP! 28 DNM MV ESI'),Object.assign(R(3,'DOGRU','A','5F','Y','!UPGR! TO C/CL !VIP! 28 DNM MV SN'),{k:'DOGRU|A|#2'}),
+ R(4,'YURDUNUS','I','2A','C','!UPGR! OTO !VIP! 28 DNM MV'),R(5,'ZENBILCI','A','1A','C','!UPGR! OTO !VIP! 28 DNM MV'),R(6,'ZENBILCI','M','5A','Y','!VIP! SN.ZENBILCI MAI BLGK'),
+ R(7,'KAYA','E','','C','_UCMAYACAK_ !VIP',{ci:false,off:true,sim:'offload.png'}),{k:'C||GK',soyad:'C',adBas:'',koltuk:'',ci:false,sinif:'A',not:''}];
+await p.evaluate(m=>yerimiAl(m),{tur:'tam',surum:11,demo:1,sayfa:1,toplam:1,ucus:{no:'TK9990',tarih:'01DEC'},yolcular:Y,koltuklar:{},beklenen:7});await p.waitForTimeout(1500);
+const P=await p.evaluate(()=>ppl().map(q=>({n:q.n,ek:!!q.ek,seat:q.seat,comp:q.comp||[],qid:q.qid,bag:(q.bagli||[]).map(b=>b.rol+':'+b.q)})));
+const ok=(a,v,x)=>console.log((v?'OK ':'HATA ')+a+(x!=null?' · '+x:''));const f=n=>P.find(q=>q.n.includes(n))||{};
+ok('aynı adlı iki satır: rical C sınıfı satırda',f('Doğru').qid==='DOGRU|A|',f('Doğru').qid);
+ok('eşi yanında',f('Doğru').comp.length===1&&parseInt(f('Doğru').comp[0])===parseInt(f('Doğru').seat),f('Doğru').seat+'+'+f('Doğru').comp);
+ok('ikinci aynı adlı kayıt ricale bağlı',f('Doğru').bag.some(x=>x==='maiyet:DOGRU|A|#2'));
+ok('8 harfte kesilmiş soyad ricale eşleşti',P.some(q=>/Yurdunuseven/.test(q.n)&&!q.ek));
+ok('"<soyad> MAI" maiyet ricale bağlı',f('Zenbilci').bag.some(x=>x==='maiyet:ZENBILCI|M|'));
+ok('sahte satır alınmadı',!P.some(q=>q.qid==='C||GK'));
+ok('offload alınmadı',!P.some(q=>/Kaya/i.test(q.n)));
+ok('Quick Check kaydı eksiksiz',!(await p.evaluate(()=>ucusDikkat())).some(x=>/listesinde yok/.test(x[1])));
+console.log('err',er);await b.close()})();
