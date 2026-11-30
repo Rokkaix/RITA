@@ -867,7 +867,7 @@ const RDB={collection:c=>({onSnapshot(cb){RL[c]=cb;if(RSTORE)rEmit(c);else rLoad
   add:d=>rWrite(c,'y'+Date.now().toString(36),d,'set')})};
 async function ritaDb(){return window.RITA_STANDALONE?RDB:null}
 /* yeni sürüm denetimi: açılışta, uygulama öne gelince ve 10 dakikada bir; yeni sürüm varsa yenilenir */
-const SURUM='RITA 29.4';let SURUM_YENI=false;
+const SURUM='RITA 29.5';let SURUM_YENI=false;
 async function surumBak(){if(!window.RITA_STANDALONE)return;try{const r=await fetch('./?sv='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const SURUM='([^']+)'/);
   if(m&&m[1]!==SURUM&&!SURUM_YENI){SURUM_YENI=true;try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
     const kos=()=>{if(!busy()){location.reload()}else setTimeout(kos,4000)};const b=document.createElement('div');b.className='surum-bar';b.innerHTML='<span>Yeni sürüm hazır ('+m[1]+'). Yenileniyor…</span><button type="button">Şimdi yenile</button>';b.querySelector('button').onclick=()=>location.reload();document.body.appendChild(b);setTimeout(kos,2500)}}catch(e){}}
@@ -2022,9 +2022,11 @@ function paxParse(txt){const out=[];
 /* soyad + Quick Check-in açıklamasındaki görev ile rehber eşleşmesi (ad çoğu zaman yazmaz ya da tek harftir) */
 const YSTOP=new Set(['vip','sayin','ozel','kalem','gorevlisi','gorevli','donem','resmi','heyet','uyesi','ekibi','protokol','katip','emn','prg','sn','ve','ile']);
 const lev1=(a,b)=>{if(a===b)return 0;if(Math.abs(a.length-b.length)>1)return 2;let i=0;while(i<a.length&&a[i]===b[i])i++;const r=(x,y)=>x.slice(i+1)===y.slice(i+1)?1:x.slice(i+1)===y.slice(i)?1:x.slice(i)===y.slice(i+1)?1:2;return r(a,b)};
+function paxIdx(){const P=people();if(paxIdx.P===P)return paxIdx.m;const m=new Map(),ek=(k,x)=>{if(!k)return;const L=m.get(k);if(L){if(!L.includes(x))L.push(x)}else m.set(k,[x])};P.forEach(x=>{if(x.o||x.r>=300||x.act===false)return;[nk(x.n),x.alias?nk(x.alias):''].filter(Boolean).forEach(f=>{const w=f.split(' ');if(w.length<2)return;ek(w[w.length-1],x);if(w.length>2)ek(w[w.length-2],x);w.slice(1).forEach(t=>ek(t,x))})});paxIdx.P=P;paxIdx.m=m;return m}
 function paxMatch(o){const soy=norm(o.soy),a1=norm(o.ad).split(' ')[0],ini=norm(o.ini);let best=null,bs=0,two=0;
   const yt=norm(o.yorum||'').replace(/[^a-z ]/g,' ').split(/\s+/).filter(t=>t.length>=4&&!YSTOP.has(t));
-  people().forEach(x=>{if(x.o||x.r>=300||x.act===false)return;const tt=norm(x.t||'').replace(/[^a-z]/g,''),tm=yt.filter(t=>tt.includes(t.slice(0,Math.min(6,t.length)))).length;
+  const IX=paxIdx(),C=new Set(IX.get(soy)||[]);for(const [k,v] of IX){if(k===soy)continue;if((soy.length===8&&k.length>8&&k.startsWith(soy))||(soy.length>=5&&Math.abs(k.length-soy.length)<=1&&k[0]===soy[0]&&lev1(k,soy)<=1))v.forEach(x=>C.add(x))}
+  C.forEach(x=>{if(x.o||x.r>=300||x.act===false)return;const tt=norm(x.t||'').replace(/[^a-z]/g,''),tm=yt.filter(t=>tt.includes(t.slice(0,Math.min(6,t.length)))).length;
     [nk(x.n),x.alias?nk(x.alias):''].filter(Boolean).forEach(full=>{const w=full.split(' ');if(w.length<2)return;
     let si=w.lastIndexOf(soy),bulanik=0;if(si<1&&soy.length===8&&w.length>1&&w[w.length-1].length>8&&w[w.length-1].startsWith(soy))si=w.length-1;if(si<1&&!(w.length>2&&w[w.length-2]===soy)){if(tm>=2&&soy.length>=5&&lev1(w[w.length-1],soy)<=1){si=w.length-1;bulanik=1}else return}const first=w.slice(0,Math.max(1,si)).join(' ');
     let sc=a1?(first.split(' ').includes(a1)?1:first.startsWith(a1.slice(0,3))?0.75:0.3):ini?(first.startsWith(ini)?0.7:0.2):0.5;sc-=Math.min(x.r,299)/2000;
