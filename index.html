@@ -867,7 +867,7 @@ const RDB={collection:c=>({onSnapshot(cb){RL[c]=cb;if(RSTORE)rEmit(c);else rLoad
   add:d=>rWrite(c,'y'+Date.now().toString(36),d,'set')})};
 async function ritaDb(){return window.RITA_STANDALONE?RDB:null}
 /* yeni sürüm denetimi: açılışta, uygulama öne gelince ve 10 dakikada bir; yeni sürüm varsa yenilenir */
-const SURUM='RITA 29.2';let SURUM_YENI=false;
+const SURUM='RITA 29.3';let SURUM_YENI=false;
 async function surumBak(){if(!window.RITA_STANDALONE)return;try{const r=await fetch('./?sv='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const SURUM='([^']+)'/);
   if(m&&m[1]!==SURUM&&!SURUM_YENI){SURUM_YENI=true;try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
     const kos=()=>{if(!busy()){location.reload()}else setTimeout(kos,4000)};const b=document.createElement('div');b.className='surum-bar';b.innerHTML='<span>Yeni sürüm hazır ('+m[1]+'). Yenileniyor…</span><button type="button">Şimdi yenile</button>';b.querySelector('button').onclick=()=>location.reload();document.body.appendChild(b);setTimeout(kos,2500)}}catch(e){}}
@@ -2020,7 +2020,7 @@ function paxMatch(o){const soy=norm(o.soy),a1=norm(o.ad).split(' ')[0],ini=norm(
   const yt=norm(o.yorum||'').replace(/[^a-z ]/g,' ').split(/\s+/).filter(t=>t.length>=4&&!YSTOP.has(t));
   people().forEach(x=>{if(x.o||x.r>=300||x.act===false)return;const tt=norm(x.t||'').replace(/[^a-z]/g,''),tm=yt.filter(t=>tt.includes(t.slice(0,Math.min(6,t.length)))).length;
     [nk(x.n),x.alias?nk(x.alias):''].filter(Boolean).forEach(full=>{const w=full.split(' ');if(w.length<2)return;
-    let si=w.lastIndexOf(soy),bulanik=0;if(si<1&&!(w.length>2&&w[w.length-2]===soy)){if(tm>=2&&soy.length>=5&&lev1(w[w.length-1],soy)<=1){si=w.length-1;bulanik=1}else return}const first=w.slice(0,Math.max(1,si)).join(' ');
+    let si=w.lastIndexOf(soy),bulanik=0;if(si<1&&soy.length===8&&w.length>1&&w[w.length-1].length>8&&w[w.length-1].startsWith(soy))si=w.length-1;if(si<1&&!(w.length>2&&w[w.length-2]===soy)){if(tm>=2&&soy.length>=5&&lev1(w[w.length-1],soy)<=1){si=w.length-1;bulanik=1}else return}const first=w.slice(0,Math.max(1,si)).join(' ');
     let sc=a1?(first.split(' ').includes(a1)?1:first.startsWith(a1.slice(0,3))?0.75:0.3):ini?(first.startsWith(ini)?0.7:0.2):0.5;sc-=Math.min(x.r,299)/2000;
     if(yt.length){sc+=tm>=2?0.35:tm===1?0.15:(a1?0:-0.15)}if(bulanik)sc-=0.2;
     if(sc>bs+0.02){two=bs;bs=sc;best=x}else if(sc>two)two=sc})});
@@ -2065,7 +2065,7 @@ const ROLAD={rical:'Rical',es:'Eşi / refakat',esr:'Ricalin eşi (rical bandınd
 /* Okunan yolcu listesini (OPX) seçili uçuşa işler. K.up: maiyet upgrade notu · K.teyit: üst düzey teyit edildi · K.canli: eklentiden otomatik */
 /* Quick Check'te C sınıfı (business bileti) olan yolcu ekonomiye alınmaz — listelerde upgrade hakkı olmasa da */
 const BBILET='Business bileti (Quick Check sınıfı C)';
-function opxIsle(K){K=K||{};const capA=z=>String(z||'').toLowerCase().replace(/(^|[ -])([a-zçğıöşü])/g,(mm,a,bb)=>a+bb.toLocaleUpperCase('tr'));const V=OPX.map((o,i)=>[o,i]).filter(([o])=>o.rol==='rical'&&o.m);
+function opxIsle(K){K=K||{};const capA=z=>String(z||'').toLowerCase().replace(/(^|[ -])([a-zçğıöşü])/g,(mm,a,bb)=>a+bb.toLocaleUpperCase('tr'));OPX.forEach(o=>{if(!(o.rol==='maiyet'||o.rol==='koruma'))return;const par=OPX[o.bag];if(par&&par.rol==='rical')return;const y=norm(o.yorum||'');OPX.forEach((r,j)=>{if(r.rol!=='rical'||!r.m||r===o)return;const sy=norm(r.soy||'');if(sy.length>=3&&new RegExp('\\b'+sy+'\\b[ .]*(mai|maiyet|koruma|emn)').test(y))o.bag=j})});const V0=OPX.map((o,i)=>[o,i]).filter(([o])=>o.rol==='rical'&&o.m),gor=new Map();V0.forEach(([o,i])=>{const k=nk(o.m.x.n),j=gor.get(k);if(j==null){gor.set(k,i);return}const a=OPX[j],sk=z=>(z.sinif==='C'?0:1)+(/\bSN\b|OGL|KIZ|ESI/i.test(z.yorum||'')?2:0);if(sk(o)<sk(a)){gor.set(k,i);a.rol='maiyet';a.ayniAd=1;OPX.forEach(z=>{if(z.bag===j)z.bag=i})}else{o.rol='maiyet';o.ayniAd=1;OPX.forEach(z=>{if(z.bag===i)z.bag=j})}});const V=V0.filter(([o])=>o.rol==='rical');
   D.P[D.cur]=ppl().filter(p=>(p.ek&&p.elle)||(!p.ek&&!(K.canli&&p.canli&&!p.elle)));
   const dest=(String(hatOf(D.cur)||'').split('-')[1]||'').toUpperCase(),up=!!K.up;let yeni=0,gun=0;
   V.forEach(([o,i])=>{const x=o.m.x,es=OPX.filter(z=>z.rol==='es'&&z.bag===i).length,mai=OPX.filter(z=>(z.rol==='maiyet'||z.rol==='koruma')&&z.bag===i),kor=mai.filter(z=>z.rol==='koruma').length;
@@ -2082,7 +2082,7 @@ function opxIsle(K){K=K||{};const capA=z=>String(z||'').toLowerCase().replace(/(
   OPX.forEach(o=>{if(!(o.rol==='maiyet'||o.rol==='koruma'))return;const par=OPX[o.bag];if(par&&par.rol==='rical'&&par.m)return;
     const ad=o.soy?cap(o.soy)+((o.ad||o.ini)?' '+cap(o.ad||o.ini):''):(o.rol==='koruma'?'Koruma':'Maiyet');
     const not=(o.yakNot?o.yakNot+' · ':'')+cap(o.yorum||String(o.ham||'').replace(/^.*?VIP[!:]?/i,'').replace(/[|!]/g,' ').replace(/\s+/g,' ').trim()).slice(0,80);
-    o._pe='pe'+Date.now()+'-'+ek;ppl().push({key:norm(ad)+'-ek'+ek,id:o._pe,qid:o.qid||'',qsoy:o.soy||'',qc:o.yorum||'',bagOn:o.bagOn||null,n:ad,sub:(o.bagOn?(o.bagOn.tur==='cocuk'?'Çocuğu':o.bagOn.tur==='yakin'?'Yakını':'Bağlı')+' · Sn '+o.bagOn.ad+' (onaylı bağlantı) · rical değil, upgrade yok':o.yak?'VIP yakını (ilave, rical değil)'+(not?' · '+not:''):(gorevKisa(o)||(o.rol==='koruma'?'Koruma':'İlave VIP'))),rank:999,up:'',o:'',pax:1,ek:1,ektip:o.rol,koltuk:o.koltuk||'',t:Date.now()+ek,canli:K.canli?1:0,qck:o.koltuk||'',ci:o.ci?1:0,sinif:o.sinif||'',grupK:o.grup&&!/^t\d/.test(o.grup)?o.grup:''});ek++;ekN++});
+    o._pe='pe'+Date.now()+'-'+ek;ppl().push({key:norm(ad)+'-ek'+ek,id:o._pe,qid:o.qid||'',qsoy:o.soy||'',qc:o.yorum||'',bagOn:o.bagOn||null,n:ad,sub:o.ayniAd?'Aynı adla ikinci kayıt · '+(gorevKisa(o)||'kontrol edin'):(o.bagOn?(o.bagOn.tur==='cocuk'?'Çocuğu':o.bagOn.tur==='yakin'?'Yakını':'Bağlı')+' · Sn '+o.bagOn.ad+' (onaylı bağlantı) · rical değil, upgrade yok':o.yak?'VIP yakını (ilave, rical değil)'+(not?' · '+not:''):(gorevKisa(o)||(o.rol==='koruma'?'Koruma':'İlave VIP'))),rank:999,up:'',o:'',pax:1,ek:1,ektip:o.rol,koltuk:o.koltuk||'',t:Date.now()+ek,canli:K.canli?1:0,qck:o.koltuk||'',ci:o.ci?1:0,sinif:o.sinif||'',grupK:o.grup&&!/^t\d/.test(o.grup)?o.grup:''});ek++;ekN++});
   D.YL=D.YL||{};D.YL[D.cur]={t:new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16),l:OPX.map(o=>({soy:o.soy,ad:o.ad,ini:o.ini,koltuk:o.koltuk,rol:o.rol,vip:o.vip?1:0,yorum:o.yorum||'',sinif:o.sinif||'',vtip:o.vtip||'',ust:o.ust?1:0,bag:o.bag,mn:o.rol==='rical'&&o.m?o.m.x.n:'',mt:o.rol==='rical'&&o.m?o.m.x.t:'',mr:o.rol==='rical'&&o.m?o.m.x.r:null,pe:o._pe||''}))};
   if(K.canli){const L=D.YL[D.cur];if(L)L.canli=1}
   assign();save();return{yeni,gun,ekN,rical:V.length}}
@@ -2144,7 +2144,7 @@ if(RBC){RBC.onmessage=e=>{const m=e.data;if(!m||typeof m!=='object')return;
     try{RBC.postMessage({kaynak:'yerimi',tur:'tam',_bc:1,surum:3,ucus:{no,tarih:s.tarih},yolcular:L,koltuklar:d.koltuklar,beklenen:s.bek||0,zaman:Date.now()})}catch(x){}})}};
   try{RBC.postMessage({tur:'iste'})}catch(e){}}
 try{if(!window.name)window.name='rita_qc'}catch(e){}
-function yerimiAl(m,ack){if(!m||m.tur!=='tam'||!canliGecerli(m)){toast('Quick Check verisi okunamadı');return false}const m0=m;
+function yerimiAl(m,ack){if(!m||m.tur!=='tam'||!canliGecerli(m)){toast('Quick Check verisi okunamadı');return false}const m0=m;if(Array.isArray(m.yolcular)&&m.yolcular.some(y=>y.no))m.yolcular=m.yolcular.filter(y=>y.no||(String(y.soyad||'').length>=2&&(y.not||y.koltuk)));
   if(Array.isArray(m.simler)&&m.simler.length&&m.ucus&&m.ucus.no){const k=tkNo(m.ucus.no),im=m.simler.map(x=>x[0]).sort().join(',');QCK.simI=QCK.simI||{};if(QCK.simI[k]!==im){QCK.simI[k]=im;canliGunluk(k,'Check-in sütunu simgeleri: '+m.simler.map(x=>(x[0]||'?')+' ×'+x[1]).join(' · '))}}
   if(+m.surum>=8&&!m._bc){QCK.ymN=Date.now();QCK.ymK=0;QCK.ymUyar=0;if(m.ucus&&m.ucus.no)QCK.ymNo=tkNo(m.ucus.no)}
   const imza=JSON.stringify([m.ucus,m.yolcular,m.koltuklar]);if(ack)ack();if(imza===YERIMI_SON)return true;YERIMI_SON=imza;
@@ -2911,11 +2911,12 @@ async function taniResim(files){for(const f of [...files].slice(0,4)){try{const 
 function taniOnz(){const e=$('tn-on');if(e)e.innerHTML=window._tnImg.map((u,i)=>'<span class="tn-i"><img src="'+u+'" alt=""><button type="button" data-a="tnSil" data-k="'+i+'" aria-label="Kaldır">✕</button></span>').join('')}
 async function taniGonder(){const tok=ghTok();if(!tok){toast('GitHub anahtarı yok');return}
   const ta=$('tn-not'),not=(ta&&ta.value||'').trim(),img=(window._tnImg||[]).slice(),veri=!!(($('tn-v')||{}).checked)||img.length>0;if(!not&&!img.length)return;
-  let id='';try{if(veri){id='T'+new Date().toISOString().slice(5,16).replace(/[-T:]/g,'')+'-'+rb64(crypto.getRandomValues(new Uint8Array(2))).replace(/[^A-Za-z0-9]/g,'x');
+  let id='';const dosyaYaz=async P=>{id='T'+new Date().toISOString().slice(5,16).replace(/[-T:]/g,'')+'-'+rb64(crypto.getRandomValues(new Uint8Array(2))).replace(/[^A-Za-z0-9]/g,'x');const{dosya}=await gkSifrele(P,taniAnahtar());const r=await fetch('https://api.github.com/repos/'+GHR.owner+'/'+GHR.repo+'/contents/data/tani/'+id+'.json',{method:'PUT',headers:{Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'},body:JSON.stringify({message:'Tanı '+id,content:btoa(JSON.stringify(dosya)),branch:GHR.branch})});if(!r.ok)throw new Error(r.status)};
+  try{if(veri){id='T'+new Date().toISOString().slice(5,16).replace(/[-T:]/g,'')+'-'+rb64(crypto.getRandomValues(new Uint8Array(2))).replace(/[^A-Za-z0-9]/g,'x');
       const P=D.cur?taniPaket():{surum:SURUM,t:new Date().toISOString()};P.not=not;P.resim=img;const{dosya}=await gkSifrele(P,taniAnahtar());
       const r=await fetch('https://api.github.com/repos/'+GHR.owner+'/'+GHR.repo+'/contents/data/tani/'+id+'.json',{method:'PUT',headers:{Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'},body:JSON.stringify({message:'Tanı '+id,content:btoa(JSON.stringify(dosya)),branch:GHR.branch})});
       if(!r.ok)throw new Error(r.status)}
-    await msjYaz(not||'(görüntü)',id,img.length);if(ta)ta.value='';window._tnImg=[];taniOnz();const v=$('tn-v');if(v)v.checked=false;
+    let yorum=1;try{await msjYaz(not||'(görüntü)',id,img.length)}catch(e){yorum=0;if(!id)await dosyaYaz({surum:SURUM,t:new Date().toISOString(),ucus:D.cur||'',not,resim:[]})}if(!yorum)toast('Gönderildi · '+id);if(ta)ta.value='';window._tnImg=[];taniOnz();const v=$('tn-v');if(v)v.checked=false;
     MSJ.L.push({k:'M',m:not||'(görüntü)',kod:id,n:img.length,t:new Date().toISOString()});msjCiz();setTimeout(msjOku,1500)
   }catch(e){toast('Gönderilemedi ('+e.message+')')}}
 async function isEkle(tur,metin,kisi){const tok=ghTok();if(!tok)throw new Error('GitHub anahtarı yok');await islerOku();const L=ISLER.isler=ISLER.isler||[];
