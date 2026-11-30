@@ -30,7 +30,7 @@ TESTLER = [
     ('Korumalar önde', 'koruma.js', 90, lambda o: 'err []' in o and 'HATA' not in o and 'OK ' in o),
     ('Saha kaydı ve sorun bildir', 'saha.js', 90, lambda o: 'err []' in o and 'HATA' not in o and o.count('OK ') >= 7),
     ('Kural Paneli', 'kural.js', 150, lambda o: 'err []' in o and 'HATA' not in o and o.count('OK ') >= 13),
-    ('Quick Check örnekleri', 'qcornek.js', 120, lambda o: 'err []' in o and 'HATA' not in o and o.count('OK ') >= 9),
+    ('Quick Check örnekleri', 'qcornek.js', 120, lambda o: 'err []' in o and 'HATA' not in o and o.count('OK ') >= 10),
     ('40 kişilik 4 sayfa', 'qc40.js', 180, lambda o: 'err []' in o and 'HATA' not in o and o.count('OK ') >= 4),
     ('Karşılama fotoğrafı', 'karsilama.js', 300, lambda o: 'err []' in o and o.count('isim okundu') >= 2 and '3A Veli Can' in o),
 ]

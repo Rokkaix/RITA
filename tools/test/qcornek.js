@@ -18,4 +18,6 @@ ok('sahte satır alınmadı',!P.some(q=>q.qid==='C||GK'));
 ok('offload alınmadı',!P.some(q=>/Kaya/i.test(q.n)));
 ok('Quick Check kaydı eksiksiz',!(await p.evaluate(()=>ucusDikkat())).some(x=>/listesinde yok/.test(x[1])));
 ok('ilave VIP’ler kendi koltuklarında (gereksiz yer değişimi yok)',['DENEMEA|K|','DENEMEB|K|','DENEMEC|K|'].every(k=>{const q=P.find(x=>x.qid===k);return q&&q.seat===({"DENEMEA|K|":'5C',"DENEMEB|K|":'5D',"DENEMEC|K|":'2F'})[k]}),JSON.stringify(P.filter(x=>x.ek).map(x=>x.qid+':'+x.seat)));
+const ad=await p.evaluate(()=>{const A=adimlar(),occ=new Map();ppl().forEach(q=>{if(q.qck)occ.set(q.qck,q.n)});let hata='';A.forEach(x=>{const o=occ.get(x.b);if(o&&o!==x.n.replace(/ \(.*$/,''))hata+=x.b+' dolu('+o+') ';[...occ].forEach(([k,v])=>{if(v===x.n.replace(/ \(.*$/,'')&&k===x.a)occ.delete(k)});occ.set(x.b,x.n.replace(/ \(.*$/,''))});return{n:A.length,hata}});
+ok('Quick Check adımları uygulanabilir sırada (hedef koltuk boşalmadan kimse oraya gönderilmez)',!ad.hata,ad.n+' adım '+ad.hata);
 console.log('err',er);await b.close()})();
