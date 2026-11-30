@@ -93,6 +93,7 @@
 .ucd-i{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;text-align:left;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:13px;cursor:pointer}
 .ucd-i[hidden]{display:none}.ucd-i b{font-size:14px}.ucd-i span{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ucd-i i{font-style:normal;font-size:11px;font-weight:700;color:#a3192e}
 .ucd-i.on{border-color:var(--navy);box-shadow:inset 3px 0 0 var(--navy)}
+.qct .qgy{margin-top:4px;font-family:inherit;font-size:10.5px;color:#98a2b3;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}.qct .qgy:hover{color:#b42318}
 </style></head><body>
 <title>RITA</title>
 
@@ -860,7 +861,7 @@ const RDB={collection:c=>({onSnapshot(cb){RL[c]=cb;if(RSTORE)rEmit(c);else rLoad
   add:d=>rWrite(c,'y'+Date.now().toString(36),d,'set')})};
 async function ritaDb(){return window.RITA_STANDALONE?RDB:null}
 /* yeni sürüm denetimi: açılışta, uygulama öne gelince ve 10 dakikada bir; yeni sürüm varsa yenilenir */
-const SURUM='RITA 28.6';let SURUM_YENI=false;
+const SURUM='RITA 28.7';let SURUM_YENI=false;
 async function surumBak(){if(!window.RITA_STANDALONE)return;try{const r=await fetch('./?sv='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const SURUM='([^']+)'/);
   if(m&&m[1]!==SURUM&&!SURUM_YENI){SURUM_YENI=true;try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
     const kos=()=>{if(!busy()){location.reload()}else setTimeout(kos,4000)};const b=document.createElement('div');b.className='surum-bar';b.innerHTML='<span>Yeni sürüm hazır ('+m[1]+'). Yenileniyor…</span><button type="button">Şimdi yenile</button>';b.querySelector('button').onclick=()=>location.reload();document.body.appendChild(b);setTimeout(kos,2500)}}catch(e){}}
@@ -2257,15 +2258,15 @@ function qcListe(){const no=flNo(D.cur),d=QCK.durum[no],s=(QCK.sy||{})[no];if(!d
   QCK.ls=QCK.ls||{};const sf=Math.min(np,QCK.ls[no]||1),P=ppl().filter(p=>p.canli);
   const rita=y=>{const p=P.find(q=>q.qid===y.k)||P.find(q=>q.qck===y.koltuk&&y.koltuk&&!q.qid);if(p)return{k:p.seat,p};const q2=P.find(q=>(q.bagli||[]).some(b=>b.q===y.k));if(q2){const b=q2.bagli.find(b=>b.q===y.k),L=q2.bagli.filter(x=>x.rol===b.rol),i=L.indexOf(b),k=b.rol==='es'?(q2.comp||[])[i]:(q2.ms||[])[i];return{k:k||'',p:q2}}const q=P.find(q=>(q.comp||[]).includes(y.koltuk)||(q.ms||[]).includes(y.koltuk));return q?{k:y.koltuk,p:q}:null};
   const byNo=new Map(Y.filter(y=>y.no).map(y=>[y.no,y])),satir=[];
-  if(byNo.size){for(let i=(sf-1)*ps+1;i<=Math.min(bek,sf*ps);i++)satir.push(byNo.get(i)||{no:i,yok:1})}else Y.slice((sf-1)*ps,sf*ps).forEach(y=>satir.push(y));
+  if(byNo.size){for(let i=1;i<=bek;i++)satir.push(byNo.get(i)||{no:i,yok:1});Y.filter(y=>!y.no).forEach(y=>satir.push(y))}else Y.forEach(y=>satir.push(y));
   const pg=Array.from({length:np},(_,i)=>i+1).map(n=>{const tam=!byNo.size||Array.from({length:Math.min(ps,bek-(n-1)*ps)},(_,j)=>(n-1)*ps+j+1).every(i=>byNo.has(i));return'<button type="button" class="qcpg'+(n===sf?' on':'')+(tam?'':' eks')+'" data-a="qcSayfa" data-k="'+n+'" aria-label="Sayfa '+n+(tam?'':' eksik')+'">'+n+'</button>'}).join('');
   return'<section class="panel qcl"><h2 class="h">QUICK CHECK · VIP COMMENTLİ YOLCU LİSTESİ<span class="sp"></span><span class="tag">'+Y.length+(s&&s.bek?' / '+s.bek:'')+' VIP</span></h2>'
    +qcSayHtml(D.cur)+'<div style="overflow-x:auto"><table class="qct"><thead><tr><th>#</th><th>Klt</th><th>CI</th><th>S</th><th>Soyad</th><th>Ad</th><th>Açıklama</th><th>RITA</th></tr></thead><tbody>'
    +satir.map(y=>{if(y.yok)return'<tr class="yok"><td>'+y.no+'</td><td colspan="7">bu satır henüz alınmadı — Quick Check’te bu sayfaya geçin</td></tr>';const g=gelmez(y,no);if(g)return'<tr class="gz"><td>'+(y.no||'')+'</td><td class="mono">'+esc(y.koltuk||'')+'</td><td></td><td>'+esc(y.sinif||'')+'</td><td><b>'+esc(y.soyad)+'</b></td><td>'+esc(y.adBas||'')+'</td><td class="cm">'+esc(String(y.not||'').replace(/\s+/g,' '))+'</td><td><span class="gzt">'+esc(g)+' · alınmadı</span>'+(/^Elle/.test(g)?' <button type="button" class="qgz" data-a="qcGelmez" data-k="'+esc(y.k)+'">Geri al</button>':'')+'</td></tr>';const r=rita(y),ci=!!y.ci,rl=(((QCK.rol||{})[D.cur])||{})[y.k];
      return'<tr'+(r&&r.p&&r.p.rank<UST_RANK+0.5?' class="ust"':'')+'><td>'+(y.no||'')+'</td><td class="mono">'+esc(y.koltuk||'')+'</td><td>'+(ci?'<span class="ci">✔</span>':'')+'</td><td>'+esc(y.sinif||'')+'</td><td><b>'+esc(y.soyad)+'</b>'+rozet(D.cur,[y.k])+'</td><td>'+esc(y.adBas||'')+'</td><td class="cm">'+esc(String(y.not||'').replace(/\s+/g,' '))+'</td><td class="mono">'
-       +(rl?'<div class="rl">'+esc(rl)+'</div>':'')+'<button type="button" class="qgz" data-a="qcGelmez" data-k="'+esc(y.k)+'" title="Bu yolcu uçuşa gelmeyecek: RITA’ya alma">Gelmiyor</button> '+(r&&r.k?(r.k===y.koltuk?'<span class="qok">'+esc(r.k)+(ci?' ✔':'')+'</span>':'<span class="qmv">→ '+esc(r.k)+'</span>')+(r.p&&r.k===y.koltuk&&(r.p.alt||r.p.hedef)?'<div class="al">olması gereken: '+esc(r.p.alt||r.p.hedef)+(r.p.alt?' (boş)':' (dolu)')+'</div>':''):'—')+'</td></tr>'}).join('')
-   +'</tbody></table></div><div class="qcpgs">'+pg+'</div>'
-   +(s&&qcEksik(s)?'<p class="note" style="margin:6px 0 0">Kırmızı sayfa eksik: Quick Check’te o sayfayı açın.</p>':'')+'</section>'}
+       +(rl?'<div class="rl">'+esc(rl)+'</div>':'')+(r&&r.k?(r.k===y.koltuk?'<span class="qok">'+esc(r.k)+(ci?' ✔':'')+'</span>':'<span class="qmv">→ '+esc(r.k)+'</span>')+(r.p&&r.k===y.koltuk&&(r.p.alt||r.p.hedef)?'<div class="al">olması gereken: '+esc(r.p.alt||r.p.hedef)+(r.p.alt?' (boş)':' (dolu)')+'</div>':''):'—')+'<div><button type="button" class="qgz qgy" data-a="qcGelmez" data-k="'+esc(y.k)+'" title="Bu yolcu uçuşa gelmeyecekse RITA’dan çıkarır">Gelmeyecek olarak işaretle</button></div></td></tr>'}).join('')
+   +'</tbody></table></div>'
+   +(s&&qcEksik(s)?'<p class="note" style="margin:6px 0 0">Alınmayan satırlar için Quick Check’te o sayfayı açın.</p>':'')+'</section>'}
 /* QUICK CHECK'TE YAPILACAKLAR: RITA'nın rical sırasına göre hesapladığı koltuk değişiklikleri, sırayla ve kopyalanabilir.
    Quick Check'e hiçbir şey yazılmaz; görevli değişikliği Quick Check'te yapar, canlı takip yeni koltuğu görünce satır kendiliğinden "yapıldı" olur. */
 /* Quick Check sayımı: toplam satır · offload/gelmeyecek · aktif (rol dağılımıyla). Aynı adlı iki yolcu ayrı satırdır (~n). */
