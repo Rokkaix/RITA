@@ -102,7 +102,7 @@
 .mj-k{font-size:11px;color:var(--muted);margin-top:3px}.mj-t{font-size:10.5px;color:#98a2b3;margin:2px 4px 0}.mj-v{font-size:12.5px;display:flex;gap:6px;align-items:center;color:var(--muted)}
 .ykisa{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:8px 0 4px;padding:9px 12px;border:1px solid #f5c26b;background:#fffaf0;border-radius:10px;font-size:13px}.ykisa b{color:#93370d;margin-right:4px}.ykisa span{white-space:nowrap}.ykisa i{font-style:normal;font-weight:700;color:var(--navy)}.ykisa small{color:#93370d}
 .adim .adl{list-style:none;margin:0;padding:0;counter-reset:a}
-.adim .adl li{counter-increment:a;display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:9px 4px;border-top:1px solid var(--line)}
+.adim .adl li{counter-increment:a;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:center;padding:9px 4px;border-top:1px solid var(--line)}
 .adim .adl li:first-child{border-top:0}.adim .adl li.ok{opacity:.45}.adim .adl li.ok .ad-k{text-decoration:line-through}
 .adim .ad-c{width:26px;height:26px;border-radius:50%;border:1.5px solid #c9d2e3;background:#fff;font-size:13px;color:#067647;padding:0;cursor:pointer;position:relative}
 .adim .ad-c:empty::before{content:counter(a);color:var(--navy);font-weight:700;font-size:12px}
@@ -875,7 +875,7 @@ const RDB={collection:c=>({onSnapshot(cb){RL[c]=cb;if(RSTORE)rEmit(c);else rLoad
   add:d=>rWrite(c,'y'+Date.now().toString(36),d,'set')})};
 async function ritaDb(){return window.RITA_STANDALONE?RDB:null}
 /* yeni sürüm denetimi: açılışta, uygulama öne gelince ve 10 dakikada bir; yeni sürüm varsa yenilenir */
-const SURUM='RITA 29.7';let SURUM_YENI=false;
+const SURUM='RITA 29.8';let SURUM_YENI=false;
 async function surumBak(){if(!window.RITA_STANDALONE)return;try{const r=await fetch('./?sv='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const SURUM='([^']+)'/);
   if(m&&m[1]!==SURUM&&!SURUM_YENI){SURUM_YENI=true;try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
     const kos=()=>{if(!busy()){location.reload()}else setTimeout(kos,4000)};const b=document.createElement('div');b.className='surum-bar';b.innerHTML='<span>Yeni sürüm hazır ('+m[1]+'). Yenileniyor…</span><button type="button">Şimdi yenile</button>';b.querySelector('button').onclick=()=>location.reload();document.body.appendChild(b);setTimeout(kos,2500)}}catch(e){}}
@@ -1694,7 +1694,7 @@ function adimHtml(f,kisa){f=f||D.cur;const A=adimlar(f),no=flNo(f),d=QCK.durum[n
   if(!A.length&&kisa)return'';
   return'<section class="panel adim"><h2 class="h">QUICK CHECK’TE YAPILACAKLAR<span class="sp"></span><span class="tag '+(A.length?'stU':'stG')+'">'+(A.length?A.length+' adım · sırayla':'yapılacak yok ✓')+'</span></h2>'
    +(A.length?'<ol class="adl">'+A.map(x=>'<li class="'+(OK[key(x)]?'ok':'')+(x.ust?' ust':'')+'"><button type="button" class="ad-c" data-a="adimOk" data-k="'+esc(key(x))+'" aria-label="Yapıldı">'+(OK[key(x)]?'✓':'')+'</button><span class="ad-t"><b>'+esc(x.n)+'</b>'+(x.ust?' <span class="tag ustt">ÜST DÜZEY</span>':'')+'<span class="ad-k">'+esc(x.a||'koltuksuz')+' <span class="ar">→</span> <b>'+esc(x.b)+'</b></span>'
-     +(x.gec?'<small>geçici · boş koltuğa alın, sonraki adımda yerine geçecek</small>':x.yt?'<small>'+esc(x.b)+' koltuğundaki yolcuyu (VIP değil) önce başka koltuğa alın</small>':x.not?'<small>'+esc(x.not)+'</small>':'')+'</span><button type="button" class="btn sm" data-a="qcKopya" data-k="'+esc(x.b)+'">Kopyala</button></li>').join('')+'</ol>':'<p class="note" style="margin:0">Tüm VIP’ler Quick Check’te RITA’nın planladığı koltukta.</p>')
+     +(x.gec?'<small>geçici · boş koltuğa alın, sonraki adımda yerine geçecek</small>':x.yt?'<small>'+esc(x.b)+' koltuğundaki yolcuyu (VIP değil) önce başka koltuğa alın</small>':x.not?'<small>'+esc(x.not)+'</small>':'')+'</span></li>').join('')+'</ol>':'<p class="note" style="margin:0">Tüm VIP’ler Quick Check’te RITA’nın planladığı koltukta.</p>')
    +(gz.length&&!kisa?'<p class="ad-gz">Uçmayacak / offload: '+gz.length+' · '+esc(gz.map(y=>y.soyad+(y.adBas?' '+y.adBas:'')).join(', '))+'</p>':'')+'</section>'}
 function ucusYeni(YOLCU,RICAL,HARITA){const f=D.cur,P=ppl(),a=f.split(' '),t=acOf(f),U=ucusDikkat(),sek=window._ut||'plan',no=flNo(f),qcVar=!!QCK.durum[no];
   const ric=P.filter(p=>!p.ek&&+p.rank<300).length,yap=P.filter(p=>p.canli&&p.seat&&p.qck&&p.seat!==p.qck).length,kis=P.reduce((s,p)=>s+(p.pax||1)+(+p.mai||0),0);
@@ -2354,15 +2354,6 @@ function qcSay(f){const no=flNo(f),d=QCK.durum[no];if(!d)return null;const Y=d.s
 const QROL=['Rical','Eşi','Rical yakını (113)','Maiyet','Koruma','İlave VIP','İşlenmedi'];
 function qcSayHtml(f){const o=qcSay(f);if(!o)return'';return'<div class="qsay"><span>Toplam <b>'+o.top+'</b>'+(o.bek&&o.bek!==o.top?' / '+o.bek:'')+'</span><span class="g">Offload / gelmeyecek <b>'+o.gz+'</b></span><span class="a">Aktif <b>'+o.ak+'</b></span>'+QROL.filter(k=>o.rol[k]).map(k=>'<span>'+k+' <b>'+o.rol[k]+'</b></span>').join('')+(o.eks?'<span class="e">Eksik: '+esc(o.eks)+'</span>':'')+'</div>'}
 function yapHtml(){return qcSayHtml(D.cur)?'<div class="qcsay-w">'+qcSayHtml(D.cur)+'</div>'+adimHtml(D.cur):adimHtml(D.cur)}
-function yapHtmlEski(){const f=D.cur,no=flNo(f),d=QCK.durum[no];if(!d)return'';const Y0=d.sira.map(k=>d.yolcular.get(k)).filter(Boolean),gz=Y0.filter(y=>gelmez(y,no));
-  const O=ordered().filter(p=>p.canli),L=O.filter(p=>p.seat&&p.seat!==p.qck&&!p.ciYer);QCK.yap=QCK.yap||{};const H=QCK.yap[f]=QCK.yap[f]||{};
-  L.forEach(p=>{H[p.key]={h:p.seat,n:p.n,e:p.qck||''}});const bitti=Object.entries(H).filter(([k,v])=>{const p=O.find(q=>q.key===k);return p&&p.qck===v.h});
-  Object.keys(H).forEach(k=>{if(!O.some(q=>q.key===k))delete H[k]});
-  const sat=(p,i)=>'<div class="yp"><span class="ord">'+(i+1)+'</span><span class="yn"><b>'+esc(p.n)+'</b>'+(ustMu(p.rank)?' <span class="tag ustt">ÜST DÜZEY</span>':'')+'<small>'+(p.qck?'Quick Check: '+esc(p.qck):'Quick Check’te koltuk yok')+'</small></span><span class="ya">'+esc(p.qck||'—')+' → <b>'+esc(p.seat)+'</b>'+((p.ytas||[]).length?'<small style="display:block;color:#b42318">'+esc(p.ytas.join(' '))+' yolcu taşınmalı</small>':'')+'</span><button type="button" class="btn sm" data-a="qcKopya" data-k="'+esc(p.seat)+'">Kopyala</button></div>';
-  return'<section class="panel yap"><h2 class="h">QUICK CHECK’TE YAPILACAKLAR<span class="sp"></span><span class="tag '+(L.length?'stU':'stG')+'">'+(L.length?L.length+' değişiklik':'yapılacak yok ✓')+'</span></h2>'
-   +qcSayHtml(f)
-   +(L.length?L.map(sat).join(''):'<p class="note" style="margin:0">Tüm VIP’ler Quick Check’te RITA’nın önerdiği koltukta. Check-in yapmış olanlar yerinde kalır.</p>')
-   +(bitti.length?'<div class="ybit">'+bitti.map(([k,v])=>'<span>✓ '+esc(v.n)+' '+esc(v.h)+'</span>').join('')+'</div>':'')+'</section>'}
 function canliPanel(){if(!QCK.son&&!QCK.gunluk.length)return'';const no=flNo(D.cur),L=QCK.gunluk.filter(g=>g.f===no).slice(0,15),bu=QCK.durum[no];
   return'<section class="panel"><h2 class="h">CANLI · QUICK CHECK<span class="sp"></span><span id="canliDurum" class="tag '+(ymDurum()==='dur'?'stU':'stG')+'">'+esc(canliDurumMetni())+'</span></h2>'
    +'<label style="display:flex;gap:8px;align-items:center;font-size:13px"><input type="checkbox" data-a="canliOto" '+(QCK.oto?'checked':'')+'> Otomatik uygula (VIP’leri rical rehberiyle eşleştir, koltukları işle, yerleştir)</label>'
