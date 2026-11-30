@@ -11,7 +11,7 @@ const P=await p.evaluate(()=>ppl().map(q=>({n:q.n,ek:!!q.ek,seat:q.seat,comp:q.c
 const ok=(a,v,x)=>console.log((v?'OK ':'HATA ')+a+(x!=null?' · '+x:''));const f=n=>P.find(q=>q.n.includes(n))||{};
 ok('aynı adlı iki satır: rical C sınıfı satırda',f('Doğru').qid==='DOGRU|A|',f('Doğru').qid);
 ok('eşi yanında',f('Doğru').comp.length===1&&parseInt(f('Doğru').comp[0])===parseInt(f('Doğru').seat),f('Doğru').seat+'+'+f('Doğru').comp);
-ok('ikinci aynı adlı kayıt ricale bağlı',f('Doğru').bag.some(x=>x==='maiyet:DOGRU|A|#2'));
+ok('aynı kişinin ekonomi + business iki rezervasyonu tek kişi (mükerrer)',!P.some(q=>q.qid==='DOGRU|A|#2')&&!f('Doğru').bag.some(x=>/DOGRU\|A\|#2/.test(x)),JSON.stringify(f('Doğru').bag));
 ok('8 harfte kesilmiş soyad ricale eşleşti',P.some(q=>/Yurdunuseven/.test(q.n)&&!q.ek));
 ok('"<soyad> MAI" maiyet ricale bağlı',f('Zenbilci').bag.some(x=>x==='maiyet:ZENBILCI|M|'));
 ok('sahte satır alınmadı',!P.some(q=>q.qid==='C||GK'));

@@ -886,7 +886,7 @@ const RDB={collection:c=>({onSnapshot(cb){RL[c]=cb;if(RSTORE)rEmit(c);else rLoad
   add:d=>rWrite(c,'y'+Date.now().toString(36),d,'set')})};
 async function ritaDb(){return window.RITA_STANDALONE?RDB:null}
 /* yeni sürüm denetimi: açılışta, uygulama öne gelince ve 10 dakikada bir; yeni sürüm varsa yenilenir */
-const SURUM='RITA 30.0';let SURUM_YENI=false;
+const SURUM='RITA 30.1';let SURUM_YENI=false;
 async function surumBak(){if(!window.RITA_STANDALONE)return;try{const r=await fetch('./?sv='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const SURUM='([^']+)'/);
   if(m&&m[1]!==SURUM&&!SURUM_YENI){SURUM_YENI=true;try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
     const kos=()=>{if(!busy()){location.reload()}else setTimeout(kos,4000)};const b=document.createElement('div');b.className='surum-bar';b.innerHTML='<span>Yeni sürüm hazır ('+m[1]+'). Yenileniyor…</span><button type="button">Şimdi yenile</button>';b.querySelector('button').onclick=()=>location.reload();document.body.appendChild(b);setTimeout(kos,2500)}}catch(e){}}
@@ -2296,11 +2296,11 @@ function kabinOgrenUygula(f,no,K){const o=kabinOgren(K,((D.AC||{})[no]||{}).tip)
   if(e&&key(e)===key(o)){e.t=o.t;return false}
   D.KD[f]=o;const bz=o.b.replace(/ /g,' | ');canliGunluk(no,'Kabin düzeni Quick Check haritasından alındı: business 1–'+o.biz+' ('+bz+'), ekonomi '+(o.biz+1)+'–'+o.last+(o.yok?', olmayan koltuklar: '+o.yok:'')+(o.atla?', olmayan sıra: '+o.atla:''));return true}
 /* uçuşa gelmeyecek VIP satırı: Quick Check'te offload (aşağı ok) ya da açıklamada "uçmayacak" / "TK xxxx uçtu" (başka uçuşla gitti). RITA'ya yolcu olarak alınmaz, listede nedeniyle görünür. */
-/* Mükerrer kayıt: aynı soyad + baş harf, aynı açıklama (etiketler çıkarılınca) ve biri business (C) biri ekonomi → aynı kişinin ikinci rezervasyonu; C sınıfı / check-in'li satır kalır, diğeri alınmaz. Açıklaması farklıysa ayrı kişidir. */
+/* Mükerrer kayıt: aynı soyad + baş harf, biri business (C) biri ekonomi ve açıklamada yakınlık (eşi, oğlu, kızı…) yok → aynı kişinin ikinci rezervasyonu; C sınıfı / check-in'li satır kalır, diğeri alınmaz. Açıklaması farklıysa ayrı kişidir. */
 function mukerrerBul(no){const d=QCK.durum[no];QCK.muk=QCK.muk||{};const M=QCK.muk[no]={};if(!d)return M;const G={};
   d.sira.map(k=>d.yolcular.get(k)).filter(y=>y&&y.no!=null||y&&y.soyad).forEach(y=>{const g=String(y.k).replace(/[#~].*$/,'').split('|').slice(0,2).join('|');(G[g]=G[g]||[]).push(y)});
   const tem=t=>sadeTr(String(t||'')).toUpperCase().replace(/![A-Z]+!|\*+[^*]*\*+|\bVIP\b|\bOTO\b|\bUPGR\b|U\/G[^!]*|\bSN\b\.?/g,' ').replace(/[^A-Z0-9]+/g,' ').trim();
-  Object.values(G).forEach(L=>{if(L.length<2)return;const t0=L.map(y=>tem(y.not));L.forEach((y,i)=>{if(M[y.k])return;L.forEach((z,j)=>{if(j<=i||M[z.k])return;const a=t0[i],b=t0[j];if(!(a===b||!a||!b))return;if(!((y.sinif==='C')!==(z.sinif==='C')))return;
+  Object.values(G).forEach(L=>{if(L.length<2)return;const t0=L.map(y=>tem(y.not));L.forEach((y,i)=>{if(M[y.k])return;L.forEach((z,j)=>{if(j<=i||M[z.k])return;const a=t0[i],b=t0[j];if(!((y.sinif==='C')!==(z.sinif==='C')))return;if(/\b(ESI|OGLU|KIZI|KARDES\w*|ANNESI|BABASI|COCUGU|YAKINI|DAMADI|GELINI|TORUNU)\b/.test(sadeTr(String(y.not||'')+' '+String(z.not||'')).toUpperCase()))return;
       const pu=x=>(x.sinif==='C'?0:2)+(x.ci?0:1)+(x.no||99)/1000;if(pu(z)<pu(y))M[y.k]=1;else M[z.k]=1})})});return M}
 function gelmez(y,no){if(!y)return'';if(((QCK.muk||{})[tkNo(no)]||{})[y.k])return'Mükerrer kayıt';if(((QCK.elle||{})[tkNo(no)]||{})[y.k])return'Elle: gelmiyor';if(y.off)return'Offload';const t=sadeTr(String(y.not||'')).toUpperCase();if(/OFF ?LOAD|OFFLOD/.test(t))return'Offload';if(/U[CÇ]M[AI]YACAK|GELM[EI]YECEK|IPTAL EDILDI|NO ?SHOW|GELMEDI/.test(t))return'Uçmayacak';if(/BILETS[Iİ]Z|BILETLENME(D[Iİ]|YECEK)|BILET YOK|TKT YOK|NO ?TKT|TICKETSIZ|UNTICKETED/.test(t))return'Biletsiz';if(/D[UÜ]S[UÜ]LD[UÜ]|D[UÜ]S[UÜ]R[UÜ]LD[UÜ]/.test(t))return'Düşüldü';
   const m=t.match(/\bTK\s?0*(\d{1,4})\s*(?:ILE\s+)?U[CÇ]TU\b/);if(m&&'TK'+m[1]!==tkNo(no))return'TK'+m[1]+' ile uçtu';return''}
