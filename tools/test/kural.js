@@ -28,7 +28,7 @@ await p.evaluate(()=>{D.KUR={};assign()});const y3=await yer();ok('eş kuralı a
 await p.evaluate(()=>{D.KUR={ciSabit:true};assign()});const y4=await yer();ok('check-in sabit: VIP Quick Check koltuğunda',y4['Hakan Fidan']==='9A',JSON.stringify(y4));
 await p.evaluate(()=>{D.KUR={};assign()});
 // Neden?
-await p.evaluate(()=>{tab='ucus';window._ut='plan';render()});await p.waitForTimeout(200);await p.click('[data-a="neden"] >> nth=0');await p.waitForTimeout(200);
+await p.evaluate(()=>{tab='ucus';window._ut='plan';render()});await p.waitForTimeout(200);await p.click('.pxop >> nth=0');await p.waitForTimeout(200);await p.click('[data-a="neden"] >> nth=0');await p.waitForTimeout(200);
 const nd=await p.evaluate(()=>(document.querySelector('#sheet')||{}).textContent||'');ok('Neden? gerekçesi',/Madde 9/.test(nd)&&/Kurallar/.test(nd)&&/dış hat/.test(nd),nd.slice(0,140));
 await p.evaluate(()=>closeSheet());
 // varsayılana dön
