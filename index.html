@@ -100,6 +100,7 @@
 .mj{display:flex;flex-direction:column;max-width:85%}.mj.ben{align-self:flex-end;align-items:flex-end}.mj.o{align-self:flex-start}
 .mj-b{padding:7px 10px;border-radius:12px;font-size:13.5px;line-height:1.4;background:#fff;border:1px solid var(--line)}.mj.ben .mj-b{background:#eaf0fa;border-color:#c9d7ee}
 .mj-k{font-size:11px;color:var(--muted);margin-top:3px}.mj-t{font-size:10.5px;color:#98a2b3;margin:2px 4px 0}.mj-v{font-size:12.5px;display:flex;gap:6px;align-items:center;color:var(--muted)}
+.ykisa{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:8px 0 4px;padding:9px 12px;border:1px solid #f5c26b;background:#fffaf0;border-radius:10px;font-size:13px}.ykisa b{color:#93370d;margin-right:4px}.ykisa span{white-space:nowrap}.ykisa i{font-style:normal;font-weight:700;color:var(--navy)}.ykisa small{color:#93370d}
 </style></head><body>
 <title>RITA</title>
 
@@ -867,7 +868,7 @@ const RDB={collection:c=>({onSnapshot(cb){RL[c]=cb;if(RSTORE)rEmit(c);else rLoad
   add:d=>rWrite(c,'y'+Date.now().toString(36),d,'set')})};
 async function ritaDb(){return window.RITA_STANDALONE?RDB:null}
 /* yeni sürüm denetimi: açılışta, uygulama öne gelince ve 10 dakikada bir; yeni sürüm varsa yenilenir */
-const SURUM='RITA 29.5';let SURUM_YENI=false;
+const SURUM='RITA 29.6';let SURUM_YENI=false;
 async function surumBak(){if(!window.RITA_STANDALONE)return;try{const r=await fetch('./?sv='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const SURUM='([^']+)'/);
   if(m&&m[1]!==SURUM&&!SURUM_YENI){SURUM_YENI=true;try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
     const kos=()=>{if(!busy()){location.reload()}else setTimeout(kos,4000)};const b=document.createElement('div');b.className='surum-bar';b.innerHTML='<span>Yeni sürüm hazır ('+m[1]+'). Yenileniyor…</span><button type="button">Şimdi yenile</button>';b.querySelector('button').onclick=()=>location.reload();document.body.appendChild(b);setTimeout(kos,2500)}}catch(e){}}
@@ -1065,7 +1066,18 @@ const rowOf=k=>parseInt(k,10);
 let _PIX=null,_PIXP=null;const pIdx=()=>{const L=people();if(_PIXP!==L){_PIXP=L;_PIX=new Map();L.forEach(x=>{if(!x.u)return;const k=nk(x.n);(_PIX.get(k)||_PIX.set(k,[]).get(k)).push(x)})}return _PIX};
 function upTamam(P){P.forEach(p=>{if(p.up||p.ek||p.upEl||!(p.rank<300))return;const L=pIdx().get(nk(p.n))||[],x=L.find(x=>Math.floor(x.r)===Math.floor(p.rank))||(L.length===1?L[0]:null);if(x)p.up=x.u})}
 function assign(){assignCore();upSimHesap()}
-function assignCore(){kilitOnce();elleKoltukUygula();elleUygula();assign_();esKontrol();kilitSonra()}
+/* En az değişiklik: ekonomideki ilave VIP ve maiyet/korumalar, plan onlara ayırdığı koltuk kümesinin içinde Quick Check'teki kendi koltuklarındaysa yerinde kalır; yalnız kümede olmayanlar kalan koltuklara dağıtılır (aralarında boşuna yer değiştirme olmaz). */
+function azDegis(){if(kilitli())return;['B','E'].forEach(c=>{window._azC=c;azDegis1()})}
+function azDegis1(){const P=ppl(),E=[],sNo=k=>[parseInt(k),String(k).slice(-1)];
+  P.forEach(p=>{if(p.ek&&p.seat&&!p.sw&&!p.fix&&p.qck&&p.cab===window._azC)E.push({al:()=>p.seat,ver:k=>{if(k!==p.seat&&p.ytas)p.ytas=p.ytas.filter(x=>x!==p.seat);p.seat=k},qc:p.qck});
+    if(!p.ek&&!p.fix&&window._azC==='E'){const B=(p.bagli||[]).filter(b=>b.rol==='maiyet'||b.rol==='koruma');(p.ms||[]).forEach((k,i)=>{const b=B[i];if(b&&b.k&&k)E.push({al:()=>p.ms[i],ver:v=>{p.ms[i]=v},qc:b.k})})}});
+  if(window._azC==='E'&&E.length){const U=new Set();P.forEach(p=>{[p.seat].concat(p.comp||[],p.ms||[]).forEach(k=>k&&U.add(k))});const mx=Math.max(...E.map(e=>parseInt(e.al())));E.forEach(e=>{if(e.qc!==e.al()&&!U.has(e.qc)&&parseInt(e.qc)>(cfg().biz||0)&&parseInt(e.qc)<=mx&&!sBlk(seats()[e.qc])){U.delete(e.al());e.ver(e.qc);U.add(e.qc)}})}
+  if(window._azC==='B'&&E.length){const U=new Set();P.forEach(p=>{[p.seat].concat(p.comp||[],p.ms||[]).forEach(k=>k&&U.add(k))});E.forEach(e=>{if(e.qc!==e.al()&&!U.has(e.qc)&&parseInt(e.qc)<=(cfg().biz||0)){U.delete(e.al());e.ver(e.qc);U.add(e.qc)}})}
+  if(E.length<2)return;const G=new Set(E.map(e=>e.al())),tut=new Set(),bek=[];
+  E.forEach(e=>{if(G.has(e.qc)&&!tut.has(e.qc))tut.add(e.qc),e.yeni=e.qc;else bek.push(e)});
+  const cmp=(a,b)=>{const x=sNo(a),y=sNo(b);return x[0]-y[0]||x[1].localeCompare(y[1])},bos=[...G].filter(k=>!tut.has(k)).sort(cmp);
+  bek.sort((a,b)=>cmp(a.al(),b.al())).forEach((e,i)=>e.yeni=bos[i]);E.forEach(e=>{if(e.yeni)e.ver(e.yeni)})}
+function assignCore(){kilitOnce();elleKoltukUygula();elleUygula();assign_();azDegis();esKontrol();kilitSonra()}
 /* Business upgrade simülasyonu: upgrade hakkı olup ekonomide kalan varsa, business'taki VIP olmayan yolcuların koltukları ve
    bilet ayırması serbest sayılarak plan yeniden hesaplanır (kaydedilmez, kilit görüntüsü korunur); gerçek plan aynen geri kurulur. */
 const upgAcik=f=>!!(D.UPG||{})[f||D.cur];
@@ -1602,7 +1614,7 @@ function paxHtml(){const O=ordered();if(!O.length)return'<p class="empty">Bu sef
   if(O.length>=3)h+='<div class="pfl" role="group" aria-label="Süzgeç">'+PFL.map(([k,l])=>'<button type="button" class="chip" data-a="paxF" data-k="'+k+'" aria-pressed="'+(pf===k)+'">'+l+'<i>'+O.filter(p=>paxFit(p,k)).length+'</i></button>').join('')+'</div>';
   if(D.duz==='eski'){const n9=O.filter(c9of).length;if(n9)h+='<div class="swapbar" style="background:#f3f4f6;border-color:#e5e7eb"><span><b>CIC90:</b> '+n9+' / '+O.length+' yolcu 95-UPGRADE listesinde</span><button class="btn sm" data-a="tab" data-k="c90" type="button">CIC90</button></div>'}
   if(O.some(p=>p.over!=null||p.sw))h+='<div class="swapbar w"><span>Sıra veya koltuklar elle değiştirildi.</span><button class="btn sm" data-a="resetOrder" type="button">Rical sırasına döndür</button></div>';
-  O.forEach((p,i)=>{if(!paxFit(p,pf))return;if(p._g!==g){g=p._g;const L=O.filter(x=>x._g===g);h+='<div class="grp'+(g===0?' b':'')+'"><span>'+GN(g,any)+'</span><span style="font-weight:600;letter-spacing:0">'+L.length+' kayıt · '+L.reduce((s,x)=>s+(x.pax||1),0)+' kişi</span></div>'}
+  O.forEach((p,i)=>{if(!paxFit(p,pf))return;if(p._g!==g){g=p._g;const L=O.filter(x=>x._g===g);h+='<div class="grp'+(g===0?' b':'')+'"><span>'+GN(g,any)+'</span><span style="font-weight:600;letter-spacing:0">'+L.length+' kayıt · '+L.reduce((s,x)=>s+(x.pax||1)+(+x.mai||0),0)+' kişi</span></div>'}
     const n=p.pax||1;
     h+=paxSatir(p,i,any)});
   return h}
@@ -1657,6 +1669,10 @@ function ucusDikkat(){const f=D.cur,P=ppl(),o=qcSay(f),no=flNo(f),u=[],say=fn=>P
     if(sup.length)ek('t','Rical olabilir, rehberde eşleşmedi: '+sup.slice(0,3).map(p=>p.n).join(', '),'plan');
     const ay=P.filter(p=>(p.sub||'').startsWith('Aynı adla')).length+P.reduce((n,p)=>n+(p.bagli||[]).filter(b=>/~|#/.test(b.q||'')&&b.rol==='maiyet').length,0);if(ay)ek('t','Aynı adla iki Quick Check kaydı · kontrol edin','qc')}}
   return u}
+function yapKisa(){const P=ppl(),L=[];P.forEach(p=>{if(!p.canli)return;if(p.qck&&p.seat&&p.qck!==p.seat)L.push({n:p.n,a:p.qck,b:p.seat});const B=(p.bagli||[]);
+    B.filter(b=>b.rol==='es').forEach((b,i)=>{const k=(p.comp||[])[i];if(b.k&&k&&b.k!==k)L.push({n:b.ad,a:b.k,b:k})});B.filter(b=>b.rol==='maiyet'||b.rol==='koruma').forEach((b,i)=>{const k=(p.ms||[])[i];if(b.k&&k&&b.k!==k)L.push({n:b.ad,a:b.k,b:k})})});
+  if(!L.length)return'';const sw=new Set();L.forEach(x=>{const y=L.find(z=>z!==x&&z.a===x.b&&z.b===x.a);if(y)sw.add(x)});
+  return'<div class="ykisa"><b>Quick Check’te yapılacak '+L.length+' değişiklik</b>'+L.map(x=>'<span>'+esc(x.n)+' <i>'+esc(x.a)+' → '+esc(x.b)+'</i>'+(sw.has(x)?' <small>yer değiştir</small>':'')+'</span>').join('')+'</div>'}
 function ucusYeni(YOLCU,RICAL,HARITA){const f=D.cur,P=ppl(),a=f.split(' '),t=acOf(f),U=ucusDikkat(),sek=window._ut||'plan',no=flNo(f),qcVar=!!QCK.durum[no];
   const ric=P.filter(p=>!p.ek&&+p.rank<300).length,yap=P.filter(p=>p.canli&&p.seat&&p.qck&&p.seat!==p.qck).length,kis=P.reduce((s,p)=>s+(p.pax||1)+(+p.mai||0),0);
   const serit='<div class="useri"><div class="us-u" role="button" tabindex="0" data-a="ucDeg" title="Uçuş değiştir"><b>'+esc(a[0])+'</b><span>'+esc((hatOf(f)||'').replace('-',' → '))+' · '+esc(a[a.length-1])+(t?' · '+esc(t.tip):'')+'</span><i class="us-dg">▾</i></div><div class="us-s"><span><b>'+kis+'</b> kişi</span><span><b>'+ric+'</b> rical</span>'+(qcVar?'<span class="'+(yap?'tu':'')+'"><b>'+yap+'</b> yapılacak</span>':'')+'<span class="'+(U.some(x=>x[0]==='k')?'kr':U.some(x=>x[0]==='t')?'tu':'')+'"><b>'+U.filter(x=>x[0]!=='g').length+'</b> uyarı</span><button type="button" class="us-d" data-a="duzDegis">Eski düzen</button></div></div>';
@@ -1668,7 +1684,7 @@ function ucusYeni(YOLCU,RICAL,HARITA){const f=D.cur,P=ppl(),a=f.split(' '),t=acO
   else if(sek==='arac')ic=YOLCU+ylHtml()+'<section class="panel">'+ucAtamaHtml()+'</section>';
   else if(!P.length&&!qcVar){const c=cfg(),bz=(c.biz||[]).length||c.bizRows||0;ic='<section class="panel bos"><h2 class="h">YOLCU EKLE</h2><div class="bos-g"><button type="button" class="bos-b" data-a="yerimiYapistir"><b>Quick Check’ten al</b><span>Yer imi ya da yapıştır</span></button><button type="button" class="bos-b" data-a="opxOpen"><b>Fotoğraftan ekle</b><span>Liste ya da ekran görüntüsü</span></button><button type="button" class="bos-b" data-a="utSec" data-k="arac"><b>İsimle ekle</b><span>Ad, unvan ya da kurum</span></button></div>'+(window._bk?HARITA.replace(/^<section class="panel">/,'<div class="bos-h">').replace(/<\/section>$/,'</div>'):'<button type="button" class="bos-l" data-a="bosKab">Kabin düzenini gör'+(t?' · '+esc(t.tip):'')+'</button>')+'</section>'}
   else{const tel=matchMedia('(max-width:760px)').matches,ac=!tel||window._hm;const H=ac?HARITA:'<section class="panel"><button type="button" class="hm-b" data-a="hmAc"><span>KOLTUK HARİTASI</span><span>'+P.filter(p=>p.seat).length+' / '+P.length+' VIP yerleşti ▸</span></button></section>';ic='<div class="ucols"><div class="ucol">'+RICAL+'</div><div class="ucol">'+H+(tel&&window._hm?'<button type="button" class="bos-l" data-a="hmAc">Haritayı kapat</button>':'')+'</div></div>'}
-  return (P.length||qcVar?serit+dikkat:'<div class="useri"><div class="us-u" role="button" tabindex="0" data-a="ucDeg" title="Uçuş değiştir"><b>'+esc(a[0])+'</b><span>'+esc((hatOf(f)||'').replace('-',' → '))+' · '+esc(a[a.length-1])+(t?' · '+esc(t.tip):'')+'</span><i class="us-dg">▾</i></div></div>')+sekme+'<div class="usic">'+ic+'</div>'}
+  return (P.length||qcVar?serit+dikkat:'<div class="useri"><div class="us-u" role="button" tabindex="0" data-a="ucDeg" title="Uçuş değiştir"><b>'+esc(a[0])+'</b><span>'+esc((hatOf(f)||'').replace('-',' → '))+' · '+esc(a[a.length-1])+(t?' · '+esc(t.tip):'')+'</span><i class="us-dg">▾</i></div></div>')+(P.length&&sek==='plan'?yapKisa():'')+sekme+'<div class="usic">'+ic+'</div>'}
 function vUcus(){if(!D.cur){$('view').innerHTML='<section class="panel"><h2 class="h">SEFER</h2><p style="margin:0 0 6px;font-weight:700">'+(LIVE?'Önümüzdeki 12 saatte listelenecek uçuş yok':'Henüz sefer listesi yok')+'</p><p class="note" style="margin-top:0">'+(isAdmin()?'Sefer bilgisi onaylanınca seferler burada görünür.':'Sefer bilgisi henüz onaylanmadı.')+'</p>'+(isAdmin()?'<div class="row-btns" style="margin-top:10px"><button class="btn pri" data-a="flightAdd" type="button">+ Sefer ekle</button><button class="btn" data-a="tab" data-k="ayar" type="button">Yönetim’e git</button></div>':'')+'</section>'+legal();return}
   const c=cfg(),n=counts();
   const SEFER=  qcBar()+'<section class="panel"><h2 class="h">SEFER<span class="sp"></span>'+adm('<button class="btn sm" data-a="flightAdd" type="button">+ Sefer</button>')+'</h2>'+(()=>{const fav=hatlar().filter(h=>D.F.some(f=>hatOf(f)===h)),hf=window._hf||'',n=D.F.filter(fOK).length;
