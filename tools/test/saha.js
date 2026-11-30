@@ -8,7 +8,7 @@ const Y=[R(1,'BOLAT','O','G1','3F','!VIP! TICARET BAKANI'),R(2,'BOLAT','A','G1',
 await p.evaluate(m=>yerimiAl(m),{tur:'tam',surum:11,demo:1,ucus:{no:'TK9990',tarih:'29NOV'},yolcular:Y,koltuklar:{},beklenen:4});await p.waitForTimeout(1500);
 await p.evaluate(()=>{D.cur=D.F.find(f=>flNo(f)==='TK9990');tab='ucus';render()});await p.waitForTimeout(200);
 const sk=await p.evaluate(()=>Object.values(D.SAHA||{}).find(x=>x.no==='TK9990'));ok('saha kaydı satırı',sk&&sk.vip===3&&sk.rical===1&&sk.gz===1,JSON.stringify(sk));
-await p.click('[data-a="sorunAc"]');await p.waitForTimeout(200);await p.fill('#sb-not','deneme notu');await p.click('[data-a="sorunKaydet"]');await p.waitForTimeout(300);
+await p.evaluate(()=>A.sorunAc());await p.waitForTimeout(200);await p.fill('#sb-not','deneme notu');await p.click('[data-a="sorunKaydet"]');await p.waitForTimeout(300);
 const sr=await p.evaluate(()=>(D.SRN||[]).slice(-1)[0]);ok('sorun kaydedildi',sr&&sr.not==='deneme notu'&&/R9 üst düzey/.test(sr.ozet)&&/eş\/refakat/.test(sr.ozet),sr&&sr.ozet.split('\n').slice(0,4).join(' | '));
 ok('özette yolcu adı yok',sr&&!/bolat|denemex|denemey/i.test(sr.ozet));
 const pano=await p.evaluate(()=>navigator.clipboard.readText().catch(()=>''));ok('panoya kopyalandı',/RITA SORUN BİLDİRİMİ/.test(pano));

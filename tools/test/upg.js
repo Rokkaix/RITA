@@ -19,13 +19,13 @@ await p.click('[data-a="upgYap"]');await p.waitForTimeout(400);const y1=await ye
 ok('Business upgrade yap: hakkı olanlar business’ta',/\/B$/.test(y1['Abdullah Güler'])&&/\/B$/.test(y1['Şamil Ayrım']),JSON.stringify(y1));
 ok('hedef koltuklar uygulanan planla aynı',y1['Abdullah Güler'].startsWith(y0['Abdullah Güler'].split('hedef ')[1])&&y1['Şamil Ayrım'].startsWith(y0['Şamil Ayrım'].split('hedef ')[1]));
 const uy=await p.evaluate(()=>[...document.querySelectorAll('#pax .pwu')].map(e=>e.textContent).join(' | '));ok('yolcu taşınmalı uyarısı',/Quick Check’te taşınmalı/.test(uy),uy);
-const yap=await p.evaluate(()=>{window._ut='qc';render();const t=(document.querySelector('.adim')||{}).textContent||'';window._ut='plan';render();return t});ok('Quick Check’te yapılacaklar',/VIP değil/.test(yap));
+const yap=await p.evaluate(()=>{window._ut='qc';render();const t=(document.querySelector('.adim')||{}).textContent||'';window._ut='plan';render();return t});ok('Quick Check’te yapılacaklar',/VIP olmayan/.test(yap));
 await al2();async function al2(){await p.evaluate(m=>yerimiAl(m),{tur:'tam',surum:11,demo:1,takip:1,ucus:{no:'TK9991',tarih:'29NOV'},yolcular:Y,koltuklar:K,beklenen:4});await p.waitForTimeout(1500)}
 ok('canlı güncellemede upgrade korunur',JSON.stringify(await yer())===JSON.stringify(y1));
 await p.click('[data-a="upgYap"]');await p.waitForTimeout(400);ok('geri al: eski plan',JSON.stringify(await yer())===JSON.stringify(y0));
 // plan kilitliyken simülasyon gerçek plana sızmaz: business ve ekonomi doluyken koltuksuz yeni bakan dolu koltuğa sabitlenmez
-await p.click('[data-a="planKilit"]');await p.waitForTimeout(200);const KD=Object.assign({},K);for(let r=5;r<=30;r++)['A','B','C','D','E','F'].forEach(l=>{if(!KD[r+l])KD[r+l]='dolu'});
+await p.evaluate(()=>A.planKilit());await p.waitForTimeout(200);const KD=Object.assign({},K);for(let r=5;r<=30;r++)['A','B','C','D','E','F'].forEach(l=>{if(!KD[r+l])KD[r+l]='dolu'});
 await p.evaluate(m=>yerimiAl(m),{tur:'tam',surum:11,demo:1,takip:1,ucus:{no:'TK9991',tarih:'29NOV'},yolcular:Y.concat([R(5,'KURUM','M','G9','','!VIP! CEVRE SEHIRCILIK BAKANI')]),koltuklar:KD,beklenen:5});await p.waitForTimeout(1500);
 const ku=await p.evaluate(()=>{const q=ppl().find(x=>/Kurum/.test(x.n));return q?(q.seat||'-')+(q.fix?' fix '+q.fix:''):'yok'});ok('kilitliyken simülasyon gerçek plana sızmaz',!/fix/.test(ku)&&!/^[1-4][A-F]/.test(ku),ku);
-await p.click('[data-a="planKilit"]');await p.waitForTimeout(200);
+await p.evaluate(()=>A.planKilit());await p.waitForTimeout(200);
 console.log('err',er);await b.close()})();

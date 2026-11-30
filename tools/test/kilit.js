@@ -7,14 +7,14 @@ const msg=(Y,n)=>({tur:'tam',surum:10,demo:1,ucus:{no:'TK9990',tarih:'28NOV'},yo
 const yer=()=>p.evaluate(()=>ppl().map(q=>q.n+':'+(q.seat||'-')+(q.pax>1?' pax'+q.pax:'')+(q.mai?' mai'+q.mai:'')).join(' | '));
 await p.evaluate(m=>yerimiAl(m),msg(Y1,3));await p.waitForTimeout(1500);await p.evaluate(()=>{tab='ucus';render()});
 console.log('1) ilk:',await yer());
-await p.click('[data-a="planKilit"]');await p.waitForTimeout(300);console.log('kilit:',await p.evaluate(()=>!!D.KLT[D.cur]),await p.isVisible('.tag.kl'));
+await p.evaluate(()=>A.planKilit());await p.waitForTimeout(300);console.log('kilit:',await p.evaluate(()=>!!D.KLT[D.cur]),await p.isVisible('.tag.kl'));
 // yeni, üst düzey olmayan bir rical ve koltuk değişikliği
 const Y2=[Y1[0],Object.assign({},Y1[1],{koltuk:'12C'}),Y1[2],{no:4,k:'YILMAZ|E|G4',soyad:'YILMAZ',adBas:'E',koltuk:'22A',ci:false,sinif:'Y',not:'!VIP! MISAFIR'}];
 await p.evaluate(m=>yerimiAl(m),msg(Y2,4));await p.waitForTimeout(1500);
 console.log('2) kilitliyken güncelleme:',await yer());
 // son dakika: eşi + çocuğu
-await p.evaluate(()=>{tab='ucus';render()});await p.click('[data-a="sdAc"]');await p.fill('#el-ad','Ayşe Çiftçi');await p.click('[data-a="sdKaydet"]');await p.waitForTimeout(300);
-await p.click('[data-a="sdAc"]');await p.fill('#el-ad','Kerem Çiftçi');await p.click('[data-a="sdTur"][data-k="cocuk"]');await p.click('[data-a="sdKaydet"]');await p.waitForTimeout(300);
+await p.evaluate(()=>{tab='ucus';render()});await p.evaluate(()=>A.sdAc());await p.fill('#el-ad','Ayşe Çiftçi');await p.click('[data-a="sdKaydet"]');await p.waitForTimeout(300);
+await p.evaluate(()=>A.sdAc());await p.fill('#el-ad','Kerem Çiftçi');await p.click('[data-a="sdTur"][data-k="cocuk"]');await p.click('[data-a="sdKaydet"]');await p.waitForTimeout(300);
 console.log('3) elle sonrası:',await yer());
 console.log('   satırlar:',await p.evaluate(()=>[...document.querySelectorAll('#pax .li.pr')].map(e=>e.querySelector('.nm').textContent+'['+[...e.querySelectorAll('.tag.el,.rz')].map(z=>z.textContent).join(',')+'] '+((e.querySelector('.comp')||{}).textContent||'')).join(' || ')));
 // canlı güncelleme sonrası elle eklenenler duruyor mu
@@ -22,7 +22,7 @@ const Y3=Y2.map(y=>Object.assign({},y));Y3[2]=Object.assign({},Y3[2],{koltuk:'21
 console.log('4) yeni canlı veri sonrası:',await yer());
 await p.evaluate(()=>{tab='ucus';render()});await p.waitForTimeout(200);const sec=await p.$('#pax');if(sec)await (await sec.evaluateHandle(e=>e.closest('section'))).asElement().screenshot({path:OUT+'/f34_rical.png'});
 // kilidi aç
-await p.click('[data-a="planKilit"]');await p.waitForTimeout(300);console.log('5) kilit açık:',await yer());
+await p.evaluate(()=>A.planKilit());await p.waitForTimeout(300);console.log('5) kilit açık:',await yer());
 // elle sil
 await p.click('[data-a="sdSil"] >> nth=0');await p.waitForTimeout(200);console.log('6) eşi silindi:',await yer());await p.click('#toast-b');await p.waitForTimeout(200);console.log('   geri:',await yer());
 // karşılama

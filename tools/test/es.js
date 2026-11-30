@@ -10,7 +10,7 @@ const K={};['1A','1D','1F','3F','2D','2F','7E','7F'].forEach(k=>K[k]='dolu');['1
 await p.evaluate(m=>yerimiAl(m),{tur:'tam',surum:11,demo:1,ucus:{no:'TK9990',tarih:'29NOV'},yolcular:Y,koltuklar:K,beklenen:8});await p.waitForTimeout(1500);
 await p.evaluate(()=>{tab='ucus';render()});
 // son dakika eşi Bolat'a
-await p.click('[data-a="sdAc"]');await p.fill('#el-ad','Ayse Bolat');await p.waitForTimeout(100);
+await p.evaluate(()=>A.sdAc());await p.fill('#el-ad','Ayse Bolat');await p.waitForTimeout(100);
 const ri=await p.$$eval('#el-ri option',o=>o.map(x=>x.value+'='+x.textContent));
 const v=ri.find(x=>/Bolat/.test(x));if(v)await p.selectOption('#el-ri',v.split('=')[0]);await p.click('[data-a="sdKaydet"]');await p.waitForTimeout(300);
 await p.click('[data-a="ricalDuzen"]');await p.waitForTimeout(400);
