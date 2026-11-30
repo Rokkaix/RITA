@@ -58,3 +58,9 @@ with zipfile.ZipFile(os.path.join(OUT, "RITA-eklenti.zip"), "w", zipfile.ZIP_DEF
     for ad in sorted(os.listdir(os.path.join(R, "eklenti"))):
         z.write(os.path.join(R, "eklenti", ad), "RITA-eklenti/" + ad)
 print("site hazır:", OUT, "sürüm", ver)
+
+# Quick Check eklentisi: indirilebilir zip (_site/eklenti.zip), içinde "eklenti" klasörü
+import zipfile
+with zipfile.ZipFile(os.path.join(OUT, "eklenti.zip"), "w", zipfile.ZIP_DEFLATED) as _z:
+    for _f in sorted(os.listdir(os.path.join(R, "eklenti"))):
+        _z.write(os.path.join(R, "eklenti", _f), "eklenti/" + _f)
