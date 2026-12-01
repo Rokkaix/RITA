@@ -50,13 +50,8 @@ _k = re.sub(r"/\*[\s\S]*?\*/", "", open(os.path.join(R, "tools", "yerimi.js"), e
 _k = " ".join(s.strip() for s in _k.splitlines() if s.strip())
 for _ad in ("index.html", "deneme.html"):
     _y = os.path.join(OUT, "yerimi", _ad)
-    _s = open(_y, encoding="utf-8").read().replace("__YERIMI__", json.dumps(_k, ensure_ascii=False))
+    _s = open(_y, encoding="utf-8").read().replace("__YERIMI__", json.dumps(_k, ensure_ascii=False)).replace("__YSURUM__", (re.search(r"SURUM = (\d+)", _k) or [0, "?"])[1])
     open(_y, "w", encoding="utf-8").write(_s)
-# Chrome eklentisi: tek tıkla indirilebilir ZIP (rokkaix.github.io/RITA/RITA-eklenti.zip)
-import zipfile
-with zipfile.ZipFile(os.path.join(OUT, "RITA-eklenti.zip"), "w", zipfile.ZIP_DEFLATED) as z:
-    for ad in sorted(os.listdir(os.path.join(R, "eklenti"))):
-        z.write(os.path.join(R, "eklenti", ad), "RITA-eklenti/" + ad)
 print("site hazır:", OUT, "sürüm", ver)
 
 # Quick Check eklentisi: indirilebilir zip (_site/eklenti.zip), içinde "eklenti" klasörü

@@ -3,7 +3,7 @@
    tools/build_site.py bu dosyayı tek satıra indirip site/yerimi sayfasına "javascript:" bağlantısı olarak koyar.
    Kurallar: yalnız blok yorum, her deyim noktalı virgülle biter (tek satıra indirilebilsin). */
 (function () {
-  var SURUM = 11, RITA = "https://rokkaix.github.io", ADRES = RITA + "/RITA/#qc";
+  var SURUM = 12, RITA = "https://rokkaix.github.io", ADRES = RITA + "/RITA/#qc";
   var demo = location.origin === RITA && /\/RITA\/yerimi\/deneme/.test(location.pathname);
   if (location.hostname !== "checkin.thy.com" && !demo) { alert("RITA: Bu düğme yalnız Quick Check sayfasında çalışır."); return; }
   if (/Login\.aspx/i.test(location.href) || document.querySelector("input[type=password]")) { alert("RITA: Giriş sayfasında çalışmaz. Önce uçuşu açın."); return; }
@@ -76,6 +76,7 @@
     /* Birikim: Quick Check sayfa değiştirirken kendini yenilese de önceki sayfalar kaybolmasın diye, bu sekmede görülen satırlar
        sekmenin kendi belleğinde (window.name) tutulur ve her gönderimde HEPSİ gider. Diske yazılmaz; sekme kapanınca silinir.
        Başka bir uçuşa geçilince ya da 3 saat sonra sıfırlanır. window.name başka bir amaçla doluysa kullanılmaz. */
+    var gor = yolcular ? yolcular.map(function (y) { return y.no; }).filter(Boolean) : [];
     if (yolcular && ucus && yolcular.length && yolcular.every(function (y) { return y.no; })) {
       var BK = "__rita_qc:", o = null, wn = String(window.name || "");
       if (!wn || wn.indexOf(BK) === 0) {
@@ -84,16 +85,19 @@
         if (!o || o.u !== uk || Date.now() - (o.t || 0) > 3 * 3600 * 1000) o = { u: uk, t: Date.now(), r: {} };
         var yeniK = {}; yolcular.forEach(function (y) { yeniK[y.k] = y.no; });
         /* aynı anahtar başka satırda: yalnız koltuk, açıklama ve check-in aynıysa aynı kişidir (yer değiştirmiş); farklıysa adaş, ikisi de kalır */
-        Object.keys(o.r).forEach(function (n) { var e = o.r[n], y = yolcular.filter(function (z) { return z.k === e.k && z.no !== e.no; })[0]; if (y && (y.koltuk || "") === (e.koltuk || "") && String(y.not || "") === String(e.not || "") && !!y.ci === !!e.ci && !yolcular.some(function (z) { return z.no === e.no; })) delete o.r[n]; });
+        /* aynı kişi başka satıra kaymış: açıklama aynı ve koltuk aynı; koltuk değişmişse yalnız listede "Toplam"dan fazla kayıt varken (adaş iki koruma birleşmesin) */
+        var fz = bek && Object.keys(o.r).filter(function (n) { return !gor.some(function (g) { return g === +n; }); }).length + yolcular.length > bek;
+        Object.keys(o.r).forEach(function (n) { var e = o.r[n], y = yolcular.filter(function (z) { return z.k === e.k && z.no !== e.no; })[0]; if (y && String(y.not || "") === String(e.not || "") && ((y.koltuk || "") === (e.koltuk || "") || fz) && !yolcular.some(function (z) { return z.no === e.no; })) delete o.r[n]; });
         yolcular.forEach(function (y) { o.r[y.no] = y; });
-        if (bek) Object.keys(o.r).forEach(function (n) { if (+n > bek) delete o.r[n]; });
+        /* listeden VIP çıkarılınca satır numaraları kayar: "Toplam"dan fazla satır varsa, YALNIZ bu sayfa listenin sonunu gösteriyorsa sondaki eski satırlar silinir (değilse RITA uyarır) */
+        if (bek && Object.keys(o.r).length > bek && gor.indexOf(bek) >= 0) { var fazla = Object.keys(o.r).length - bek; Object.keys(o.r).map(Number).filter(function (n) { return n > bek && !gor.some(function (g) { return g === n; }); }).sort(function (a, b) { return b - a; }).forEach(function (n) { if (fazla > 0) { delete o.r[n]; fazla--; } }); }
         o.t = Date.now();
         try { window.name = BK + JSON.stringify(o); } catch (e) {}
         yolcular = Object.keys(o.r).map(function (n) { return o.r[n]; }).sort(function (a, b) { return a.no - b.no; }).slice(0, 400);
       }
     }
     var ilkNo = 0; if (yolcular) yolcular.forEach(function (y) { if (y.no && (!ilkNo || y.no < ilkNo)) ilkNo = y.no; });
-    var msg = { kaynak: "yerimi", surum: SURUM, tur: "tam", demo: demo ? 1 : 0, ucus: ucus, yolcular: yolcular, koltuklar: koltuklar, sayfa: sy.sayfa, toplam: sy.toplam, ilkNo: ilkNo, beklenen: bek, simler: Object.keys(SIM).slice(0, 12).map(function (k) { return [k, SIM[k]]; }), zaman: Date.now() };
+    var msg = { kaynak: "yerimi", surum: SURUM, tur: "tam", demo: demo ? 1 : 0, ucus: ucus, yolcular: yolcular, koltuklar: koltuklar, sayfa: sy.sayfa, toplam: sy.toplam, ilkNo: ilkNo, gor: gor.slice(0, 60), beklenen: bek, simler: Object.keys(SIM).slice(0, 12).map(function (k) { return [k, SIM[k]]; }), zaman: Date.now() };
     var ozet = (ucus ? ucus.no + ": " : "") + (yolcular ? yolcular.length + " VIP" + (sy.sayfa ? " (sayfa " + sy.sayfa + (sy.toplam ? "/" + sy.toplam : "") + ")" : "") : "liste yok") + ", " + (koltuklar ? kn + " koltuk" : "koltuk haritası yok");
     return { msg: msg, ozet: ozet };
   };
@@ -112,11 +116,11 @@
       zam = null;
       if (w.closed || Date.now() - bas > 6 * 3600 * 1000) { dur(); return; }
       var r = tara(); if (!r) return;
-      var imza = JSON.stringify([r.msg.ucus, r.msg.sayfa, r.msg.yolcular, r.msg.koltuklar]); if (imza === son) return;
+      var imza = JSON.stringify([r.msg.ucus, r.msg.sayfa, r.msg.beklenen, r.msg.yolcular, r.msg.koltuklar]); if (imza === son) return;
       son = imza; if (dokunus) dokunus = 0; else r.msg.takip = 1; sonT = Date.now();
       try { w.postMessage(r.msg, RITA); } catch (e) {}
     };
-    var planla = function () { if (zam) return; zam = setTimeout(gonder, Math.max(700, 1500 - (Date.now() - sonT))); };
+    var planla = function () { if (zam) return; zam = setTimeout(gonder, Math.max(500, 900 - (Date.now() - sonT))); };
     var kucuk = function (m) { var t = m.target; var e = t && t.nodeType === 3 ? t.parentNode : t; return !!e && String(e.textContent || "").length < 30; };
     var gozcu = function (L) { if (L.every(kucuk)) return; planla(); };
     var bagla = function () { belgeTopla().forEach(function (b) { if (izlenen.indexOf(b) >= 0 || !b.body) return; izlenen.push(b); try { var o = new b.defaultView.MutationObserver(gozcu); o.observe(b.body, { childList: true, subtree: true, characterData: true }); izlenen.push(o); } catch (e) {} }); };
@@ -124,7 +128,8 @@
     var dur = function () { clearInterval(aralik); clearTimeout(zam); izlenen.forEach(function (x) { if (x && x.disconnect) x.disconnect(); }); izlenen = []; window.__ritaTakip = null; };
     /* NABIZ: takip açıkken 15 sn'de bir RITA'ya "canlıyım" sinyali (yalnız uçuş no, yolcu bilgisi yok); sayfa kapanır ya da yenilenirse "kapandı" haberi.
        RITA böylece takibin açık olup olmadığını gösterir; durduysa yer imine bir kez dokunmanız gerektiğini söyler. */
-    var nabizNo = function () { var r = tara(); return r && r.msg.ucus ? r.msg.ucus.no : (msg.ucus ? msg.ucus.no : ""); };
+    /* nabız için tüm sayfa taranmaz: yalnız uçuş numarası metinden okunur (Quick Check yavaşlamaz) */
+    var nabizNo = function () { var no = ""; belgeTopla().some(function (b) { var g = String((b.body && b.body.textContent) || "").match(/U[çc]u[şs]\s*:\s*(TK\s?\d{2,5})/i); if (g) no = "TK" + String(parseInt(g[1].replace(/\D/g, ""), 10)); return !!no; }); return no || (msg.ucus ? msg.ucus.no : ""); };
     var nabiz = setInterval(function () { if (w.closed) { dur(); return; } try { w.postMessage({ kaynak: "yerimi", surum: SURUM, tur: "nabiz", demo: demo ? 1 : 0, ucus: { no: nabizNo() } }, RITA); } catch (e) {} }, 15000);
     var kapan = function () { try { if (!w.closed) w.postMessage({ kaynak: "yerimi", surum: SURUM, tur: "kapandi", demo: demo ? 1 : 0, ucus: { no: msg.ucus ? msg.ucus.no : "" } }, RITA); } catch (e) {} };
     window.addEventListener("pagehide", kapan);
@@ -140,11 +145,11 @@
     try { navigator.clipboard.writeText(t).then(bitti, function () { prompt("RITA: Aşağıdaki metni kopyalayıp RITA'da yapıştırın:", t); }); } catch (e) { prompt("RITA: Aşağıdaki metni kopyalayıp RITA'da yapıştırın:", t); }
   };
   if (!w || w.closed) { yedek(); return; }
-  var dinle = function (e) { if (e.origin === RITA && e.data && e.data.kaynak === "rita" && e.data.tur === "alindi") { tamam = 1; window.removeEventListener("message", dinle); takipBaslat(w, JSON.stringify([msg.ucus, msg.sayfa, msg.yolcular, msg.koltuklar])); } };
+  var dinle = function (e) { if (e.origin === RITA && e.data && e.data.kaynak === "rita" && e.data.tur === "alindi") { tamam = 1; window.removeEventListener("message", dinle); takipBaslat(w, JSON.stringify([msg.ucus, msg.sayfa, msg.beklenen, msg.yolcular, msg.koltuklar])); } };
   window.addEventListener("message", dinle);
   var z = setInterval(function () {
     if (tamam) { clearInterval(z); return; }
-    if (++n2 > 24 || w.closed) { clearInterval(z); window.removeEventListener("message", dinle); yedek(); return; }
+    if (++n2 > 60 || w.closed) { clearInterval(z); window.removeEventListener("message", dinle); yedek(); return; }
     try { w.postMessage(msg, RITA); } catch (e) {}
   }, 500);
 })();

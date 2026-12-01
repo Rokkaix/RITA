@@ -902,7 +902,7 @@ const RDB={collection:c=>({onSnapshot(cb){RL[c]=cb;if(RSTORE)rEmit(c);else rLoad
   add:d=>rWrite(c,'y'+Date.now().toString(36),d,'set')})};
 async function ritaDb(){return window.RITA_STANDALONE?RDB:null}
 /* yeni sürüm denetimi: açılışta, uygulama öne gelince ve 10 dakikada bir; yeni sürüm varsa yenilenir */
-const SURUM='RITA 30.4';let SURUM_YENI=false;
+const SURUM='RITA 30.5';let SURUM_YENI=false;
 async function surumBak(){if(!window.RITA_STANDALONE)return;try{const r=await fetch('./?sv='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const SURUM='([^']+)'/);
   if(m&&m[1]!==SURUM&&!SURUM_YENI){SURUM_YENI=true;try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
     const kos=()=>{if(!busy()){location.reload()}else setTimeout(kos,4000)};const b=document.createElement('div');b.className='surum-bar';b.innerHTML='<span>Yeni sürüm hazır ('+m[1]+'). Yenileniyor…</span><button type="button">Şimdi yenile</button>';b.querySelector('button').onclick=()=>location.reload();document.body.appendChild(b);setTimeout(kos,2500)}}catch(e){}}
@@ -1695,6 +1695,7 @@ function acLine(){const t=acOf(D.cur),c=cfg(),a=c.ac&&ACT[c.ac];
 function ucusDikkat(){const f=D.cur,P=ppl(),o=qcSay(f),no=flNo(f),u=[],say=fn=>P.filter(fn).length,ek=(r,t,k)=>u.push([r,t,k||'']);
   const yap=say(p=>p.canli&&p.seat&&p.qck&&p.seat!==p.qck),yeni=((QCK.olay||{})[f]||[]).filter(e=>!e.gor).length,bag=QCK.durum[no]?bagOneri(f).length:0;
   if(o&&o.eks)ek('k','Quick Check listesi eksik: '+o.eks,'qc');
+  {const sy=(QCK.sy||{})[no];if(sy&&sy.fazla)ek('k','Quick Check listesi değişti ('+sy.fazla+' kayıt fazla): Quick Check’te sayfaları bir kez gezin','qc')}
   if(ymDurum()==='dur'&&QCK.ymNo===no)ek('k','Quick Check takibi durdu · yer imine bir kez dokunun','qc');
   {const n=say(p=>!p.seat);if(n&&assigned())ek('k',n+' yolcuya koltuk verilemedi','plan')}
   {const n=say(p=>p.esAyri);if(n)ek('k',n+' ricalin eşi yanında değil','plan')}
@@ -2320,9 +2321,9 @@ try{if(!window.name)window.name='rita_qc'}catch(e){}
 function yerimiAl(m,ack){if(!m||m.tur!=='tam'||!canliGecerli(m)){toast('Quick Check verisi okunamadı');return false}const m0=m;if(Array.isArray(m.yolcular)&&m.yolcular.some(y=>y.no))m.yolcular=m.yolcular.filter(y=>y.no||(String(y.soyad||'').length>=2&&(y.not||y.koltuk)));
   if(Array.isArray(m.simler)&&m.simler.length&&m.ucus&&m.ucus.no){const k=tkNo(m.ucus.no),im=m.simler.map(x=>x[0]).sort().join(',');QCK.simI=QCK.simI||{};if(QCK.simI[k]!==im){QCK.simI[k]=im;canliGunluk(k,'Check-in sütunu simgeleri: '+m.simler.map(x=>(x[0]||'?')+' ×'+x[1]).join(' · '))}}
   if(+m.surum>=8&&!m._bc){QCK.ymN=Date.now();QCK.ymK=0;QCK.ymUyar=0;if(m.ucus&&m.ucus.no)QCK.ymNo=tkNo(m.ucus.no)}
-  const imza=JSON.stringify([m.ucus,m.yolcular,m.koltuklar]);if(ack)ack();if(imza===YERIMI_SON)return true;YERIMI_SON=imza;
+  const imza=JSON.stringify([m.ucus,m.beklenen,m.yolcular,m.koltuklar]);if(ack)ack();if(imza===YERIMI_SON)return true;YERIMI_SON=imza;
   if(!m.ucus||!m.ucus.no){toast('Quick Check sayfasında uçuş numarası bulunamadı');return false}
-  if(!(+m.surum>=11)&&!window._ymEski){window._ymEski=1;setTimeout(()=>toast('Yer imi eski sürüm: rokkaix.github.io/RITA/yerimi sayfasından bir kez yeniden kurun'),1600)}
+  if(!(+m.surum>=12)&&!window._ymEski){window._ymEski=1;setTimeout(()=>toast('Yer imi eski sürüm: rokkaix.github.io/RITA/yerimi sayfasından bir kez yeniden kurun'),1600)}
   if(tkNo(m.ucus.no)!==m.ucus.no)m=Object.assign({},m,{ucus:Object.assign({},m.ucus,{no:tkNo(m.ucus.no)})});
   const no=m.ucus.no;
   /* Çok sayfalı VIP listesi: Quick Check'in satır numarası (1–10, 11–20…) esas — sayfa numarası okunamasa da
@@ -2332,9 +2333,9 @@ function yerimiAl(m,ack){if(!m||m.tur!=='tam'||!canliGecerli(m)){toast('Quick Ch
     const L=m.yolcular.filter(y=>!(y.no!=null&&!(Number.isInteger(y.no)&&y.no>0&&y.no<1000))),nos=L.map(y=>y.no).filter(Boolean);
     if(nos.length){const a=Math.min(...nos),b=Math.max(...nos);for(const [k,y] of s.r)if(y.no&&y.no>=a&&y.no<=b)s.r.delete(k)}
     else if(sf){for(const [k,y] of s.r)if(y._sf===sf)s.r.delete(k)}else s.r.clear();
-    {const ayni=(a,b)=>(a.koltuk||'')===(b.koltuk||'')&&String(a.not||'')===String(b.not||'')&&!!a.ci===!!b.ci;for(const [k,y] of s.r){const e=L.find(z=>z.k===y.k&&z.no!==y.no);if(e&&ayni(e,y)&&!L.some(z=>z.no===y.no))s.r.delete(k)}}
+    {const gorN=new Set(L.map(z=>z.no)),fz=bk&&[...s.r.values()].filter(y=>!gorN.has(y.no)).length+L.length>bk,ayni=(a,b)=>String(a.not||'')===String(b.not||'')&&((a.koltuk||'')===(b.koltuk||'')||fz);for(const [k,y] of s.r){const e=L.find(z=>z.k===y.k&&z.no!==y.no);if(e&&ayni(e,y)&&!L.some(z=>z.no===y.no))s.r.delete(k)}}
     L.forEach(y=>{const k=y.no?'n'+y.no:'k'+y.k;s.r.set(k,Object.assign({},y,{_sf:sf}))});
-    s.top=Math.max(s.top,tp,sf);s.bek=bk||s.bek;if(bk)for(const [k,y] of s.r)if(y.no&&y.no>bk)s.r.delete(k);
+    s.top=Math.max(s.top,tp,sf);s.bek=bk||s.bek;s.fazla=0;if(bk&&s.r.size>bk){/* Toplam'dan fazla satır: bu sayfa listenin SONUNU gösteriyorsa sondaki eski satırlar kesin fazladır, silinir; değilse hangi VIP'in çıktığı bilinemez → kimse silinmez, "liste değişti" uyarısı */const gor=new Set(Array.isArray(m.gor)&&m.gor.every(Number.isInteger)?m.gor:nos);let fazla=s.r.size-bk;if(gor.has(bk))[...s.r.entries()].filter(([,y])=>y.no&&y.no>bk&&!gor.has(y.no)).sort((a,b)=>b[1].no-a[1].no).forEach(([k])=>{if(fazla>0){s.r.delete(k);fazla--}});s.fazla=fazla}
     if(m.ucus.kapi&&/^[A-Z0-9]{1,6}$/.test(m.ucus.kapi)){QCK.kapi=QCK.kapi||{};QCK.kapi[no]=m.ucus.kapi}s.ps=Math.max(s.ps,L.length);s.son=sf||(nos.length?Math.ceil(Math.min(...nos)/Math.max(1,s.ps)):1);
     const all=[...s.r.values()].sort((x,y)=>(x.no||1e4)-(y.no||1e4)),kk=new Set();
     m=Object.assign({},m,{yolcular:all.map(y=>{let k=y.k;if(kk.has(k))k=k+'~'+(y.no||kk.size);kk.add(k);const o=Object.assign({},y,{k});delete o._sf;return o})})}
@@ -2347,7 +2348,7 @@ function yerimiAl(m,ack){if(!m||m.tur!=='tam'||!canliGecerli(m)){toast('Quick Ch
   const f=D.F.find(x=>flNo(x)===no);
   const yeniUcus=window._qcSonNo!==no;window._qcSonNo=no;
   if(f){if((!m.takip||yeniUcus)&&!m._bc){qcAc(f);setTimeout(()=>{qcAc(D.F.find(x=>flNo(x)===no)||f);if(role){render();toast('Quick Check okundu: '+no)}},900)}
-    else if(role&&D.cur===f&&tab==='ucus'&&!document.querySelector('#veil:not([hidden])'))render()}else if((!m.takip||yeniUcus)&&!m._bc){/* uçuş listede yoktu: Quick Check'ten eklenince ona geç */let n=0;const bak=()=>{const f2=D.F.find(x=>flNo(x)===no);if(f2){qcAc(f2);if(role){render();toast('Quick Check okundu: '+no)}}else if(++n<10)setTimeout(bak,300)};setTimeout(bak,300)}
+}else if((!m.takip||yeniUcus)&&!m._bc){/* uçuş listede yoktu: Quick Check'ten eklenince ona geç */let n=0;const bak=()=>{const f2=D.F.find(x=>flNo(x)===no);if(f2){qcAc(f2);if(role){render();toast('Quick Check okundu: '+no)}}else if(++n<10)setTimeout(bak,300)};setTimeout(bak,300)}
   return true}
 /* Quick Check'te sırayla açılan uçuşlar RITA'da birikir (1., 2., 3. uçuş); şeritten aralarında geçilir. Yalnız uçuş anahtarı saklanır, yolcu bilgisi değil. */
 function qcuKaydet(f){if(!f)return;const now=Date.now();D.QCU=(D.QCU||[]).filter(x=>D.F.includes(x.f)&&now-x.t<12*36e5);const o=D.QCU.find(x=>x.f===f);if(o)o.t=now;else D.QCU.push({f,t:now})}
