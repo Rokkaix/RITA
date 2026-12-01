@@ -902,7 +902,7 @@ const RDB={collection:c=>({onSnapshot(cb){RL[c]=cb;if(RSTORE)rEmit(c);else rLoad
   add:d=>rWrite(c,'y'+Date.now().toString(36),d,'set')})};
 async function ritaDb(){return window.RITA_STANDALONE?RDB:null}
 /* yeni sürüm denetimi: açılışta, uygulama öne gelince ve 10 dakikada bir; yeni sürüm varsa yenilenir */
-const SURUM='RITA 30.5';let SURUM_YENI=false;
+const SURUM='RITA 30.6';let SURUM_YENI=false;
 async function surumBak(){if(!window.RITA_STANDALONE)return;try{const r=await fetch('./?sv='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const SURUM='([^']+)'/);
   if(m&&m[1]!==SURUM&&!SURUM_YENI){SURUM_YENI=true;try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
     const kos=()=>{if(!busy()){location.reload()}else setTimeout(kos,4000)};const b=document.createElement('div');b.className='surum-bar';b.innerHTML='<span>Yeni sürüm hazır ('+m[1]+'). Yenileniyor…</span><button type="button">Şimdi yenile</button>';b.querySelector('button').onclick=()=>location.reload();document.body.appendChild(b);setTimeout(kos,2500)}}catch(e){}}
@@ -3034,11 +3034,13 @@ document.addEventListener('change',e=>{if(e.target.id==='ops-d'&&e.target.value)
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('veil').hidden)closeSheet();if(e.key==='Enter'&&e.target&&e.target.id==='flq'){e.preventDefault();clearTimeout(window._flT);window._flL=flAday(e.target.value);flSecAc(window._flL[0])}});
 
 /* ---------- giriş ---------- */
-let lockT;function bump(){clearTimeout(lockT);if(role)lockT=setTimeout(logout,(D.lock||10)*60000)}
+/* yönetici oturumu bu cihazda hatırlanır: sayfa yenilense ya da yeni sürüm yüklense de giriş tekrar sorulmaz; Çıkış ya da uzun hareketsizlikte biter */
+const OTURUM_SAAT=12,oturumYaz=()=>{try{if(role==='admin')localStorage.setItem('rita-oturum',String(Date.now()))}catch(e){}},oturumSil=()=>{try{localStorage.removeItem('rita-oturum')}catch(e){}},oturumVar=()=>{try{const t=+localStorage.getItem('rita-oturum')||0;return t>0&&Date.now()-t<Math.max(OTURUM_SAAT*60,D.lock||10)*60000}catch(e){return false}};
+let lockT,_oyT=0;function bump(){clearTimeout(lockT);if(role){lockT=setTimeout(logout,Math.max(OTURUM_SAAT*60,D.lock||10)*60000);if(Date.now()-_oyT>30000){_oyT=Date.now();oturumYaz()}}}
 document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('strip'))t.classList.toggle('son',t.scrollLeft+t.clientWidth>=t.scrollWidth-6)},true);
 ['click','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,bump,{passive:true}));
 function showLogin(){role=null;closeSheet();$('app').hidden=true;$('login').hidden=false;$('lg-p').value='';$('lgerr').textContent=''}
-function logout(){cekmeceKapat();if(PK){if(!confirm('Bu telefonun Görevlerim bağlantısı kaldırılsın mı? Tekrar bağlamak için kurulum bağlantısı gerekir.'))return;try{localStorage.removeItem('rita-pk')}catch(e){}PK=null;PKES=null;clearTimeout(PKT);history.replaceState(null,'',location.pathname)}showLogin()}
+function logout(){cekmeceKapat();oturumSil();if(PK){if(!confirm('Bu telefonun Görevlerim bağlantısı kaldırılsın mı? Tekrar bağlamak için kurulum bağlantısı gerekir.'))return;try{localStorage.removeItem('rita-pk')}catch(e){}PK=null;PKES=null;clearTimeout(PKT);history.replaceState(null,'',location.pathname)}showLogin()}
 function enter(r){if(r!=='admin'&&!MISAFIR_GIRIS)return showLogin();role=r;$('login').hidden=true;$('app').hidden=false;tab='ucus';bump();render();
   /* hız: ilk aramada donma olmasın — rical upgrade eşleştirmesi ve rehber dizini boşta önceden hazırlanır */
   const bos=window.requestIdleCallback||(f=>setTimeout(f,300));bos(()=>{try{ricalUp();c9of({n:''})}catch(e){}})}
@@ -3440,7 +3442,7 @@ Object.assign(A,{
    const a={id:'g'+Date.now(),f,yon:gelisMi(f)?'gelis':'gidis',per:pid,gun:opsGun,not:'',t:Date.now()};GOR().push(a);save();const c=cakisma(pid,f,opsGun);render();A.opsWa({k:a.id});
    if(c)toast('Dikkat: bu personelin '+c.f.split(' ').pop()+' uçuşuyla saati çakışıyor');else if(gunSay(pid,opsGun)>6)toast('Dikkat: bu personele bugün '+gunSay(pid,opsGun)+' uçuş atandı')}
 });
-dbInit();sfInit();load();if(D.F.some(f=>/^ÖRNEK/.test(f)))ornekKaldir();{const pad=D.F.filter(f=>/^TK0\d/.test(flNo(f)));if(pad.length){pad.forEach(f=>{['P','S','C','FA','FT','SH','KD','ACX'].forEach(x=>{if(D[x])delete D[x][f]});if(D.AC)delete D.AC[flNo(f)]});D.F=D.F.filter(f=>!pad.includes(f));if(pad.includes(D.cur))D.cur=D.F[0]||'';save()}}if(D.rmig){Object.values(D.P).forEach(L=>L.forEach(p=>{const x=people().find(y=>nk(y.n)===nk(p.n));if(x){p.rank=x.r;if(!p.up&&x.u)p.up=x.u}}));delete D.rmig;save()}if(!location.hash){try{const h=localStorage.getItem('rita-pk');if(h)history.replaceState(null,'',location.pathname+h)}catch(e){}}if(!gorevAc()){let dn=null;try{dn=JSON.parse(sessionStorage.getItem('rita-don')||'null');sessionStorage.removeItem('rita-don')}catch(e){}if(dn&&dn.r==='admin'&&dn.t>Date.now()){enter('admin');if(dn.tab&&dn.tab!=='ucus'){tab=dn.tab;render()}}else showLogin()}window.addEventListener('hashchange',()=>{if(/^#(gk?|p)=/.test(location.hash))gorevAc()});
+dbInit();sfInit();load();if(D.F.some(f=>/^ÖRNEK/.test(f)))ornekKaldir();{const pad=D.F.filter(f=>/^TK0\d/.test(flNo(f)));if(pad.length){pad.forEach(f=>{['P','S','C','FA','FT','SH','KD','ACX'].forEach(x=>{if(D[x])delete D[x][f]});if(D.AC)delete D.AC[flNo(f)]});D.F=D.F.filter(f=>!pad.includes(f));if(pad.includes(D.cur))D.cur=D.F[0]||'';save()}}if(D.rmig){Object.values(D.P).forEach(L=>L.forEach(p=>{const x=people().find(y=>nk(y.n)===nk(p.n));if(x){p.rank=x.r;if(!p.up&&x.u)p.up=x.u}}));delete D.rmig;save()}if(!location.hash){try{const h=localStorage.getItem('rita-pk');if(h)history.replaceState(null,'',location.pathname+h)}catch(e){}}if(!gorevAc()){let dn=null;try{dn=JSON.parse(sessionStorage.getItem('rita-don')||'null');sessionStorage.removeItem('rita-don')}catch(e){}if(dn&&dn.r==='admin'&&dn.t>Date.now()){enter('admin');if(dn.tab&&dn.tab!=='ucus'){tab=dn.tab;render()}}else if(oturumVar())enter('admin');else showLogin()}window.addEventListener('hashchange',()=>{if(/^#(gk?|p)=/.test(location.hash))gorevAc()});
 
 </script>
 
