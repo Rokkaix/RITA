@@ -113,6 +113,7 @@
 .adim .ad-k{display:flex;align-items:center;gap:8px}.adim .ak{display:flex;flex-direction:column;align-items:center;min-width:58px;padding:5px 8px;border-radius:8px;border:1px solid var(--line)}
 .adim .ak b{font-size:17px;letter-spacing:.02em}.adim .ak i{font-style:normal;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .adim .ak.eski b{color:#667085;text-decoration:line-through;text-decoration-color:#c0c5cf}.adim .ak.yeni{border-color:var(--navy);background:#eef2f8}.adim .ak.yeni b{color:var(--navy)}.adim .ak.yeni.g{border-color:#f5c26b;background:#fff4de}.adim .ak.yeni.g b{color:#93370d}
+.kitap ol{margin:4px 0 10px;padding-left:22px}.kitap li{font-size:13px;line-height:1.5;margin:3px 0;color:#344054}.kitap li::marker{color:var(--muted);font-size:12px}
 .olm .ol-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
 .olm .ol-s{font-size:12px;color:var(--muted);margin-top:2px}
 .olm .ol-p{display:flex;flex-direction:column;align-items:flex-end;gap:2px}.olm .ol-p b{font-size:15px;color:var(--navy)}.olm .ol-p span{font-size:11px;color:var(--muted)}
@@ -901,7 +902,7 @@ const RDB={collection:c=>({onSnapshot(cb){RL[c]=cb;if(RSTORE)rEmit(c);else rLoad
   add:d=>rWrite(c,'y'+Date.now().toString(36),d,'set')})};
 async function ritaDb(){return window.RITA_STANDALONE?RDB:null}
 /* yeni sürüm denetimi: açılışta, uygulama öne gelince ve 10 dakikada bir; yeni sürüm varsa yenilenir */
-const SURUM='RITA 30.2';let SURUM_YENI=false;
+const SURUM='RITA 30.3';let SURUM_YENI=false;
 async function surumBak(){if(!window.RITA_STANDALONE)return;try{const r=await fetch('./?sv='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const SURUM='([^']+)'/);
   if(m&&m[1]!==SURUM&&!SURUM_YENI){SURUM_YENI=true;try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
     const kos=()=>{if(!busy()){location.reload()}else setTimeout(kos,4000)};const b=document.createElement('div');b.className='surum-bar';b.innerHTML='<span>Yeni sürüm hazır ('+m[1]+'). Yenileniyor…</span><button type="button">Şimdi yenile</button>';b.querySelector('button').onclick=()=>location.reload();document.body.appendChild(b);setTimeout(kos,2500)}}catch(e){}}
@@ -1215,7 +1216,7 @@ function assign0(IDEAL){if(D.ACX)delete D.ACX[D.cur];
   const freeM=k=>sBos(S[k])&&!used.has(k);
   P.forEach(p=>{const m=+p.mai||0;if(!m)return;let got=(p._msFix||[]).slice(0,m);
     if(p.maiUp){const left=BIZ.filter(freeM);got=left.slice(0,m).map(take)}
-    if(got.length<m){const b=block(m-got.length,c,freeM);b.forEach(take);got=got.concat(b)}
+    if(got.length<m){let b=block(m-got.length,c,freeM);const f=range(c.biz+1,c.last).filter(freeM);if(kur().korumaOnde&&b.length&&f.length&&rowOf(b[0])>rowOf(f[0])+1)b=f.slice(0,m-got.length);b.forEach(take);got=got.concat(b)}
     p.ms=got;const nb=got.filter(k=>rowOf(k)<=c.biz).length;
     p.mnote=(p.maiUp?'Maiyet/koruma upgrade notuyla'+(nb?' '+nb+' kişi business’ta':'')+(got.length-nb?' · '+(got.length-nb)+' kişi ekonomide':''):'Maiyet/koruma ekonomide (kural)')+(got.length<m?' · '+(m-got.length)+' kişiye koltuk kalmadı':'')});
   /* gerekçeler */
@@ -2138,32 +2139,64 @@ function opxTip(s){s=norm(s);if(/kardes|\besi\b|oglu|kizi|cocugu|annesi|babasi|y
 function esRical(L,o){const R=L.map((z,j)=>[z,j]).filter(([z])=>z.rol==='rical'&&z.m),t=norm(o.yorum||o.ham||''),on=(t.split(/\besi\b/)[0]||'').replace(/\b(sn|sayin|vip|bakani?|bakanin|mv|milletvekili|milletvekilinin|in|nin|un|nun)\b/g,' ').split(/[^a-z]+/).filter(w=>w.length>2);
   const unv=z=>norm((z.m.x.t||'')+' '+(z.yorum||''));const S=R.filter(([z])=>norm(z.soy)===norm(o.soy));if(S.length===1)return S[0][1];if(S.length>1){const b=S.find(([z])=>on.some(w=>unv(z).includes(w)));return b?b[1]:-1}
   if(!on.length)return-1;const U=R.filter(([z])=>on.every(w=>unv(z).includes(w)));return U.length===1?U[0][1]:-1}
-/* Rehberde adı olmayan VIP: Quick Check açıklamasındaki makamdan rical maddesi (ASELSAN Genel Müdürü, Bakanlık Genel Müdürü, Büyükelçi…).
-   Yalnız makamın SAHİBİ: maiyet/koruma/danışman/yakın kelimesi, başka birinin adı ("SN AK…") ya da yabancı ülke görevlisi ise uygulanmaz. */
+/* Quick Check kısaltmaları açılır: MV, BSK, GN MD, YRD, YRG, ORG… */
+const MKAC=[[/\b(mv|m v|mlt ?vkl|mvk|milletvekil\w*)\b/g,'milletvekili'],[/\b(bskv|bsk ?vek\w*|baskanvekil\w*|baskan vek\w*)\b/g,'baskan vekili'],[/\b(bsk|bskn|baskn)\b/g,'baskani'],[/\b(gn|gnl|genel) ?(md|mud|mdr|mudur\w*)\b|\bgm\b/g,'genel muduru'],
+  [/\b(yrd|yard)\b/g,'yardimcisi'],[/\b(bkn|bakn|bak)\b/g,'bakani'],[/\byrg\b/g,'yargitay'],[/\b(dnst|dns)\b/g,'danistay'],[/\b(syst|sys)\b/g,'sayistay'],[/\baym\b/g,'anayasa mahkemesi'],[/\bhsyk\b/g,'hsk'],
+  [/\b(orgnl|org)\b/g,'orgeneral'],[/\bkorg\b/g,'korgeneral'],[/\b(tumg|tmg)\b/g,'tumgeneral'],[/\b(tugg|tgg)\b/g,'tuggeneral'],[/\b(byk ?elci\w*|bykelc\w*)\b/g,'buyukelci'],[/\b(rktr)\b/g,'rektor'],
+  [/\b(bld|bel)\b/g,'belediye'],[/\bbb\b/g,'buyuksehir belediye'],[/\buye\b/g,'uyesi'],[/\b(cbsk|cumhurbsk|cb)\b/g,'cumhurbaskan'],[/\bgen ?sek\w*\b/g,'genel sekreteri'],[/\bmust\b/g,'mustesar']];
+const mkAc=t=>{MKAC.forEach(([r,v])=>{t=t.replace(r,v)});return t.replace(/\s+/g,' ').trim()};
+/* açık makam tablosu (rical maddesi); YARDIMCI/VEKİL/ÜYE biçimleri asıl makamdan ÖNCE denenir */
+const MKY='(?! (yardimcisi|vekili|danismani|mustesari))';
+const MKT=[
+  [/cumhurbaskan\w* yardimcisi/,2,'Cumhurbaşkanı Yardımcısı'],[/cumhurbaskan\w* genel sekreter(i)? yardimcisi/,55,'Cumhurbaşkanlığı Genel Sekreter Yardımcısı'],[/cumhurbaskan\w* genel sekreteri/,33,'Cumhurbaşkanlığı Genel Sekreteri'],
+  [/cumhurbaskan\w* (bas)?danisman/,58,'Cumhurbaşkanlığı Başdanışmanı'],[/cumhurbaskan\w* ozel kalem mudur/,152,'Cumhurbaşkanı Özel Kalem Müdürü'],[/\bcumhurbaskani\b/,1,'Cumhurbaşkanı'],
+  [/tbmm baskan vekili|meclis baskan vekili/,14,'TBMM Başkanvekili'],[/tbmm genel sekreter(i)? yardimcisi/,56,'TBMM Genel Sekreter Yardımcısı'],[/tbmm genel sekreteri/,34,'TBMM Genel Sekreteri'],[/(tbmm|meclis) baskani\b/,2,'TBMM Başkanı'],[/katip uyesi|idare amiri/,16,'TBMM Kâtip Üyesi / İdare Amiri'],
+  [/genelkurmay baskani\b/,3,'Genelkurmay Başkanı'],[/(kara|hava|deniz) kuvvetleri komutani|jandarma genel komutani/,11,'Kuvvet Komutanı'],
+  [/\b(orgeneral|oramiral)\b/,12,'Orgeneral / Oramiral'],[/\b(korgeneral|koramiral)\b/,44,'Korgeneral / Koramiral'],[/\b(tumgeneral|tumamiral)\b/,57,'Tümgeneral / Tümamiral'],[/\b(tuggeneral|tugamiral)\b/,82,'Tuğgeneral / Tuğamiral'],[/ankara garnizon/,42,'Ankara Garnizon Komutanı'],
+  [/anayasa mahkemesi baskan vekili/,24,'AYM Başkanvekili'],[/anayasa mahkemesi (uyesi|uyeleri)/,26,'AYM Üyesi'],[/anayasa mahkemesi baskani/,6,'Anayasa Mahkemesi Başkanı'],
+  [/yargitay (cumhuriyet )?bassavci vekili/,30,'Yargıtay Cumhuriyet Başsavcıvekili'],[/yargitay (cumhuriyet )?bassavcisi/,22,'Yargıtay Cumhuriyet Başsavcısı'],[/yargitay (birinci )?baskan vekili/,27,'Yargıtay Birinci Başkanvekili'],[/yargitay (\d+ )?(\w+ )?(hukuk |ceza )?daire(si)? baskani|yargitay (\w+ )?uyesi/,61,'Yargıtay Daire Başkanı / Üyesi'],[/yargitay (birinci )?baskani/,7,'Yargıtay Birinci Başkanı'],
+  [/danistay bassavcisi/,23,'Danıştay Başsavcısı'],[/danistay baskan vekili/,28,'Danıştay Başkanvekili'],[/danistay (\d+ )?(\w+ )?daire(si)? baskani|danistay (\w+ )?uyesi/,62,'Danıştay Daire Başkanı / Üyesi'],[/danistay baskani/,8,'Danıştay Başkanı'],
+  [/sayistay bassavcisi|sayistay bolum baskani/,154,'Sayıştay Başsavcısı / Bölüm Başkanı'],[/sayistay (\d+ )?daire(si)? baskani|sayistay (\w+ )?uyesi/,63,'Sayıştay Daire Başkanı / Üyesi'],[/sayistay baskani/,10,'Sayıştay Başkanı'],
+  [/uyusmazlik mahkemesi baskani/,25,'Uyuşmazlık Mahkemesi Başkanı'],[/\bhsk baskan vekili/,29,'HSK Başkanvekili'],[/\bhsk genel sekreteri/,155,'HSK Genel Sekreteri'],[/\bhsk teftis kurulu baskani/,156,'HSK Teftiş Kurulu Başkanı'],[/\bhsk (uyesi|uyeleri)/,109,'HSK Üyesi'],
+  [/\bysk (uyesi|uyeleri)|yuksek secim kurulu (uyesi|uyeleri)/,68,'YSK Üyesi'],[/\bysk baskani|yuksek secim kurulu baskani/,31,'YSK Başkanı'],[/barolar birligi baskani/,22,'Türkiye Barolar Birliği Başkanı'],
+  [/\byok genel sekreteri/,83,'YÖK Genel Sekreteri'],[/\byok (uyesi|uyeleri)|yuksekogretim kurulu (uyesi|uyeleri)/,40,'YÖK Üyesi'],[/\byok baskani|yuksekogretim kurulu baskani/,13,'YÖK Başkanı'],
+  [/grup baskan(i| vekili)/,18,'Siyasi Parti Grup Başkanı / Başkanvekili'],[/genel baskan yardimcisi/,19,'Siyasi Parti Genel Başkan Yardımcısı'],[/\bchp genel baskani/,4,'Ana Muhalefet Partisi Genel Başkanı'],[/parti genel baskani|\b(akp|ak parti|mhp|iyi parti|dem parti|yeniden refah) genel baskani/,15,'Siyasi Parti Genel Başkanı'],
+  [/\bmilletvekili\b/,21,'Milletvekili'],
+  [/bakan yardimcisi/,36,'Bakan Yardımcısı'],[/mustesar yardimcisi/,60,'Müsteşar Yardımcısı'],[/\bmustesar(i)?\b/,45,'Müsteşar'],[/mgk genel sekreter(i)? yardimcisi/,167,'MGK Genel Sekreter Yardımcısı'],[/mgk genel sekreteri/,45,'MGK Genel Sekreteri'],[/emniyet genel muduru/,45,'Emniyet Genel Müdürü'],
+  [/devlet denetleme kurulu (uyesi|uyeleri)/,75,'DDK Üyesi'],[/devlet denetleme kurulu baskani/,37,'DDK Başkanı'],[/kamu basdenetcisi|ombudsman/,38,'Kamu Başdenetçisi'],[/kamu denetcisi/,81,'Kamu Denetçisi'],
+  [/ankara valisi/,39,'Ankara Valisi'],[/merkez valisi|merkezde gorevli vali/,72,'Merkezde Görevli Vali'],[/\bvali(si)?\b(?! yardimcisi)/,73,'Vali'],
+  [/ankara buyuksehir belediye baskani/,43,'Ankara Büyükşehir Belediye Başkanı'],[/buyuksehir belediye baskani/,74,'Büyükşehir Belediye Başkanı'],[/\bbelediye baskani\b(?! (yardimcisi|vekili))/,112,'İl Belediye Başkanı'],
+  [/manas universitesi rektoru/,143,'Kırgızistan-Türkiye Manas Üniversitesi Rektörü'],[/\brektor(u)?\b(?! yardimcisi)/,70,'Rektör'],
+  [/merkezde gorevli buyukelci|merkez buyukelcisi/,69,'Merkezde Görevli Büyükelçi'],[/\b(buyukelci\w*|sefir\w*)\b/,71,'Büyükelçi'],
+  [/merkez bankasi baskan yardimcisi/,97,'Merkez Bankası Başkan Yardımcısı'],[/merkez bankasi baskani/,49,'Merkez Bankası Başkanı'],[/diyanet isleri baskan yardimcisi/,134,'Diyanet İşleri Başkan Yardımcısı'],[/diyanet isleri baskani/,54,'Diyanet İşleri Başkanı'],
+  [/mit baskan yardimcisi/,164,'MİT Başkan Yardımcısı'],[/strateji ve butce baskan/,169,'Strateji ve Bütçe Başkanı'],[/strateji gelistirme baskani/,136,'Strateji Geliştirme Başkanı'],[/(teftis kurulu|rehberlik ve denetim|rehberlik ve teftis) baskani/,170,'Bakanlık Rehberlik ve Denetim / Teftiş Başkanı'],
+  [/talim ve terbiye kurulu baskani/,197,'Talim ve Terbiye Kurulu Başkanı'],[/\b(btk|bddk|epdk|kik|tapdk|seker kurumu) baskani/,53,'Düzenleyici Kurul Başkanı'],[/\b(tobb) baskani/,103,'TOBB Başkanı'],[/\b(sgk) baskan yardimcisi/,173,'SGK Başkan Yardımcısı'],[/\b(sgk) baskani/,105,'SGK Başkanı'],
+  [/\b(afad) baskan yardimcisi/,189,'AFAD Başkan Yardımcısı'],[/\bgelir idaresi baskan yardimcisi/,186,'Gelir İdaresi Başkan Yardımcısı'],[/\bgoc idaresi baskan yardimcisi/,147,'Göç İdaresi Başkan Yardımcısı'],[/\bsavunma sanayii? baskan yardimcisi/,168,'Savunma Sanayii Başkan Yardımcısı'],
+  [/\b(ytb) baskan yardimcisi/,196,'YTB Başkan Yardımcısı'],[/kentsel donusum baskan yardimcisi/,178,'Kentsel Dönüşüm Başkan Yardımcısı'],[/ozellestirme idaresi baskan yardimcisi/,187,'Özelleştirme İdaresi Başkan Yardımcısı'],
+  [/(\w+ )?fakultesi dekani|\bdekan\b/,94,'Dekan'],[/devlet sanatcisi/,98,'Devlet Sanatçısı'],[/istiklal madalyasi/,99,'İstiklal Madalyası Sahibi'],[/devlet sporcusu/,104,'Devlet Sporcusu'],[/ovunc madalyasi/,121,'Devlet Övünç Madalyası Sahibi']];
 let _mkI=null;
-function mkKurum(){if(_mkI&&_mkI.n===RS.length)return _mkI.L;const L=[],AL={'tskgv genel muduru':['tsk guclendirme vakfi','turk silahli kuvvetlerini guclendirme vakfi'],'tusas genel muduru':['turk havacilik ve uzay','tai genel'],'basin yayin ve enformasyon genel muduru':['byegm'],'anadolu ajansi genel muduru':['\\baa genel']};
-  RS.forEach((x,i)=>{String(x).split(/\s*(?:\/|—|,)\s*/).forEach(q=>{q=q.replace(/\s*\([^)]*\)/g,'').trim();const m=q.match(/^(.{2,}?)\s+(Genel Müdürü|Başkanı)$/);if(!m||/leri$|ları$|^(Ankara|Eski|İl|Bakanlık)/.test(m[1]))return;const k=norm(m[1]);if(k.split(' ').length>6)return;L.push({r:i+1,u:q,k,gm:m[2]==='Genel Müdürü',al:AL[norm(q)]||[]})})});
+function mkKurum(){if(_mkI&&_mkI.n===RS.length)return _mkI.L;const L=[],AL={'tskgv genel muduru':['tsk guclendirme vakfi','turk silahli kuvvetlerini guclendirme vakfi'],'tusas genel muduru':['turk havacilik ve uzay','\\btai genel'],'basin yayin ve enformasyon genel muduru':['\\bbyegm'],'anadolu ajansi genel muduru':['\\baa genel'],'savunma sanayii baskani':['savunma sanayi baskani','\\bssb baskani'],'yurtdisi turkler ve akraba topluluklar baskani':['\\bytb baskani'],'turkiye istatistik kurumu baskani':['\\btuik baskani'],'turk standartlari enstitusu baskani':['\\btse baskani'],'radyo ve televizyon ust kurulu baskani':['\\brtuk baskani'],'turkiye bilimler akademisi baskani':['\\btuba baskani'],'sermaye piyasasi kurulu baskani':['\\bspk baskani'],'kisisel verileri koruma kurumu baskani':['\\bkvkk baskani'],'turkiye atom enerjisi kurumu baskani':['\\btaek baskani']};
+  RS.forEach((x,i)=>{String(x).split(/\s*(?:\/|—|,)\s*/).forEach(q=>{q=q.replace(/\s*\([^)]*\)/g,'').trim();const m=q.match(/^(.{2,}?)\s+(Genel Müdürü|Başkanı|Genel Sekreteri)$/);if(!m||/leri$|ları$|^(Ankara|Eski|İl|Bakanlık|ardından)/.test(m[1]))return;const k=norm(m[1]);if(k.split(' ').length>7)return;L.push({r:i+1,u:q,k,t:norm(m[2]),al:AL[norm(q)]||[]})})});
   L.sort((a,b)=>b.k.length-a.k.length);_mkI={n:RS.length,L};return L}
-function makamTani(o){const raw=sadeTr(String(o.yorum||'')+' '+String(o.ham||'')).toUpperCase().replace(/\*[^*]*\*/g,' ').replace(/!?VIP!?|!?UPGR!?/g,' ');let t=norm(raw);if(!t)return null;
+/* Rehberde adı olmayan VIP: Quick Check açıklamasındaki makamdan rical maddesi. Yalnız makamın SAHİBİ:
+   maiyet/koruma/danışman/protokol/yakınlık kelimesi, başka birinin adı ("SN AK…") ya da yabancı ülke görevlisi ise uygulanmaz. */
+function makamTani(o){const raw=sadeTr(String(o.yorum||'')+' '+String(o.ham||'')).replace(/\*[^*]*\*/g,' ').replace(/!?VIP!?|!?UPGR!?|!?CIP!?/g,' ');let t=norm(raw);if(!t)return null;
   const soy=norm(o.soy||'');
-  if(/\b(esi|oglu|kizi|kardes\w*|annesi|babasi|cocugu|yakini|damadi|gelini|torunu)\b/.test(t))return null;
-  if(/\b(suriye|arap|iran|irak|azerbaycan|kktc|krallig\w*|emirlig\w*|federasyonu)\b/.test(t)&&!/\b(tc|turkiye)\b/.test(t))return null;
-  const t2=t.replace(/\bbakan (yardimcisi|yrd)\b/g,'bakanyrd');
-  if(/\b(mai|maiyet\w*|koruma\w*|emn\w*|emniyet|polis|prg|protokol|ozel kalem|katip|goruntu|musavir\w*|danisman\w*|sofor\w*|sekreter\w*|refakat\w*|gorevli\w*|ekibi|heyet\w*|amiri|misafir\w*|yardimcisi|yrd|uyesi|ilave|vekil\w*)\b/.test(t2))return null;
-  {const m=t.match(/\bsn ([a-z]{2,})/);if(m&&soy&&!(m[1].slice(0,4)===soy.slice(0,4)))return null}
-  const mk=(r,u)=>({n:'',t:u,r,u:upOto({r,t:''})||'',o:'',mk:1,act:true});
-  for(const k of mkKurum()){const titl=k.gm?/\b(genel mudur\w*|genel md|gn mud\w*|gm)\b/:/\bbaskani\b/;if(!titl.test(t))continue;const hit=t.includes(k.k)||k.al.some(a=>new RegExp(a).test(t));if(hit)return mk(k.r,k.u)}
-  const ON=s=>{const m=raw.match(s);return m?m[1].replace(/\s+/g,' ').trim():''};
-  if(/\bbakanyrd\b/.test(t2))return mk(36,'Bakan Yardımcısı');
-  if(/\bbuyukelci\w*\b|\bsefir\w*\b/.test(t)){const y=ON(/(?:TC\s+)?(?:DISISLERI\s+)?(.{0,30}?)\s*(?:BUYUKELCI|SEFIR)/);return mk(71,'Büyükelçi'+(y?' ('+y+')':''))}
-  if(/\bankara valisi\b/.test(t))return mk(39,'Ankara Valisi');
-  if(/\bvali(si)?\b/.test(t)){const y=ON(/(\S+)\s+VALI/);return mk(73,(y?y+' ':'')+'Valisi')}
-  if(/\brektor(u)?\b/.test(t)){const y=ON(/(.{0,40}?)\s*REKTOR/);return mk(70,'Rektör'+(y?' ('+y+')':''))}
-  if(/\borgeneral|\boramiral/.test(t))return mk(12,'Orgeneral / Oramiral');
-  if(/\bkorgeneral|\bkoramiral/.test(t))return mk(44,'Korgeneral / Koramiral');
-  if(/\btumgeneral|\btumamiral/.test(t))return mk(57,'Tümgeneral / Tümamiral');
-  if(/\btuggeneral|\btugamiral/.test(t))return mk(80,'Tuğgeneral / Tuğamiral');
-  if(/\b(genel mudur\w*|genel md|gn mud\w*)\b/.test(t)&&/\b(bakanlig\w*|bakanlik|meb|msb|bakan)\b/.test(t)){const y=ON(/(.{0,50}?)\s*(?:GENEL MUDUR|GENEL MD|GN MUD)/);return mk(92,'Bakanlık Genel Müdürü'+(y?' ('+y+')':''))}
+  if(/\b(esi|esleri|oglu|kizi|kardes\w*|annesi|babasi|cocugu|yakini|damadi|gelini|torunu|refakat\w*)\b/.test(t))return null;
+  if(/\b(suriye|arap|iran|irak|azerbaycan|kktc|katar|libya|rusya|ukrayna|pakistan|afganistan|krallig\w*|emirlig\w*|federasyonu|devleti)\b/.test(t)&&!/\b(tc|turkiye)\b/.test(t))return null;
+  if(/\b(mai|maiyet\w*|koruma\w*|emn(ilave|prg)?|emniyet mudurlugu|polis|prg|protokol\w*|ozel kalem(i)?(?! mudur)|katibi|goruntu|musavir\w*|(?<!bas )danisman\w*|sofor\w*|(?<!genel )sekreter(i|lik)|(?<!merkezde )gorevli\w*|ekibi|heyet\w*|(?<!idare )amiri|misafir\w*|ilave|personeli|personelleri|asistan\w*|yaveri?|mihmandar\w*)\b/.test(t))return null;
+  {const m=t.match(/\bsn ([a-z]{2,})/);if(m&&soy&&!(m[1].slice(0,4)===soy.slice(0,4))&&!/^(\d|sirada|onde|cam|koridor)/.test(m[1]))return null}
+  const E=mkAc(t),eski=/\b(eski|emekli|onceki donem)\b/.test(E);
+  const mk=(r,u,y)=>{let rr=r,uu=u+(y?' ('+y+')':'');if(eski){rr=r<=5||r===2?5:r===9?10.5:r===21?21.5:Math.round((102+r/1000)*1e4)/1e4;uu='Eski '+uu}return{n:'',t:uu,r:rr,u:eski?'':(upOto({r,t:''})||''),o:'',mk:1,act:true}};
+  const yer=re=>{const m=raw.replace(/\s+/g,' ').match(re);return m?m[1].trim():''};
+  for(const [re,r,u] of MKT){if(!re.test(E))continue;
+    if(r===21){const il=yer(/([A-Z]{3,})\s+(?:MV|MLT\w*|MILLETVEKIL\w*)/);return mk(r,u,il&&!/^(TBMM|DNM|DONEM)$/.test(il)?il:'')}
+    if(r===71||r===69)return mk(r,u,yer(/(?:TC\s+)?(?:DISISLERI\s+)?([A-Z][A-Z ]{1,24}?)\s+(?:BUYUKELC|BYK|SEFIR)/).replace(/^((TC|DISISLERI)\s+)+/,''));
+    if(r===73||r===70||r===74||r===112)return mk(r,u,yer(/([A-Z]{3,}(?: [A-Z]{3,})?)\s+(?:VALI|REKTOR|BUYUKSEHIR|BELEDIYE|BLD|UNIVERSITESI)/));
+    return mk(r,u)}
+  if(/\bbakani\b/.test(E)&&!/\bbakanligi\b/.test(E))return mk(9,'Bakan');
+  for(const k of mkKurum()){const titl=new RegExp('\\b'+k.t+'\\b'+MKY);if(!titl.test(E))continue;const hit=E.includes(k.k+' '+k.t)||E.includes(k.k)&&k.k.length>=4||k.al.some(a=>new RegExp(a).test(E));if(hit)return mk(k.r,k.u)}
+  if(/\bgenel muduru\b(?! yardimcisi)/.test(E)&&/\b(bakanlig\w*|bakanlik|bakan|meb|msb|tsk)\b/.test(E))return mk(92,'Bakanlık Genel Müdürü',yer(/(.{0,50}?)\s*(?:GENEL MUDUR|GENEL MD|GN MUD|GN MD|GNL MD)/).replace(/^(TC\s+)/,''));
   return null}
 /* maiyet/koruma açıklamasında ricalin makamı geçiyorsa ("SANAYI BAKANI KORUMASI", "MEB BAKAN DANISMANI") o ricale bağlanır — tek rical eşleşirse */
 const MKSTP=new Set('ve sn sayin vip upgr ilave bakan bakani bakanin bakanligi bakanlik genel mudur muduru md gm mudurlugu koruma korumasi korumalari mai maiyet maiyeti maiyetidir emn emniyet polis prg protokol danisman danismani amiri tc ozel kalem katip sefi turkiye cumhuriyeti baskan baskani baskanligi baskanlik yardimcisi uyesi dairesi kurumu sirada mbl oci mci itin cam kenari ister'.split(' '));
@@ -2171,10 +2204,10 @@ const MKAL={meb:'milli egitim',msb:'milli savunma',tekn:'teknoloji',tsk:'silahli
 const mkTok=s=>norm(s).split(' ').flatMap(w=>MKAL[w]?MKAL[w].split(' '):[w]).filter(w=>w.length>=3&&!MKSTP.has(w)&&!/^\d/.test(w)&&!/^(maiyet|koruma|emn|danism|protok)/.test(w));
 function mkBag(L,o){const ham=String(o.yorum||'')+' '+String(o.ham||'').replace(/!?VIP!?/g,' '),nt=norm(ham);
   if(!/\b(mai|maiyet\w*|koruma\w*|emn\w*|danisman\w*|protokol|amiri|ozel kalem|katip|sekreter\w*|sofor\w*|musavir\w*|refakat\w*)\b/.test(nt))return-1;
-  const T=mkTok(ham);if(!T.length)return-1;const KW=[/\bbakan(i|in)?\b/,/\b(genel mud\w*|genel md|gn mud\w*|gm)\b/,/\bbuyukelci\w*/,/\bvali(si)?\b/,/\b(milletvekil\w*|mv)\b/,/\brektor/].filter(r=>r.test(nt));
+  const T=mkTok(mkAc(nt));if(!T.length)return-1;const KW=[/\bbakan(i|in)?\b/,/\b(genel mud\w*|genel md|gn mud\w*|gm)\b/,/\bbuyukelci\w*/,/\bvali(si)?\b/,/\b(milletvekil\w*|mv)\b/,/\brektor/].filter(r=>r.test(nt));
   const C=L.map((r,j)=>[r,j]).filter(([r])=>r.rol==='rical'&&r.m&&r!==o).map(([r,j])=>[r,j,String(r.m.x.t||'').split(' · ')[0]+' '+(r.m.mk?String(r.yorum||''):'')+' '+String(r.soy||'')]);
   const C2=KW.length?C.filter(([,,u])=>KW.every(k=>k.test(norm(u)))):C,CC=C2.length?C2:C;let best=-1,bs=0,two=0;
-  CC.forEach(([r,j,u])=>{const R=mkTok(u);const n=T.filter(t=>R.some(w=>w.slice(0,4)===t.slice(0,4))).length;if(n>bs){two=bs;bs=n;best=j}else if(n>two)two=n});
+  CC.forEach(([r,j,u])=>{const R=mkTok(u);const n=T.filter(t=>R.some(w=>w.slice(0,Math.min(4,t.length))===t.slice(0,4))).length;if(n>bs){two=bs;bs=n;best=j}else if(n>two)two=n});
   return bs>=1&&bs>two?best:-1}
 function opxRoles(){const L=OPX;L.forEach(o=>{o.m=paxMatch(o);o.vtip=opxTip(o.yorum||o.ham||'');o.yak=o.vtip==='yakin'?yakinlik(o.yorum||o.ham||''):null;if(!(o.m&&o.m.s>=0.65)&&o.vtip!=='yakin'&&(o.vip||o.yorum)){const x=makamTani(o);if(x){x.n=String(o.soy||'').toLocaleLowerCase('tr').replace(/^./,c=>c.toLocaleUpperCase('tr'))+((o.ad||o.ini)?' '+String(o.ad||o.ini).toLocaleUpperCase('tr'):'');o.m={x,s:0.9,cift:false,mk:1};o.vtip=''}}});const vipG={};L.forEach((o,i)=>{if(o.m&&o.m.s>=0.65&&!(o.vtip&&!o.ad)&&o.vtip!=='yakin'){o.rol='rical';(vipG[o.grup]=vipG[o.grup]||[]).push(i)}});
   L.forEach(o=>{if(o.rol)return;const vs=vipG[o.grup];
@@ -2431,8 +2464,14 @@ function sahaOzet(f){const eski=D.cur;D.cur=f;try{const no=flNo(f),c=cfg(),P=ord
     const u=[];if(!p.seat)u.push('koltuk yok');if(p.esAyri)u.push('eşi ayrı');if(p.up&&!p.ek&&p.cab==='E')u.push('business dolu');if((p.blk||[]).length)u.push('bloke');if((p.ytas||[]).length)u.push('yolcu taşınmalı');if(p.fix)u.push('elle '+p.fix);if(p.over!=null)u.push('sıra elle');
     L.push((i+1)+'. '+r+(p.up&&!p.ek?' · upgrade':'')+(p.ci?' · check-in':'')+' · QC '+(p.qck||'—')+' → '+(p.seat||'—')+(b.length?' · '+b.join(' · '):'')+(u.length?' · ['+u.join(', ')+']':''))});
   L.push('RITA '+SURUM.replace(/^RITA /,'')+' · '+new Date().toLocaleString('tr-TR'));return L.join('\n')}finally{D.cur=eski}}
+/* Kural kitabı: yürürlükteki kurallar, uygulama sırasıyla (Yönetim → Kurallar) */
+const KITAP=[['Kim rical',['Rical sırası Başkent Protokol Listesi’dir (229 madde). Sıra yalnız yöneticinin verdiği listeye göre değişir.','Quick Check yolcusu önce rehberde adıyla aranır; adı yoksa açıklamadaki makamdan madde verilir (MAKAMDAN).','Üst düzey: rical 1–15. Uçuşta oldukları yönetici tarafından teyit edilir.','Aynı kişinin business ve ekonomi iki rezervasyonu tek kişi sayılır; business satırı esastır.','Offload, uçmayacak, biletsiz ve mükerrer kayıtlar yolcu sayılmaz.']],
+ ['Bağlı yolcular',['Eşi: ricalin bandında, yan koltukta, upgrade hakkıyla.','Eski Cumhurbaşkanı ve Başbakanın ana, baba, eş ve çocukları: 113. madde, upgrade yok. Diğer yakınlar ilave VIP.','Maiyet, koruma, danışman ve protokol görevlisi açıklamadaki makama göre ricale bağlanır ve ekonomide oturur. Business biletli olan kendi koltuğunda kalır.','Rical listesinde olmayan VIP: ilave VIP, ricallerden sonra, upgrade yok.']],
+ ['Koltuk',['Business: önce üst düzey, sonra upgrade hakkı olan ricaller; rical sırasıyla önden arkaya. Business’ta bloke kaldırılır. Business bileti olan yolcu ekonomiye alınmaz.','Ekonominin önü önce business’a sığmayan ricallere, sonra ilave VIP ve korumalara verilir; aile yan yana.','Check-in koltuğu sabitlemez. VIP olmayan yolcunun koltuğu alınmaz (iç hatta business hariç).','Aynı maddedeki ricaller ve ilave VIP’ler gereksiz yere yer değiştirmez.']],
+ ['Uygulama',['Değişiklikler “Quick Check’te yapılacaklar” sırasıyla uygulanır. RITA Quick Check’e yazmaz.','Yolcu verisi cihazda kaydedilmez; sayfa kapanınca silinir.']]];
+function kitapHtml(){let n=0;return'<section class="panel kitap"><h2 class="h">KURAL KİTABI</h2>'+KITAP.map(([g,L])=>'<div class="kr-g">'+esc(g)+'</div><ol start="'+(n+1)+'">'+L.map(t=>(n++,'<li>'+esc(t)+'</li>')).join('')+'</ol>').join('')+'</section>'}
 function kuralHtml(){const K=kur(),gr=[...new Set(KURALLAR.map(x=>x[3]))];
-  return'<section class="panel"><h2 class="h">OPERASYON KURALLARI<span class="sp"></span><button class="btn sm" data-a="kuralVars" type="button">Varsayılana dön</button></h2>'
+  return kitapHtml()+'<section class="panel"><h2 class="h">OPERASYON KURALLARI<span class="sp"></span><button class="btn sm" data-a="kuralVars" type="button">Varsayılana dön</button></h2>'
    +gr.map(g=>'<div class="kr-g">'+g+'</div>'+KURALLAR.filter(x=>x[3]===g).map(([k,t,a])=>'<label class="kr-r"><input type="checkbox" data-a="kuralDegis" data-k="'+k+'"'+(K[k]?' checked':'')+'><span><b>'+esc(t)+'</b><small>'+esc(a)+'</small></span>'+(K[k]!==KURAL_VARS[k]?'<i class="tag stU">değiştirildi</i>':'')+'</label>').join('')).join('')+'</section>'}
 function sahaHtml(){const K=Object.values(D.SAHA||{}).sort((a,b)=>b.t-a.t),S=(D.SRN||[]).slice().sort((a,b)=>b.t-a.t),dz=S.filter(x=>x.durum==='duzeltildi').length,ilk=K.length?K[K.length-1].g:'';
   const ozet=K.length?K.length+' uçuş'+(ilk?' ('+ilk.split('-').reverse().join('.')+' itibarıyla)':'')+' · '+K.reduce((s,x)=>s+(x.vip||0),0)+' VIP · '+K.reduce((s,x)=>s+(x.rical||0),0)+' rical · '+S.length+' sorun bildirildi · '+dz+' düzeltildi':'Henüz kayıt yok.';
