@@ -902,7 +902,7 @@ const RDB={collection:c=>({onSnapshot(cb){RL[c]=cb;if(RSTORE)rEmit(c);else rLoad
   add:d=>rWrite(c,'y'+Date.now().toString(36),d,'set')})};
 async function ritaDb(){return window.RITA_STANDALONE?RDB:null}
 /* yeni sürüm denetimi: açılışta, uygulama öne gelince ve 10 dakikada bir; yeni sürüm varsa yenilenir */
-const SURUM='RITA 31.0';let SURUM_YENI=false;
+const SURUM='RITA 31.1';let SURUM_YENI=false;
 async function surumBak(){if(!window.RITA_STANDALONE)return;try{const r=await fetch('./?sv='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const SURUM='([^']+)'/);
   if(m&&m[1]!==SURUM&&!SURUM_YENI){SURUM_YENI=true;try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
     const kos=()=>{if(!busy()){location.reload()}else setTimeout(kos,4000)};const b=document.createElement('div');b.className='surum-bar';b.innerHTML='<span>Yeni sürüm hazır ('+m[1]+'). Yenileniyor…</span><button type="button">Şimdi yenile</button>';b.querySelector('button').onclick=()=>location.reload();document.body.appendChild(b);setTimeout(kos,2500)}}catch(e){}}
@@ -1110,8 +1110,8 @@ function azDegisR(){const G={},sNo=k=>[parseInt(k),String(k).slice(-1)],cmp=(a,b
 function azDegis1(){const P=ppl(),E=[],sNo=k=>[parseInt(k),String(k).slice(-1)];
   P.forEach(p=>{if(p.ek&&p.seat&&!p.sw&&!p.fix&&p.qck&&(parseInt(p.seat)<=(cfg().biz||0)?'B':'E')===window._azC)E.push({al:()=>p.seat,ver:k=>{if(k!==p.seat&&p.ytas)p.ytas=p.ytas.filter(x=>x!==p.seat);p.seat=k},qc:p.qck});
     if(!p.ek&&!p.fix&&window._azC==='E'){const B=(p.bagli||[]).filter(b=>b.rol==='maiyet'||b.rol==='koruma');(p.ms||[]).forEach((k,i)=>{const b=B[i];if(b&&b.k&&k)E.push({al:()=>p.ms[i],ver:v=>{p.ms[i]=v},qc:b.k})})}});
-  if(window._azC==='E'&&E.length){const U=new Set();P.forEach(p=>{[p.seat].concat(p.comp||[],p.ms||[]).forEach(k=>k&&U.add(k))});const mx=Math.max(...E.map(e=>parseInt(e.al())));E.forEach(e=>{if(e.qc!==e.al()&&!U.has(e.qc)&&parseInt(e.qc)>(cfg().biz||0)&&parseInt(e.qc)<=mx&&!sBlk(seats()[e.qc])){U.delete(e.al());e.ver(e.qc);U.add(e.qc)}})}
-  if(window._azC==='B'&&E.length){const U=new Set();P.forEach(p=>{[p.seat].concat(p.comp||[],p.ms||[]).forEach(k=>k&&U.add(k))});E.forEach(e=>{if(e.qc!==e.al()&&!U.has(e.qc)&&parseInt(e.qc)<=(cfg().biz||0)){U.delete(e.al());e.ver(e.qc);U.add(e.qc)}})}
+  if(window._azC==='E'&&E.length){const U=new Set();P.forEach(p=>{[p.seat].concat(p.comp||[],p.ms||[]).forEach(k=>k&&U.add(k))});const mx=Math.max(...E.map(e=>parseInt(e.al())));E.forEach(e=>{if(e.qc!==e.al()&&!U.has(e.qc)&&parseInt(e.qc)>(cfg().biz||0)&&parseInt(e.qc)<=parseInt(e.al())&&!sBlk(seats()[e.qc])){U.delete(e.al());e.ver(e.qc);U.add(e.qc)}})}
+  if(window._azC==='B'&&E.length){const U=new Set();P.forEach(p=>{[p.seat].concat(p.comp||[],p.ms||[]).forEach(k=>k&&U.add(k))});E.forEach(e=>{if(e.qc!==e.al()&&!U.has(e.qc)&&parseInt(e.qc)<=parseInt(e.al())){U.delete(e.al());e.ver(e.qc);U.add(e.qc)}})}
   if(E.length<2)return;const G=new Set(E.map(e=>e.al())),tut=new Set(),bek=[];
   E.forEach(e=>{if(G.has(e.qc)&&!tut.has(e.qc))tut.add(e.qc),e.yeni=e.qc;else bek.push(e)});
   const cmp=(a,b)=>{const x=sNo(a),y=sNo(b);return x[0]-y[0]||x[1].localeCompare(y[1])},bos=[...G].filter(k=>!tut.has(k)).sort(cmp);
@@ -1199,7 +1199,7 @@ function assign0(IDEAL){if(D.ACX)delete D.ACX[D.cur];
     /* sıkı kural — ekonomide her zaman öndeki ilk uygun koltuk, kademeli:
        ilave VIP ve upgrade hakkı olmayan: YALNIZ boş koltuk (bloke ve "en son verilecek" verilmez);
        upgrade hakkı olup business'a sığmayan rical: önce boş, sonra en son verilecek, en son (bloke açılabilir ise) bloke. */
-    const L1=k=>sTur(S[k])==='bos'&&!used.has(k)||own(p,k),L2=k=>sBos(S[k])&&!used.has(k)||own(p,k),kad=(p.ek&&!p.up||!p.up)?[L1]:[L1,L2,k=>free(k)||own(p,k)];
+    const L1=k=>sTur(S[k])==='bos'&&!used.has(k)||own(p,k),L2=k=>sBos(S[k])&&!used.has(k)||own(p,k),kad=[k=>free(k)||own(p,k)];
     const nt=D.N[keyOf(p)],eko=range(c.biz+1,c.last);let blk=[];
     for(const f of kad){const b=need===1&&!p.seat?[prefPick(eko.filter(f),nt&&nt.sp)].filter(Boolean):block(need,c,f);if(b.length>=need){blk=b;break}}
     if(!blk.length)blk=need===1&&!p.seat?[]:block(need,c,kad[kad.length-1]);if(!blk.length){if(kad.length===1)p.kadNot=1;return}blk.forEach(take);
@@ -1209,11 +1209,11 @@ function assign0(IDEAL){if(D.ACX)delete D.ACX[D.cur];
   /* ilave VIP'ler: aynı grup/PNR (aile) ise ricallerden sonra, öndeki ilk boş yan yana bloğa birlikte */
   {const G={};P.forEach(p=>{if(p.ek&&!p.seat&&p.grupK&&(p.ektip!=='koruma'||!kur().korumaOnde))(G[p.grupK]=G[p.grupK]||[]).push(p)});
    /* aile yan yana yalnız öndeki ilk boş koltuğa yakınsa (en çok bir sıra geride); değilse herkes öndeki boşlara tek tek — korumalar aile sayılmaz */
-   Object.values(G).forEach(L=>{if(L.length<2)return;const fr=k=>sBos(S[k])&&!son(k)&&!used.has(k),b=block(L.length,c,fr),ilk=range(c.biz+1,c.last).find(fr);if(b.length<L.length||!ilk||(kur().korumaOnde&&rowOf(b[0])>rowOf(ilk)+1))return;b.forEach(take);L.forEach((p,i)=>{p.seat=b[i];p.aile=L.length})})}
+   Object.values(G).forEach(L=>{if(L.length<2)return;const fr=k=>free(k),b=block(L.length,c,fr),ilk=range(c.biz+1,c.last).find(fr);if(b.length<L.length||!ilk||(kur().korumaOnde&&rowOf(b[0])>rowOf(ilk)+1))return;b.forEach(take);L.forEach((p,i)=>{p.seat=b[i];p.aile=L.length})})}
   P.forEach(p=>{if(ekoGrup(p)===3)ekoYer(p)});
   /* 5) maiyet ve korumalar: tüm rical yolcuları yerleştikten sonra EKONOMİYE (öne yakın, yan yana).
         Bloke koltuklar ricale ayrıldığı için maiyete verilmez. Yalnız "maiyet upgrade" notu varsa business'ta yer kalırsa oraya. */
-  const freeM=k=>sBos(S[k])&&!used.has(k);
+  const freeM=k=>free(k);
   P.forEach(p=>{const m=+p.mai||0;if(!m)return;let got=(p._msFix||[]).slice(0,m);
     if(p.maiUp){const left=BIZ.filter(freeM);got=left.slice(0,m).map(take)}
     if(got.length<m){let b=block(m-got.length,c,freeM);const f=range(c.biz+1,c.last).filter(freeM);if(kur().korumaOnde&&b.length&&f.length&&rowOf(b[0])>rowOf(f[0])+1)b=f.slice(0,m-got.length);b.forEach(take);got=got.concat(b)}
