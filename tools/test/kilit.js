@@ -13,7 +13,7 @@ const Y2=[Y1[0],Object.assign({},Y1[1],{koltuk:'12C'}),Y1[2],{no:4,k:'YILMAZ|E|G
 await p.evaluate(m=>yerimiAl(m),msg(Y2,4));await p.waitForTimeout(1500);
 console.log('2) kilitliyken güncelleme:',await yer());
 // son dakika: eşi + çocuğu
-await p.evaluate(()=>{tab='ucus';render()});await p.evaluate(()=>A.sdAc());await p.fill('#el-ad','Ayşe Çiftçi');await p.click('[data-a="sdKaydet"]');await p.waitForTimeout(300);
+await p.evaluate(()=>{tab='ucus';render()});await p.evaluate(()=>A.sdAc());await p.fill('#el-ad','Ayşe Çiftçi');await p.click('[data-a="sdTur"][data-k="es"]');await p.click('[data-a="sdKaydet"]');await p.waitForTimeout(300);
 await p.evaluate(()=>A.sdAc());await p.fill('#el-ad','Kerem Çiftçi');await p.click('[data-a="sdTur"][data-k="cocuk"]');await p.click('[data-a="sdKaydet"]');await p.waitForTimeout(300);
 console.log('3) elle sonrası:',await yer());
 console.log('   satırlar:',await p.evaluate(()=>[...document.querySelectorAll('#pax .li.pr')].map(e=>e.querySelector('.nm').textContent+'['+[...e.querySelectorAll('.tag.el,.rz')].map(z=>z.textContent).join(',')+'] '+((e.querySelector('.comp')||{}).textContent||'')).join(' || ')));
