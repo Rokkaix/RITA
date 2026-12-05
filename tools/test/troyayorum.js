@@ -83,4 +83,11 @@ const u2b=await ekle(P2);ok('aynı sayfa tekrar eklenince yolcu çoğalmaz',u2b.
 const d3=await pen(P3);ok('son sayfa: liste tam 25 / 25',/TROYA listesi tam: 25 \/ 25/.test(d3),d3);
 const u3=await ekle(P3);ok('3. sayfa uçuşa: 25 kayıt, eksik uyarısı yok',u3.n===25&&!u3.dk,JSON.stringify(u3));
 const rp=await p.evaluate(()=>{const v=(D.P[D.cur]||[]).length;return v});ok('yolcular uçuşa yerleşti',rp>=20,rp);
+/* Karşılama (geliş uçuşu VIP'leri): aynı TROYA okuyucusu, sayfalar bellekte birikir, rehberdeki kişi rehber adıyla */
+const kr=await p.evaluate(([a,b,c,d])=>{window._krTT=null;krTTEkle('#TROYA#\n'+a);const t1=krTroyaDurum(troyaParse(window._krTT.t.join('\n')));krTTEkle('#TROYA#\n'+c);krTTEkle('#TROYA#\n'+b);const tp=troyaParse(window._krTT.t.join('\n')),L=krTroyaSatir(tp);
+  window._krMeta={};const L2=krTroyaSatir(troyaParse(d)),M=window._krMeta;return{t1,t3:krTroyaDurum(tp),n:L.length,s1:L[0],L2,e:M[norm('Mahinur Özdemir Göktaş')]}},[P1,P2,P3,D2]);
+ok('Karşılama: 1. sayfa 10 / 25, eksik 11–25',/TK9994 TROYA: 10 \/ 25 yolcu alındı · eksik satır 11–25/.test(kr.t1),kr.t1);
+ok('Karşılama: 3 sayfa birikti, liste tam',/TROYA listesi tam: 25 \/ 25/.test(kr.t3)&&kr.n===25&&/ 10A$/.test(kr.s1),kr.t3+' · '+kr.n+' · '+kr.s1);
+ok('Karşılama: rehberdeki bakan rehber adıyla, Business etiketi',kr.L2.includes('Mahinur Özdemir Göktaş 1C')&&/Business/.test((kr.e||{}).e||''),JSON.stringify(kr.L2)+' '+JSON.stringify(kr.e));
+ok('Karşılama: yakını rehber adı almaz',kr.L2.some(x=>/^N Denemeab 1B$/i.test(x)),JSON.stringify(kr.L2));
 console.log('err',JSON.stringify(er));await b.close()})();
