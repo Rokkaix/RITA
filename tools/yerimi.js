@@ -3,7 +3,7 @@
    tools/build_site.py bu dosyayı tek satıra indirip site/yerimi sayfasına "javascript:" bağlantısı olarak koyar.
    Kurallar: yalnız blok yorum, her deyim noktalı virgülle biter (tek satıra indirilebilsin). */
 (function () {
-  var SURUM = 12, RITA = "https://rokkaix.github.io", ADRES = RITA + "/RITA/#qc";
+  var SURUM = 13, RITA = "https://rokkaix.github.io", ADRES = RITA + "/RITA/#qc";
   var demo = location.origin === RITA && /\/RITA\/yerimi\/deneme/.test(location.pathname);
   if (location.hostname !== "checkin.thy.com" && !demo) { alert("RITA: Bu düğme yalnız Quick Check sayfasında çalışır."); return; }
   if (/Login\.aspx/i.test(location.href) || document.querySelector("input[type=password]")) { alert("RITA: Giriş sayfasında çalışmaz. Önce uçuşu açın."); return; }
@@ -36,13 +36,13 @@
         if (m.soyad != null && m.klt != null) { h = m; bi = i; liste = S[i].closest("table"); }
       }
       if (h && !yolcular) {
-        /* Quick Check'in VIP listesi ("VIP (.VIP)", "VIP Commentli Yolcu Listesi") açıksa her satır VIP'tir; açıklaması boş olsa da alınır */
-        var vipListe = /VIP\s*\(\s*\.?\s*VIP\s*\)|VIP\s*Comment/i.test(String((b.body && (b.body.innerText || b.body.textContent)) || ""));
+        /* Quick Check'in VIP listesi ("VIP (.VIP)", ".Q/IVIP", "VIP Commentli Yolcu Listesi") açıksa her satır VIP'tir; açıklaması boş olsa da alınır */
+        var vipListe = /VIP\s*\(\s*\.?\s*VIP\s*\)|VIP\s*Comment|I\s?VIP\s*\(\s*\.?\s*Q|\(\s*\.Q\s*\/\s*I?VIP\s*\)/i.test(String((b.body && (b.body.innerText || b.body.textContent)) || ""));
         var L = [], say = {};
         S.slice(bi + 1).forEach(function (tr) {
           var td = tr.children; if (td.length < 6) return;
           var soyad = metin(td[h.soyad]).replace(/[^A-Za-zÇĞİÖŞÜçğıöşü' -]/g, "").trim(); if (!soyad) return;
-          var not = h.c != null ? metin(td[h.c]) : ""; if (sade(not).indexOf("!VIP!") < 0 && !vipListe) return;
+          var not = h.c != null ? metin(td[h.c]) : ""; if (sade(not).indexOf("!VIP!") < 0 && !/\bI\s?VIP\b|\.Q\s*\//.test(sade(not)) && !vipListe) return;
           var ad = h.ad != null ? metin(td[h.ad]) : "", sn = h.s != null ? metin(td[h.s]).toUpperCase().slice(0, 1) : "", gk = h.gk != null ? metin(td[h.gk]).slice(0, 6) : "";
           /* CI hücresindeki simgenin kimliği (dosya adı, başlık, sınıf; yolcu bilgisi değil). Aşağı ok = offload: yolcu uçuşa gelmeyecek, check-in sayılmaz. */
           var c = h.cl != null ? td[h.cl] : null, sim = "";
