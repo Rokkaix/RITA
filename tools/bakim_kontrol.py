@@ -36,6 +36,7 @@ TESTLER = [
     ('Makam tablosu', 'makam.js', 90, lambda o: 'err []' in o and 'HATA' not in o and o.count('OK ') >= 2),
     ('Yer imi sayfa kayması', 'ysayfa.js', 150, lambda o: 'err []' in o and 'HATA' not in o and o.count('OK ') >= 12),
     ('Ekran görüntüsü sayfaları', 'ekran.js', 120, lambda o: 'err []' in o and 'HATA' not in o and o.count('OK ') >= 17),
+    ('TROYA VIP listesi okuma', 'troyavip.js', 60, lambda o: 'err []' in o and 'HATA' not in o and o.count('OK ') >= 7),
     ('40 kişilik 4 sayfa', 'qc40.js', 180, lambda o: 'err []' in o and 'HATA' not in o and o.count('OK ') >= 4),
     ('Karşılama fotoğrafı', 'karsilama.js', 300, lambda o: 'err []' in o and o.count('isim okundu') >= 2 and '3A Veli Can' in o),
 ]
