@@ -6,7 +6,7 @@ const{chromium}=require('playwright');(async()=>{const b=await chromium.launch()
 await p.goto(BASE+'/');await p.waitForTimeout(900);await p.evaluate(()=>enter('admin'));await p.waitForTimeout(400);
 const ok=(a,v,x)=>console.log((v?'OK ':'HATA ')+a+(x!=null?' · '+x:''));
 /* ekran fotoğrafı okuması gibi: |VIP| ve IVIPI işaretleri, satır sonunda Q7 K / 6N @ S K ve el yazısı, 8 harfte kesilmiş soyad, alt satıra taşan açıklama */
-const A=['TK9993 05DEC IST COMMENTED PAX      0  F 2  C 10 Y',
+const A=['TK9993 05DEC IST COMMENTED PAX      0  F 1  C 6 Y',
 ' 1.DENEMEAB|N NAV Y *  A3  01B-F 1/11                 Q7       K',
 '   |UPGR| ANKARA VALISININ AILESI |VIP| ANKARA VALISININ',
 ' 2.DENEMEC    M NAV Y *       01F-M 0/0 |VIP| VALI MISAFIRI   AS K',
@@ -62,4 +62,25 @@ ok('Quick Check’te yapılacaklar adımları',/YAPILACAKLAR/.test(ad)&&/1B.*→
 /* uçuş ekranına COMMENTED PAX metni yapıştırma: açıklamalar Quick Check akışına gider */
 const ts=await p.evaluate(t=>{const ok=troyaUcus(t);const sy=(QCK.sy||{}).TK9993,v=sy?[...sy.r.values()]:[];return{ok,n:v.length,not:(v.find(y=>/DENEMED/.test(y.soyad))||{}).not||''}},A);
 ok('yapıştırılan COMMENTED PAX açıklamasıyla alındı',ts.ok&&ts.n>=6&&/YARGITAY UYESI/.test(ts.not),JSON.stringify(ts));
+/* çok sayfalı TROYA (ekranda ~10 yolcu, MD ile sonraki sayfa): başlıktaki toplam, eksik satırlar, sayfa sayfa birleşme */
+const SN=['DNALP','DNBOR','DNCAN','DNDAL','DNERK','DNFIR','DNGUL','DNHAS','DNILK','DNKOR','DNLAL','DNMOR','DNNAR','DNOKS','DNPEK','DNRAS','DNSAR','DNTAN','DNUZU','DNVAR','DNYEL','DNZOR','DNACI','DNBEK','DNALP'];
+const sat=i=>{const kt=String(10+Math.floor((i-1)/6)).padStart(2,'0')+'ABCDEF'[(i-1)%6];return[(' '+i).slice(-2)+'.'+SN[i-1].padEnd(8)+' '+'ABCDEFGHKMNST'[i%13]+' NAV Y **'+(i%4?'BE5':'   ')+'  '+kt+'-M 0/0','   IVIPI DENEME KURUMU GOREVLISI '+['BIR','IKI','UC','DORT','BES'][i%5]]};
+const sayfa=(a,b,bas,son)=>(bas?['TK9994 05DEC NAV COMMENTED PAX      0 F 5 C 20 Y']:[]).concat(...Array.from({length:b-a+1},(_,j)=>sat(a+j))).concat(son?['END NAMES']:[]).join('\n');
+const P1=sayfa(1,10,1),P2=sayfa(11,20),P3=sayfa(21,25,0,1);
+const m1=await p.evaluate(t=>{const o=troyaParse(t);return{n:o.length,top:o.toplam,e:aralikYaz(o.eksik),g:(o.find(x=>x.no===1)||{}).grup}},P1);
+ok('1. sayfa: toplam 25, eksik 11–25, grup kodu BE5',m1.n===10&&m1.top===25&&m1.e==='11–25'&&m1.g==='BE5',JSON.stringify(m1));
+const m2=await p.evaluate(t=>{const o=troyaParse(t);return{n:o.length,top:o.toplam,e:aralikYaz(o.eksik),ad:o.filter(x=>/DNALP/.test(x.soy)).map(x=>x.no+x.koltuk).join(',')}},'#TROYA#\n'+P1+'\n#TROYA#\n'+P3+'\n#TROYA#\n'+P2);
+ok('3 sayfa (karışık sırayla): 25 yolcu, eksik yok; adaş farklı satır no ile ayrı',m2.n===25&&m2.e===''&&m2.ad==='110A,2514A',JSON.stringify(m2));
+await p.evaluate(()=>{const k='TK9994 IST-NAV 13:00';if(!D.F.includes(k))D.F.unshift(k);D.AC.TK9994={tip:'320',ad:'Airbus A320',tarih:new Date().toISOString().slice(0,10),kaynak:'deneme'};D.cur=k;D.P[k]=[];tab='ucus';save();render()});
+const pen=async t=>{await p.evaluate(t=>{A.opxOpen();$('opxt').value=t;opxRun(t)},t);await p.waitForTimeout(200);return p.evaluate(()=>{const u=[...document.querySelectorAll('#opxr .uyari')].map(x=>x.innerText.replace(/\s+/g,' ')).find(x=>/TROYA/.test(x))||'';return u})};
+const d1=await pen(P1);ok('pencere: 10 / 25 alındı, eksik satır 11–25',/10 \/ 25 yolcu alındı · eksik satır 11–25/.test(d1),d1);
+const d12=await pen(P1+'\n#TROYA#\n'+P2);ok('pencere: iki sayfa 20 / 25, eksik 21–25',/20 \/ 25 yolcu alındı · eksik satır 21–25/.test(d12),d12);
+const ekle=async t=>{await pen(t);await p.evaluate(()=>{const b=document.querySelector('[data-a="opxApply"]');b.click()});await p.waitForTimeout(1200);return p.evaluate(()=>{const s=QCK.sy.TK9994;window._ut='plan';render();const dk=[...document.querySelectorAll('.dk li,.dikkat li,.ud li')].map(x=>x.innerText).join(' | ');return{n:s?s.r.size:0,bek:s?s.bek:0,dk:document.body.innerText.match(/Listenin[^\n]*/)?.[0]||''}})};
+const u1=await ekle(P1);ok('1. sayfa uçuşa: 10 / 25, Dikkat eksik satır 11–25',u1.n===10&&u1.bek===25&&/10 \/ 25 kaydı alındı · eksik satır 11–25/.test(u1.dk),JSON.stringify(u1));
+const d2=await pen(P2);ok('ayrı pencerede 2. sayfa: önceki sayfa eksik sayılmaz',/20 \/ 25 yolcu alındı · eksik satır 21–25/.test(d2),d2);
+const u2=await ekle(P2);ok('2. sayfa uçuşa: 20 / 25',u2.n===20&&/eksik satır 21–25/.test(u2.dk),JSON.stringify(u2));
+const u2b=await ekle(P2);ok('aynı sayfa tekrar eklenince yolcu çoğalmaz',u2b.n===20,JSON.stringify(u2b));
+const d3=await pen(P3);ok('son sayfa: liste tam 25 / 25',/TROYA listesi tam: 25 \/ 25/.test(d3),d3);
+const u3=await ekle(P3);ok('3. sayfa uçuşa: 25 kayıt, eksik uyarısı yok',u3.n===25&&!u3.dk,JSON.stringify(u3));
+const rp=await p.evaluate(()=>{const v=(D.P[D.cur]||[]).length;return v});ok('yolcular uçuşa yerleşti',rp>=20,rp);
 console.log('err',JSON.stringify(er));await b.close()})();

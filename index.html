@@ -363,7 +363,8 @@ button,.btn,.chip,.fchip,.seat,.qs{transition:background-color .12s ease,border-
 .seat.a,.srow.bz .seat.a{background:var(--gold);color:#fff}
 .seat.a2,.srow.bz .seat.a2{background:#f2b8bc;color:#5c0f15}
 .seat.ghost{visibility:hidden}
-.uyari{border-radius:10px;padding:9px 11px;margin:6px 0;font-size:12.5px;line-height:1.45;background:#fff6e0;border:1px solid #f0d58a;color:#5a4300}.uyari.kirmizi{background:#fdecea;border-color:#f1a9a0;color:#7a1212}.uyari.gri{background:var(--soft);border-color:var(--line);color:var(--muted)}.uyari.sari{background:#eef4ff;border-color:#b8ccf2;color:#1d3461}
+.uyari{border-radius:10px;padding:9px 11px;margin:6px 0;font-size:12.5px;line-height:1.45;background:#fff6e0;border:1px solid #f0d58a;color:#5a4300}.uyari.kirmizi{background:#fdecea;border-color:#f1a9a0;color:#7a1212}.uyari.gri{background:var(--soft);border-color:var(--line);color:var(--muted)}
+.uyari.yesil{background:#e9f6ee;border-color:#a8d8b9;color:#14532d}.uyari.sari{background:#eef4ff;border-color:#b8ccf2;color:#1d3461}
 .opxed .sup{background:#fff4c2;border-color:#e0b100}.opxed{display:grid;grid-template-columns:2fr 1.2fr 0.8fr;gap:6px}.opxed .field{padding:8px 10px;font-size:13px}
 body.surukle::after{content:'Ekran görüntüsünü bırakın — yolcu listesi ve koltuk haritası okunacak';position:fixed;inset:12px;border:3px dashed var(--crim,#8c1a2b);border-radius:18px;background:#fff9;display:flex;align-items:center;justify-content:center;font:700 18px system-ui;color:#8c1a2b;z-index:99;pointer-events:none}
 .pxcik{align-self:center;margin-left:6px;width:34px;height:34px;border-radius:10px;border:1px solid #f1a9a0;background:#fdecea;color:#b42318;font-weight:800;font-size:15px;flex:none}
@@ -903,7 +904,7 @@ const RDB={collection:c=>({onSnapshot(cb){RL[c]=cb;if(RSTORE)rEmit(c);else rLoad
   add:d=>rWrite(c,'y'+Date.now().toString(36),d,'set')})};
 async function ritaDb(){return window.RITA_STANDALONE?RDB:null}
 /* yeni sürüm denetimi: açılışta, uygulama öne gelince ve 10 dakikada bir; yeni sürüm varsa yenilenir */
-const SURUM='RITA 31.7';let SURUM_YENI=false;
+const SURUM='RITA 31.8';let SURUM_YENI=false;
 async function surumBak(){if(!window.RITA_STANDALONE)return;try{const r=await fetch('./?sv='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const SURUM='([^']+)'/);
   if(m&&m[1]!==SURUM&&!SURUM_YENI){SURUM_YENI=true;try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
     const kos=()=>{if(!busy()){location.reload()}else setTimeout(kos,4000)};const b=document.createElement('div');b.className='surum-bar';b.innerHTML='<span>Yeni sürüm hazır ('+m[1]+'). Yenileniyor…</span><button type="button">Şimdi yenile</button>';b.querySelector('button').onclick=()=>location.reload();document.body.appendChild(b);setTimeout(kos,2500)}}catch(e){}}
@@ -1719,7 +1720,8 @@ function ucusDikkat(){const f=D.cur,P=ppl(),o=qcSay(f),no=flNo(f),u=[],say=fn=>P
   const yap=say(p=>p.canli&&p.seat&&p.qck&&p.seat!==p.qck),yeni=((QCK.olay||{})[f]||[]).filter(e=>!e.gor).length,bag=QCK.durum[no]?bagOneri(f).length:0;
   if(o&&o.eks)ek('k','Quick Check listesi eksik: '+o.eks,'qc');
   {const sy=(QCK.sy||{})[no];if(sy&&sy.fazla)ek('k','Quick Check listesi değişti ('+sy.fazla+' kayıt fazla): Quick Check’te sayfaları bir kez gezin','qc')}
-  {const sy=(QCK.sy||{})[no];if(sy&&sy.ekran&&sy.bek&&sy.r.size<sy.bek)ek('k','Quick Check listesinin '+sy.r.size+' / '+sy.bek+' kaydı alındı · kalan sayfaların ekran görüntüsünü yapıştırın (Ctrl + V)','qc')}
+  {const sy=(QCK.sy||{})[no];if(sy&&sy.ekran&&sy.bek&&sy.r.size<sy.bek){const tn=new Set([...sy.r.values()].map(y=>y.tno).filter(Boolean)),ek2=[];if(tn.size)for(let i=1;i<=sy.bek;i++)if(!tn.has(i))ek2.push(i);
+    ek('k','Listenin '+sy.r.size+' / '+sy.bek+' kaydı alındı'+(ek2.length?' · eksik satır '+aralikYaz(ek2):'')+' · kalan sayfaları ekleyin (fotoğraf ya da Ctrl + V)','qc')}}
   if(ymDurum()==='dur'&&QCK.ymNo===no)ek('k','Quick Check takibi durdu · yer imine bir kez dokunun','qc');
   {const n=say(p=>!p.seat);if(n&&assigned())ek('k',n+' yolcuya koltuk verilemedi','plan')}
   {const n=say(p=>p.esAyri);if(n)ek('k',n+' ricalin eşi yanında değil','plan')}
@@ -2124,9 +2126,9 @@ function yorumAl(L,dev){let t=String(L||'');if(!dev){const k=t.search(/!VIP!|\*\
    Aynı liste birden çok okumada / fotoğrafta gelirse satırlar birleşir (en iyi okunan esas). "#TROYA#" satırı yeni okuma bloğu açar. */
 const TRY_HDR=/^#TROYA#|COMMENTED\s*PAX|CHECK[\s-]*IN\s*BY\s*VIP|\bTK\s?\d{2,4}\s+[0-3O]\d[A-Z]{3}\b/,TRY_SON=/END\s*NAMES|TROYA\s*LIVE|PRODUCTION\s*SYSTEM|^\s*QVP\b|\b\d{2}[A-Z]{3}\s+\d{4}Z\b|THINKVISION|TERMINAL\d?\s*ADRES/;
 const TRY_OC={I:'[I1L|!]',S:'[S5$]',T:'[T7]',O:'[O0Q]',A:'[A4]',B:'[B8]',E:'[E3]',Z:'[Z2]',G:'[G6]',L:'[L1I]',Y:'[YV¥]',V:'[VY]'},TRY_IS=/(?<![A-Z0-9])[|I1LJ!\[({]?\s?(?:V[I1L][PF]|U[PF]GR)[|I1L!\])}]?(?![A-Z0-9])/;
-function troyaVar(t){const T=String(t||'').toUpperCase();return/COMMENTED\s*[PF]A[XK]|CHECK[\s-]*IN\s*BY\s*V/.test(T)||(/END\s*NAMES/.test(T)&&(T.match(/\b\d{1,2}[A-K]\s*-\s*[MFC]\b/g)||[]).length>=2)}
+function troyaVar(t){const T=String(t||'').toUpperCase();return/COMMENTED\s*[PF]A[XK]|CHECK[\s-]*IN\s*BY\s*V/.test(T)||(/END\s*NAMES/.test(T)&&(T.match(/\b\d{1,2}[A-K]\s*-\s*[MFC]\b/g)||[]).length>=2)||(T.match(/^\W{0,4}\d{1,3}\s*\.\s*[A-Z]{2,}.{0,30}\s[A-Z]{3}\s+[CYF]\b.{0,30}?\b\d{2}[A-K]\s*-\s*[MFCI]\b/gm)||[]).length>=3}
 const TRY_DZ=[[/\bA[ITY]{1,2}L?[EC][S5][TIY1L]\b/g,'AILESI'],[/\bMA[HN]?I[YV]ET[I1]N[DO]E\b/g,'MAIYETINDE'],[/\bU[VY]E[S5][TIY1]\b/g,'UYESI'],[/\bTUMG[EC]N[EC]RAL\b/g,'TUMGENERAL'],[/\bM[I1]LL[EC]TV[EC]K[I1]L[I1]\b/g,'MILLETVEKILI'],
-  [/\b[BD3]A[KI]?[GK]?AN([IT1L]{0,2})\b/g,(m,a)=>'BAKAN'+(a?'I':'')],[/\bDAN[I1][SH]{1,2}[MH]AN[I1T\]]?/g,'DANISMANI'],[/\bAIL[TE][SO][I1]\b/g,'AILESI'],[/\b[PF]R[OC]T[OC]K[OC]L\b/g,'PROTOKOL'],[/\bG[OC]R[EC]VL[I1][SC][I1TE]\b/g,'GOREVLISI'],[/\bK[OC]RUMA[S5][IT1]\b/g,'KORUMASI'],[/\b[HN][I1]ZM[EC]TL[EC]R\b/g,'HIZMETLER'],[/\b[GS]OSYAL\b/g,'SOSYAL'],[/\b[RA]ILE\b/g,'AILE'],[/\bAIL[EC]\b/g,'AILE'],
+  [/\b[BD3]A[KI]?[GK]?AN([IT1L]{0,2})\b/g,(m,a)=>'BAKAN'+(a?'I':'')],[/\bDAN[I1][SH]{1,2}[MH]AN[I1T\]]?/g,'DANISMANI'],[/\bAIL[TE][SO][I1]\b/g,'AILESI'],[/\b[PF]R[OC]T[OC]K[OC]L\b/g,'PROTOKOL'],[/\bG[OC]R[EC]VL[I1][SC][I1TE]\b/g,'GOREVLISI'],[/\bK[OC]RUMA[S5][IT1]\b/g,'KORUMASI'],[/\b[OC]GL[UVY]\b/g,'OGLU'],[/\bK[I1]Z[I1T]\b/g,'KIZI'],[/\b[HN][I1]ZM[EC]TL[EC]R\b/g,'HIZMETLER'],[/\b[GS]OSYAL\b/g,'SOSYAL'],[/\b[RA]ILE\b/g,'AILE'],[/\bAIL[EC]\b/g,'AILE'],
   [/\bYARD[I1]MC[I1][SC][I1T]\b/g,'YARDIMCISI'],[/\bM[I1][SZ]AF[I1]R[I1E]?\b/g,'MISAFIRI'],[/\bEM[EC]KL[I1\]]\b/g,'EMEKLI'],[/\b[EC][SC][I1]I?\b/g,'ESI'],[/\bO[CG]LU\b/g,'OGLU'],[/\bVE\s+[EC][SCO5][I1TL]\b/g,'VE ESI'],[/\bK[I1]Z[I1]\b/g,'KIZI'],[/\bMA[I1T][I1!](?=\s|$)/g,'MAI'],[/\bVAL[I1Y][SC][I1Y]N[I1Y]N\b/g,'VALISININ'],[/\bGAZ[I1T]{1,2}ANTEP\b/g,'GAZIANTEP'],[/\bD[O0]N[EC]M\b/g,'DONEM']];
 function troyaYorum(s){let t=troyaYorum0(s);TRY_DZ.forEach(([a,b])=>t=t.replace(a,b));return t}
 function troyaYorum0(s){return String(s||'').replace(/(?<![A-Z0-9])[|I1LJ!\[({]?\s?V[I1L][PF][|I1L!\])}]?(?![A-Z0-9])/g,' !VIP! ').replace(/(?<![A-Z0-9])[|I1LJ!\[({]?\s?U[PF]GR[|I1L!\]})]?(?![A-Z0-9])/g,' UPGR ')
@@ -2142,8 +2144,8 @@ function troyaParse(text){const L=String(text||'').toLocaleUpperCase('tr').repla
     while((m=re.exec(l))){const pre=l.slice(0,m.index+m[0].length-3);if(/[A-Z]{3,}/.test(pre)&&!YOK.test(m[1]))s.add(m[1]);re.lastIndex=m.index+1}s.forEach(w=>say[w]=(say[w]||0)+1)});
   const D=Object.keys(say).sort((a,b)=>say[b]-say[a])[0];if(!D||say[D]<2)return null;
   const DR=new RegExp('(?<![A-Z0-9])([A-Z])?('+[...D].map(c=>TRY_OC[c]||c).join('')+')(?=(?![A-Z0-9])|[CYV](?![A-Z0-9]))');
-  const rows=[],TIP={};let blk=0,son=null,bitti=false,sira=0;
-  L.forEach(l0=>{const l=l0.replace(/[‘’“”"`´]/g,' ');if(TRY_HDR.test(l)){if(/^#TROYA#/.test(l)||!TIP[blk]||TIP[blk]==='?'&&rows.some(r=>r.blk===blk))blk++;son=null;bitti=false;sira=0;TIP[blk]=/CHECK[\s-]*IN\s*BY/.test(l)?'ci':/COMMENTED/.test(l)?'cm':TIP[blk]||'?';return}if(TRY_SON.test(l)){son=null;bitti=true;return}if(bitti&&!/\d\s*[.,]\s*[A-Z0-9]{3}/.test(l))return;
+  const rows=[],TIP={},TOP=[];let blk=0,son=null,bitti=false,sira=0,sonG=false;
+  L.forEach(l0=>{const l=l0.replace(/[‘’“”"`´]/g,' ');if(TRY_HDR.test(l)){{const h=l.replace(/(?<=\d|\s)O(?=\s*[FCY]\b)|\bO(?=\s+F)/g,'0').match(/(?<![0-9])(\d{1,3})\s*F\s*(\d{1,3})\s*C\s*(\d{1,3})\s*Y\b/);if(h){const t=+h[1]+ +h[2]+ +h[3];if(t>0&&t<400)TOP.push(t)}}if(/^#TROYA#/.test(l)||!TIP[blk]||TIP[blk]==='?'&&rows.some(r=>r.blk===blk))blk++;son=null;bitti=false;sira=0;TIP[blk]=/CHECK[\s-]*IN\s*BY/.test(l)?'ci':/COMMENTED/.test(l)?'cm':TIP[blk]||'?';return}if(TRY_SON.test(l)){if(/END\s*NAMES/.test(l)&&rows.some(r=>r.blk===blk))sonG=true;son=null;bitti=true;return}if(bitti&&!/\d\s*[.,]\s*[A-Z0-9]{3}/.test(l))return;
     const dm=DR.exec(l);
     if(dm){const pre=l.slice(0,dm.index),rest=l.slice(dm.index+dm[0].length),cls=/^\s*[.,]?\s*([A-Z¥©€]{1,2})(?![A-Z0-9])/.exec(rest),c1=cls?cls[1]:'',sinif=/[C©J]/.test(c1)?'C':/[YV¥]/.test(c1)?'Y':'';
       const st=troyaKoltuk(rest,sinif),pr=pre.replace(/^[^A-Z0-9]+/,''),nm=/^(.*?)(\d{1,3}|[0-9SOILZ$]{1,2})?\s*[.,·\-]\s*(?=[A-Z0-9])(.*)$/.exec(pr)||/^()(\d{1,3})\s+(?=[A-Z0-9])(.*)$/.exec(pr),body=(nm&&nm[3].trim().length>=2?nm[3]:pr.replace(/^[^A-Z]+/,'')).trim();
@@ -2153,15 +2155,17 @@ function troyaParse(text){const L=String(text||'').toLocaleUpperCase('tr').repla
       const soy=s0.replace(/0/g,'O').replace(/1/g,'I').replace(/5|\$/g,'S').replace(/8/g,'B').replace(/[^A-ZÇĞİÖŞÜ]/g,'');
       const ok=(soy.length>=3||SY0&&SY0.has(norm(soy)))&&/[AEIOUÖÜ]/.test(soy)&&(st||(cls&&sinif&&/[*X¥«»~]/.test(rest.slice(cls[0].length,cls[0].length+6)))||/(?<![0-9])[0-9O]\s*\/\s*[0-9O]{1,2}(?![0-9])|\bPLD\b/.test(rest.slice(0,60)));
       if(ok){let no=nm&&nm[2]?+nm[2].replace(/[SZ$]/g,c=>({S:5,Z:2,$:5})[c]).replace(/O/g,'0').replace(/[IL]/g,'1'):0;if(!(no>0&&no<400))no=0;
-        let g='',sonra=rest;if(st){const ara=rest.slice(cls?cls[0].length:0,st.i).replace(/[*X«»~=¥]/g,' ').trim().split(/\s+/).map(w=>w.replace(/^([A-Z])Z$/,'$12').replace(/^O(?=\d)/,'0')).filter(w=>/^([A-Z]\d|\d\d)$/.test(w));g=ara.length?ara[ara.length-1]:'';sonra=rest.slice(st.i+st.n)}
+        let g='',sonra=rest;if(st){const ara=rest.slice(cls?cls[0].length:0,st.i).replace(/[*X«»~=¥]/g,' ').trim().split(/\s+/).map(w=>w.replace(/^([A-Z])Z$/,'$12').replace(/^O(?=\d)/,'0')).filter(w=>/^([A-Z]{1,2}\d|\d\d)$/.test(w));g=ara.length?ara[ara.length-1]:'';sonra=rest.slice(st.i+st.n)}
         else{const b=/(?<![0-9])[0-9O]\s*\/\s*[0-9O]{1,2}(?![0-9])|\bPLD\b/.exec(rest);if(b)sonra=rest.slice(b.index)}
-        const r={no,blk,sira:++sira,soy,ini,sinif,koltuk:st?st.kt:'',cins:st?st.g:'',grup:g,ham:l0.trim(),ad:'',yorum:''};
+        const r={no,blk,tp:TIP[blk]||'?',sira:++sira,soy,ini,sinif,koltuk:st?st.kt:'',cins:st?st.g:'',grup:g,ham:l0.trim(),ad:'',yorum:''};
         const ky=sonra.replace(/^\s*(?:\d{1,2}\s*\/\s*\d{1,3}|PLD|[0-9OIL]\s*\/\s*[0-9OIL]{1,3})/,''),mi=ky.search(TRY_IS);
         if(mi>=0)r.yorum=ky.slice(mi);else if(TIP[blk]!=='cm'){const a=/^[^A-Z]*([A-Z]{3,})[\]|]?(\s+\S{0,2}[6G©][NM08O]\b)?/.exec(ky);if(a&&!/^(PLD|END)$/.test(a[1])&&(TIP[blk]==='ci'||a[2]))r.ad=a[1]}
         rows.push(r);son=r;return}}
     if(/^\W{0,6}\d{1,2}\s*[.,]\s*[A-Z0-9]{3,}/.test(l)&&dm){son=null;sira++;return}
     if(son){const mi=l.search(TRY_IS),t=troyaYorum(l);if(mi>=0)son.yorum=(son.yorum?son.yorum+'\n':'')+l.slice(mi);else if((t.match(/[A-ZÇĞİÖŞÜ]{4,}/g)||[]).length>=2&&son.yorum)son.yorum+='\n'+l;else return;son.ham+='\n'+l0.trim()}});
   if(!rows.length)return null;
+  /* başlığı görünmeyen sayfa (TROYA'da 2. sayfa): ad sütunu varsa CHECK-IN BY VIP, açıklama satırı varsa COMMENTED PAX */
+  [...new Set(rows.map(r=>r.blk))].forEach(b=>{const R=rows.filter(r=>r.blk===b);if(R[0].tp!=='?')return;const t=R.filter(r=>r.ad).length*2>R.length?'ci':R.some(r=>r.yorum)?'cm':'?';R.forEach(r=>r.tp=t)});
   /* satır numarası: blokta çoğu okunmuş ve artan sıradaysa esas; değilse okuma sırası */
   [...new Set(rows.map(r=>r.blk))].forEach(b=>{const R=rows.filter(r=>r.blk===b),of=R.map(r=>r.no?r.no-r.sira:null),T=R.map((r,i)=>of[i]!==null&&R.some((z,j)=>j!==i&&Math.abs(j-i)<=3&&of[j]===of[i]));
     const g=T.some(Boolean);R.forEach((r,i)=>{r.nog=g;if(T[i])return;if(!g){r.no=r.sira;return}let j=i-1;while(j>=0&&!T[j])j--;if(j>=0){r.no=R[j].no+(r.sira-R[j].sira);return}j=i+1;while(!T[j])j++;r.no=Math.max(1,R[j].no-(R[j].sira-r.sira))})});
@@ -2179,6 +2183,7 @@ function troyaParse(text){const L=String(text||'').toLocaleUpperCase('tr').repla
   const yak=(a,b)=>{const x=norm(a.soy),y=norm(b.soy);if(x===y)return true;if(Math.min(x.length,y.length)>=5&&(x.startsWith(y)||y.startsWith(x)))return true;
     if(a.nog&&b.nog&&a.no===b.no&&x[0]===y[0]&&Math.abs(x.length-y.length)<=1)return true;return x.length>=5&&fark(x,y)<=1};
   const ysk=y=>{let p=0;String(y||'').split(/[\s·]+/).forEach(w=>{if(!w)return;if(/^[A-ZÇĞİÖŞÜ]{3,}$/.test(w)&&/[AEIOU]/.test(w)&&!/[^AEIOU]{4}|III/.test(w))p+=2;else if(!/^(UPGR|MV|SN|VE|\d{1,2}\.?)$/.test(w))p-=1});return p};
+  const karisik=new Set(rows.map(r=>r.tp).filter(t=>t!=='?')).size>1;/* COMMENTED PAX + CHECK-IN BY VIP birlikte: satır numaraları farklı liste, eksik/toplam hesaplanmaz */
   const out=[];rows.forEach(r=>{const e=out.find(o=>!o._b.has(r.blk)&&yak(o,r)&&(!o.ini||!r.ini||o.ini===r.ini||(o.nog&&r.nog&&o.no===r.no)||(o.koltuk&&o.koltuk===r.koltuk))&&(!o.koltuk||!r.koltuk||o.koltuk===r.koltuk||(o.nog&&r.nog&&o.no===r.no)));
     if(!e){r._b=new Set([r.blk]);r._s={};r._s[r.soy]=1;out.push(r);return}e._b.add(r.blk);e._s[r.soy]=(e._s[r.soy]||0)+1;const[iy,kt]=puan(r)>puan(e)?[r,e]:[e,r];
     ['ini','sinif','koltuk','cins','grup','ad'].forEach(k=>{if(iy[k])e[k]=iy[k];else if(kt[k])e[k]=kt[k]});if(r.nog&&!e.nog){e.no=r.no;e.nog=1}
@@ -2187,9 +2192,9 @@ function troyaParse(text){const L=String(text||'').toLocaleUpperCase('tr').repla
   /* "… VE EŞİ": aynı gruptaki/soyadlı ilk erkek asıl yolcu, diğeri eşi */
   out.forEach(r=>{if(!/\bVE\s+ES[I1L]\b/.test(r.yorum))return;const E=out.filter(z=>z!==r&&/\bVE\s+ES[I1L]\b/.test(z.yorum)&&(z.grup&&z.grup===r.grup||norm(z.soy)===norm(r.soy)));
     const asil=[r].concat(E).sort((a,b)=>(a.cins==='M'?0:1)-(b.cins==='M'?0:1)||a.no-b.no)[0];r._es=r!==asil});
-  out.forEach(r=>{if(r._es===false)r.yorum=r.yorum.replace(/\s*\bVE\s+ES[I1L]\b/,'');else if(r._es)r.yorum=r.yorum.replace(/\bVE\s+ES[I1L]\b/,'ESI');delete r._es;delete r._b;delete r._s;delete r.blk;delete r.sira;r.grup=r.grup||'t'+r.no;r.varis=D});
-  const NO=new Set(out.filter(o=>o.nog).map(o=>o.no)),mx=Math.max(0,...NO),eksik=[];if(NO.size>=2)for(let i=1;i<mx;i++)if(!NO.has(i))eksik.push(i);
-  out.sort((a,b)=>a.no-b.no);out.eksik=eksik;out.varis=D;return out}
+  out.forEach(r=>{if(r._es===false)r.yorum=r.yorum.replace(/\s*\bVE\s+ES[I1L]\b/,'');else if(r._es)r.yorum=r.yorum.replace(/\bVE\s+ES[I1L]\b/,'ESI');delete r._es;delete r._b;delete r._s;delete r.blk;delete r.tp;delete r.sira;r.grup=r.grup||'t'+r.no;r.varis=D});
+  const NO=new Set(out.filter(o=>o.nog).map(o=>o.no)),mx=Math.max(0,...NO),eksik=[],toplam=TOP.length&&!karisik?Math.max(...TOP):0,ust=Math.max(mx,toplam);if(NO.size>=2&&!karisik)for(let i=1;i<=ust;i++)if(!NO.has(i))eksik.push(i);
+  out.sort((a,b)=>a.no-b.no);out.eksik=eksik;out.toplam=toplam;out.son=sonG;out.varis=D;return out}
 /* TROYA fotoğrafı (ekran, moire, kâğıt): kanal seçimi, bulanıklaştırma, yerel ışık dengesi, gerekirse eşik ve eğiklik düzeltmesi */
 function troyaPrep(img,o){o=o||{};const W0=img.naturalWidth,H0=img.naturalHeight,sc=(o.w||2600)/W0,W=Math.round(W0*sc),H=Math.round(H0*sc);
  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(img,0,0,W,H);
@@ -2436,7 +2441,7 @@ function ekranAktar(){const U=OPX.filter(o=>o.ust);if(U.length&&!($('opxteyit')&
   const hd=$('opxhedef')&&$('opxhedef').value;if(hd&&hd!==D.cur){D.cur=hd;save()}const f=D.cur,no=flNo(f),sy=(QCK.sy||{})[no];
   const kk=new Set(),Y=OPX.filter(o=>o.rol!=='atla'&&String(o.soy||'').replace(/[^A-ZÇĞİÖŞÜ]/gi,'').length>=2).map((o,i)=>{const soy=sadeTr(o.soy).replace(/[^A-Z ]/g,'').trim().slice(0,40),ini=sadeTr(o.ad||o.ini||'').replace(/[^A-Z]/g,'').slice(0,1),g=o.grup&&!/^t\d/.test(o.grup)?sadeTr(o.grup).replace(/[^A-Z0-9]/g,'').slice(0,8):'';
     let k=soy+'|'+ini+'|'+g;if(kk.has(k))k+='#'+i;kk.add(k);const kol=/^\d{1,2}[A-K]$/.test(o.koltuk||'')?o.koltuk:'';
-    return{k,soyad:soy,adBas:ini,koltuk:kol,ci:false,sinif:o.sinif==='C'||o.sinif==='Y'?o.sinif:'',not:((o.vip||o.yorum?'!VIP! ':'')+sadeTr(o.yorum||'')).replace(/\s+/g,' ').trim().slice(0,300)}});
+    const r={k,soyad:soy,adBas:ini,koltuk:kol,ci:false,sinif:o.sinif==='C'||o.sinif==='Y'?o.sinif:'',not:((o.vip||o.yorum?'!VIP! ':'')+sadeTr(o.yorum||'')).replace(/\s+/g,' ').trim().slice(0,300)};if(o.tro&&o.nog&&o.no>0&&o.no<400)r.tno=o.no;return r});
   if(!Y.length)return toast('Aktarılacak yolcu yok');
   if(U.length){D.TEY=D.TEY||{};const T=D.TEY[f]=D.TEY[f]||{};U.forEach(o=>T[nk(o.m.x.n)]=Date.now())}
   const m={kaynak:'yerimi',surum:12,tur:'tam',ekran:1,ucus:{no,tarih:(sy&&sy.tarih)||''},yolcular:Y,koltuklar:null,sayfa:0,toplam:0,beklenen:window._opxBek||0,gor:[],zaman:Date.now()};
@@ -2447,11 +2452,13 @@ function ekranAktar(){const U=OPX.filter(o=>o.ust);if(U.length&&!($('opxteyit')&
    farklı sınıf (C/Y) hiç birleşmez (mükerrer kural C satırını esas alır). */
 function ekranBirlestir(s,L){const nt=y=>String(y.not||'').replace(/\s+/g,' ').trim(),ns=y=>norm(y.soyad||''),kul=new Set(),hit=new Map();
   const ad=(z,y,tam)=>{const a=ns(z),b=ns(y);if(!(a===b||(!tam&&a.length>=5&&b.length>=5&&lev1(a,b)<=1)))return false;if(z.adBas&&y.adBas&&z.adBas!==y.adBas)return false;if(z.sinif&&y.sinif&&z.sinif!==y.sinif)return false;return true};
-  /* 1) aynı koltuk */L.forEach((y,i)=>{if(!y.koltuk)return;for(const [k,z] of s.r)if(!kul.has(k)&&z.koltuk===y.koltuk&&ad(z,y)){kul.add(k);hit.set(i,k);break}});
+  /* 0) TROYA satır numarası (sayfalar 1–10, 11–20…): aynı numara + aynı soyad → aynı yolcu; numaralar farklıysa birleşmez */
+  L.forEach((y,i)=>{if(!y.tno)return;for(const [k,z] of s.r)if(!kul.has(k)&&z.tno===y.tno&&ad(z,y)){kul.add(k);hit.set(i,k);break}});
+  /* 1) aynı koltuk */L.forEach((y,i)=>{if(!y.koltuk||hit.has(i))return;for(const [k,z] of s.r)if(!kul.has(k)&&z.koltuk===y.koltuk&&ad(z,y)&&!(z.tno&&y.tno&&z.tno!==y.tno)){kul.add(k);hit.set(i,k);break}});
   /* 2) aynı açıklama, farklı koltuk (Quick Check'te koltuğu değişmiş): yalnız aynı sayfa yeniden alınıyorsa (bu görüntüdeki başka satırlar koltuğuyla eşleşti) ya da liste tamsa; farklı sayfadaki adaş ayrı kalır */
   const ayniSayfa=hit.size>0||(s.bek&&s.r.size>=s.bek);
   L.forEach((y,i)=>{if(hit.has(i)||!ayniSayfa||!nt(y))return;for(const [k,z] of s.r)if(!kul.has(k)&&ad(z,y,1)&&nt(z)===nt(y)&&!L.some(w=>w!==y&&w.koltuk&&w.koltuk===z.koltuk)){kul.add(k);hit.set(i,k);break}});
-  L.forEach((y,i)=>{const h=hit.get(i);if(h){const z=s.r.get(h),o=Object.assign({},z);if(y.koltuk)o.koltuk=y.koltuk;if(y.sinif&&!z.no)o.sinif=y.sinif;if(!z.no&&nt(y).length>nt(z).length)o.not=y.not;if(!o.adBas&&y.adBas)o.adBas=y.adBas;s.r.set(h,o)}
+  L.forEach((y,i)=>{const h=hit.get(i);if(h){const z=s.r.get(h),o=Object.assign({},z);if(y.koltuk)o.koltuk=y.koltuk;if(y.sinif&&!z.no)o.sinif=y.sinif;if(!z.no&&nt(y).length>nt(z).length)o.not=y.not;if(!o.adBas&&y.adBas)o.adBas=y.adBas;if(!o.tno&&y.tno)o.tno=y.tno;s.r.set(h,o)}
     else{let k='e'+s.r.size+'|'+y.k;while(s.r.has(k))k+='+';s.r.set(k,Object.assign({},y,{_sf:0}))}});
   s.ekran=(s.ekran||0)+1}
 function yerimiAl(m,ack){if(!m||m.tur!=='tam'||!canliGecerli(m)){toast('Quick Check verisi okunamadı');return false}const m0=m;if(Array.isArray(m.yolcular)&&m.yolcular.some(y=>y.no))m.yolcular=m.yolcular.filter(y=>y.no||(String(y.soyad||'').length>=2&&(y.not||y.koltuk)));
@@ -2655,6 +2662,17 @@ function ylHtml(){const Y=(D.YL||{})[D.cur];if(!Y||!Y.l||!Y.l.length)return'';co
   const pr=o=>{const x=kim(o);if(x)return x.seat;const par=Y.l[o.bag],px=par&&par.rol==='rical'?kim(par):null;if(!px)return'';const t=o.rol==='es'?'comp':'ms',k=o.bag+t,i=say[k]=(say[k]||0);say[k]++;return(px[t]||[])[i]||''};
   const L=Y.l.map(o=>Object.assign({},o,{m:o.mn?{x:{n:o.mn,t:o.mt,r:o.mr}}:null}));
   return'<section class="panel"><h2 class="h">TROYA LİSTESİ · YOLCULAR VE KOLTUKLARI<span class="sp"></span>'+adm('<button class="btn sm" data-a="ylSil" type="button">Kaldır</button>')+'</h2><p class="note" style="margin-top:0">'+esc(fmtD(String(Y.t||'').slice(0,10)))+' '+esc(String(Y.t||'').slice(11,16))+' · fotoğraftan okunan '+L.length+' yolcu, rical sırasıyla. Koltuk: check-in · RITA: önerilen.</p>'+opxTablo(L,pr)+'</section>'}
+/* satır numaraları → "4, 8–12" */
+function aralikYaz(a){const s=[...new Set(a)].sort((x,y)=>x-y),o=[];for(let i=0;i<s.length;i++){let j=i;while(j+1<s.length&&s[j+1]===s[j]+1)j++;o.push(j>i?s[i]+'–'+s[j]:''+s[i]);i=j}return o.join(', ')}
+/* TROYA sayfaları (ekranda yaklaşık 10 yolcu, MD ile sonraki sayfa): kaç yolcu alındı, hangi satırlar eksik */
+function troyaDurum(hedef){const T=window._opxTro;if(!T)return'';const sy=(QCK.sy||{})[flNo(hedef)],once=new Set(sy?[...sy.r.values()].map(y=>y.tno).filter(Boolean):[]);
+  const top=T.top||(sy&&sy.bek)||0,U=new Set(OPX.filter(o=>o.tro&&o.nog).map(o=>o.no).concat([...once])),al=U.size||T.n,ek=[];
+  if(U.size>=2){for(let i=1,m=Math.max(top,...U);i<=m;i++)if(!U.has(i))ek.push(i)}else T.eksik.forEach(n=>ek.push(n));
+  const dg=(window.RITA_STANDALONE?'<label class="btn sm pri" for="opxf">Sonraki sayfayı ekle</label>':'')+'<button class="btn sm" data-a="panoYapistir" type="button">Ekran görüntüsünü yapıştır</button>';
+  if(top&&al>=top&&!ek.length)return'<div class="uyari yesil"><b>TROYA listesi tam: '+al+' / '+top+' yolcu.</b></div>';
+  if(ek.length){const sayfa=/–/.test(aralikYaz(ek));return'<div class="uyari sari"><b>TROYA: '+al+(top?' / '+top:'')+' yolcu alındı · eksik satır '+aralikYaz(ek)+'.</b> '+(sayfa?'Kalan sayfaları ekleyin; sayfalar satır numarasıyla birleşir.':'Aynı sayfayı daha düz ve yakından ekleyin; okunanlar birleşir.')+'<div class="row-btns" style="margin-top:6px">'+dg+'</div></div>'}
+  if(!top&&!T.son)return'<div class="uyari gri"><b>TROYA: '+al+' yolcu alındı.</b> Liste sonu (END NAMES) görünmüyor; sonraki sayfa varsa ekleyin.<div class="row-btns" style="margin-top:6px">'+dg+'</div></div>';
+  return''}
 function opxHtml(){if(!OPX.length)return'<p class="note">Yolcu satırı bulunamadı. Fotoğrafı düz ve yakından çekin.</p>';
   const V=OPX.map((o,i)=>[o,i]).filter(([o])=>o.rol==='rical');
   const U=OPX.filter(o=>o.ust),hf=window._opxF,hedef=window._opxHedef||D.cur;
@@ -2662,7 +2680,7 @@ function opxHtml(){if(!OPX.length)return'<p class="note">Yolcu satırı bulunama
    +(V.length?'<div class="uyari"><b>Listede '+(V.length===1?'rical':V.length+' rical')+' bulunmaktadır.</b> '+V.map(([o])=>esc(o.m.x.n)+' ('+Math.floor(o.m.x.r)+'. madde)').join(', ')+'</div>':'<div class="uyari gri">Listede rical bulunamadı. Gerekirse rolleri elle seçin.</div>')
    +(U.length?'<div class="uyari kirmizi"><b>ÜST DÜZEY YOLCU:</b> '+U.map(o=>'<b>'+esc(o.m.x.n)+'</b> — '+esc(o.m.x.t||'')).join('; ')+'<label style="display:flex;gap:8px;align-items:center;margin-top:8px;font-weight:700"><input type="checkbox" id="opxteyit"> Bu kişinin/kişilerin uçuşta olduğunu teyit ediyorum</label></div>':'')
    +'<label class="lbl" for="opxhedef">Yolcuların aktarılacağı uçuş</label><select class="field" id="opxhedef">'+D.F.map(f=>'<option value="'+esc(f)+'"'+(f===hedef?' selected':'')+'>'+esc(f)+(flNo(f)===hf?' ← fotoğraftaki':'')+'</option>').join('')+(D.F.includes(hedef)?'':'<option value="'+esc(hedef)+'" selected>'+esc(hedef)+'</option>')+'</select>'
-   +((window._opxEksik||[]).length?'<div class="uyari sari"><b>Satır '+window._opxEksik.join(', ')+' okunamadı.</b> Aynı sayfayı daha düz ve yakından çekip ekleyin; okunanlar birleşir.</div>':'')+'<h3 style="margin:12px 0 6px;font-size:13px">Okunan yolcular (rical sırasıyla)</h3>'+opxTablo(OPX)+'<p class="note" style="margin-top:10px"><b>'+OPX.length+' yolcu okundu · '+V.length+' rical eşleşti.</b> Rolleri kontrol edin: <b>Rical</b> business/ön sıraya; <b>Eşi/refakat</b> ricalin yanına; <b>Maiyet</b> ve <b>Koruma</b> her zaman ekonomiye (upgrade notu yoksa).</p>'+(n=>n?'<div class="uyari sari"><b>'+n+' satırda okuma emin değil</b> (sarı kutular). Aktarmadan önce aşağıda fotoğraftaki satırla karşılaştırın.</div>':'')(OPX.filter(o=>{const em=(window._qcEmin||{})[o.sira];return em&&((!em.s&&!o.duz_s)||((!em.k||!o.koltuk)&&!o.duz_k))}).length)+'<h3 style="margin:14px 0 4px;font-size:13px">Kontrol: her yolcunun fotoğraftaki satırı</h3><p class="note" style="margin:0 0 6px">Okunanları görüntüyle karşılaştırıp düzeltin.</p>'
+   +troyaDurum(hedef)+'<h3 style="margin:12px 0 6px;font-size:13px">Okunan yolcular (rical sırasıyla)</h3>'+opxTablo(OPX)+'<p class="note" style="margin-top:10px"><b>'+OPX.length+' yolcu okundu · '+V.length+' rical eşleşti.</b> Rolleri kontrol edin: <b>Rical</b> business/ön sıraya; <b>Eşi/refakat</b> ricalin yanına; <b>Maiyet</b> ve <b>Koruma</b> her zaman ekonomiye (upgrade notu yoksa).</p>'+(n=>n?'<div class="uyari sari"><b>'+n+' satırda okuma emin değil</b> (sarı kutular). Aktarmadan önce aşağıda fotoğraftaki satırla karşılaştırın.</div>':'')(OPX.filter(o=>{const em=(window._qcEmin||{})[o.sira];return em&&((!em.s&&!o.duz_s)||((!em.k||!o.koltuk)&&!o.duz_k))}).length)+'<h3 style="margin:14px 0 4px;font-size:13px">Kontrol: her yolcunun fotoğraftaki satırı</h3><p class="note" style="margin:0 0 6px">Okunanları görüntüyle karşılaştırıp düzeltin.</p>'
     +OPX.map((o,i)=>'<div class="li" style="display:block">'+(o.sira&&(window._qcImg||{})[o.sira]?'<img src="'+window._qcImg[o.sira]+'" alt="Fotoğraftaki satır" style="width:100%;border-radius:6px;border:1px solid var(--line);margin-bottom:6px">':'')
     +(em=>'<div class="opxed"><input class="field mono'+(em&&!em.s&&!o.duz_s?' sup':'')+'" data-opx="soy" data-i="'+i+'" value="'+esc(o.soy||'')+'" aria-label="Soyad" placeholder="Soyad"><input class="field mono" data-opx="ad" data-i="'+i+'" value="'+esc(o.ad||o.ini||'')+'" aria-label="Ad" placeholder="Ad"><input class="field mono'+((em&&(!em.k||!o.koltuk)&&!o.duz_k)||(o.tro&&!o.koltuk)?' sup':'')+'" data-opx="koltuk" data-i="'+i+'" value="'+esc(o.koltuk||'')+'" aria-label="Koltuk" placeholder="Klt"></div>'+(em&&((!em.s&&!o.duz_s)||((!em.k||!o.koltuk)&&!o.duz_k))?'<div class="ti" style="color:#8a5a00">Sarı kutu: okuma emin değil — fotoğraftaki satıra bakıp kontrol edin.</div>':''))((window._qcEmin||{})[o.sira])
     +'<div style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-top:4px"><span class="ti">'+esc([o.sinif?(o.sinif==='C'?'Business (C)':'Ekonomi (Y)'):'',o.varis,o.grup&&!/^t\d/.test(o.grup)?'grup '+o.grup:''].filter(Boolean).join(' · '))+'</span>'+(o.vip?'<span class="tag up">VIP</span>':'')+'</div>'+(o.yorum?'<div class="ti" style="color:#5a4a1a">'+esc(o.yorum)+'</div>':'')
@@ -2674,8 +2692,9 @@ function opxHtml(){if(!OPX.length)return'<p class="note">Yolcu satırı bulunama
     +'<div class="row-btns" style="margin-top:12px"><button class="btn pri" data-a="opxApply" type="button">Uçuşa ekle ve rical sırasına göre yerleştir</button></div>'}
 /* okunan metin: "#TROYA#" ile başlayan bölümler TROYA okuyucusuna, "#QC#" ile başlayanlar ve diğerleri Quick Check okuyucusuna */
 function troyaAyir(T){T=String(T||'');if(!/^#TROYA#/m.test(T))return troyaVar(T)?{tro:T,diger:''}:{tro:'',diger:T};const tro=[],dg=[];let ic=false;
+  {const i=T.search(/^#TROYA#/m),on=T.slice(0,i);if(i>0&&troyaVar(on.replace(/^#QC#.*$/gm,''))&&!/^#QC#/m.test(on))T='#TROYA#\n'+T}
   T.split(/\r?\n/).forEach(l=>{if(/^#TROYA#/.test(l)){ic=true;tro.push(l);return}if(/^#QC#/.test(l)){ic=false;return}(ic?tro:dg).push(l)});return{tro:tro.join('\n'),diger:dg.join('\n')}}
-function opxRun(txt){const T0=String(txt).toUpperCase(),fm=T0.match(/\bTK\s?0*(\d{1,4})\s*\/\s*\d{1,2}[A-Z]{3}/)||T0.match(/^UCUS:\s*TK\s?0*(\d{1,4})/m)||T0.match(/\bTK\s?0*(\d{2,4})\s+[0-3O]\d(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)\b/);window._opxF=fm?'TK'+fm[1]:'';if(window._opxF&&!window._opxHedef){const f=D.F.find(x=>flNo(x)===window._opxF);if(f)window._opxHedef=f}const sg=troyaAyir(txt),tr=sg.tro?troyaParse(sg.tro):null,raw=paxParse(sg.diger),seen={};OPX=[];window._opxEksik=tr?tr.eksik:[];
+function opxRun(txt){const T0=String(txt).toUpperCase(),fm=T0.match(/\bTK\s?0*(\d{1,4})\s*\/\s*\d{1,2}[A-Z]{3}/)||T0.match(/^UCUS:\s*TK\s?0*(\d{1,4})/m)||T0.match(/\bTK\s?0*(\d{2,4})\s+[0-3O]\d(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)\b/);window._opxF=fm?'TK'+fm[1]:'';if(window._opxF&&!window._opxHedef){const f=D.F.find(x=>flNo(x)===window._opxF);if(f)window._opxHedef=f}const sg=troyaAyir(txt),tr=sg.tro?troyaParse(sg.tro):null,raw=paxParse(sg.diger),seen={};OPX=[];window._opxEksik=tr?tr.eksik:[];window._opxTro=tr?{n:tr.length,top:tr.toplam,son:tr.son,eksik:tr.eksik}:null;if(tr&&tr.toplam>(window._opxBek||0))window._opxBek=tr.toplam;
   if(tr)tr.forEach(r=>{raw.push(Object.assign({},r,{tro:1}))});raw.forEach(o=>{if(o.koltuk)o.koltuk=o.koltuk.replace(/^0+/,'')});
   raw.forEach(o=>{const k=norm(o.soy)+'|'+norm(o.tro?o.ini||(o.ad||'')[0]:(o.ad||o.ini))+'|'+(o.tro?'t'+o.no:o.koltuk||'');const p=seen[k];
     if(p){if(o.vip)p.vip=1;if(!p.koltuk&&o.koltuk)p.koltuk=o.koltuk;if((o.ham||'').length>(p.ham||'').length)p.ham=o.ham;return}seen[k]=o;OPX.push(o)});
