@@ -1593,13 +1593,13 @@ async function ksCek(zorla){if(KSY.gonder||!(await ksHazir())||typeof BILDIRIM_U
     if(uzakD&&(M.l.length||Object.keys(M.sil).length||j.v)){const v=await ksSifrele(M);const p=await fetch(BILDIRIM_URL+'/kars',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:KSY.id,v})});if(!p.ok)throw new Error('gönderilemedi')}
     KSY.st=new Date().toTimeString().slice(0,5);KSY.durum='';KSY.hata=0}
   catch(e){KSY.durum='Eşitleme bağlantısı yok';KSY.hata=1}finally{KSY.gonder=0;ksDurumYaz()}}
-function ksHtml(){if(!localStorageVar('rita-kes'))return'<form class="kr-es" id="kr-esf"><span class="note">Telefonla eşitleme</span><input class="field" id="kr-esp" type="password" autocomplete="current-password" placeholder="Yönetici şifresi"><button class="btn sm" type="submit">Aç</button></form>';
+function ksHtml(){if(!localStorageVar('rita-kes'))return'<div class="kr-es"><button class="btn sm" data-a="ksAc" type="button">Telefonla eşitlemeyi aç</button></div>';
   return'<div class="kr-es"><span class="note'+(KSY.hata?' kr-esh':'')+'">'+(KSY.durum?esc(KSY.durum):'Bilgisayar ve telefon eşit'+(KSY.st?' · '+KSY.st:''))+'</span></div>'}
 function localStorageVar(k){try{return!!localStorage.getItem(k)}catch(e){return false}}
 function ksDurumYaz(){const e=$('kr-es');if(e&&!e.querySelector('#kr-esp:focus'))e.innerHTML=ksHtml()}
 setInterval(()=>{if(role==='admin'&&!document.hidden&&tab==='kars'&&localStorageVar('rita-kes'))ksCek()},6000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&role==='admin'&&localStorageVar('rita-kes'))ksCek()});
-document.addEventListener('submit',async e=>{if(e.target&&e.target.id==='kr-esf'){e.preventDefault();const p=$('kr-esp').value;if(!p)return;let h='';try{h=await sha('ubay|'+ADMIN_USER+'|'+p)}catch(er){}if(h!==(D.cred||ADMIN_HASH)){$('kr-esp').classList.add('hata');return toast('Şifre hatalı')}await ksTuret(p);ksDurumYaz();toast('Eşitleme açıldı')}});
+document.addEventListener('submit',async e=>{if(e.target&&e.target.id==='kr-esf'){e.preventDefault();const p=$('kr-esp').value;if(!p)return;let h='';try{h=await sha('ubay|'+ADMIN_USER+'|'+p)}catch(er){}if(h!==(D.cred||ADMIN_HASH)){$('kr-esp').classList.add('hata');return toast('Şifre hatalı')}await ksTuret(p);closeSheet();ksDurumYaz();toast('Eşitleme açıldı')}});
 function vKars(){const K=KR(),UF=D.F.filter(f=>(D.P[f]||[]).length);
   $('view').innerHTML='<section class="panel kr"><h2 class="h">KARŞILAMA<span class="sp"></span>'+(K.l.length?'<button class="btn sm" data-a="krTemizle" type="button">Listeyi temizle</button>':'')+'</h2><div id="kr-es">'+ksHtml()+'</div>'
    +'<div class="kr-ara"><div id="kr-ust">'+krUst()+'</div><div class="kr-qr"><input class="field" id="kr-q" type="search" enterkeyhint="done" placeholder="Ad soyad ya da koltuk (14A) yazın · ara, geldi, ekle" value="'+esc(KRQ)+'" autocomplete="off" autocapitalize="words" spellcheck="false"><button class="btn pri" data-a="krQEkle" type="button">Ekle</button></div><div id="kr-onw">'+krOnHtml()+'</div><div class="kr-f">'+[['hep','Tümü'],['bek','Bekleniyor'],['gel','Geldi']].map(([k,l])=>'<button type="button" data-a="krFil" data-k="'+k+'" aria-pressed="'+(KRF===k)+'">'+l+'</button>').join('')+'</div></div>'
@@ -3766,6 +3766,7 @@ function opsSecHtml(f,V){const ge=gelisMi(f);opsYon=ge?'gelis':'gidis';const G=G
      :'<p class="note">Bu uçuşta VIP yok. “Uçuş ekranında aç” ile ekleyin.</p>')
    +elleHtml(f)
    +'<div class="row-btns" style="margin-top:12px"><button class="btn sm" data-a="opsOnizle" type="button">Personel kartını önizle</button>'+('<button class="btn sm dng" data-a="opsTemizle" type="button">Bu uçuşun VIP listesini temizle</button>')+'</div></section>'}
+A.ksAc=()=>{sheet('<h3 style="margin:0 0 10px">Telefonla eşitleme</h3><form id="kr-esf" autocomplete="on"><input class="field" id="kr-esp" type="password" autocomplete="current-password" placeholder="Yönetici şifresi" style="width:100%;font-size:16px"><button class="btn pri" type="submit" style="margin-top:10px;width:100%">Aç</button></form>');setTimeout(()=>{const i=$('kr-esp');if(i)i.focus()},50)};
 function ornekKaldir(){const k=D.F.filter(f=>/^ÖRNEK/.test(f));k.forEach(f=>{delete D.P[f];delete (D.S||{})[f];delete (D.FA||{})[f];D.GOR=GOR().filter(a=>a.f!==f)});D.F=D.F.filter(f=>!/^ÖRNEK/.test(f));if(D.AC)delete D.AC['ÖRNEK'];if(/^ÖRNEK/.test(D.cur||''))D.cur=D.F[0]||'';if(/^ÖRNEK/.test(opsF))opsF='';save()}
 Object.assign(A,{
  opsPax(d){if(D.cur!==opsF){D.cur=opsF;save()}A.pax({id:d.id})},
