@@ -32,8 +32,8 @@ ok('hiçbir personelde saat çakışması yok',r.cak===0,r.cak);
 ok('filling ve masa personeline uçuş verilmedi',r.sabit===0);
 ok('iş yükü dengeli (en az / en çok uçuş farkı ≤ 2)',(([a,b])=>b-a<=2)(r.yuk.split('-').map(Number)),r.yuk);
 ok('2 personelli uçuşlarda kıdemli var',r.iki>0&&r.ikiK===r.iki,r.ikiK+'/'+r.iki);
-ok('pencere: gidiş 12+ yolcu 75 dk, standart 70 dk, teslim -20 + dönüş 10 dk; bakanlı geliş -10 -10 dk yürüme, +55 dk',r.pen==='75,70,-10,20,55',r.pen);
-ok('kapı yürüme süresi: 300lü 3 dk, A/B 7 dk, 100/200lü 10 dk ve pencereye etkisi',r.kapi==='3,-17,7,17|10',r.kapi);
+ok('pencere: gidiş 12+ yolcu 75 dk, standart 70 dk, teslim -20 + araçla dönüş 10 dk; bakanlı geliş -10 -10 dk araç, +55 dk',r.pen==='75,70,-10,20,55',r.pen);
+ok('kapıya araç süresi: 300lü 3 dk, A/B 7 dk, 100/200lü 10 dk ve pencereye etkisi',r.kapi==='3,-17,7,17|10',r.kapi);
 ok('Ankara kritik uçuşlarında tecrübeli personel',(([a,b])=>a===+b)(r.ankTec.split('/').map(Number)),r.ankTec);
 /* rötar: atanmış bir uçuş 2 saat gecikir; personelin diğer uçuşu korunur, rötarlı uçuş başkasına geçer */
 const t=await p.evaluate(()=>{const g=opsGun,C=moCtx(g);const a=GOR().find(a=>a.gun===g&&moYuk(C,a.per).n>=2&&!C.by[a.f].ge);const per=a.per,dig=GOR().filter(z=>z.gun===g&&z.per===per&&z!==a).map(z=>z.f);
@@ -68,7 +68,7 @@ ok('personel sayısı elle 3 yapılınca üçüncü kişi atanır',await p.evalu
 /* otomatik tamamlama: uçuş kodunu yaz, Enter ile takibe al */
 await p.evaluate(()=>{LIVE.ucuslar.y1={no:'TK7999',hat:'IST-ESB',kalkis:'23:10',kapi:'305',zaman:new Date().toISOString()};delete LIVE._k;opsF='';render()});
 await p.fill('#ops-q','7999');await p.waitForTimeout(250);const ac=await p.evaluate(()=>document.querySelectorAll('#ops-fl .mo-op').length);await p.press('#ops-q','Enter');await p.waitForTimeout(300);
-ok('otomatik tamamlama ile uçuş eklenir, kapıdan 3 dk yürüme',ac===1&&await p.evaluate(()=>{const j=moCtx(opsGun).by['TK7999 IST-ESB 23:10'];return!!j&&j.kp.dk===3&&opsF===j.f}),ac);
+ok('otomatik tamamlama ile uçuş eklenir, kapıya 3 dk araç',ac===1&&await p.evaluate(()=>{const j=moCtx(opsGun).by['TK7999 IST-ESB 23:10'];return!!j&&j.kp.dk===3&&opsF===j.f}),ac);
 await p.evaluate(()=>{localStorage.setItem('x','1')});await p.reload();await p.waitForTimeout(900);
 ok('kalıcı: kadro görevleri ve uçuş bilgileri yenilemede kalır',await p.evaluate(()=>Object.keys(D.PGN||{}).length===1&&Object.keys(D.OPU||{}).length===1&&Object.keys(D.MOX||{}).length>=30));
 console.log('err',JSON.stringify(er));await b.close()})();
