@@ -61,7 +61,7 @@ const ek=await p.evaluate(()=>{const r={adim:document.querySelectorAll('.mo-st b
   A.moGt();r.bl=document.querySelectorAll('.mg-b').length;r.gr=document.querySelectorAll('.mg-r').length;A.moGt();A.moAdim({k:'ucus'});r.tr=document.querySelectorAll('.mo-tl .mo-tr').length;A.moAdim({k:'per'});r.per=document.querySelectorAll('#per-l .mo-pl').length;A.moAdim({k:'ucus'});return r});
 ok('3 adımlı ekran: durum, görev listesi kartları, zaman çizelgesi, uçuş tablosu, personel',ek.adim===3&&ek.oz&&ek.kart>=16&&ek.sat>=40&&ek.bl>=40&&ek.gr>=22&&ek.tr===30&&ek.per>=20,JSON.stringify(ek));
 if(process.env.SHOT)await p.screenshot({path:process.env.SHOT+'/mo1.png',fullPage:false});
-await p.click('.mo-tl .mo-tr:nth-child(1) .mo-ta');await p.waitForTimeout(300);
+await p.click('.mo-tl .mo-ta >> nth=0');await p.waitForTimeout(300);
 const rd=await p.evaluate(()=>({n:document.querySelectorAll('#ops-sec .mo-ri').length,sk:[...document.querySelectorAll('#ops-sec .mo-sk b')].map(b=>parseInt(b.textContent))}));
 ok('uçuşa dokununca müsaitlik radarı puan sırasıyla',rd.n>0&&rd.sk.every((v,i,a)=>!i||a[i-1]>=v),JSON.stringify(rd.sk.slice(0,5)));
 if(process.env.SHOT){const e=await p.$('#ops-sec');await e.screenshot({path:process.env.SHOT+'/mo2.png'})}
@@ -105,6 +105,8 @@ const yg=await p.evaluate(()=>{const g0=opsGun,d=new Date(Date.now()+2*864e5),g=
   const r={u:o.out.length,k:N.length,n:Math.min(...N)+'-'+Math.max(...N),eks:C.J.filter(j=>moAt(C,j.f).length<j.b.n).length,cak:GOR().filter(a=>a.gun===g&&moCak(C,a.per,C.by[a.f])).length};
   delete PGN()[g];delete OPU()[g];D.GOR=GOR().filter(a=>a.gun!==g);opsGun=g0;return r});
 ok('yoğun gün: 12 kişiye 53 uçuş, herkes 5–7 görev, eksik ve çakışma yok',yg.k===12&&yg.u===53&&(([a,b])=>a>=5&&b<=7)(yg.n.split('-').map(Number))&&yg.eks===0&&yg.cak===0,JSON.stringify(yg));
+const fl=await p.evaluate(()=>{moAdim='ucus';tab='ops';render();const n=k=>{A.moFl({k});return document.querySelectorAll('.mo-tl .mo-tr').length};const r={hep:n('hep'),gi:n('gi'),ge:n('ge'),ank:n('ank'),sa:document.querySelectorAll('.mo-sa').length};A.moFl({k:'hep'});r.top=r.gi+r.ge===r.hep;return r});
+ok('uçuş listesi süzgeci (gidiş/geliş/Ankara) ve saat başlıkları',fl.top&&fl.ank>0&&fl.ank<fl.hep&&fl.sa>3,JSON.stringify(fl));
 const gc=await p.evaluate(()=>{const d=new Date(Date.now()-864e5),g=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),g0=opsGun;opsGun=g;OPU()[g]=['TK8001 IST-ESB 09:00','TK8002 IST-ADB 10:00','TK8003 ESB-IST 11:00'];
   const r={bas:moCtx(g).J.every(j=>j.bas)};tab='ops';A.moAdim({k:'ucus'});render();r.x=document.querySelectorAll('.mo-tl .mo-tx').length;
   A.moSil({k:'TK8001 IST-ESB 09:00'});r.sil=moCtx(g).J.length===2;undoFn();r.geri=moCtx(g).J.length===3;
