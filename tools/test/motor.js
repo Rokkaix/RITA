@@ -1,4 +1,4 @@
-/* uçak takip ve görev dağıtım motoru: kadro, kapı yürüme süresi, pencere, 2 personel kuralı, çakışma, yük dengesi, rötar, ekle/çıkar, otomatik tamamlama. Veri uydurmadır, yerel kopyada. */
+/* uçak takip ve görev dağıtım motoru: kadro, pencere, 2 personel kuralı, çakışma, yük dengesi, rötar, ekle/çıkar, otomatik tamamlama. Veri uydurmadır, yerel kopyada. */
 const{chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1366,height:900}});const er=[];p.on('pageerror',e=>er.push(e.message));p.on('dialog',d=>d.accept());
 await p.goto((process.env.BASE||'http://localhost:8765')+'/');await p.waitForTimeout(900);await p.evaluate(()=>enter('admin'));await p.waitForTimeout(500);
 const ok=(a,v,x)=>console.log((v?'OK ':'HATA ')+a+(x!=null?' · '+x:''));
@@ -20,9 +20,9 @@ const r=await p.evaluate(()=>{const d=new Date(Date.now()+864e5),g=d.getFullYear
   R.iki=C.J.filter(j=>j.b.n===2).length;R.ikiK=C.J.filter(j=>j.b.n===2).filter(j=>moAt(C,j.f).some(a=>moKidem(PER().find(x=>x.id===a.per)))).length;
   const j0=C.J.find(j=>j.b.pax>=12&&!j.ge&&!j.b.bakan),jg=C.J.find(j=>j.ge&&j.b.bakan),j1=C.J.find(j=>!j.ge&&!j.b.kritik);
   R.pen=[j0.t-j0.s,j1.t-j1.s,j1.e-j1.t,jg.t-jg.s,jg.e-jg.t].join(',');
-  /* kapı bölgeleri: 305 → 3 dk, A5 → 7 dk, 105 → 10 dk */
-  D.ELLE=D.ELLE||{};D.ELLE[j1.f]={kapi:'305'};D.ELLE[jg.f]={kapi:'A5'};const C3=moCtx(g);R.kapi=[C3.by[j1.f].kp.dk,C3.by[j1.f].e-C3.by[j1.f].t,C3.by[jg.f].kp.dk,C3.by[jg.f].t-C3.by[jg.f].s].join(',');
-  D.ELLE[j1.f]={kapi:'105'};R.kapi+='|'+moCtx(g).by[j1.f].kp.dk;delete D.ELLE[j1.f];delete D.ELLE[jg.f];moDenetle(g,1);
+  /* kapı yerleşimi etkilemez */
+  D.ELLE=D.ELLE||{};D.ELLE[j1.f]={kapi:'305'};const w0=C.by[j1.f].s+'|'+C.by[j1.f].e,C3=moCtx(g);R.kapi=(C3.by[j1.f].s+'|'+C3.by[j1.f].e)===w0;delete D.ELLE[j1.f];
+  const DK=PER().filter(x=>moRol(x.id,g)==='havuz').map(x=>moYuk(C,x.id).dk);R.dk=Math.min(...DK)+'-'+Math.max(...DK);
   const ak=C.J.filter(j=>j.b.ank&&j.b.kritik);R.ankTec=ak.filter(j=>moAt(C,j.f).some(a=>(+PER().find(x=>x.id===a.per).ank||0)>=2)).length+'/'+ak.length;
   return R});
 ok('20 kişilik kadro: 2 filling, 2 masa, 16 uçak takip',r.K.havuz===16&&r.K.filling===2&&r.K.masa===2,JSON.stringify(r.K));
@@ -32,8 +32,9 @@ ok('hiçbir personelde saat çakışması yok',r.cak===0,r.cak);
 ok('filling ve masa personeline uçuş verilmedi',r.sabit===0);
 ok('iş yükü dengeli (en az / en çok uçuş farkı ≤ 2)',(([a,b])=>b-a<=2)(r.yuk.split('-').map(Number)),r.yuk);
 ok('2 personelli uçuşlarda kıdemli var',r.iki>0&&r.ikiK===r.iki,r.ikiK+'/'+r.iki);
-ok('pencere: gidiş 12+ yolcu 75 dk, standart 70 dk, teslim -20 + araçla dönüş 10 dk; bakanlı geliş -10 -10 dk araç, +55 dk',r.pen==='75,70,-10,20,55',r.pen);
-ok('kapıya araç süresi: 300lü 3 dk, A/B 7 dk, 100/200lü 10 dk ve pencereye etkisi',r.kapi==='3,-17,7,17|10',r.kapi);
+ok('pencere: gidiş 12+ yolcu 75 dk, standart 70 dk, teslim -20; bakanlı geliş -10, +55 dk',r.pen==='75,70,-20,10,55',r.pen);
+ok('kapı girilse de görev penceresi değişmez',r.kapi===true);
+ok('görev dakikası dengeli (en az / en çok fark ≤ 60 dk)',(([a,b])=>b-a<=60)(r.dk.split('-').map(Number)),r.dk);
 ok('Ankara kritik uçuşlarında tecrübeli personel',(([a,b])=>a===+b)(r.ankTec.split('/').map(Number)),r.ankTec);
 /* rötar: atanmış bir uçuş 2 saat gecikir; personelin diğer uçuşu korunur, rötarlı uçuş başkasına geçer */
 const t=await p.evaluate(()=>{const g=opsGun,C=moCtx(g);const a=GOR().find(a=>a.gun===g&&moYuk(C,a.per).n>=2&&!C.by[a.f].ge);const per=a.per,dig=GOR().filter(z=>z.gun===g&&z.per===per&&z!==a).map(z=>z.f);
@@ -68,7 +69,7 @@ ok('personel sayısı elle 3 yapılınca üçüncü kişi atanır',await p.evalu
 /* otomatik tamamlama: uçuş kodunu yaz, Enter ile takibe al */
 await p.evaluate(()=>{LIVE.ucuslar.y1={no:'TK7999',hat:'IST-ESB',kalkis:'23:10',kapi:'305',zaman:new Date().toISOString()};delete LIVE._k;opsF='';render()});
 await p.fill('#ops-q','7999');await p.waitForTimeout(250);const ac=await p.evaluate(()=>document.querySelectorAll('#ops-fl .mo-op').length);await p.press('#ops-q','Enter');await p.waitForTimeout(300);
-ok('otomatik tamamlama ile uçuş eklenir, kapıya 3 dk araç',ac===1&&await p.evaluate(()=>{const j=moCtx(opsGun).by['TK7999 IST-ESB 23:10'];return!!j&&j.kp.dk===3&&opsF===j.f}),ac);
+ok('otomatik tamamlama ile uçuş eklenir',ac===1&&await p.evaluate(()=>{const j=moCtx(opsGun).by['TK7999 IST-ESB 23:10'];return!!j&&opsF===j.f}),ac);
 const tp=await p.evaluate(()=>{const n0=PER().length;A.moPerToplu();$('pt-l').value='1. Deneme Kişi Bir\nDeneme Kişi İki tecrübeli ankara tam\nDeneme Üç masa 12345\nTek\nDeneme Kişi Bir';A.moPerTopluKaydet();
   const x2=PER().find(x=>x.ad==='Deneme Kişi İki'),x3=PER().find(x=>x.ad==='Deneme Üç');return{n:PER().length-n0,kd:!!(x2&&x2.kd&&x2.ank===3),masa:!!(x3&&moRol(x3.id,opsGun)==='masa'&&x3.sic==='12345')}});
 ok('toplu personel ekleme: 3 kişi, tecrübe/Ankara/masa/sicil okundu, tekrar ve tek kelime atlandı',tp.n===3&&tp.kd&&tp.masa,JSON.stringify(tp));
