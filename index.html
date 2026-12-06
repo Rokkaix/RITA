@@ -904,7 +904,7 @@ const RDB={collection:c=>({onSnapshot(cb){RL[c]=cb;if(RSTORE)rEmit(c);else rLoad
   add:d=>rWrite(c,'y'+Date.now().toString(36),d,'set')})};
 async function ritaDb(){return window.RITA_STANDALONE?RDB:null}
 /* yeni sürüm denetimi: açılışta, uygulama öne gelince ve 10 dakikada bir; yeni sürüm varsa yenilenir */
-const SURUM='RITA 32.0';let SURUM_YENI=false;
+const SURUM='RITA 32.1';let SURUM_YENI=false;
 async function surumBak(){if(!window.RITA_STANDALONE)return;try{const r=await fetch('./?sv='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const SURUM='([^']+)'/);
   if(m&&m[1]!==SURUM&&!SURUM_YENI){SURUM_YENI=true;try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
     const kos=()=>{if(!busy()){location.reload()}else setTimeout(kos,4000)};const b=document.createElement('div');b.className='surum-bar';b.innerHTML='<span>Yeni sürüm hazır ('+m[1]+'). Yenileniyor…</span><button type="button">Şimdi yenile</button>';b.querySelector('button').onclick=()=>location.reload();document.body.appendChild(b);setTimeout(kos,2500)}}catch(e){}}
@@ -1790,6 +1790,12 @@ function adimHtml(f,kisa){f=f||D.cur;const A=adimlar(f),no=flNo(f),d=QCK.durum[n
 /* rical dışındaki VIP'ler (ilave VIP, ricale bağlı maiyet/koruma): şu anki koltuk → olması gereken */
 function olmasiDiger(){const R=[],P=ordered();P.forEach(p=>{if(p.ek)R.push({n:p.n,et:String(p.sub||'İlave VIP').split(' · ')[0].slice(0,48),a:p.canli?p.qck||'':'',b:p.seat||'',c:p.canli});
     else(p.bagli||[]).forEach((b,i)=>{if(b.rol!=='maiyet'&&b.rol!=='koruma')return;const ms=(p.bagli||[]).filter(z=>z.rol==='maiyet'||z.rol==='koruma').indexOf(b);R.push({n:String(b.ad||'').trim(),et:(b.rol==='koruma'?'Koruma':'Maiyet')+' · Sn '+p.n,a:b.k||'',b:(p.ms||[])[ms]||'',c:p.canli})})});return R}
+/* Simülasyon (deneme sayfası) için RITA planı: yalnız simülasyondan gelen deneme uçuşuna, o pencereye geri gönderilir */
+function simPlan(f,no){const s=QCK.sim;if(!s||s.no!==no||!s.w||s.w.closed)return;const c=cfg(),kab=k=>!k?'':parseInt(k)<=(c.biz||0)?'Business':'Ekonomi',d=QCK.durum[no];
+  const rol=QCK.rol&&QCK.rol[f]||{},R=ordered().filter(p=>p.canli).map(p=>({sira:p.ek?null:Math.floor(p.rank),ad:p.n,gorev:String(p.sub||'').split(' · ')[0],rol:p.ek?(rol[p.qid]||'İlave VIP'):'Rical',ust:ustMu(p.rank),qc:p.qck||'',rita:p.seat||'',kab:kab(p.seat),
+    bag:(p.bagli||[]).map((b,i)=>({ad:String(b.ad||'').trim(),rol:b.rol==='es'?'Eşi':b.rol==='koruma'?'Koruma':'Maiyet',qc:b.k||'',rita:(b.rol==='es'?(p.comp||[]):(p.ms||[]))[(p.bagli||[]).filter(x=>(x.rol==='es')===(b.rol==='es')).indexOf(b)]||''}))}));
+  const gz=d?d.sira.map(k=>d.yolcular.get(k)).filter(y=>y&&gelmez(y,no)).map(y=>({ad:(y.soyad||'')+' '+(y.adBas||''),qc:y.koltuk||'',neden:gelmez(y,no)})):[];
+  s.w.postMessage({kaynak:'rita',tur:'plan',no,biz:c.biz||0,rical:R,adim:adimlar(f).map(a=>({ad:a.n,a:a.a||'',b:a.b||'',gec:!!a.gec,son:!!a.son,et:a.et||'',ust:!!a.ust,yt:!!a.yt})),gelmez:gz,zaman:Date.now()},location.origin)}
 function olmasiHtml(f){f=f||D.cur;const c=cfg(),O=ordered().filter(p=>!p.ek&&p.rank<300),DG=olmasiDiger();if(!O.length&&!DG.length)return'';
   const kab=k=>!k?'':parseInt(k)<=(c.biz||0)?'Business':'Ekonomi',T=O.filter(p=>p.canli&&p.qck),deg=T.filter(p=>p.seat&&p.qck!==p.seat).length,ok=T.filter(p=>p.qck===p.seat).length;
   const P=ppl(),mai=P.reduce((n,p)=>n+(p.ek?0:(p.bagli||[]).filter(b=>b.rol==='maiyet'||b.rol==='koruma').length||(+p.mai||0)),0),ilv=P.filter(p=>p.ek).length;
@@ -2279,7 +2285,7 @@ function yakinlik(s){const t=norm(s),m=t.match(/(.*?)\b(esi|kardesi|oglu|kizi|co
   let grup=null;if(!ref){if(/milletvekili/.test(m[1]))grup={r:21,u:'CIC90 · TBMM üyeleri ve eşleri',t:'Milletvekili'};else if(/\bbakan(i|in)?\b/.test(m[1])&&!/yardimci/.test(m[1]))grup={r:9,u:'CIC90 · Bakanlar Kurulu üyeleri ve eşleri',t:'Bakan'}}
   return{tur,ref,grup}}
 const eskiCbBb=x=>{if(!x)return false;const t=norm(x.t||'');return /eski/.test(t)&&/cumhurbaskan|basbakan/.test(t)&&!/yardimci|mustesar|danisman/.test(t)};
-function opxTip(s){s=norm(s);if(/kardes|\besi\b|oglu|kizi|cocugu|annesi|babasi|yakini|\bailesi\b|refakatcisi/.test(s))return'yakin';if(/koruma|\bemn\b|emniyet|polis|\bprg\b/.test(s))return'koruma';if(/maiyet|mahiyet|\bmai\b|protokol|ozel kalem|katip|goruntu|musavir|danisman|sofor|sekreter|refakat|gorevli|ekibi|heyet|\bgazi\b|misafir|gn mud|genel mudur/.test(s))return'maiyet';return''}
+function opxTip(s){s=norm(s).replace(/katip celebi/g,'kcelebi');if(/kardes|\besi\b|oglu|kizi|cocugu|annesi|babasi|yakini|\bailesi\b|refakatcisi/.test(s))return'yakin';if(/koruma|\bemn\b|emniyet|polis|\bprg\b/.test(s))return'koruma';if(/maiyet|mahiyet|\bmai\b|protokol|ozel kalem|katip|goruntu|musavir|danisman|sofor|sekreter|refakat|gorevli|ekibi|heyet|\bgazi\b|misafir|gn mud|genel mudur/.test(s))return'maiyet';return''}
 /* ayrı PNR'den gelen eş ("TARIM BAKANI ESI", "SIVAS MV ESI"): aynı uçuştaki ricale bağlanır — önce aynı soyad (birden çoksa açıklamadaki makam kelimesiyle), sonra açıklamadaki makam kelimeleri tek bir ricalin unvanında geçiyorsa */
 function esRical(L,o){const R=L.map((z,j)=>[z,j]).filter(([z])=>z.rol==='rical'&&z.m),t=norm(o.yorum||o.ham||''),on=(t.split(/\besi\b/)[0]||'').replace(/\b(sn|sayin|vip|bakani?|bakanin|mv|milletvekili|milletvekilinin|in|nin|un|nun)\b/g,' ').split(/[^a-z]+/).filter(w=>w.length>2);
   const unv=z=>norm((z.m.x.t||'')+' '+(z.yorum||''));const S=R.filter(([z])=>norm(z.soy)===norm(o.soy));if(S.length===1)return S[0][1];if(S.length>1){const b=S.find(([z])=>on.some(w=>unv(z).includes(w)));return b?b[1]:-1}
@@ -2327,7 +2333,7 @@ function mkKurum(){if(_mkI&&_mkI.n===RS.length)return _mkI.L;const L=[],AL={'tsk
   L.sort((a,b)=>b.k.length-a.k.length);_mkI={n:RS.length,L};return L}
 /* Rehberde adı olmayan VIP: Quick Check açıklamasındaki makamdan rical maddesi. Yalnız makamın SAHİBİ:
    maiyet/koruma/danışman/protokol/yakınlık kelimesi, başka birinin adı ("SN AK…") ya da yabancı ülke görevlisi ise uygulanmaz. */
-function makamTani(o){const raw=sadeTr(String(o.yorum||'')+' '+String(o.ham||'')).replace(/\*[^*]*\*/g,' ').replace(/!?VIP!?|!?UPGR!?|!?CIP!?/g,' ');let t=norm(raw);if(!t)return null;
+function makamTani(o){const raw=sadeTr(String(o.yorum||'')+' '+String(o.ham||'')).replace(/\*[^*]*\*/g,' ').replace(/!?VIP!?|!?UPGR!?|!?CIP!?/g,' ');let t=norm(raw).replace(/katip celebi/g,'kcelebi');if(!t)return null;
   const soy=norm(o.soy||'');
   if(/\b(esi|esleri|oglu|kizi|kardes\w*|annesi|babasi|cocugu|yakini|damadi|gelini|torunu|refakat\w*)\b/.test(t))return null;
   if(YABANCI.test(t)&&!/\b(tc|turkiye|disisleri|buyukelcimiz)\b/.test(t))return null;if(/\b(buyukelcilig\w*|konsoloslug\w*)\b/.test(t))return null;
@@ -2448,6 +2454,7 @@ window.addEventListener('message',e=>{const m=e.data;if(!m||typeof m!=='object')
   if(e.source===window&&e.origin===location.origin){if(m.kaynak==='eklenti'&&canliGecerli(m))canliMesaj(m);return}
   /* RITA yer imi (bookmarklet): Quick Check sekmesinden tek dokunuşla gelen okuma. Yalnız checkin.thy.com (ya da kendi deneme sayfamız) kabul edilir. */
   if(m.kaynak==='yerimi'&&(m.tur==='nabiz'||m.tur==='kapandi')&&(e.origin==='https://checkin.thy.com'||(e.origin===location.origin&&m.demo===1))){ymNabiz(m);return}
+  if(m.kaynak==='yerimi'&&e.source&&e.origin===location.origin&&m.demo===1)try{if(/\/simulasyon\//.test(e.source.location.pathname))QCK.sim={w:e.source,no:tkNo(String((m.ucus||{}).no||''))}}catch(x){}
   if(m.kaynak==='yerimi'&&e.source&&(e.origin==='https://checkin.thy.com'||(e.origin===location.origin&&m.demo===1)))yerimiAl(m,()=>{try{e.source.postMessage({kaynak:'rita',tur:'alindi'},e.origin)}catch(x){}})});
 /* Yer imi verisi: postMessage ile ya da (tarayıcı pencereyi ayırırsa) panodan "Quick Check'ten yapıştır" ile gelir. Eklentiyle aynı yoldan işlenir, kaydedilmez. */
 let YERIMI_SON='';
@@ -2597,7 +2604,7 @@ function canliUygula(no){const d=QCK.durum[no];if(!d)return;const f=D.F.find(x=>
       const r=opxIsle({canli:1});QCK.imza[f]=imza;{const rv=o=>OPX[o.bag]&&OPX[o.bag].rol==='rical'&&OPX[o.bag].m,ad=o=>o.rol==='rical'&&o.m?'Rical':o.rol==='es'||o.rol==='esr'?'Eşi':o.rol==='r113'?'Rical yakını (113)':o.rol==='koruma'&&rv(o)?'Koruma':o.rol==='maiyet'&&rv(o)?'Maiyet':'İlave VIP';QCK.rol=QCK.rol||{};QCK.rol[f]=Object.fromEntries(OPX.map(o=>[o.qid,ad(o)]))}
       const U=OPX.filter(o=>o.ust).map(o=>o.m.x.n);canliGunluk(no,'Otomatik işlendi: '+r.rical+' rical, '+r.ekN+' ilave VIP'+(Gz.length?' · uçuşa gelmeyecek '+Gz.length+' kayıt alınmadı ('+Gz.map(y=>y.soyad+' '+(y.adBas||'')+': '+gelmez(y,no)).join('; ')+')':'')+(KK.length?' · '+KK.length+' koltuk':'')+' · rical sırasına göre yerleştirildi'+(U.length?' · ÜST DÜZEY teyit bekliyor: '+U.join(', '):''))}
     else{reassign();save()}
-    try{sahaKaydet(f)}catch(e){}}
+    try{sahaKaydet(f)}catch(e){}try{simPlan(f,no)}catch(e){hataEkle('simPlan: '+e.message)}}
   finally{D.cur=eski}
   if(tab==='ucus'&&!document.querySelector('#veil:not([hidden])'))render()}
 const sadeTr=t=>String(t||'').toLocaleUpperCase('tr').replace(/İ/g,'I').replace(/Ş/g,'S').replace(/Ğ/g,'G').replace(/Ü/g,'U').replace(/Ö/g,'O').replace(/Ç/g,'C');
