@@ -58,10 +58,10 @@ ok('gönderim kodu yok (WhatsApp, bildirim, görev kartı)',await p.evaluate(()=
 /* ekran */
 await p.evaluate(()=>{tab='ops';moAdim='plan';window._moGt=0;render()});await p.waitForTimeout(300);
 const ek=await p.evaluate(()=>{const r={adim:document.querySelectorAll('.mo-st button').length,kart:document.querySelectorAll('.mo-kc').length,sat:document.querySelectorAll('.mo-kc .mo-u').length,oz:!!document.querySelector('.mo-oz')};
-  A.moGt();r.bl=document.querySelectorAll('.mg-b').length;r.gr=document.querySelectorAll('.mg-r').length;A.moGt();A.moAdim({k:'ucus'});r.tr=document.querySelectorAll('.mt tbody tr').length;A.moAdim({k:'per'});r.per=document.querySelectorAll('#per-l .mo-pl').length;A.moAdim({k:'ucus'});return r});
+  A.moGt();r.bl=document.querySelectorAll('.mg-b').length;r.gr=document.querySelectorAll('.mg-r').length;A.moGt();A.moAdim({k:'ucus'});r.tr=document.querySelectorAll('.mo-tl .mo-tr').length;A.moAdim({k:'per'});r.per=document.querySelectorAll('#per-l .mo-pl').length;A.moAdim({k:'ucus'});return r});
 ok('3 adımlı ekran: durum, görev listesi kartları, zaman çizelgesi, uçuş tablosu, personel',ek.adim===3&&ek.oz&&ek.kart>=16&&ek.sat>=40&&ek.bl>=40&&ek.gr>=22&&ek.tr===30&&ek.per>=20,JSON.stringify(ek));
 if(process.env.SHOT)await p.screenshot({path:process.env.SHOT+'/mo1.png',fullPage:false});
-await p.click('.mt tbody tr:nth-child(1)');await p.waitForTimeout(300);
+await p.click('.mo-tl .mo-tr:nth-child(1) .mo-ta');await p.waitForTimeout(300);
 const rd=await p.evaluate(()=>({n:document.querySelectorAll('#ops-sec .mo-ri').length,sk:[...document.querySelectorAll('#ops-sec .mo-sk b')].map(b=>parseInt(b.textContent))}));
 ok('uçuşa dokununca müsaitlik radarı puan sırasıyla',rd.n>0&&rd.sk.every((v,i,a)=>!i||a[i-1]>=v),JSON.stringify(rd.sk.slice(0,5)));
 if(process.env.SHOT){const e=await p.$('#ops-sec');await e.screenshot({path:process.env.SHOT+'/mo2.png'})}
@@ -101,6 +101,11 @@ const yg=await p.evaluate(()=>{const g0=opsGun,d=new Date(Date.now()+2*864e5),g=
   const r={u:o.out.length,k:N.length,n:Math.min(...N)+'-'+Math.max(...N),eks:C.J.filter(j=>moAt(C,j.f).length<j.b.n).length,cak:GOR().filter(a=>a.gun===g&&moCak(C,a.per,C.by[a.f])).length};
   delete PGN()[g];delete OPU()[g];D.GOR=GOR().filter(a=>a.gun!==g);opsGun=g0;return r});
 ok('yoğun gün: 12 kişiye 53 uçuş, herkes 5–7 görev, eksik ve çakışma yok',yg.k===12&&yg.u===53&&(([a,b])=>a>=5&&b<=7)(yg.n.split('-').map(Number))&&yg.eks===0&&yg.cak===0,JSON.stringify(yg));
+const gc=await p.evaluate(()=>{const d=new Date(Date.now()-864e5),g=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),g0=opsGun;opsGun=g;OPU()[g]=['TK8001 IST-ESB 09:00','TK8002 IST-ADB 10:00','TK8003 ESB-IST 11:00'];
+  const r={bas:moCtx(g).J.every(j=>j.bas)};tab='ops';A.moAdim({k:'ucus'});render();r.x=document.querySelectorAll('.mo-tl .mo-tx').length;
+  A.moSil({k:'TK8001 IST-ESB 09:00'});r.sil=moCtx(g).J.length===2;undoFn();r.geri=moCtx(g).J.length===3;
+  A.moTemizleYap({k:'hep'});r.hep=moCtx(g).J.length===0;closeSheet();delete OPU()[g];delete OPH()[g];opsGun=g0;save();return r});
+ok('geçmiş uçuşlar da temizlenir; tek uçuş satırdan çıkarılır ve geri alınır',gc.bas&&gc.x===3&&gc.sil&&gc.geri&&gc.hep,JSON.stringify(gc));
 await p.evaluate(()=>{localStorage.setItem('x','1')});await p.reload();await p.waitForTimeout(900);
 ok('kalıcı: kadro görevleri ve uçuş bilgileri yenilemede kalır',await p.evaluate(()=>Object.keys(D.PGN||{}).length===1&&Object.keys(D.OPU||{}).length===1&&Object.keys(D.MOX||{}).length>=30&&PER().some(x=>x.ad==='Deneme Üç')));
 console.log('err',JSON.stringify(er));await b.close()})();
