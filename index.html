@@ -2225,7 +2225,7 @@ function moKartlar(C,eks){const g=C.g,sat=(j,cls)=>'<button type="button" class=
   const diger=PER().filter(x=>moRol(x.id,g)!=='havuz');
   return'<div class="mo-kg">'+bek+kart+'</div>'+(diger.length?'<div class="mo-dg"><span class="lab">UÇUŞ ALMAYANLAR</span>'+diger.map(x=>'<span class="ch">'+esc(x.ad)+' · '+ROLLER[moRol(x.id,g)]+'</span>').join('')+'</div>':'')}
 /* uçuş arama (otomatik tamamlama): günün tüm uçuşları + RITA listesi */
-function opsFlHtml(){const q=String(opsQ||'').trim(),T=toks(q.replace(/\btk\s+(?=\d)/i,'tk'));if(!T.length)return'';const C=moCtx(opsGun),U=Object.values((LIVE&&LIVE.ucuslar)||{}).filter(u=>u.no&&u.hat&&u.kalkis),kp={};
+function opsFlHtml(){const q=String(opsQ||'').trim(),T=toks(q.replace(/\btk\s+(?=\d)/i,'tk'));if(!T.length)return'';const C=moCtx(opsGun),U=Object.values((LIVE&&LIVE.ucuslar)||{}).filter(u=>u.no&&u.hat&&u.kalkis&&(!u.zaman||String(u.zaman).slice(0,10)===opsGun)),kp={};
   U.forEach(u=>{kp[u.no+' '+u.hat+' '+u.kalkis]=(u.sehir||'')+' '+(u.kapi||'')});
   const L=[...new Set(D.F.concat(OPU()[opsGun]||[],U.map(u=>u.no+' '+u.hat+' '+u.kalkis)))].filter(f=>{const s=norm(f+' '+flNo(f).replace(/^TK/,'')+' '+(sehirOf(f)||'')+' '+(kp[f]||'')+' '+(gelisMi(f)?'gelis':'gidis'));return T.every(w=>s.split(/\s+/).some(x=>x.startsWith(w))||s.includes(w))})
     .sort((a,b)=>{const n=moSimdi(),r=x=>(dkOf(x)-n+60+2880)%1440;return r(a)-r(b)}).slice(0,12);

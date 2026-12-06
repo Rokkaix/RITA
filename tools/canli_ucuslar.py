@@ -1,6 +1,6 @@
 """İstanbul Havalimanı'ndan (IST) kalkan VE İstanbul'a gelen TÜM THY uçuşlarını (iç + dış hat) FlightStats'ten toplar.
 Yakın uçuşlar için canlı durum (planlandı/havada/indi/iptal), gecikme, tahmini saat, kapı ve bagaj bandı da alınır.
-Şu andan 3 saat öncesi ile 12 saat sonrası arasını tutar; uçak tipini uçuş yaklaştıkça yeniler.
+Şu andan 12 saat öncesi ile 12 saat sonrası arasını (24 saat, aynı uçuş iki kez görünmez) tutar; uçak tipini uçuş yaklaştıkça yeniler.
 Sonucu data/ucuslar.json dosyasına yazar. Her 30 dakikada bir GitHub'da çalışır."""
 import json, os, sys, time, datetime
 from zoneinfo import ZoneInfo
@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from thy_flights import get, next_data
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-P = os.path.join(R, "data", "ucuslar.json")
+P = os.environ.get("UCUS_CIKTI") or os.path.join(R, "data", "ucuslar.json")
 TZ = ZoneInfo("Europe/Istanbul")
 UTC = datetime.timezone.utc
 now = datetime.datetime.now(TZ)
@@ -20,7 +20,7 @@ except Exception:
 
 def buckets():
     seen = []
-    t = now - datetime.timedelta(hours=1)
+    t = now - datetime.timedelta(hours=12)
     end = now + datetime.timedelta(hours=12)
     while t <= end + datetime.timedelta(hours=6):
         b = (t.date(), (t.hour // 6) * 6)
@@ -58,7 +58,7 @@ for yon, sayfa in (("gidis", "departures"), ("gelis", "arrivals")):
     time.sleep(0.5)
 
 DURUM = {"S": "Planlandı", "A": "Havada", "L": "İndi", "C": "İptal", "D": "Yönlendirildi", "R": "Yönlendirildi", "U": "Bilinmiyor", "NO": "Uçmadı"}
-lo, hi = now - datetime.timedelta(hours=3), now + datetime.timedelta(hours=12)
+lo, hi = now - datetime.timedelta(hours=12), now + datetime.timedelta(hours=12)
 out, checked = {}, 0
 # önce kalkmamış ve en yakın uçuşlar
 order = sorted(found.items(), key=lambda kv: (datetime.datetime.fromisoformat(kv[1]["zaman"]) < now, kv[1]["zaman"]))
