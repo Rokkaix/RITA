@@ -10,7 +10,7 @@ const rita=await ctx.newPage();await rita.goto('https://rokkaix.github.io/RITA/'
 const p=await ctx.newPage();p.on('dialog',d=>d.accept());await p.goto('https://rokkaix.github.io/RITA/simulasyon/');await p.waitForTimeout(600);
 const ek=async()=>(await p.textContent('#ekran'))+'\n'+(await p.textContent('#ipu')),k=async c=>{await p.fill('#kmt',c);await p.press('#kmt','Enter');await p.waitForTimeout(60);return ek()};
 ok('açılışta CHECK-IN BY VIP ekranı',/CHECK-IN BY VIP/.test(await ek())&&/\)\s*$/m.test(await ek()));
-ok('MD sonraki sayfa',/END NAMES/.test(await k('MD')));
+ok('@d/r sonraki sayfa (aşağı)',/END NAMES/.test(await k('@d/r'))&&/END OF DISPLAY/.test(await k('@d/r')));await k('VIP');ok('MD sonraki sayfa',/END NAMES/.test(await k('MD')));
 const t1=await k('VIP'),t2=await k('MD');
 const tp=await rita.evaluate(t=>{const o=troyaParse(t);return[o.length,o.toplam,o.son,(o.eksik||[]).length]},t1+'\n'+t2);
 ok('TROYA ekranı RITA okuyucusuyla eksiksiz',tp[0]===27&&tp[1]===27&&tp[2]&&tp[3]===0,JSON.stringify(tp));
