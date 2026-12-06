@@ -24,9 +24,16 @@ ok('Quick Check haritasında taşıma TROYA geçmişine düşer',new RegExp('Qui
 await k('ALIAS PV=VIP');ok('kendi komut adı (ALIAS)',/CHECK-IN BY VIP/.test(await k('PV')));await k('ALIAS SIL PV');
 ok('tanımsız komut',/TANIMSIZ/.test(await k('XYZ')));
 /* gerçek TROYA check-in komutları: @c/eski*yeni, @z + @y, @q/b + @y + @q/koltuk */
-{const bk=await p.evaluate(()=>{const T=koltuklar(S.tip),D=koltukDolu();return T.find(k=>!D[k]&&!S.dig[k]&&!S.blk[k])});
+await k('UC');{const bk=await p.evaluate(()=>{const T=koltuklar(S.tip),D=koltukDolu();return T.find(k=>!D[k]&&!S.dig[k]&&!S.blk[k])});
 ok('br/ bloke eder, brx/ açar',/BLOCKED/.test(await k('br/'+bk.toLowerCase()))&&await p.evaluate(b=>!!S.blk[b],bk)&&/NOT BLOCKED/.test(await k('brx/'+bk.toLowerCase()+'x'))===false&&/UNBLOCKED/.test(await k('brx/'+bk.toLowerCase()))&&await p.evaluate(b=>!S.blk[b],bk));
 ok('brx/ bloke olmayan koltukta hata',/NOT BLOCKED/.test(await k('brx/'+bk.toLowerCase())));}
+ok('yanlış modda komut çalışmaz (UC’de @c)',/INVALID ENTRY · BU KOMUT UA MODUNDA/.test(await k('@c/9d*2e'))&&await p.evaluate(()=>px('SIMSEK').koltuk!=='2E'));
+await k('UA');ok('mod adı yazılınca mod değişir',await p.evaluate(()=>S.mod==='UA'&&document.getElementById('mdp').textContent==='UA>'));
+await k('UR');ok('UR modunda br/ çalışmaz',/BU KOMUT UC MODUNDA/.test(await k('br/30a')));await k('UA');
+{const v0=await k('.vip');ok('.vip listesi (UA)',/\.VIP/.test(v0)&&/SALONA GELEN 0 \//.test(v0));
+ok('1/y yolcu bilgisi açılmadan reddedilir',/ONCE YOLCU BILGISINI ACIN/.test(await k('1/y')));
+const pb=await k('PAX SIMSEK');const g1=await k('1/y');await k('.vip');const v1=await p.evaluate(()=>EKR.sat.join('\n'));
+ok('PAX + 1/y: VIP salona geldi, .vip listesinde saatiyle',/YOLCU BILGISI/.test(pb)&&/VIP SALONA GELDI \d\d:\d\d/.test(g1)&&/SIMSEK\/MEHMET.*SALON \d\d:\d\d/.test(v1)&&/SALONA GELEN 1 \//.test(v1));}
 ok('@c yıldızsız reddedilir',/YILDIZ \(\*\) EKSIK/.test(await k('@c/9d 2e'))&&/YILDIZ/.test(await k('@c/9d-2e')));
 const bz=await p.evaluate(()=>bosKoltuk(true)[0].toLowerCase());const c1=await k('@c/'+(await p.evaluate(()=>px('SIMSEK').koltuk.toLowerCase()))+'*'+bz);
 ok('@c/eski*yeni koltuk değiştirir',/OK/.test(c1)&&await p.evaluate(b=>px('SIMSEK').koltuk.toLowerCase()===b,bz),c1.split('\n').slice(0,3).join(' / '));
@@ -41,8 +48,8 @@ await p.evaluate(()=>{const q=px('DENEMEDOKUZ');q.koltuk='';q.ci=true;q.sec=++S.
 await k('RESET');
 /* TROYA rezervasyon biçimi: PNR çağırma, Ap Fax, 4G koltuk, received/E, yeni PNR, listeler */
 const T=await p.evaluate(()=>TARIH),U='TK9980/'+T;
-await k('YARDIM');const y0=await p.evaluate(()=>EKR.sat.join('\n'));ok('YARDIM iki bölüm',/TROYA REZERVASYON BICIMI/.test(y0)&&/TROYA CHECK-IN/.test(y0)&&/EK DENEME KOMUTLARI/.test(y0)&&/@c\/12f\*8a/.test(y0)&&/4G4E/.test(y0));
-const pn=await k('*'+U+'IST-SIMSEK');ok('PNR soyadla çağrılır, VIP Ap Fax görünür',/1\.1SIMSEK\/MEHMETMR/.test(pn)&&/SSR OTHS TK VIP HAZINE VE MALIYE BAKANI/.test(pn));
+await k('YARDIM');const y0=await p.evaluate(()=>EKR.sat.join('\n'));ok('YARDIM modlara göre',/UR · REZERVASYON/.test(y0)&&/UA · CHECK-IN/.test(y0)&&/UC · UCUS KONTROL/.test(y0)&&/brx\/12a/.test(y0)&&/\.vip/.test(y0)&&/EK DENEME KOMUTLARI/.test(y0)&&/@c\/12f\*8a/.test(y0)&&/4G4E/.test(y0));
+await k('UR');const pn=await k('*'+U+'IST-SIMSEK');ok('PNR soyadla çağrılır, VIP Ap Fax görünür',/1\.1SIMSEK\/MEHMETMR/.test(pn)&&/SSR OTHS TK VIP HAZINE VE MALIYE BAKANI/.test(pn));
 ok('4G dolu koltuk: 04 OCCUPIED',/04 SEAT 12C OCCUPIED/.test(await k('4G12C')));
 ok('4G başka kabin: 05 NOT AVAILABLE',/05 SEAT 1A NOT AVAILABLE/.test(await k('4G1A')));
 await k('4GW');ok('received yoksa kaydedilmez',/NEED RCVD\/RLOC/.test(await k('E')));
@@ -65,10 +72,15 @@ ok('arama: PNR kartı',(await (async()=>{await p.fill('#ara','pnr nasıl çağr�
 await p.fill('#ara','');await k('RESET');
 /* Eğitim dersleri: önerilen komutlarla her ders baştan sona tamamlanır */
 const dersler=await p.evaluate(()=>DERS.map(d=>d.id).filter(x=>x!=='rita'));const dsn=[];
-for(const id of dersler){await p.evaluate(i=>dersBas(i),id);for(let n=0;n<15;n++){if(!await p.evaluate(()=>DS&&DS.i<DS.d.ad.length))break;const c=await p.$('#ders-i li.su .kr2 button');if(!c)break;await c.click();await p.press('#kmt','Enter');await p.waitForTimeout(40)}if(!await p.evaluate(()=>DS&&DS.i>=DS.d.ad.length&&!!document.querySelector('#ders-i .tamam')))dsn.push(id)}
+for(const id of dersler){await p.evaluate(i=>dersBas(i),id);for(let n=0;n<25;n++){if(!await p.evaluate(()=>DS&&DS.i<DS.d.ad.length))break;const c=await p.$('#ders-i li.su .kr2 button');if(!c)break;await c.click();await p.press('#kmt','Enter');await p.waitForTimeout(40)}if(!await p.evaluate(()=>DS&&DS.i>=DS.d.ad.length&&!!document.querySelector('#ders-i .tamam')))dsn.push(id)}
 ok('eğitim: '+dersler.length+' ders önerilen komutlarla tamamlanır',dsn.length===0,dsn.join(','));
 await p.evaluate(()=>dersBas('dolu'));await k('@c/14c*1e');ok('eğitim: hatalı deneme uyarıyla sonraki adıma geçer',await p.evaluate(()=>DS.i===1&&/^@c\/1e\*/.test(document.querySelector('#ders-i li.su code').textContent)));
 await k('SC FIDAN 2A');ok('eğitim: yanlış komut adımı geçirmez',await p.evaluate(()=>DS.i===1));
+await p.evaluate(()=>dersBas('salon',1));await p.waitForFunction(()=>DS&&DS.demo!==1,null,{timeout:40000}).catch(()=>{});
+ok('gösterim: ders kendiliğinden oynar, sonunda “Şimdi ben yapayım”',await p.evaluate(()=>DS.demo===2&&DS.i===DS.d.ad.length&&!!px('SIMSEK').salon&&/Şimdi ben yapayım/.test(document.getElementById('ders-i').textContent)));
+await p.evaluate(()=>dersBas('bloke',1));await p.waitForFunction(()=>DS&&DS.demo!==1,null,{timeout:60000}).catch(()=>{});
+ok('gösterim mod geçişini de yazar (UC → UA)',await p.evaluate(()=>DS.demo===2&&px('CANBOLAT').koltuk==='5A'&&S.mod==='UA'));
+await p.evaluate(()=>{[...document.querySelectorAll('#ders-i .iz button')].find(b=>/Şimdi ben/.test(b.textContent)).click()});ok('“Şimdi ben yapayım” dersi baştan açar',await p.evaluate(()=>DS.demo===0&&DS.i===0));
 await p.fill('#ara','iki ricalin yerini nasıl değiştiririm');await p.waitForTimeout(300);ok('arama dersi getirir',(await p.evaluate(()=>[...document.querySelectorAll('#sonuc .pk h4')].map(h=>h.textContent)[0]))==='Ders: İki ricalin yerini değiştirme');
 await p.click('#sonuc .pk.drs .dene button');ok('aramadan ders başlar',await p.evaluate(()=>DS&&DS.d.id==='takas'));
 await p.fill('#ara','');await p.evaluate(()=>baslat('ankara'));
@@ -77,8 +89,8 @@ const r=await rita.evaluate(()=>{const f=D.F.find(x=>/TK9980/.test(x));if(!f)ret
 ok('RITA’ya gönder: uçuş ve VIP’ler RITA’da',r&&r.n>=18,JSON.stringify(r));
 ok('bakan korumasi bakana bağlanır (bakan yardımcısına değil)',r&&r.fidan>=1,JSON.stringify(r));
 await p.waitForFunction(()=>!!PLAN,null,{timeout:20000}).catch(()=>{});const pl=await p.evaluate(()=>PLAN&&{n:PLAN.rical.length,a:PLAN.adim.length,ilk:(PLAN.rical[0]||{}).sira,btn:(document.querySelector('#plan .adm button')||{}).textContent||''});
-ok('RITA planı simülasyona döner (rical sırası + adımlar)',pl&&pl.n>=15&&pl.ilk===2&&pl.a>0&&/^(@c\/\d+[a-f]\*\d+[a-f]|brx\/\d+[a-f])$/.test(pl.btn),JSON.stringify(pl));
-await p.fill('#kmt',pl.btn);await p.press('#kmt','Enter');await p.waitForTimeout(3500);
+ok('RITA planı simülasyona döner (rical sırası + adımlar)',pl&&pl.n>=15&&pl.ilk===2&&pl.a>0&&/^(UA · @c\/\d+[a-f]\*\d+[a-f]|UC · brx\/\d+[a-f])$/.test(pl.btn),JSON.stringify(pl));
+{const md=pl.btn.slice(0,2);if(md!=='UA')await k(md)}await p.fill('#kmt',pl.btn.slice(5));await p.press('#kmt','Enter');await p.waitForTimeout(3500);
 const pl2=await p.evaluate(()=>PLAN&&PLAN.adim.length);ok('adım uygulanınca plan kendiliğinden güncellenir',pl2!=null&&pl2<pl.a,pl.a+' → '+pl2);
 const ara=async q=>{await p.fill('#ara',q);await p.waitForTimeout(300);return p.evaluate(()=>[...document.querySelectorAll('#sonuc .pk h4')].map(h=>h.textContent))};
 ok('arama: Boardlama nasıl yapılır',(await ara('Boardlama nasıl yapılır'))[0]==='Boarding (biniş) işlemi');
