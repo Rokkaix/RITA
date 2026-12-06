@@ -106,6 +106,18 @@ const gc=await p.evaluate(()=>{const d=new Date(Date.now()-864e5),g=d.getFullYea
   A.moSil({k:'TK8001 IST-ESB 09:00'});r.sil=moCtx(g).J.length===2;undoFn();r.geri=moCtx(g).J.length===3;
   A.moTemizleYap({k:'hep'});r.hep=moCtx(g).J.length===0;closeSheet();delete OPU()[g];delete OPH()[g];opsGun=g0;save();return r});
 ok('geçmiş uçuşlar da temizlenir; tek uçuş satırdan çıkarılır ve geri alınır',gc.bas&&gc.x===3&&gc.sil&&gc.geri&&gc.hep,JSON.stringify(gc));
+/* akşam girilen gün: saati geçmiş uçuşlar da dağıtılır, kimse boşta kalmaz, yük eşit (kullanıcının 24 uçuşluk örneği, saat 21:08) */
+const ak=await p.evaluate(()=>{const g=gunYerel(),eskiS=moSimdi,yed={per:D.PER,gor:D.GOR,pgn:D.PGN,opu:D.OPU,mox:D.MOX,moa:D.MOA,oph:D.OPH};moSimdi=()=>1268;opsGun=g;
+  D.PER=[];D.GOR=[];D.PGN={};D.OPU={};D.MOX={};D.OPH={};D.MOA=false;A.moKadroOlus();A.moSabitAta();
+  const T='TK2154 ESB 14:30 3\nTK2155 ESB 14:45 4 gelis\nTK2318 ADB 15:00 2\nTK2158 ESB 15:30 14 bakan\nTK2410 AYT 15:40 3 gelis\nTK2159 ESB 16:15 9 bakan gelis\nTK2162 ESB 17:00 5 2vip\nTK2325 ADB 17:20 2 gelis\nTK2170 ESB 18:00 (18:40) 4\nTK2014 TZB 18:10 3\nTK2165 ESB 18:30 12 gelis\nTK2174 ESB 19:00 12\nTK2232 GZT 19:20 2\nTK2181 ESB 19:45 3 gelis\nTK2412 AYT 20:00 4\nTK2178 ESB 20:15 6 bakan\nTK2329 ADB 20:30 2 gelis\nTK2185 ESB 20:50 3 gelis\nTK2182 ESB 21:00 4\nTK2054 VAN 21:20 2\nTK2189 ESB 21:45 15 gelis\nTK2186 ESB 22:00 3\nTK2192 ESB 22:40 (23:05) 5 gelis\nTK2190 ESB 23:10 4';
+  tab='ops';A.moUcusEkle();$('mo-ul').value=T;A.moUcusKaydet();closeSheet();window._moOner=0;
+  const C=moCtx(g),H=PER().filter(x=>moRol(x.id,g)==='havuz'),N=H.map(x=>moYuk(C,x.id).n);
+  const r={u:C.J.length,eks:C.J.filter(j=>!j.ip&&moAt(C,j.f).length<j.b.n).length,cak:GOR().filter(a=>a.gun===g&&moCak(C,a.per,C.by[a.f])).length,bos:N.filter(n=>!n).length,n:Math.min(...N)+'-'+Math.max(...N),moa:D.MOA,gecmis:C.J.filter(j=>j.bas).length};
+  /* Yeniden dağıt geçmiş uçuşları da dengeler; önceden atanmış başlamış görev yerinde kalır */
+  const j0=C.J.find(j=>j.bas&&!j.bit),a0=moAt(C,j0.f)[0];a0.k0=0;const p0=a0.per;A.moPlanlaBas();r.kilit=moAt(moCtx(g),j0.f).some(a=>a.per===p0);
+  const C2=moCtx(g);r.eks2=C2.J.filter(j=>!j.ip&&moAt(C2,j.f).length<j.b.n).length;
+  moSimdi=eskiS;Object.assign(D,{PER:yed.per,GOR:yed.gor,PGN:yed.pgn,OPU:yed.opu,MOX:yed.mox,MOA:yed.moa,OPH:yed.oph});save();return r});
+ok('akşam girilen 24 uçuş: geçmişler dahil hepsi atandı, çakışma yok, kimse boşta değil, yük eşit',ak.u===24&&ak.eks===0&&ak.cak===0&&ak.bos===0&&ak.moa===true&&ak.gecmis>=15&&ak.kilit&&ak.eks2===0&&/^(1|2)-2$/.test(ak.n),JSON.stringify(ak));
 await p.evaluate(()=>{localStorage.setItem('x','1')});await p.reload();await p.waitForTimeout(900);
 ok('kalıcı: kadro görevleri ve uçuş bilgileri yenilemede kalır',await p.evaluate(()=>Object.keys(D.PGN||{}).length===1&&Object.keys(D.OPU||{}).length===1&&Object.keys(D.MOX||{}).length>=30&&PER().some(x=>x.ad==='Deneme Üç')));
 console.log('err',JSON.stringify(er));await b.close()})();

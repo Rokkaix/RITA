@@ -2045,7 +2045,7 @@ let moAdim='';
 const moRol=(pid,g)=>(PGN()[g]||{})[pid]||'havuz';
 const moKidem=x=>!!(x&&(x.kd||(+x.ank||0)>=2));
 const moHm=d=>{d=((Math.round(d)%1440)+1440)%1440;return String(Math.floor(d/60)).padStart(2,'0')+':'+String(d%60).padStart(2,'0')};
-const moSimdi=()=>{const n=new Date();return n.getHours()*60+n.getMinutes()};
+let moSimdi=()=>{const n=new Date();return n.getHours()*60+n.getMinutes()};
 const moId=()=>'g'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const moDk=s=>{const m=/^\s*(\d{1,2})[:.]?(\d{2})\s*$/.exec(String(s||''));return m&&+m[1]<24&&+m[2]<60?+m[1]*60+ +m[2]:null};
 /* güncel saat: elle (Flightradar24) > canlı tahmini > tarife */
@@ -2089,15 +2089,17 @@ function moSec(C,j){const R=moRadar(C,j).filter(o=>o.s>0);if(!R.length)return nu
   const var_=moAt(C,j.f).map(a=>PER().find(x=>x.id===a.per)).filter(Boolean);
   if(!var_.some(moKidem)){const k=R.find(o=>moKidem(o.x));return k||R[0]}
   const d=R.find(o=>!moKidem(o.x));return d&&d.s>=R[0].s-15?d:R[0]}
-function moEkle(C,j,o){const a={id:moId(),f:j.f,yon:j.ge?'gelis':'gidis',per:o.x.id,gun:C.g,not:'',t:Date.now(),oto:1,t0:j.t,sg:j.s+'|'+j.e};GOR().push(a);return a}
+/* kilit: görev başladıysa ve atama görev başlamadan önce yapıldıysa (kişi gerçekten o işte) dokunulmaz; sonradan yapılan plan ataması serbest */
+function moKilit(C,a){const j=C.by[a.f];return!!(j&&j.bas&&!(a.k0!=null&&a.k0>=j.s))}
+function moEkle(C,j,o){const a={id:moId(),f:j.f,yon:j.ge?'gelis':'gidis',per:o.x.id,gun:C.g,not:'',t:Date.now(),oto:1,k0:C.now,t0:j.t,sg:j.s+'|'+j.e};GOR().push(a);return a}
 function moLog(g,m){const L=MOL()[g]=MOL()[g]||[];L.unshift({t:Date.now(),m});if(L.length>40)L.length=40;Object.keys(MOL()).forEach(k=>{if(k<gunYerel().slice(0,8)+'01')delete MOL()[k]})}
 /* eksik personeli doldur: başlamamış, iptal olmayan uçuşlar; mevcut atamalar korunur */
-function moDoldur(C){let n=0;C.J.filter(j=>!j.ip&&!j.bas).forEach(j=>{let k=j.b.n-moAt(C,j.f).length;while(k-->0){const o=moSec(C,j);if(!o)break;moEkle(C,j,o);n++}});return n}
+function moDoldur(C){let n=0;C.J.filter(j=>!j.ip).forEach(j=>{let k=j.b.n-moAt(C,j.f).length;while(k-->0){const o=moSec(C,j);if(!o)break;moEkle(C,j,o);n++}});return n}
 /* denge: otomatik atamalar en yüklü personelden en az yüklüye taşınır (uçuş sayısı önce, sonra görev dakikası); çakışma, dinlenme payı, tecrübeli kuralı bozulmaz */
 function moDengele(C){const H=PER().filter(x=>moRol(x.id,C.g)==='havuz');if(H.length<2)return 0;const F=y=>y.n*y.n*1e5+y.dk*y.dk;let k=0,deg=1;
   while(deg&&k<400){deg=0;const ist=moIst(C),Y=H.map(x=>({x,y:moYuk(C,x.id)})).sort((a,b)=>F(b.y)-F(a.y));
     ara:for(const P of Y)for(const Q of Y.slice().reverse()){if(Q===P||F(Q.y)>=F(P.y))break;
-      for(const a of GOR().filter(z=>z.gun===C.g&&z.per===P.x.id&&z.oto)){const j=C.by[a.f];if(!j||j.bas||j.ip)continue;const dk=j.e-j.s;
+      for(const a of GOR().filter(z=>z.gun===C.g&&z.per===P.x.id&&z.oto)){const j=C.by[a.f];if(!j||j.ip||moKilit(C,a))continue;const dk=j.e-j.s;
         if(F({n:P.y.n-1,dk:P.y.dk-dk,ge:P.y.ge-j.ge})+F({n:Q.y.n+1,dk:Q.y.dk+dk,ge:Q.y.ge+j.ge})>=F(P.y)+F(Q.y))continue;
         const r=moSkor(C,Q.x,j,ist);if(!r.s||/dinlenme|arka arkaya/.test(r.n))continue;
         const ot=moAt(C,j.f).filter(z=>z!==a).map(z=>PER().find(x=>x.id===z.per)).filter(Boolean);
@@ -2108,8 +2110,8 @@ function moDengele(C){const H=PER().filter(x=>moRol(x.id,C.g)==='havuz');if(H.le
     /* gidiş/geliş karışımı: iki kişi birer görevini değiştirir (yük aynı kalır) */
     sw:for(const P of Y){const fP=P.y.n-2*P.y.ge;if(Math.abs(fP)<2)continue;
       for(const Q of Y){const fQ=Q.y.n-2*Q.y.ge;if(Q===P||Math.sign(fQ)!==-Math.sign(fP)||!fQ)continue;
-        for(const a of GOR().filter(z=>z.gun===C.g&&z.per===P.x.id&&z.oto)){const ja=C.by[a.f];if(!ja||ja.bas||ja.ip||(fP>0)===!!ja.ge)continue;
-          for(const b of GOR().filter(z=>z.gun===C.g&&z.per===Q.x.id&&z.oto)){const jb=C.by[b.f];if(!jb||jb.bas||jb.ip||!!jb.ge===!!ja.ge||a.f===b.f)continue;
+        for(const a of GOR().filter(z=>z.gun===C.g&&z.per===P.x.id&&z.oto)){const ja=C.by[a.f];if(!ja||ja.ip||moKilit(C,a)||(fP>0)===!!ja.ge)continue;
+          for(const b of GOR().filter(z=>z.gun===C.g&&z.per===Q.x.id&&z.oto)){const jb=C.by[b.f];if(!jb||jb.ip||moKilit(C,b)||!!jb.ge===!!ja.ge||a.f===b.f)continue;
             if(Math.abs((P.y.dk-(ja.e-ja.s)+(jb.e-jb.s))-(Q.y.dk-(jb.e-jb.s)+(ja.e-ja.s)))>Math.abs(P.y.dk-Q.y.dk)+5)continue;
             if(moAt(C,ja.f).some(z=>z.per===Q.x.id)||moAt(C,jb.f).some(z=>z.per===P.x.id))continue;
             a.per='-';b.per='-';const ok1=(()=>{const r=moSkor(C,Q.x,ja,moIst(C));return r.s&&!/dinlenme|arka arkaya/.test(r.n)})(),ok2=(()=>{const r=moSkor(C,P.x,jb,moIst(C));return r.s&&!/dinlenme|arka arkaya/.test(r.n)})();
@@ -2120,7 +2122,7 @@ function moDengele(C){const H=PER().filter(x=>moRol(x.id,C.g)==='havuz');if(H.le
   return k}
 /* yeniden planla: başlamamış otomatik atamalar güncel kadroya göre baştan dağıtılır; başlamış görevlere ve elle atamalara dokunulmaz */
 function moPlanla(g){const C=moCtx(g),once=new Set(GOR().filter(a=>a.gun===g).map(a=>a.f+'|'+a.per));
-  D.GOR=GOR().filter(a=>{if(a.gun!==g)return true;const j=C.by[a.f];if(!j||j.bas)return true;return!(a.oto||moRol(a.per,g)!=='havuz')});
+  D.GOR=GOR().filter(a=>{if(a.gun!==g)return true;const j=C.by[a.f];if(!j||moKilit(C,a))return true;return!(a.oto||moRol(a.per,g)!=='havuz')});
   moDoldur(C);moDengele(C);const son=new Set(GOR().filter(a=>a.gun===g).map(a=>a.f+'|'+a.per));let d=0;once.forEach(k=>{if(!son.has(k))d++});son.forEach(k=>{if(!once.has(k))d++});return d}
 /* rötar, kapı ve kadro denetimi: pencere değişince çakışma yoksa atama korunur; çakışırsa o uçuş müsait ve en uygun personele geçer */
 function moDenetle(g,sessiz){if(!PER().length||window._moOner>Date.now())return 0;const C=moCtx(g);let deg=0;const L=[];
@@ -2188,11 +2190,11 @@ function moGantt(C){const H=PER(),J=C.J;let a=Infinity,b=-Infinity;J.forEach(j=>
      const A=GOR().filter(z=>z.gun===C.g&&z.per===p.id&&C.by[z.f]);return satir(p.ad,y.n+' uçuş · '+y.dk+' dk',A.map(z=>blok(C.by[z.f],(moCak(C,p.id,C.by[z.f])?' ck':''))).join(''))}).join('')
    +'</div></div>'}
 function moTablo(C){if(!C.J.length)return'<p class="empty">Bu gün için uçuş yok. Toplu giriş ya da arama kutusuyla ekleyin.</p>';
-  return'<div class="mo-tl" role="list" aria-label="Günün uçuşları">'+C.J.map(j=>{const A=moAt(C,j.f),ek=!j.ip&&!j.bit&&A.length<j.b.n,ad=A.map(a=>(PER().find(x=>x.id===a.per)||{}).ad||'—').join(', ');
+  return'<div class="mo-tl" role="list" aria-label="Günün uçuşları">'+C.J.map(j=>{const A=moAt(C,j.f),ek=!j.ip&&A.length<j.b.n,ad=A.map(a=>(PER().find(x=>x.id===a.per)||{}).ad||'—').join(', ');
     return'<div class="mo-tr'+(j.ip?' ip':j.bit?' bt':'')+(opsF===j.f?' sel':'')+'" role="listitem"><button type="button" class="mo-ta" data-a="moRadarAc" data-k="'+esc(j.f)+'"><span class="t">'+moHm(j.t)+(Math.abs(j.t-dkOf(j.f))>=5?'<i>'+esc(j.f.split(' ').pop())+'</i>':'')+'</span><span class="no">'+esc(flNo(j.f))+'</span><span class="sh">'+esc(sehirOf(j.f)||hatOf(j.f)||'')+' · '+(j.ge?'Geliş':'Gidiş')+(j.b.kritik?' <b class="kr">'+(j.b.bakan?'Bakan':'12+')+'</b>':'')+'</span><span class="pe'+(ek?' e':'')+'">'+(j.ip?'İptal':ek?'Eksik '+A.length+'/'+j.b.n:esc(ad)||(j.bit?'Geçti':''))+'</span></button><button type="button" class="mo-tx" data-a="moSil" data-k="'+esc(j.f)+'" aria-label="'+esc(flNo(j.f))+' uçuşunu çıkar" title="Listeden çıkar">✕</button></div>'}).join('')+'</div>'}
 function vOps(){{const sin=new Date(Date.now()-7*864e5).toISOString().slice(0,10),n=GOR().length;D.GOR=GOR().filter(a=>a.gun>=sin);if(D.GOR.length!==n){OSY.oto=1;try{save()}finally{OSY.oto=0}}}
   if(opsGun===gunYerel())moDenetle(opsGun,1);
-  const C=moCtx(opsGun),K=moKadro(opsGun),eks=C.J.filter(j=>!j.ip&&!j.bit&&moAt(C,j.f).length<j.b.n),cak=GOR().filter(a=>a.gun===opsGun&&C.by[a.f]&&!C.by[a.f].ip&&moCak(C,a.per,C.by[a.f])).length,L=(MOL()[opsGun]||[]).slice(0,3);
+  const C=moCtx(opsGun),K=moKadro(opsGun),eks=C.J.filter(j=>!j.ip&&moAt(C,j.f).length<j.b.n),cak=GOR().filter(a=>a.gun===opsGun&&C.by[a.f]&&!C.by[a.f].ip&&moCak(C,a.per,C.by[a.f])).length,L=(MOL()[opsGun]||[]).slice(0,3);
   const f=opsF&&C.by[opsF]?opsF:'',nU=C.J.filter(j=>!j.ip).length,H=PER().filter(x=>moRol(x.id,opsGun)==='havuz');
   if(!moAdim)moAdim=!PER().length?'per':!nU?'ucus':'plan';
   const N=H.map(x=>moYuk(C,x.id).n),ort=H.length?Math.min(...N)+'–'+Math.max(...N):'',ok_=nU&&!eks.length&&!cak;
@@ -3953,7 +3955,7 @@ Object.assign(A,{
    const d=moPlanla(g);moLog(g,'2 Filling + 2 Masa belirlendi · '+d+' atama yeniden dağıtıldı');save();closeSheet();render();toast('Filling ve Masa belirlendi')},
  moUcusEkle(){sheet('<h2>Uçuş ekle · '+esc(fmtD(opsGun))+'</h2><p class="sub">Her satıra bir uçuş. Örnek: <b class="mono">TK2122 07:00 ESB 14 bakan</b> · <b class="mono">TK2125 ESB-IST 09:30 6 2vip</b> · rötar: <b class="mono">TK1986 15:00 (15:50)</b></p><textarea class="field mono" id="mo-ul" style="min-height:170px" placeholder="TK2122 07:00 ESB 14 bakan"></textarea><div class="row-btns" style="margin-top:10px"><button class="btn pri" data-a="moUcusKaydet" type="button">Ekle</button><label class="btn" style="cursor:pointer">Fotoğraftan oku<input type="file" id="mo-uf" accept="image/*" hidden></label></div><p class="note" id="mo-us"></p>')},
  moUcusKaydet(){const g=opsGun,r=moUcusOku(($('mo-ul')||{}).value,g),L=OPU()[g]=OPU()[g]||[];r.out.forEach(u=>{if(!L.includes(u.f))L.push(u.f);if(OPH()[g])OPH()[g]=OPH()[g].filter(f=>f!==u.f);const o=Object.assign({},MOX()[u.f]||{});if(u.pax!=null)o.pax=u.pax;if(u.vip!=null)o.vip=u.vip;if(u.bakan!=null)o.bakan=u.bakan;if(u.saat){if(u.saat===u.f.split(' ').pop())delete o.saat;else o.saat=u.saat}if(Object.keys(o).length)MOX()[u.f]=o;else delete MOX()[u.f]});
-  if(!r.out.length)return toast('Uçuş okunamadı: '+(r.hata[0]||''));const rt=r.out.filter(u=>u.saat);moLog(g,r.out.length+' uçuş eklendi'+(rt.length?' · '+rt.length+' rötar':''));save();closeSheet();render();toast(r.out.length+' uçuş işlendi'+(rt.length?' · '+rt.length+' rötar':'')+(r.hata.length?' · okunamayan: '+r.hata.length:''));
+  if(!r.out.length)return toast('Uçuş okunamadı: '+(r.hata[0]||''));const rt=r.out.filter(u=>u.saat);let mo0=D.MOA===false;if(PER().length){D.MOA=true;if(!rt.length)moPlanla(g);else moDoldur(moCtx(g))}else mo0=false;const C1=moCtx(g),eS=C1.J.filter(j=>!j.ip&&moAt(C1,j.f).length<j.b.n).length;moLog(g,r.out.length+' uçuş eklendi'+(rt.length?' · '+rt.length+' rötar':''));save();closeSheet();moAdim='plan';render();toast(r.out.length+' uçuş işlendi'+(rt.length?' · '+rt.length+' rötar':'')+(eS?' · '+eS+' uçuş personel bekliyor':PER().length?' · hepsine personel atandı':'')+(mo0?' · otomatik atama açıldı':'')+(r.hata.length?' · okunamayan: '+r.hata.length:''));
   moRotarOner(g,r.out.map(u=>u.f))},
  moSil(d){const g=opsGun,snap={opu:(OPU()[g]||[]).slice(),oph:(OPH()[g]||[]).slice(),gor:GOR().slice(),mox:MOX()[d.k]};OPU()[g]=(OPU()[g]||[]).filter(f=>f!==d.k);{const H=OPH()[g]=OPH()[g]||[];if(!H.includes(d.k))H.push(d.k)}delete MOX()[d.k];D.GOR=GOR().filter(a=>!(a.gun===g&&a.f===d.k));opsF='';closeSheet();save();render();toast(flNo(d.k)+' listeden çıkarıldı',()=>{OPU()[g]=snap.opu;OPH()[g]=snap.oph;if(!snap.oph.length)delete OPH()[g];D.GOR=snap.gor;if(snap.mox)MOX()[d.k]=snap.mox;save();render()})}
 });
