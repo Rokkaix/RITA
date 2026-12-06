@@ -20,12 +20,25 @@ ok('TROYA koltuk değişikliği Quick Check listesine yansır',/OK/.test(sc)&&qc
 ok('dolu koltuğa izin yok',/KOLTUK DOLU/.test(await k('SC SIMSEK 3A')));
 ok('bloke koltuk uyarısı',/BLOKE KOLTUK/.test(await k('SC SIMSEK 31A')));
 await p.click('#harita td[data-k="'+B[0]+'"]');await p.click('#harita td[data-k="'+B[1]+'"]');await p.waitForTimeout(100);
-ok('Quick Check haritasında taşıma TROYA geçmişine düşer',new RegExp('Quick Check · SC \\d+ '+B[1]).test(await p.textContent('#gec')));
+ok('Quick Check haritasında taşıma TROYA geçmişine düşer',new RegExp('Quick Check · @C/'+B[0]+'\\*'+B[1]).test(await p.textContent('#gec')));
 await k('ALIAS PV=VIP');ok('kendi komut adı (ALIAS)',/CHECK-IN BY VIP/.test(await k('PV')));await k('ALIAS SIL PV');
 ok('tanımsız komut',/TANIMSIZ/.test(await k('XYZ')));
+/* gerçek TROYA check-in komutları: @c/eski*yeni, @z + @y, @q/b + @y + @q/koltuk */
+ok('@c yıldızsız reddedilir',/YILDIZ \(\*\) EKSIK/.test(await k('@c/9d 2e'))&&/YILDIZ/.test(await k('@c/9d-2e')));
+const bz=await p.evaluate(()=>bosKoltuk(true)[0].toLowerCase());const c1=await k('@c/'+(await p.evaluate(()=>px('SIMSEK').koltuk.toLowerCase()))+'*'+bz);
+ok('@c/eski*yeni koltuk değiştirir',/OK/.test(c1)&&await p.evaluate(b=>px('SIMSEK').koltuk.toLowerCase()===b,bz),c1.split('\n').slice(0,3).join(' / '));
+ok('@c dolu koltuk: OCCUPIED',/OCCUPIED/.test(await k('@c/'+bz+'*3a')));
+ok('@z onay ister',/ONAY ICIN @Y/.test(await k('@z/20c'))&&await p.evaluate(()=>!S.pax.find(x=>x.soy==='AGRALI'&&x.sinif==='Y').off));
+await k('@z/20c');await k('@y');ok('@z + @y offload',await p.evaluate(()=>S.pax.find(x=>x.soy==='AGRALI'&&x.sinif==='Y').off));
+await k('@z/12c');await k('VIP');ok('başka komut onayı iptal eder',/NOTHING TO CONFIRM/.test(await k('@y')));
+ok('@q boarding başlamadan reddedilir',/BOARDING NOT STARTED/.test(await k('@q/3a')));
+await k('@q/b');await k('@y');const q1=await k('@q/3a/12c');ok('@q/b + @y + @q/koltuk boarding',/BOARDED/.test(q1)&&await p.evaluate(()=>px('KURTULMUS','NUMAN').brd&&px('AKGUL').brd),q1.split('\n').slice(2,4).join(' / '));
+ok('check-in yoksa boarding yok',/NOT CHECKED IN/.test(await k('@q/1f')));
+await p.evaluate(()=>{const q=px('DENEMEDOKUZ');q.koltuk='';q.ci=true;q.sec=++S.secNo;ciz()});const sq=await p.evaluate(()=>secYaz(px('DENEMEDOKUZ')));await k('@z/'+sq);await k('@y');ok('standby: güvenlik no ile offload',await p.evaluate(()=>px('DENEMEDOKUZ').off),sq);
+await k('RESET');
 /* TROYA rezervasyon biçimi: PNR çağırma, Ap Fax, 4G koltuk, received/E, yeni PNR, listeler */
 const T=await p.evaluate(()=>TARIH),U='TK9980/'+T;
-await k('YARDIM');const y0=await p.evaluate(()=>EKR.sat.join('\n'));ok('YARDIM iki bölüm',/TROYA REZERVASYON BICIMI/.test(y0)&&/CHECK-IN DENEME KOMUTLARI/.test(y0)&&/4G4E/.test(y0));
+await k('YARDIM');const y0=await p.evaluate(()=>EKR.sat.join('\n'));ok('YARDIM iki bölüm',/TROYA REZERVASYON BICIMI/.test(y0)&&/TROYA CHECK-IN/.test(y0)&&/EK DENEME KOMUTLARI/.test(y0)&&/@c\/12f\*8a/.test(y0)&&/4G4E/.test(y0));
 const pn=await k('*'+U+'IST-SIMSEK');ok('PNR soyadla çağrılır, VIP Ap Fax görünür',/1\.1SIMSEK\/MEHMETMR/.test(pn)&&/SSR OTHS TK VIP HAZINE VE MALIYE BAKANI/.test(pn));
 ok('4G dolu koltuk: 04 OCCUPIED',/04 SEAT 12C OCCUPIED/.test(await k('4G12C')));
 ok('4G başka kabin: 05 NOT AVAILABLE',/05 SEAT 1A NOT AVAILABLE/.test(await k('4G1A')));
@@ -51,7 +64,7 @@ await p.fill('#ara','');await k('RESET');
 const dersler=await p.evaluate(()=>DERS.map(d=>d.id).filter(x=>x!=='rita'));const dsn=[];
 for(const id of dersler){await p.evaluate(i=>dersBas(i),id);for(let n=0;n<15;n++){if(!await p.evaluate(()=>DS&&DS.i<DS.d.ad.length))break;const c=await p.$('#ders-i li.su .kr2 button');if(!c)break;await c.click();await p.press('#kmt','Enter');await p.waitForTimeout(40)}if(!await p.evaluate(()=>DS&&DS.i>=DS.d.ad.length&&!!document.querySelector('#ders-i .tamam')))dsn.push(id)}
 ok('eğitim: '+dersler.length+' ders önerilen komutlarla tamamlanır',dsn.length===0,dsn.join(','));
-await p.evaluate(()=>dersBas('dolu'));await k('SC FIDAN 1E');ok('eğitim: hatalı deneme uyarıyla sonraki adıma geçer',await p.evaluate(()=>DS.i===1&&/MOVE 1E/.test(document.querySelector('#ders-i li.su code').textContent)));
+await p.evaluate(()=>dersBas('dolu'));await k('@c/14c*1e');ok('eğitim: hatalı deneme uyarıyla sonraki adıma geçer',await p.evaluate(()=>DS.i===1&&/^@c\/1e\*/.test(document.querySelector('#ders-i li.su code').textContent)));
 await k('SC FIDAN 2A');ok('eğitim: yanlış komut adımı geçirmez',await p.evaluate(()=>DS.i===1));
 await p.fill('#ara','iki ricalin yerini nasıl değiştiririm');await p.waitForTimeout(300);ok('arama dersi getirir',(await p.evaluate(()=>[...document.querySelectorAll('#sonuc .pk h4')].map(h=>h.textContent)[0]))==='Ders: İki ricalin yerini değiştirme');
 await p.click('#sonuc .pk.drs .dene button');ok('aramadan ders başlar',await p.evaluate(()=>DS&&DS.d.id==='takas'));
@@ -61,7 +74,7 @@ const r=await rita.evaluate(()=>{const f=D.F.find(x=>/TK9980/.test(x));if(!f)ret
 ok('RITA’ya gönder: uçuş ve VIP’ler RITA’da',r&&r.n>=18,JSON.stringify(r));
 ok('bakan korumasi bakana bağlanır (bakan yardımcısına değil)',r&&r.fidan>=1,JSON.stringify(r));
 await p.waitForFunction(()=>!!PLAN,null,{timeout:20000}).catch(()=>{});const pl=await p.evaluate(()=>PLAN&&{n:PLAN.rical.length,a:PLAN.adim.length,ilk:(PLAN.rical[0]||{}).sira,btn:(document.querySelector('#plan .adm button')||{}).textContent||''});
-ok('RITA planı simülasyona döner (rical sırası + adımlar)',pl&&pl.n>=15&&pl.ilk===2&&pl.a>0&&/^SC \d+ \d+[A-F]/.test(pl.btn),JSON.stringify(pl));
+ok('RITA planı simülasyona döner (rical sırası + adımlar)',pl&&pl.n>=15&&pl.ilk===2&&pl.a>0&&/^(@c\/\d+[a-f]\*\d+[a-f]|UBLK \d+[a-f])$/.test(pl.btn),JSON.stringify(pl));
 await p.fill('#kmt',pl.btn);await p.press('#kmt','Enter');await p.waitForTimeout(3500);
 const pl2=await p.evaluate(()=>PLAN&&PLAN.adim.length);ok('adım uygulanınca plan kendiliğinden güncellenir',pl2!=null&&pl2<pl.a,pl.a+' → '+pl2);
 const ara=async q=>{await p.fill('#ara',q);await p.waitForTimeout(300);return p.evaluate(()=>[...document.querySelectorAll('#sonuc .pk h4')].map(h=>h.textContent))};
