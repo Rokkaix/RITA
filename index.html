@@ -2076,6 +2076,18 @@ function moDenetle(g,sessiz){if(!PER().length)return 0;const C=moCtx(g);let deg=
   L.forEach(m=>moLog(g,m));if(deg)save();if(L.length&&!sessiz)toast(L[L.length-1]);return deg}
 function atamaBekleyen(){const C=moCtx(gunYerel());return C.J.filter(j=>!j.ip&&!j.bit&&moAt(C,j.f).length<j.b.n).map(j=>j.f)}
 function cakisma(pid,f,gun){const C=moCtx(gun),j=C.by[f];return j&&!j.ip?moCak(C,pid,j):null}
+function moPerTopluOku(t){const out=[],vr=[],ht=[],gor=new Set(PER().map(x=>nk(x.ad))),AN={yok:0,az:1,orta:2,tam:3};
+  String(t||'').split(/\r?\n|;/).forEach(l=>{l=l.replace(/^\s*\d+\s*[.)-]\s*/,'').replace(/[\t,]+/g,' ').trim();if(!l)return;
+    const x={ad:'',tel:'',sic:'',kur:'',tel2:'',gr:'',nt:'',ank:0,kd:false},ad=[];const w=l.split(/\s+/);
+    for(let i=0;i<w.length;i++){const k=norm(w[i]);
+      if(/^(tecrubeli|kidemli|oncu)$/.test(k)){x.kd=true;continue}
+      if(k==='ankara'||k==='ank'){const n=norm(w[i+1]||'');if(n in AN){x.ank=AN[n];i++}else if(/^[0-3]$/.test(n)){x.ank=+n;i++}else x.ank=2;continue}
+      if(k==='filling'||k==='masa'){x._r=k;continue}
+      if(/^\d{3,}$/.test(k)){x.sic=w[i];continue}
+      ad.push(w[i])}
+    x.ad=ad.join(' ');if(ad.length<2){ht.push(l);return}
+    if(gor.has(nk(x.ad))){vr.push(x.ad);return}gor.add(nk(x.ad));out.push(x)});
+  return{out,var:vr,hata:ht}}
 function moKadro(g){const o={havuz:0,filling:0,masa:0,izin:0};PER().forEach(x=>o[moRol(x.id,g)]++);return o}
 
 /* ---------- ekran ---------- */
@@ -2143,7 +2155,7 @@ function moRadarHtml(f){const C=moCtx(opsGun),j=C.by[f];if(!j)return'';const R=m
 function perListe(){const T=toks(perQ),C=moCtx(opsGun);return PER().filter(x=>!T.length||T.every(w=>norm([x.ad,x.sic,x.kur,x.gr].join(' ')).includes(w))).sort((a,b)=>a.ad.localeCompare(b.ad,'tr')).map(x=>{const r=moRol(x.id,opsGun),y=moYuk(C,x.id);
   return'<div class="li mo-pl'+(r!=='havuz'?' sb':'')+'"><button type="button" class="tx" data-a="perDuz" data-k="'+x.id+'"><span class="nm">'+esc(x.ad)+'</span>'+(moKidem(x)?' <span class="tag">TECRÜBELİ</span>':'')+'<br><span class="ti">'+esc([x.sic?'Sicil '+x.sic:'',x.ank?'Ankara '+x.ank+'/3':'',r==='havuz'?y.n+' uçuş · '+y.dk+' dk':''].filter(Boolean).join(' · '))+'</span>'
    +(y.L.length?'<span class="pg">'+y.L.sort((a,b)=>a.s-b.s).map(j=>'<i class="'+(moCak(C,x.id,j)?'c':'')+'">'+moHm(j.t)+' '+esc(flNo(j.f))+'</i>').join('')+'</span>':'')+'</button>'
-   +'<label class="sr" for="rol-'+x.id+'">'+esc(x.ad)+' bugünkü görevi</label><select class="field mo-rs" id="rol-'+x.id+'" data-rol="'+x.id+'">'+Object.keys(ROLLER).map(k=>'<option value="'+k+'"'+(r===k?' selected':'')+'>'+ROLLER[k]+'</option>').join('')+'</select></div>'}).join('')||'<p class="empty">'+(PER().length?'Eşleşen personel yok.':'Henüz personel yok. “Kadro” ile '+MO.kadro+' kişilik kadro oluşturabilir ya da “Personel ekle” ile tek tek girebilirsiniz.')+'</p>'}
+   +'<label class="sr" for="rol-'+x.id+'">'+esc(x.ad)+' bugünkü görevi</label><select class="field mo-rs" id="rol-'+x.id+'" data-rol="'+x.id+'">'+Object.keys(ROLLER).map(k=>'<option value="'+k+'"'+(r===k?' selected':'')+'>'+ROLLER[k]+'</option>').join('')+'</select></div>'}).join('')||'<p class="empty">'+(PER().length?'Eşleşen personel yok.':'Henüz personel yok. “Personel ekle” → “Toplu ekle” ile listeyi bir kez girin; kadro kayıtlı kalır.')+'</p>'}
 addEventListener('change',e=>{const t=e.target;if(t.id==='mo-oto'){D.MOA=t.checked;if(t.checked)moDenetle(opsGun);save();render();return}
   if(!t.dataset||!t.dataset.rol)return;const g=opsGun,P=PGN()[g]=PGN()[g]||{},x=PER().find(y=>y.id===t.dataset.rol);if(!x)return;const once=moRol(x.id,g);
   if(t.value==='havuz')delete P[x.id];else P[x.id]=t.value;if(!Object.keys(P).length)delete PGN()[g];
@@ -3775,7 +3787,15 @@ Object.assign(A,{
    +'<div class="mo-f2"><label>Bugünkü görevi<select class="field" id="pe-r">'+['havuz','filling','masa'].map(k=>'<option value="'+k+'">'+ROLLER[k]+'</option>').join('')+'</select></label>'
    +'<label>Ankara tecrübesi<select class="field" id="pe-ank">'+['Yok','Az','Orta','Tam'].map((l,i)=>'<option value="'+i+'">'+l+'</option>').join('')+'</select></label></div>'
    +'<label class="mo-cbx"><input type="checkbox" id="pe-kd"> Tecrübeli (2 kişilik uçuşlarda öncü)</label>'
-   +'<div class="row-btns" style="margin-top:12px"><button class="btn pri" data-a="moPerEkleKaydet" type="button">Ekle ve dengele</button></div>');setTimeout(()=>{const e=$('pe-a');if(e)e.focus()},60)},
+   +'<div class="row-btns" style="margin-top:12px"><button class="btn pri" data-a="moPerEkleKaydet" type="button">Ekle ve dengele</button><button class="btn" data-a="moPerToplu" type="button">Toplu ekle</button></div>');setTimeout(()=>{const e=$('pe-a');if(e)e.focus()},60)},
+ moPerToplu(){sheet('<h2>Toplu personel ekle</h2><p class="sub">Her satıra bir kişi · kadro kayıtlı kalır, her gün yeniden girilmez · kadroda '+PER().length+' kişi</p>'
+   +'<label class="lbl" for="pt-l">Personel listesi</label><textarea class="field" id="pt-l" style="min-height:220px" placeholder="Ahmet Yılmaz\nAyşe Demir tecrübeli\nMehmet Kaya ankara tam\nZeynep Çelik masa"></textarea>'
+   +'<p class="note" id="pt-s">Satır sonuna isteğe bağlı: tecrübeli · ankara az / orta / tam · filling · masa · sicil no</p>'
+   +'<div class="row-btns" style="margin-top:10px"><button class="btn pri" data-a="moPerTopluKaydet" type="button">Tümünü ekle</button></div>');setTimeout(()=>{const e=$('pt-l');if(e)e.focus()},60)},
+ moPerTopluKaydet(){const r=moPerTopluOku(($('pt-l')||{}).value);if(!r.out.length){const e=$('pt-l');if(e)e.classList.add('hata');return toast(r.var.length?'Hepsi zaten kadroda':'Ad ve soyad okunamadı')}
+  const g=opsGun;r.out.forEach((x,i)=>{x.id='s'+Date.now()+'_'+i;const rol=x._r;delete x._r;PER().push(x);if(rol){const P=PGN()[g]=PGN()[g]||{};P[x.id]=rol}});
+  const d=moPlanla(g);moDenetle(g,1);moLog(g,r.out.length+' personel toplu eklendi'+(d?' · '+d+' atama yeniden dağıtıldı':''));save();closeSheet();render();
+  toast(r.out.length+' kişi eklendi'+(r.var.length?' · '+r.var.length+' zaten kadroda':'')+(r.hata.length?' · okunamayan: '+r.hata.join(', '):''))},
  moPerEkleKaydet(){const ad=(($('pe-a')||{}).value||'').trim().replace(/\s+/g,' ');if(ad.split(' ').length<2){const e=$('pe-a');if(e){e.classList.add('hata');e.focus()}return toast('Ad ve soyad yazın')}
   if(PER().some(x=>nk(x.ad)===nk(ad)))return toast(ad+' zaten kadroda');const g=opsGun,x={id:'s'+Date.now(),ad,tel:'',sic:'',kur:'',tel2:'',gr:'',nt:'',ank:+$('pe-ank').value||0,kd:!!$('pe-kd').checked},r=$('pe-r').value;
   PER().push(x);if(r!=='havuz'){const P=PGN()[g]=PGN()[g]||{};P[x.id]=r}const d=moPlanla(g);moDenetle(g,1);moLog(g,ad+' vardiyaya eklendi ('+ROLLER[r]+')'+(d?' · '+d+' atama yeniden dağıtıldı':''));save();closeSheet();render();toast(ad+' eklendi'+(d?' · '+d+' atama yeniden dağıtıldı':''))},
@@ -3789,6 +3809,7 @@ Object.assign(A,{
  moPerGeri(d){const g=opsGun,x=PER().find(y=>y.id===d.k),P=PGN()[g]||{};if(!x)return;delete P[x.id];if(!Object.keys(P).length)delete PGN()[g];const d_=moPlanla(g);moDenetle(g,1);moLog(g,x.ad+' vardiyaya geri alındı'+(d_?' · '+d_+' atama yeniden dağıtıldı':''));save();render();A.moPerCikar();toast(x.ad+' geri alındı')},
  moKadroAc(){const n=PER().length,K=moKadro(opsGun);sheet('<h2>Kadro · '+esc(fmtD(opsGun))+'</h2><p class="sub">'+n+' kişi · '+K.havuz+' uçak takip · '+K.filling+' filling · '+K.masa+' masa'+(K.izin?' · '+K.izin+' izin / rapor':'')+'</p>'
    +(n<MO.kadro?'<button class="btn" data-a="moKadroOlus" type="button" style="width:100%;margin-bottom:8px">'+(MO.kadro-n)+' kişilik boş kayıt ekle (toplam '+MO.kadro+')</button>':'')
+   +'<button class="btn" data-a="moPerToplu" type="button" style="width:100%;margin-bottom:8px">Toplu personel ekle</button>'
    +'<button class="btn pri" data-a="moSabitAta" type="button" style="width:100%">2 Filling + 2 Masa belirle</button>'
    +'')},
  moKadroOlus(){const n=PER().length;for(let i=n;i<MO.kadro;i++)PER().push({id:'s'+Date.now()+i,ad:'Personel '+String(i+1).padStart(2,'0'),tel:'',sic:'',kur:'',tel2:'',gr:'',nt:''});save();closeSheet();render();toast((MO.kadro-n)+' kayıt eklendi · adları personel listesinden düzenleyin')},

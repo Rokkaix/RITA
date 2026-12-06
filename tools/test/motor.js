@@ -69,6 +69,9 @@ ok('personel sayısı elle 3 yapılınca üçüncü kişi atanır',await p.evalu
 await p.evaluate(()=>{LIVE.ucuslar.y1={no:'TK7999',hat:'IST-ESB',kalkis:'23:10',kapi:'305',zaman:new Date().toISOString()};delete LIVE._k;opsF='';render()});
 await p.fill('#ops-q','7999');await p.waitForTimeout(250);const ac=await p.evaluate(()=>document.querySelectorAll('#ops-fl .mo-op').length);await p.press('#ops-q','Enter');await p.waitForTimeout(300);
 ok('otomatik tamamlama ile uçuş eklenir, kapıya 3 dk araç',ac===1&&await p.evaluate(()=>{const j=moCtx(opsGun).by['TK7999 IST-ESB 23:10'];return!!j&&j.kp.dk===3&&opsF===j.f}),ac);
+const tp=await p.evaluate(()=>{const n0=PER().length;A.moPerToplu();$('pt-l').value='1. Deneme Kişi Bir\nDeneme Kişi İki tecrübeli ankara tam\nDeneme Üç masa 12345\nTek\nDeneme Kişi Bir';A.moPerTopluKaydet();
+  const x2=PER().find(x=>x.ad==='Deneme Kişi İki'),x3=PER().find(x=>x.ad==='Deneme Üç');return{n:PER().length-n0,kd:!!(x2&&x2.kd&&x2.ank===3),masa:!!(x3&&moRol(x3.id,opsGun)==='masa'&&x3.sic==='12345')}});
+ok('toplu personel ekleme: 3 kişi, tecrübe/Ankara/masa/sicil okundu, tekrar ve tek kelime atlandı',tp.n===3&&tp.kd&&tp.masa,JSON.stringify(tp));
 await p.evaluate(()=>{localStorage.setItem('x','1')});await p.reload();await p.waitForTimeout(900);
-ok('kalıcı: kadro görevleri ve uçuş bilgileri yenilemede kalır',await p.evaluate(()=>Object.keys(D.PGN||{}).length===1&&Object.keys(D.OPU||{}).length===1&&Object.keys(D.MOX||{}).length>=30));
+ok('kalıcı: kadro görevleri ve uçuş bilgileri yenilemede kalır',await p.evaluate(()=>Object.keys(D.PGN||{}).length===1&&Object.keys(D.OPU||{}).length===1&&Object.keys(D.MOX||{}).length>=30&&PER().some(x=>x.ad==='Deneme Üç')));
 console.log('err',JSON.stringify(er));await b.close()})();
