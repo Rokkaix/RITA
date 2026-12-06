@@ -1613,7 +1613,7 @@ async function osCek(){if(OSY.gonder||!isAdmin()||!(await ksHazir())||typeof BIL
     else if(!U||yT>U.t){const t=yT||Date.now(),sv=await ksSifrele({t,d:osVeri()}),r=await fetch(BILDIRIM_URL+'/kars',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:OSY.id,v:sv})});if(!r.ok)throw new Error('gönderilemedi');osLSyaz({v:t})}
     OSY.st=new Date().toTimeString().slice(0,5);OSY.hata=0}
   catch(e){OSY.hata=1}finally{OSY.gonder=0;osDurumYaz()}}
-function osHtml(){if(!localStorageVar('rita-kes'))return'<button class="mo-es kp" data-a="ksAc" type="button">Telefonla eşitle</button>';
+function osHtml(){if(!localStorageVar('rita-kes'))return'<button class="mo-es kp" data-a="ksAc" type="button">Eşitle</button>';
   return'<button type="button" class="mo-es'+(OSY.hata?' h':'')+'" data-a="ksAc">'+(OSY.hata?'Eşitleme bağlantısı yok':'Telefonla eşitli'+(OSY.st?' · '+OSY.st:''))+'</button>'}
 function osDurumYaz(){const e=$('mo-es');if(e)e.innerHTML=osHtml()}
 setInterval(()=>{if(role==='admin'&&!document.hidden&&localStorageVar('rita-kes'))osCek()},20000);
