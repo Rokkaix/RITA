@@ -3,7 +3,7 @@
    tools/build_site.py bu dosyayı tek satıra indirip site/yerimi sayfasına "javascript:" bağlantısı olarak koyar.
    Kurallar: yalnız blok yorum, her deyim noktalı virgülle biter (tek satıra indirilebilsin). */
 (function () {
-  var SURUM = 13, RITA = "https://rokkaix.github.io", ADRES = RITA + "/RITA/#qc";
+  var SURUM = 14, RITA = "https://rokkaix.github.io", ADRES = RITA + "/RITA/#qc";
   var demo = location.origin === RITA && /\/RITA\/(yerimi\/deneme|simulasyon)/.test(location.pathname);
   if (location.hostname !== "checkin.thy.com" && !demo) { alert("RITA: Bu düğme yalnız Quick Check sayfasında çalışır."); return; }
   if (/Login\.aspx/i.test(location.href) || document.querySelector("input[type=password]")) { alert("RITA: Giriş sayfasında çalışmaz. Önce uçuşu açın."); return; }
@@ -25,9 +25,11 @@
   /* Tek tarama: YALNIZ OKUR (hiçbir şeye tıklamaz, yazmaz) */
   var tara = function () {
     var ucus = null, yolcular = null, koltuklar = null, kn = 0, sy = { sayfa: 0, toplam: 0 }, SIM = {};
+    /* sayfa metni tarama başına bir kez okunur (her okuma Quick Check sayfasını yeniden ölçtürür) */
+    var TX = [], btx = function (b) { for (var i = 0; i < TX.length; i++) if (TX[i][0] === b) return TX[i][1]; var t = String((b.body && (b.body.innerText || b.body.textContent)) || ""); TX.push([b, t]); return t; };
     belgeTopla().forEach(function (b) {
-      var gm = String((b.body && (b.body.innerText || b.body.textContent)) || "").match(/U[çc]u[şs]\s*:\s*(TK\s?\d{2,5})\s*\/\s*(\d{1,2}[A-ZĞÜŞİÖÇ]{3})/i);
-      if (gm && !ucus) { ucus = { no: "TK" + String(parseInt(gm[1].replace(/\D/g, ""), 10)), tarih: gm[2].toUpperCase() }; var kp = String((b.body && (b.body.innerText || b.body.textContent)) || "").match(/Kap[ıi]\s*:\s*([A-Z0-9]{1,6})\b/i); if (kp) ucus.kapi = kp[1].toUpperCase(); }
+      var gm = btx(b).match(/U[çc]u[şs]\s*:\s*(TK\s?\d{2,5})\s*\/\s*(\d{1,2}[A-ZĞÜŞİÖÇ]{3})/i);
+      if (gm && !ucus) { ucus = { no: "TK" + String(parseInt(gm[1].replace(/\D/g, ""), 10)), tarih: gm[2].toUpperCase() }; var kp = btx(b).match(/Kap[ıi]\s*:\s*([A-Z0-9]{1,6})\b/i); if (kp) ucus.kapi = kp[1].toUpperCase(); }
       var S = Array.prototype.slice.call(b.querySelectorAll("tr")), h = null, bi = -1, liste = null;
       for (var i = 0; i < S.length && !h; i++) {
         var H = Array.prototype.map.call(S[i].children, function (x) { return sade(metin(x)).toLowerCase(); });
@@ -37,7 +39,7 @@
       }
       if (h && !yolcular) {
         /* Quick Check'in VIP listesi ("VIP (.VIP)", ".Q/IVIP", "VIP Commentli Yolcu Listesi") açıksa her satır VIP'tir; açıklaması boş olsa da alınır */
-        var vipListe = /VIP\s*\(\s*\.?\s*VIP\s*\)|VIP\s*Comment|I\s?VIP\s*\(\s*\.?\s*Q|\(\s*\.Q\s*\/\s*I?VIP\s*\)/i.test(String((b.body && (b.body.innerText || b.body.textContent)) || ""));
+        var vipListe = /VIP\s*\(\s*\.?\s*VIP\s*\)|VIP\s*Comment|I\s?VIP\s*\(\s*\.?\s*Q|\(\s*\.Q\s*\/\s*I?VIP\s*\)/i.test(btx(b));
         var L = [], say = {};
         S.slice(bi + 1).forEach(function (tr) {
           var td = tr.children; if (td.length < 6) return;
@@ -72,7 +74,7 @@
     });
     if (!yolcular && !koltuklar) return null;
     /* "Toplam 6 C 19 Y Yolcu" ya da "Toplam 3 Y Yolcu" → listede beklenen VIP sayısı */
-    var bek = 0; belgeTopla().forEach(function (b) { var tx = String((b.body && b.body.innerText) || ""), t = tx.match(/Toplam\s*(\d{1,3})\s*C\s*(\d{1,3})\s*Y/i), t2 = tx.match(/Toplam\s*(\d{1,3})\s*[CY]\s*Yolcu/i); if (!bek && t) bek = +t[1] + +t[2]; else if (!bek && t2) bek = +t2[1]; });
+    var bek = 0; belgeTopla().forEach(function (b) { var tx = btx(b), t = tx.match(/Toplam\s*(\d{1,3})\s*C\s*(\d{1,3})\s*Y/i), t2 = tx.match(/Toplam\s*(\d{1,3})\s*[CY]\s*Yolcu/i); if (!bek && t) bek = +t[1] + +t[2]; else if (!bek && t2) bek = +t2[1]; });
     /* Birikim: Quick Check sayfa değiştirirken kendini yenilese de önceki sayfalar kaybolmasın diye, bu sekmede görülen satırlar
        sekmenin kendi belleğinde (window.name) tutulur ve her gönderimde HEPSİ gider. Diske yazılmaz; sekme kapanınca silinir.
        Başka bir uçuşa geçilince ya da 3 saat sonra sıfırlanır. window.name başka bir amaçla doluysa kullanılmaz. */
@@ -111,17 +113,17 @@
      Hiçbir şeye tıklanmaz; yalnız sayfa değişimi izlenir (MutationObserver). Saat gibi küçük değişiklikler yok sayılır,
      taramalar en az 1,5 sn arayla ve yalnız sayfa sakinleşince (0,7 sn) yapılır; aynı veri tekrar gönderilmez → Quick Check yavaşlamaz. */
   var takipBaslat = function (w, imza0) {
-    var son = imza0, zam = null, sonT = 0, bas = Date.now(), izlenen = [], dokunus = 0;
+    var son = imza0, zam = null, sonT = 0, sure = 0, bas = Date.now(), izlenen = [], dokunus = 0;
     var gonder = function () {
       zam = null;
       if (w.closed || Date.now() - bas > 6 * 3600 * 1000) { dur(); return; }
-      var r = tara(); if (!r) return;
+      var t0 = Date.now(), r = tara(); sure = Date.now() - t0; if (!r) return;
       var imza = JSON.stringify([r.msg.ucus, r.msg.sayfa, r.msg.beklenen, r.msg.yolcular, r.msg.koltuklar]); if (imza === son) return;
       son = imza; if (dokunus) dokunus = 0; else r.msg.takip = 1; sonT = Date.now();
       try { w.postMessage(r.msg, RITA); } catch (e) {}
     };
-    var planla = function () { if (zam) return; zam = setTimeout(gonder, Math.max(500, 900 - (Date.now() - sonT))); };
-    var kucuk = function (m) { var t = m.target; var e = t && t.nodeType === 3 ? t.parentNode : t; return !!e && String(e.textContent || "").length < 30; };
+    var planla = function () { if (zam) return; zam = setTimeout(gonder, Math.max(500, 900 - (Date.now() - sonT), sure * 4, document.hidden ? 2000 : 0)); };
+    var kucuk = function (m) { var t = m.target; var e = t && t.nodeType === 3 ? t.parentNode : t; return !!e && !(e.childElementCount > 20) && String(e.textContent || "").length < 30; };
     var gozcu = function (L) { if (L.every(kucuk)) return; planla(); };
     var bagla = function () { belgeTopla().forEach(function (b) { if (izlenen.indexOf(b) >= 0 || !b.body) return; izlenen.push(b); try { var o = new b.defaultView.MutationObserver(gozcu); o.observe(b.body, { childList: true, subtree: true, characterData: true }); izlenen.push(o); } catch (e) {} }); };
     var aralik = setInterval(function () { if (w.closed) { dur(); return; } izlenen = izlenen.filter(function (x) { return !(x && x.defaultView === null); }); bagla(); }, 3000);
