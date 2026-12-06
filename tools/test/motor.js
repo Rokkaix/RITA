@@ -70,7 +70,11 @@ ok('personel sayısı elle 3 yapılınca üçüncü kişi atanır',await p.evalu
 /* otomatik tamamlama: uçuş kodunu yaz, Enter ile takibe al */
 await p.evaluate(()=>{LIVE.ucuslar.y1={no:'TK7999',hat:'IST-ESB',kalkis:'23:10',kapi:'305',zaman:new Date().toISOString()};delete LIVE._k;opsF='';moAdim='ucus';render()});
 await p.fill('#ops-q','7999');await p.waitForTimeout(250);const ac=await p.evaluate(()=>document.querySelectorAll('#ops-fl .mo-op').length);await p.press('#ops-q','Enter');await p.waitForTimeout(300);
-ok('otomatik tamamlama ile uçuş eklenir',ac===1&&await p.evaluate(()=>{const j=moCtx(opsGun).by['TK7999 IST-ESB 23:10'];return!!j&&opsF===j.f}),ac);
+ok('otomatik tamamlama ile uçuş eklenir, personel hemen yerleşir, arama kutusunda kalınır',ac===1&&await p.evaluate(()=>{const C=moCtx(opsGun),j=C.by['TK7999 IST-ESB 23:10'];return!!j&&moAt(C,j.f).length>=1&&document.activeElement&&document.activeElement.id==='ops-q'}),ac);
+const elle=await p.evaluate(()=>{opsQ='tk22';const n=(()=>{const d=document.createElement('div');d.innerHTML=opsFlHtml();return d})();const r={tk22:[...n.querySelectorAll('.mo-op')].every(b=>/^TK22/.test(flNo(b.dataset.k)))};
+  opsQ='TK8123 ESB 23:45 gelis';const d2=document.createElement('div');d2.innerHTML=opsFlHtml();const b=d2.querySelector('.mo-op[data-el]');r.el=!!b;if(b)A.moTakip(b.dataset);const C=moCtx(opsGun),j=C.by['TK8123 ESB-IST 23:45'];r.ekli=!!j&&!!j.ge;r.per=j?moAt(C,j.f).length:0;
+  opsQ='TK8124';const d3=document.createElement('div');d3.innerHTML=opsFlHtml();r.ipucu=/şehir ve saati/.test(d3.textContent);return r});
+ok('aramada listede olmayan uçuş elle eklenir (geliş dahil), eksik bilgide yönerge',elle.tk22&&elle.el&&elle.ekli&&elle.per>=1&&elle.ipucu,JSON.stringify(elle));
 const tp=await p.evaluate(()=>{const n0=PER().length;A.moPerToplu();$('pt-l').value='1. Deneme Kişi Bir\nDeneme Kişi İki tecrübeli ankara tam\nDeneme Üç masa 12345\nTek\nDeneme Kişi Bir';A.moPerTopluKaydet();A.moOnerKapat();
   const x2=PER().find(x=>x.ad==='Deneme Kişi İki'),x3=PER().find(x=>x.ad==='Deneme Üç');return{n:PER().length-n0,kd:!!(x2&&x2.kd&&x2.ank===3),masa:!!(x3&&moRol(x3.id,opsGun)==='masa'&&x3.sic==='12345')}});
 ok('toplu personel ekleme: 3 kişi, tecrübe/Ankara/masa/sicil okundu, tekrar ve tek kelime atlandı',tp.n===3&&tp.kd&&tp.masa,JSON.stringify(tp));
