@@ -16,7 +16,7 @@
 .kr-ekle{display:flex;gap:8px;align-items:stretch}.kr-ekle textarea{flex:1;resize:vertical;min-height:44px;font-family:inherit!important;font-size:15px;line-height:1.4}.kr-ekle .btn{flex:none;padding:0 18px}
 .kr-vip{margin-top:8px}
 .kr-ara{position:sticky;top:0;z-index:3;background:var(--surface);padding:6px 0 6px;margin-top:2px;box-shadow:0 6px 8px -8px rgba(16,24,40,.25)}.kr-qr{display:flex;gap:6px;margin-top:6px}.kr-qr #kr-q{font-size:16px;flex:1;min-width:0}.kr-qr .btn{flex:none}
-.kr-on{display:flex;flex-direction:column;gap:2px;margin-top:4px;max-height:236px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:3px;background:var(--surface)}.kr-on button{display:flex;align-items:baseline;gap:8px;border:0;background:none;font:inherit;text-align:left;padding:7px 8px;border-radius:8px;cursor:pointer;touch-action:manipulation}.kr-on button:hover,.kr-on button:focus-visible{background:#f2f4f7}.kr-on b{font-weight:600;font-size:14px}.kr-on small{flex:1;color:#667085;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kr-on i{font-style:normal;font-size:12px;font-weight:700;color:#1d3461}.kr-ara .kr-say{margin:0 0 4px;gap:6px}.kr-ara .kr-say b{font-size:19px}.kr-ara .kr-bar{margin-bottom:2px;height:4px}.kr-gz{margin-top:8px;padding:10px;border:1px solid #f0d58a;border-radius:12px;background:#fffbea}.kr-gz[hidden]{display:none}.kr-gzb{display:flex;gap:8px;margin-top:8px}.kr-f{display:flex;gap:6px;margin-top:8px}.kr-f button{border:1px solid var(--line);background:var(--surface);border-radius:20px;padding:6px 14px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}.kr-f button[aria-pressed=true]{background:#0f1b33;color:#fff;border-color:#0f1b33}
+.kr-on{display:flex;flex-direction:column;gap:2px;margin-top:4px;max-height:236px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:3px;background:var(--surface)}.kr-on button{display:flex;align-items:baseline;gap:8px;border:0;background:none;font:inherit;text-align:left;padding:7px 8px;border-radius:8px;cursor:pointer;touch-action:manipulation}.kr-on button:hover,.kr-on button:focus-visible{background:#f2f4f7}.kr-on b{font-weight:600;font-size:14px}.kr-on small{flex:1;color:#667085;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kr-on i{font-style:normal;font-size:12px;font-weight:700;color:#1d3461}.kr-ara .kr-say{margin:0 0 4px;gap:6px}.kr-ara .kr-say b{font-size:19px}.kr-ara .kr-bar{margin-bottom:2px;height:4px}.kr-gz{margin-top:8px;padding:10px;border:1px solid #f0d58a;border-radius:12px;background:#fffbea}.kr-gz[hidden]{display:none}.kr-gzb{display:flex;gap:8px;margin-top:8px}.kr-es{display:flex;gap:6px;align-items:center;margin:-2px 0 8px;flex-wrap:wrap}.kr-es .field{max-width:190px;padding:5px 8px}.kr-es .note{margin:0;font-size:12px}.kr-es .kr-esh{color:var(--bad)}.kr-f{display:flex;gap:6px;margin-top:8px}.kr-f button{border:1px solid var(--line);background:var(--surface);border-radius:20px;padding:6px 14px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}.kr-f button[aria-pressed=true]{background:#0f1b33;color:#fff;border-color:#0f1b33}
 .kr-l{display:flex;flex-direction:column;gap:6px;margin-top:6px}
 .kr-r{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}.kr-r.ok{background:#f0faf3;border-color:#b7e2c4}
 .kr-t{flex:1;display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:8px;border:0;background:none;font:inherit;text-align:left;padding:7px 10px;cursor:pointer;min-height:44px;touch-action:manipulation}
@@ -835,7 +835,7 @@ function save(){_ACH=null;if(window._simOn)return;if(_svH){_svD=1;return}try{loc
   if(k==='KRS'&&v&&Array.isArray(v.l))return Object.assign({},v,{l:v.l.filter(x=>!x.c)});
   if(k==='YL')return Object.fromEntries(Object.entries(v).filter(([f,x])=>!(x&&x.canli)));
   /* business kontrol işaretleri: canlı (kaydedilmeyen) yolcularınki de kaydedilmez */
-  if(k==='BK')return Object.fromEntries(Object.entries(v).map(([f,m])=>{const L=D.P[f]||[];return[f,Object.fromEntries(Object.entries(m||{}).filter(([kk])=>L.some(p=>p.key===kk&&!p.canli)))]}))}return v}))}catch(e){}}
+  if(k==='BK')return Object.fromEntries(Object.entries(v).map(([f,m])=>{const L=D.P[f]||[];return[f,Object.fromEntries(Object.entries(m||{}).filter(([kk])=>L.some(p=>p.key===kk&&!p.canli)))]}))}return v}))}catch(e){}ksYerel()}
 let role=null,tab='ucus',seg={rical:'kisi',kurum:'kisi'},q={ch:'',add:'',ri:'',rl:'',up:'',ku:'',nt:'',c9:'',km:'',ops:''},kmB='all',chF='all',c9g='all',c9open={},riCat='all',kuOrg='all',lim={ri:60,ku:60};
 const isAdmin=()=>role==='admin';
 
@@ -1557,8 +1557,51 @@ function krTipOner(){const S=KR().l.map(x=>x.k).filter(Boolean);if(S.length<2)re
 function krKabOzet(){const K=KR(),P=krPlan();if(!P)return'KABİN · uçak tipi seçin';const ti=K.tip==='@'?((acOf(K.f)||{}).tip||''):K.tip,M=krCikis(P),V=KR().l.filter(x=>x.k&&M.has(x.k)).map(x=>M.get(x.k).t).sort((a,b)=>a-b),tum=new Set();P.R.forEach(x=>x.S.forEach(s=>tum.add(s.id)));
   const dis=KR().l.filter(x=>x.k&&!tum.has(x.k)).length;return'KABİN · '+esc((ACT[ti]&&ACT[ti].ad)||ti||'uçuş düzeni')+(V.length?' · çıkış '+krDk(V[0])+(V.length>1?' … '+krDk(V[V.length-1]):''):'')+(dis?' · <span class="kb-x">'+dis+' koltuk bu tipte yok</span>':'')}
 function krYenile(){const u=$('kr-ust'),l=$('kr-l'),rc=$('kr-ric'),op=$('kr-onay');if(u)u.innerHTML=krUst();if(rc)rc.innerHTML=krRicalUst();if(op)op.innerHTML=krOnayHtml();if(l)l.innerHTML=krListe();krOnYenile();const kb=$('kr-kab');if(kb)kb.innerHTML=krKabin();const ks=$('kr-kbs');if(ks)ks.innerHTML=krKabOzet();const f=document.querySelectorAll('.kr-f button');f.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===KRF))}
+/* Karşılama eşitleme: liste yönetici şifresinden türetilen anahtarla cihazda şifrelenir; sunucu yalnız şifreli veriyi 24 saat tutar */
+var KSY={k:null,id:'',son:'',snap:null,tm:0,pt:0,uyg:0,durum:'',st:'',hata:0,gonder:0};
+const ksB64=b=>{let s='';new Uint8Array(b).forEach(c=>s+=String.fromCharCode(c));return btoa(s)},ksB64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function ksTuret(p){const te=new TextEncoder(),b=await crypto.subtle.importKey('raw',te.encode('ubay|'+ADMIN_USER+'|'+p),'PBKDF2',false,['deriveBits']);
+  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:te.encode('rita-karsilama-es'),iterations:200000,hash:'SHA-256'},b,256);try{localStorage.setItem('rita-kes',ksB64(bits))}catch(e){}KSY.k=null;await ksHazir();ksCek()}
+async function ksHazir(){if(KSY.k)return true;let r='';try{r=localStorage.getItem('rita-kes')||''}catch(e){}if(!r||!crypto.subtle)return false;
+  try{const raw=ksB64d(r);KSY.k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);KSY.id=(await sha('kars|'+r)).slice(0,32);if(!KSY.snap)ksSnap();return true}catch(e){KSY.k=null;return false}}
+function ksSil(){try{localStorage.removeItem('rita-kes')}catch(e){}KSY.k=null;KSY.id='';KSY.snap=null}
+const ksOz=x=>JSON.stringify(Object.assign({},x,{u:0}));
+const ksMeta=K=>JSON.stringify([K.ad||'',K.tip||'',K.kapi||'',K.dol||'',K.f||'']);
+function ksSnap(){const K=KR();KSY.snap={m:ksMeta(K),l:Object.fromEntries(K.l.map(x=>[x.id,ksOz(x)]))};KSY.son=JSON.stringify(K)}
+/* save sonrası: değişen kişilere zaman damgası, silinenlere iz */
+function ksYerel(){if(!KSY||!KSY.k||KSY.uyg)return;const K=KR(),s=JSON.stringify(K);if(s===KSY.son)return;if(!KSY.snap)return ksSnap();
+  const now=Date.now(),S=KSY.snap;K.sil=K.sil||{};let d=0;
+  K.l.forEach(x=>{if(S.l[x.id]!==ksOz(x)){x.u=now;d=1}delete K.sil[x.id]});
+  const var0=new Set(K.l.map(x=>x.id));Object.keys(S.l).forEach(id=>{if(!var0.has(id)){K.sil[id]=now;d=1}});
+  if(S.m!==ksMeta(K)){K.mt=now;d=1}
+  Object.keys(K.sil).forEach(id=>{if(now-K.sil[id]>864e5)delete K.sil[id]});
+  ksSnap();if(d)ksPlan()}
+function ksPlan(){clearTimeout(KSY.tm);KSY.tm=setTimeout(()=>ksCek(1),1200)}
+/* iki listeyi birleştir: kişi başına en yeni değişiklik, silme izi daha yeniyse kişi düşer */
+function ksBirles(A,B){const sil=Object.assign({},A.sil||{});Object.entries(B.sil||{}).forEach(([k,t])=>{if(!(sil[k]>=t))sil[k]=t});
+  const m=new Map();[A.l||[],B.l||[]].forEach(L=>L.forEach(x=>{const o=m.get(x.id);if(!o||(x.u||0)>(o.u||0))m.set(x.id,x)}));
+  const l=[...m.values()].filter(x=>!(sil[x.id]>=(x.u||0)));const mA=(A.mt||0)>=(B.mt||0)?A:B;
+  return{ad:mA.ad||'',tip:mA.tip||'',kapi:mA.kapi,dol:mA.dol,f:mA.f,kbAc:A.kbAc,mt:Math.max(A.mt||0,B.mt||0),sil,l}}
+const ksImza=K=>JSON.stringify([K.mt||0,(K.l||[]).map(x=>x.id+':'+(x.u||0)).sort(),Object.keys(K.sil||{}).sort()]);
+async function ksSifrele(o){const iv=crypto.getRandomValues(new Uint8Array(12)),c=await crypto.subtle.encrypt({name:'AES-GCM',iv},KSY.k,new TextEncoder().encode(JSON.stringify(o)));const b=new Uint8Array(12+c.byteLength);b.set(iv);b.set(new Uint8Array(c),12);return ksB64(b)}
+async function ksCoz(v){const b=ksB64d(v),p=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},KSY.k,b.slice(12));return JSON.parse(new TextDecoder().decode(p))}
+/* sunucudan al, birleştir, gerekirse geri gönder */
+async function ksCek(zorla){if(KSY.gonder||!(await ksHazir())||typeof BILDIRIM_URL==='undefined'||!BILDIRIM_URL)return;KSY.gonder=1;
+  try{const r=await fetch(BILDIRIM_URL+'/kars?id='+KSY.id,{cache:'no-store'});const j=await r.json();let U={l:[],sil:{}};if(j&&j.v){try{U=await ksCoz(j.v)}catch(e){KSY.durum='Eşitleme anahtarı uyuşmuyor · şifreyi yeniden girin';KSY.hata=1;ksSil();ksDurumYaz();return}}
+    const K=KR(),M=ksBirles(K,U);const yerelD=ksImza(M)!==ksImza(K),uzakD=ksImza(M)!==ksImza(U);
+    if(yerelD){KSY.uyg=1;try{D.KRS=M;save()}finally{KSY.uyg=0}ksSnap();if(role&&tab==='kars'&&$('kr-l')){krYenile();const tb=document.querySelector('.kr .h');if(tb&&!!tb.querySelector('[data-a="krTemizle"]')!==!!KR().l.length)vKars()}}
+    if(uzakD&&(M.l.length||Object.keys(M.sil).length||j.v)){const v=await ksSifrele(M);const p=await fetch(BILDIRIM_URL+'/kars',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:KSY.id,v})});if(!p.ok)throw new Error('gönderilemedi')}
+    KSY.st=new Date().toTimeString().slice(0,5);KSY.durum='';KSY.hata=0}
+  catch(e){KSY.durum='Eşitleme bağlantısı yok';KSY.hata=1}finally{KSY.gonder=0;ksDurumYaz()}}
+function ksHtml(){if(!localStorageVar('rita-kes'))return'<form class="kr-es" id="kr-esf"><span class="note">Telefonla eşitleme</span><input class="field" id="kr-esp" type="password" autocomplete="current-password" placeholder="Yönetici şifresi"><button class="btn sm" type="submit">Aç</button></form>';
+  return'<div class="kr-es"><span class="note'+(KSY.hata?' kr-esh':'')+'">'+(KSY.durum?esc(KSY.durum):'Bilgisayar ve telefon eşit'+(KSY.st?' · '+KSY.st:''))+'</span></div>'}
+function localStorageVar(k){try{return!!localStorage.getItem(k)}catch(e){return false}}
+function ksDurumYaz(){const e=$('kr-es');if(e&&!e.querySelector('#kr-esp:focus'))e.innerHTML=ksHtml()}
+setInterval(()=>{if(role==='admin'&&!document.hidden&&tab==='kars'&&localStorageVar('rita-kes'))ksCek()},6000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&role==='admin'&&localStorageVar('rita-kes'))ksCek()});
+document.addEventListener('submit',async e=>{if(e.target&&e.target.id==='kr-esf'){e.preventDefault();const p=$('kr-esp').value;if(!p)return;let h='';try{h=await sha('ubay|'+ADMIN_USER+'|'+p)}catch(er){}if(h!==(D.cred||ADMIN_HASH)){$('kr-esp').classList.add('hata');return toast('Şifre hatalı')}await ksTuret(p);ksDurumYaz();toast('Eşitleme açıldı')}});
 function vKars(){const K=KR(),UF=D.F.filter(f=>(D.P[f]||[]).length);
-  $('view').innerHTML='<section class="panel kr"><h2 class="h">KARŞILAMA<span class="sp"></span>'+(K.l.length?'<button class="btn sm" data-a="krTemizle" type="button">Listeyi temizle</button>':'')+'</h2>'
+  $('view').innerHTML='<section class="panel kr"><h2 class="h">KARŞILAMA<span class="sp"></span>'+(K.l.length?'<button class="btn sm" data-a="krTemizle" type="button">Listeyi temizle</button>':'')+'</h2><div id="kr-es">'+ksHtml()+'</div>'
    +'<div class="kr-ara"><div id="kr-ust">'+krUst()+'</div><div class="kr-qr"><input class="field" id="kr-q" type="search" enterkeyhint="done" placeholder="Ad soyad ya da koltuk (14A) yazın · ara, geldi, ekle" value="'+esc(KRQ)+'" autocomplete="off" autocapitalize="words" spellcheck="false"><button class="btn pri" data-a="krQEkle" type="button">Ekle</button></div><div id="kr-onw">'+krOnHtml()+'</div><div class="kr-f">'+[['hep','Tümü'],['bek','Bekleniyor'],['gel','Geldi']].map(([k,l])=>'<button type="button" data-a="krFil" data-k="'+k+'" aria-pressed="'+(KRF===k)+'">'+l+'</button>').join('')+'</div></div>'
    +'<div id="kr-onay">'+krOnayHtml()+'</div>'
    +'<div id="kr-ric">'+krRicalUst()+'</div>'
@@ -1567,7 +1610,7 @@ function vKars(){const K=KR(),UF=D.F.filter(f=>(D.P[f]||[]).length);
    +(UF.length?'<div class="kr-uc"><select class="field" id="kr-uc" aria-label="VIP’li uçuş">'+UF.map(f=>'<option value="'+esc(f)+'"'+(f===D.cur?' selected':'')+'>'+esc(f.split(' ')[0])+' · '+esc((hatOf(f)||'').replace('-',' → '))+' · '+esc(f.split(' ').pop())+' · '+(D.P[f]||[]).length+' VIP</option>').join('')+'</select><button class="btn sm" data-a="krVip" type="button">Uçuştan ekle</button></div>':'')
    +'<div class="kr-foto"><label class="btn sm" for="kr-ff">Fotoğraftan ekle</label><input type="file" id="kr-ff" accept="image/*" multiple hidden><button class="btn sm" data-a="panoYapistir" type="button">Ekran görüntüsünü yapıştır</button><span class="note" id="kr-fd">Bilgisayarda Windows + Shift + S, sonra Ctrl + V</span></div>'
    +'<div class="kr-gz" id="kr-gz"'+(KRGZ.trim()?'':' hidden')+'><p class="note" style="margin:0 0 6px">Okunan isimler</p><textarea class="field" id="kr-in" rows="'+Math.min(12,Math.max(4,KRGZ.split('\n').length))+'" autocomplete="off" spellcheck="false">'+esc(KRGZ)+'</textarea><div class="kr-gzb"><button class="btn pri" data-a="krEkle" type="button">Listeye ekle</button><button class="btn" data-a="krGzKapat" type="button">Vazgeç</button></div></div>'
-   +'</section>'}
+   +'</section>';setTimeout(()=>ksCek(),0)}
 function krEkleKisi(Ls){const K=KR(),v0=new Set(K.l.map(x=>norm(x.n)));let n=0,c=0;Ls.forEach(o=>{const ad=String(o.n||'').replace(/\s+/g,' ').trim();if(ad.length<2)return;const k=norm(ad);if(v0.has(k)){const v=K.l.find(y=>norm(y.n)===k);if(v&&krKt(o.k))v.k=krKt(o.k);c++;return}v0.add(k);K.l.push(Object.assign({id:'k'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),n:ad,g:0,e:String(o.e||'').slice(0,80)},o.c?{c:1}:{},krKt(o.k)?{k:krKt(o.k)}:{},o.pn?{pn:String(o.pn).slice(0,80)}:{}));n++});save();return{n,c}}
 function krUcusKisi(f){const out=[];const P=(D.P[f]||[]).slice().sort((a,b)=>(a.rank||999)-(b.rank||999));const RL={es:'Eşi',maiyet:'Maiyet',koruma:'Koruma'};
   P.forEach(p=>{const cl=p.canli||p.canliDok?1:0;const kim=p.ek?(z=>/^Sn /.test(z[1]||'')?z[0]+' · '+z[1]:z[0])(String(p.sub||'İlave VIP').split(' · ')):(p.rank<900?'Rical '+Math.floor(p.rank):'')+(p.sub?' · '+String(p.sub).split(' · ')[0]:'');out.push({n:p.n,e:kim,c:p.canli?1:0,k:p.seat||p.qck||'',pn:p.ek?'':p.n});
@@ -3330,14 +3373,14 @@ let lockT,_oyT=0;function bump(){clearTimeout(lockT);if(role){lockT=setTimeout(l
 document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('strip'))t.classList.toggle('son',t.scrollLeft+t.clientWidth>=t.scrollWidth-6)},true);
 ['click','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,bump,{passive:true}));
 function showLogin(){role=null;closeSheet();$('app').hidden=true;$('login').hidden=false;$('lg-p').value='';$('lgerr').textContent=''}
-function logout(){cekmeceKapat();oturumSil();if(PK){if(!confirm('Bu telefonun Görevlerim bağlantısı kaldırılsın mı? Tekrar bağlamak için kurulum bağlantısı gerekir.'))return;try{localStorage.removeItem('rita-pk')}catch(e){}PK=null;PKES=null;clearTimeout(PKT);history.replaceState(null,'',location.pathname)}showLogin()}
+function logout(){cekmeceKapat();oturumSil();ksSil();if(PK){if(!confirm('Bu telefonun Görevlerim bağlantısı kaldırılsın mı? Tekrar bağlamak için kurulum bağlantısı gerekir.'))return;try{localStorage.removeItem('rita-pk')}catch(e){}PK=null;PKES=null;clearTimeout(PKT);history.replaceState(null,'',location.pathname)}showLogin()}
 function enter(r){if(r!=='admin'&&!MISAFIR_GIRIS)return showLogin();role=r;$('login').hidden=true;$('app').hidden=false;tab='ucus';bump();render();
   /* hız: ilk aramada donma olmasın — rical upgrade eşleştirmesi ve rehber dizini boşta önceden hazırlanır */
   const bos=window.requestIdleCallback||(f=>setTimeout(f,300));bos(()=>{try{ricalUp();c9of({n:''})}catch(e){}})}
 $('lgform').addEventListener('submit',async e=>{e.preventDefault();const u=$('lg-u').value.trim().toLowerCase(),p=$('lg-p').value;
   if(!u||!p){$('lgerr').textContent='Kullanıcı adı ve şifreyi girin.';return}
   let h='';try{h=await sha('ubay|'+u+'|'+p)}catch(err){$('lgerr').textContent='Bu tarayıcı güvenli girişi desteklemiyor.';return}
-  if(u===ADMIN_USER&&h===(D.cred||ADMIN_HASH)){enter('admin');toast('Yönetici olarak giriş yapıldı')}else {$('lgerr').textContent='Kullanıcı adı veya şifre hatalı.';$('lgform').classList.add('hata');$('lg-p').select()}});
+  if(u===ADMIN_USER&&h===(D.cred||ADMIN_HASH)){enter('admin');ksTuret(p).catch(()=>{});toast('Yönetici olarak giriş yapıldı')}else {$('lgerr').textContent='Kullanıcı adı veya şifre hatalı.';$('lgform').classList.add('hata');$('lg-p').select()}});
 ['lg-u','lg-p'].forEach(i=>$(i).addEventListener('input',()=>{$('lgform').classList.remove('hata');$('lgerr').textContent=''}));
 /* misafir (personel) girişi kapalı; yeniden açmak için MISAFIR_GIRIS=true */
 const MISAFIR_GIRIS=false;$('lg-staff').hidden=!MISAFIR_GIRIS;$('lg-staff').addEventListener('click',()=>{if(!MISAFIR_GIRIS)return;enter('staff');toast('Personel modu: veriler yalnızca görüntülenir')});

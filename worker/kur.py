@@ -1,6 +1,7 @@
 """RITA bildirim sunucusunu Cloudflare'e kurar/günceller (ücretsiz Workers + KV).
 Cloudflare API anahtarı ortamdan (ağ vekili) eklenir; VAPID gizli anahtarı yalnız Worker'a 'secret' olarak yüklenir, depoya yazılmaz.
-Kullanım: python3 worker/kur.py <vapid.json yolu>"""
+Kullanım: python3 worker/kur.py <vapid.json yolu>   (ilk kurulum)
+          python3 worker/kur.py --kod           (yalnız kodu günceller; VAPID anahtarları yerinde kalır)"""
 import json, sys, os, uuid, urllib.request, urllib.error, secrets
 API = 'https://api.cloudflare.com/client/v4'
 def cf(yol, yontem='GET', veri=None, tur='application/json', ham=None):
@@ -10,7 +11,8 @@ def cf(yol, yontem='GET', veri=None, tur='application/json', ham=None):
     try:
         with urllib.request.urlopen(urllib.request.Request(API + yol, data=govde, method=yontem, headers=h), timeout=60) as r: return json.load(r)
     except urllib.error.HTTPError as e: return json.load(e)
-V = json.load(open(sys.argv[1]))
+KOD_YALNIZ = sys.argv[1:2] == ['--kod']
+V = None if KOD_YALNIZ else json.load(open(sys.argv[1]))
 acc = cf('/accounts')
 if not acc.get('success') or not acc['result']: sys.exit('Cloudflare hesabı okunamadı: ' + json.dumps(acc.get('errors')))
 aid = acc['result'][0]['id']; print('hesap:', acc['result'][0]['name'])
@@ -29,8 +31,10 @@ if not nid:
 kod = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'rita-bildirim.js'), encoding='utf-8').read()
 meta = {'main_module': 'rita-bildirim.js', 'compatibility_date': '2026-11-01',
         'bindings': [{'type': 'kv_namespace', 'name': 'RITA_ABONE', 'namespace_id': nid},
-                     {'type': 'plain_text', 'name': 'VAPID_PUBLIC', 'text': V['pub']},
-                     {'type': 'secret_text', 'name': 'VAPID_JWK', 'text': json.dumps(V['jwk'])}]}
+                     {'type': 'plain_text', 'name': 'VAPID_PUBLIC', 'text': V['pub'] if V else ''},
+                     {'type': 'secret_text', 'name': 'VAPID_JWK', 'text': json.dumps(V['jwk']) if V else ''}]}
+if KOD_YALNIZ:
+    meta['bindings'] = meta['bindings'][:1]; meta['keep_bindings'] = ['plain_text', 'secret_text']
 b = uuid.uuid4().hex
 parca = ('--%s\r\nContent-Disposition: form-data; name="metadata"\r\nContent-Type: application/json\r\n\r\n%s\r\n'
          '--%s\r\nContent-Disposition: form-data; name="rita-bildirim.js"; filename="rita-bildirim.js"\r\nContent-Type: application/javascript+module\r\n\r\n%s\r\n--%s--\r\n') % (b, json.dumps(meta), b, kod, b)

@@ -132,6 +132,14 @@ export default {
       if (req.method === 'GET' && yol === '/ucus') {  // canlı uçuş durumu (herkese açık bilgi; yalnız TK)
         const q = new URL(req.url).searchParams; return json(await ucusDurumu(q.get('no'), q.get('gun'), q.get('yon') === 'gelis' ? 'gelis' : 'gidis') || { hata: 'geçersiz' });
       }
+      if (yol === '/kars') {  // Karşılama eşitleme: yalnız cihazda şifrelenmiş veri, 24 saat
+        const id = req.method === 'GET' ? new URL(req.url).searchParams.get('id') : null;
+        if (req.method === 'GET') { if (!/^[a-f0-9]{32}$/.test(id || '')) return json({ hata: 'geçersiz' }, 400); return json({ v: await env.RITA_ABONE.get('kars:' + id, { cacheTtl: 30 }) || '' }); }
+        const k = await req.json();
+        if (!/^[a-f0-9]{32}$/.test(k.id || '') || typeof k.v !== 'string' || k.v.length > 400000 || !/^[A-Za-z0-9+/=]+$/.test(k.v)) return json({ hata: 'geçersiz' }, 400);
+        await env.RITA_ABONE.put('kars:' + k.id, k.v, { expirationTtl: 60 * 60 * 24 });
+        return json({ tamam: true });
+      }
       if (req.method === 'GET') return json({ rita: 'bildirim', vapid: env.VAPID_PUBLIC });
       const g = await req.json();
       if (yol === '/abone') {
