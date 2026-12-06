@@ -40,6 +40,7 @@ TESTLER = [
     ('TROYA metni yapıştırma', 'troyametin.js', 60, lambda o: 'err []' in o and 'HATA' not in o and o.count('OK ') >= 13),
     ('TROYA açıklamalı liste', 'troyayorum.js', 90, lambda o: 'err []' in o and 'HATA' not in o and o.count('OK ') >= 20),
     ('40 kişilik 4 sayfa', 'qc40.js', 180, lambda o: 'err []' in o and 'HATA' not in o and o.count('OK ') >= 4),
+    ('Anlık değişiklik ve giriş doğrulama', 'anlik.js', 90, lambda o: 'err []' in o and 'HATA' not in o and o.count('OK ') >= 12),
     ('Simülasyon', 'simulasyon.js', 180, lambda o: 'err []' in o and 'HATA' not in o and o.count('OK ') >= 12),
     ('Karşılama fotoğrafı', 'karsilama.js', 300, lambda o: 'err []' in o and o.count('isim okundu') >= 2 and '3A Veli Can' in o),
 ]
