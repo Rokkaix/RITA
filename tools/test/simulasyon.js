@@ -117,4 +117,34 @@ await p.fill('.pp input','deneme-parola');await p.click('.pp button[type=submit]
 const n=await p.evaluate(()=>[NOT.length,!document.querySelector('.pp'),!document.querySelector('input[type=password]')]);ok('doğru parolayla notlar açılır, parola kutusu kapanır',n[0]===3&&n[1]&&n[2],JSON.stringify(n));
 const s1=await ara('Boardlama nasıl yapılır');ok('arama GOM/TROYA notunu da getirir',s1.includes('Deneme boarding notu')&&s1.includes('Boarding (biniş) işlemi'),s1.join(' | '));
 ok('arama: CIP giriş → salon notu',(await ara('CIP giriş nasıl yapılır')).includes('Deneme CIP salonu'));
+/* Canlı rical ve operasyon: rical sırası, TROYA düzeni, elle sıra, satır içi düzenleme, operasyon notları, dışa aktarma */
+{const q=await ctx.newPage();q.on('dialog',d=>d.accept());await q.goto('https://rokkaix.github.io/RITA/simulasyon/');await q.waitForTimeout(600);
+const kq=async c=>{await q.fill('#kmt',c);await q.press('#kmt','Enter');await q.waitForTimeout(60);return q.textContent('#ekran')};
+const rs=await q.evaluate(()=>ricalSira().map(e=>e.p.soy+':'+e.rol+':'+(e.rank||'')+':'+(e.bas?e.bas.p.soy:'')));
+ok('rical sırası: TBMM Başkanı önce, eşi ve korumaları ardından',rs[0]==='KURTULMUS:rical:2:'&&rs[1]==='KURTULMUS:es::KURTULMUS'&&rs[2]==='DENEMEBIR:bagli::KURTULMUS'&&rs[3]==='DENEMEIKI:bagli::KURTULMUS',rs.slice(0,4).join(' '));
+ok('bakanlar madde 9, bakan yardımcısı 36, korgeneral 44',rs.some(x=>x==='FIDAN:rical:9:')&&rs.some(x=>x==='EKINCI:rical:36:')&&rs.some(x=>x==='KILINC:rical:44:')&&rs.indexOf('EKINCI:rical:36:')>rs.indexOf('AKGUL:rical:21:'));
+ok('danışman makamla bakana bağlanır, özel kalem ilave',rs.includes('DENEMEBES:bagli::FIDAN')&&rs.includes('DENEMEDORT:ilave::'));
+ok('mükerrer (Y) ve uçmayacak en sonda, alınmaz',/AGRALI:gelmez/.test(rs[rs.length-2])&&/DENEMESEKIZ:gelmez/.test(rs[rs.length-1]));
+await q.click('.sek button[data-sk=plan]');await q.click('#trd');await q.waitForTimeout(150);
+const e1=await q.textContent('#ekran'),l1=await q.$eval('#liste tr',r=>r.cells[8].textContent);
+ok('TROYA düzenini uygula: TROYA ve Quick Check listesi rical sırasıyla',/ 1\.KURTULMU\|N/.test(e1)&&/ 2\.KURTULMU\|D/.test(e1)&&l1==='KURTULMUS',e1.split('\n')[2]);
+await q.click('#rsl tbody tr:nth-child(1) button[aria-label^="Aşağı"]');await q.waitForTimeout(100);
+const r2=await q.$$eval('#rsl tbody tr td.ad',t=>t.slice(0,2).map(x=>x.textContent));
+ok('▼ ile elle sıra, TROYA numarası da değişir',r2[0]==='KURTULMUS DENEME'&&r2[1]==='KURTULMUS NUMAN'&&/ 1\.KURTULMU\|D/.test(await q.textContent('#ekran'))&&/rical sırası 1 → 2/.test(await q.textContent('#gec')),r2.join(','));
+await q.dragAndDrop('#rsl tbody tr:nth-child(6)','#rsl tbody tr:nth-child(1)');await q.waitForTimeout(150);
+ok('sürükle bırak ile sıra',(await q.$eval('#rsl tbody tr td.ad',x=>x.textContent))==='FIDAN HAKAN');
+await kq('SIRA A');ok('SIRA A alfabetik TROYA',/ 1\.AGRALI/.test(await q.textContent('#ekran')));
+await q.click('#rsl button:has-text("Elle sırayı sıfırla")');await kq('SIRA R');
+const bos=await q.evaluate(()=>bosKoltuk(false)[2]);await q.click('.sek button[data-sk=liste]');await q.click('#liste tr:nth-child(1) td:nth-child(9)');await q.click('#liste tr:nth-child(1) td:nth-child(4)');await q.fill('#liste .hd-in',bos);await q.press('#liste .hd-in','Enter');await q.waitForTimeout(150);
+ok('Quick Check satırında koltuk düzenleme TROYA komutuyla işlenir',await q.evaluate(b=>S.pax[0].koltuk===b,bos)&&new RegExp('Quick Check · @C/3A\\*'+bos).test(await q.textContent('#gec')));
+await q.click('#liste tr:nth-child(1) td:nth-child(11)');await q.fill('#liste .hd-in','2/25');await q.press('#liste .hd-in','Enter');await q.waitForTimeout(100);
+ok('bagaj düzenleme TROYA satırına yansır',/ 1\.KURTULMU\|N.*2\/25/.test(await kq('VIP')));
+await kq('OPS 1 APRN/REFK');const cp=await kq('CPAX');ok('OPS kodu TROYA COMMENTED PAX’ta',/OPS\/APRN\/REFK/.test(cp));
+ok('geçersiz OPS kodu',/INVALID CODE/.test(await kq('OPS 1 ABCD')));
+await q.click('#ekran');await q.keyboard.press('Alt+4');await q.waitForTimeout(150);const vis=await q.evaluate(()=>!document.getElementById('sk-not').hidden);
+await q.selectOption('#notu .kart select',{value:'KT'});await q.waitForTimeout(100);
+ok('Alt+4 notlar; karşılama durumu kartta seçilir, TROYA’ya KRS kodu düşer',vis&&/KRS\/KT/.test(await kq('CPAX'))&&/Karşılandı/.test(await q.textContent('#rsl')));
+const oz=await q.evaluate(()=>ozetMetin());ok('özet metni rical sırasıyla',/1\. \[R2 ÜST DÜZEY\] KURTULMUS NUMAN/.test(oz)&&/Makam aracı aprona girecek/.test(oz)&&/Alınmaz: /.test(oz),oz.split('\n')[2]);
+await q.evaluate(()=>yazdir('kart'));ok('karşılama kartı çıktısı hazırlanır',(await q.$$('#yzd .kart')).length>=17);
+await q.close()}
 console.log('err',er);await b.close()})();

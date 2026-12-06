@@ -152,6 +152,47 @@ main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);padding:12px 14px}
 @media(max-width:1050px){main{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.ust{padding:6px 10px}.ust .sag{margin-left:0;gap:4px}.ust .sag button{padding:4px 8px;font-size:12px}.ust .sag select{max-width:150px;font-size:12px}main{padding:10px}}
 @media(max-width:1050px){.trm pre{min-height:300px;font-size:12px}.trm input,.trm .alt span{font-size:12px}}
+table.l td.ed{cursor:text}
+table.l tr.sec td.ed{box-shadow:inset 0 -1px 0 #b7c3d6}
+.hd-in{font:inherit;width:100%;min-width:60px;padding:1px 4px;min-height:22px;border:1px solid var(--nv);border-radius:3px}
+.opd{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:6px;padding:8px;background:#fff;border:1px solid var(--ln);border-radius:6px;font-size:12px}
+.opd label{display:flex;gap:4px;align-items:center;color:var(--mut)}
+.opd input,.opd select{font-size:12px;padding:2px 4px;min-height:26px}
+.opd .opk{display:flex;flex-wrap:wrap;gap:4px 12px;flex-basis:100%}.opd .opk label{color:var(--ink)}
+.opd .nt{flex:1;min-width:200px}.opd .nt input{flex:1}
+.rsh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.rsh h3,#notu h3{font-size:12px;color:var(--nv);margin:2px 0}.rsh h3 small{color:var(--mut);font-weight:400}
+.rsb{display:flex;gap:6px;flex-wrap:wrap}.rsb button{font-size:12px;padding:4px 10px;min-height:28px}
+.rsd{font-size:11.5px;color:var(--mut);margin:4px 0 6px}
+table.rs{border-collapse:collapse;width:100%;min-width:640px;font-size:12px;margin-bottom:12px}
+table.rs th{font-size:11px;color:var(--mut);text-align:left;padding:3px 5px;border-bottom:1px solid var(--ln)}
+table.rs td{padding:3px 5px;border-bottom:1px solid #eef0f3;white-space:nowrap}
+table.rs td.ad{font-weight:700}table.rs td.rl{white-space:normal;color:#374151}
+table.rs tr{cursor:grab}table.rs tr.sec td{background:#fff3c4}
+table.rs tr.rc td.md{color:var(--crim);font-weight:700}
+table.rs tr.ud td:first-child{box-shadow:inset 3px 0 0 var(--crim)}
+table.rs tr.bg td.ad{font-weight:400;padding-left:14px}
+table.rs tr.gz td{color:#9ca3af;text-decoration:line-through}
+table.rs tr.hdf td{box-shadow:inset 0 2px 0 var(--nv)}table.rs tr.sur{opacity:.45}
+table.rs .ok3{font-size:10px;padding:0 5px;min-height:20px;background:#fff;color:var(--nv);border:1px solid var(--ln);margin-right:2px}
+table.rs .ok3:disabled{opacity:.3}
+table.rs .ust2{font-size:9.5px;font-weight:700;color:var(--crim);border:1px solid var(--crim);border-radius:3px;padding:0 3px;margin-right:5px}
+table.rs .oc{font:700 10.5px "Courier New",monospace;background:#eef2f9;color:var(--nv);border-radius:3px;padding:0 4px;margin-right:3px}
+table.rs .on{font-size:11px;color:var(--mut)}
+table.rs td.dr.tm,table.rs td.ok{color:var(--ok);font-weight:700}table.rs td.dg{color:var(--warn);font-weight:700}
+.ukart{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:8px}
+.ukart small,.sayi small{display:block;font-size:11px;color:var(--mut)}.ukart b{font-size:13px}
+.sayi{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:6px;margin-bottom:10px}
+.sayi div{border:1px solid var(--ln);border-radius:6px;padding:6px 8px}.sayi b{font-size:16px;color:var(--nv)}
+#notu .rsb{margin-bottom:12px}
+.kartlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:6px}
+.kart{border:1px solid var(--ln);border-radius:6px;padding:8px 10px;background:#fff;font-size:12px;display:flex;flex-direction:column;gap:4px}
+.kart.ud{box-shadow:inset 3px 0 0 var(--crim)}
+.kart .ku{display:flex;justify-content:space-between;gap:6px}.kart .ku b{font-size:13px}.kart .kk{font:700 12px "Courier New",monospace;color:var(--nv);white-space:nowrap}
+.kart .km{color:#374151}.kart .kb{color:var(--mut);white-space:pre-line;font-size:11.5px}.kart .ko{color:var(--warn);font-weight:600}
+.kart .ks{display:flex;gap:8px;align-items:center;color:var(--mut);font-size:11.5px}.kart .ks select{font-size:12px;padding:2px 4px;min-height:26px}
+#yzd{display:none}
+@media print{body.yzd-on>*:not(#yzd){display:none!important}body.yzd-on #yzd{display:block;font:12px Arial,sans-serif;color:#000}#yzd h1{font-size:15px;margin:0 0 10px}#yzd pre{white-space:pre-wrap;font:11.5px "Courier New",monospace}#yzd .kart{break-inside:avoid;border:1px solid #999}#yzd .kartlar{grid-template-columns:1fr 1fr}}
 </style></head><body>
 <div class="ust"><b>RITA · SİMÜLASYON</b>
 <div class="sag"><select id="senaryo" aria-label="Senaryo"></select><button class="ik" type="button" data-cek="ders">Dersler</button><button class="ik" type="button" data-cek="ara">Yardım</button><button class="ik" type="button" data-cek="sen">Senaryo</button><button class="ik" id="sifirla" type="button">Sıfırla</button><button id="ritaya" type="button">RITA’ya gönder</button></div></div>
@@ -162,17 +203,19 @@ main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);padding:12px 14px}
 <div class="ipu" id="ipu"></div>
 </section>
 <section>
-<div class="kutu"><div class="sek" role="tablist"><button type="button" data-sk="liste" class="on">Yolcu listesi</button><button type="button" data-sk="harita">Koltuk planı</button><button type="button" data-sk="plan" id="sk-plan">RITA planı</button><span class="sy" id="toplam"></span></div>
+<div class="kutu"><div class="sek" role="tablist"><button type="button" data-sk="liste" class="on">Yolcu listesi</button><button type="button" data-sk="harita">Koltuk planı</button><button type="button" data-sk="plan" id="sk-plan">RITA planı · rical</button><button type="button" data-sk="not">Uçuş ve notlar</button><span class="sy" id="toplam"></span></div>
 <div class="qcust" id="ucus"></div>
-<div class="sk" id="sk-liste"><div class="tw"><table class="l"><thead><tr><th>#</th><th>Pnr</th><th>GK</th><th>Klt</th><th>CT</th><th>Güv</th><th>CI</th><th>S</th><th>Yolcu Soyadı</th><th>Ad</th><th>C</th></tr></thead><tbody id="liste"></tbody></table></div>
+<div class="sk" id="sk-liste"><div class="tw"><table class="l"><thead><tr><th>#</th><th>Pnr</th><th>GK</th><th>Klt</th><th>CT</th><th>Güv</th><th>CI</th><th>S</th><th>Yolcu Soyadı</th><th>Ad</th><th>Bgj</th><th>C</th></tr></thead><tbody id="liste"></tbody></table></div>
 <div class="alt2"><div id="secb"></div><label class="mod">Sayfa boyu <select id="boy"><option value="10">10</option><option value="0">Tümü</option></select></label></div></div>
 <div class="sk" id="sk-harita" hidden><div class="mod" style="margin-bottom:6px"><label class="mod"><input type="checkbox" id="blkMod"> Bloke düzenle</label></div>
 <div class="tw"><table class="k" id="harita"></table></div>
 <div class="lej"><span><i style="background:rgb(236,236,236)"></i>Boş</span><span><i style="background:rgb(31,58,120)"></i>Dolu</span><span><i style="background:rgb(165,165,165)"></i>En son verilecek</span><span><i style="background:rgb(242,150,60)"></i>Soft bloke</span><span><i style="background:rgb(60,60,60)"></i>Hard bloke</span><span><i style="background:#fff;box-shadow:inset 0 0 0 2px #d4a017"></i>VIP</span></div></div>
-<div class="sk" id="sk-plan2" hidden><div class="plan" id="plan"><div class="yok">RITA’ya gönderildikten sonra plan burada görünür.</div></div></div>
+<div class="sk" id="sk-plan2" hidden><div class="rsl" id="rsl"></div><div class="plan" id="plan"><div class="yok">RITA’ya gönderildikten sonra plan burada görünür.</div></div></div>
+<div class="sk" id="sk-not" hidden><div id="notu"></div></div>
 </div>
 </section>
 </main>
+<div id="yzd" aria-hidden="true"></div>
 <div class="cek" id="cek" hidden><div class="ch"><button class="t" type="button" data-cp="ders">Dersler</button><button class="t" type="button" data-cp="ara">Yardım</button><button class="t" type="button" data-cp="sen">Senaryo</button><button class="x" type="button" id="cek-x">Kapat</button></div>
 <div class="cb">
 <div class="cp" id="cp-ders"><div class="drs-l" id="drs-l"></div></div>
@@ -274,7 +317,7 @@ function yukle(ad,tip){PLAN=null;var s=SEN[ad];tip=tip||s.tip;var R=rnd(ad.lengt
 function pnr(R){var a="ABCDEFGHJKLMNPRSTUVWXYZ23456789",s="";for(var i=0;i<6;i++)s+=a[Math.floor(R()*a.length)];return s}
 function grupKodla(){var say=0;var G={};S.pax.forEach(function(p){if(/ ESI\b/.test(p.not)){var r=S.pax.filter(function(q){return q!==p&&q.soy===p.soy})[0];if(r){var g=r.gk||p.gk||("G"+(++say));r.gk=g;p.gk=g;p.pnr=r.pnr}}})}
 function koltukDolu(){var D={};S.pax.forEach(function(p){if(p.koltuk&&!p.off)D[p.koltuk]=p});return D}
-function sirali(){return S.pax.slice().sort(function(a,b){return a.soy<b.soy?-1:a.soy>b.soy?1:(a.ad<b.ad?-1:a.ad>b.ad?1:a.id-b.id)})}
+function sirali(){if(S.trSira==="rical")return ricalSira().map(function(e){return e.p});return S.pax.slice().sort(function(a,b){return a.soy<b.soy?-1:a.soy>b.soy?1:(a.ad<b.ad?-1:a.ad>b.ad?1:a.id-b.id)})}
 function numara(p){return sirali().indexOf(p)+1}
 function sayim(L){var c=0,y=0;L.forEach(function(p){if(p.sinif==="C")c++;else y++});return{c:c,y:y}}
 
@@ -339,7 +382,7 @@ kom("BR","br/12a","bloke et · UC modunda",/^BR\/(\S+)$/,function(m){var k=kol(m
 var MODAD={UA:"CHECK-IN",UC:"UCUS KONTROL",UR:"REZERVASYON"};
 function modYaz(){var e=$("mdp");if(e&&S)e.textContent=(S.mod||"UA")+">"}
 kom("MOD","UA · UC · UR","mod degistir (adini yazip Enter)",/^(UA|UC|UR)$/,function(m){S.mod=m[1];S.onay=null;return{ekran:[m[1]+"  "+MODAD[m[1]]+" MODU","","YARDIM: bu moddaki komutlar"]}},"mod");
-function yolcuBilgi(p){S.acik=p;return{ekran:["YOLCU BILGISI","",numara(p)+"."+p.soy+"/"+p.ad+"   "+p.sinif+"   "+(p.koltuk?k3(p.koltuk):"SBY"),"CHECK-IN  : "+(p.ci?"EVET  SEC "+secYaz(p):"YOK"),"BOARDING  : "+(p.brd?"EVET":"YOK")+(p.off?"   OFFLOAD":""),"VIP SALON : "+(p.salon?"GELDI "+p.salon:"-"),"ACIKLAMA  : "+p.not,"","1/Y  VIP SALONA GELDI (UA)"]}}
+function yolcuBilgi(p){S.acik=p;return{ekran:["YOLCU BILGISI","",numara(p)+"."+p.soy+"/"+p.ad+"   "+p.sinif+"   "+(p.koltuk?k3(p.koltuk):"SBY"),"CHECK-IN  : "+(p.ci?"EVET  SEC "+secYaz(p):"YOK"),"BOARDING  : "+(p.brd?"EVET":"YOK")+(p.off?"   OFFLOAD":""),"VIP SALON : "+(p.salon?"GELDI "+p.salon:"-"),"ACIKLAMA  : "+p.not].concat(opSatir(p)?["OPERASYON : "+opSatir(p)]:[]).concat(["","1/Y  VIP SALONA GELDI (UA)"])}}
 kom("DI","|simsek · |12f","yolcu bilgisi (| + soyad ya da koltuk; Shift + \\)",/^\|\s*(?:(\d{1,2}[A-K])|([A-Z]{2,}))$/,function(m){var L;if(m[1]){var k=kol(m[1]);L=sirali().filter(function(p){return p.koltuk===k&&!p.off});if(!L.length)return hata("NO PAX "+k3(k))}else{var t=m[2];L=sirali().filter(function(p){return p.soy.indexOf(t)===0});if(!L.length)return hata("NO PAX "+t)}if(L.length===1)return yolcuBilgi(L[0]);return{ekran:L.map(function(p){return numara(p)+"."+p.soy+"/"+p.ad+" "+p.sinif+" "+(p.koltuk?k3(p.koltuk):"SBY")+(p.ci?" CKIN SEC "+secYaz(p):"")+(p.brd?" BRD":"")+(p.off?" OFFL":"")+"  "+p.not}).concat(["","BIRDEN COK YOLCU · KOLTUKLA ACIN: |"+(L[0].koltuk||"12f").toLowerCase()])}},"dcs");
 kom("DVIP",".vip","VIP listesi · salona gelenler saatiyle",/^\.VIP$/,function(){var L=sirali().filter(function(p){return!p.off}),out=[],g=0;L.forEach(function(p,i){if(p.salon)g++;out.push((("   "+(i+1)+".").slice(-4)+p.soy+"/"+p.ad+"                        ").slice(0,26)+" "+p.sinif+" "+(p.koltuk?k3(p.koltuk):"SBY")+" "+(p.ci?"CKIN":"    ")+"  "+(p.salon?"SALON "+p.salon:"-"))});return{ekran:[S.no+"  "+TARIH+" "+S.dep+" .VIP   SALONA GELEN "+g+" / "+L.length,"  NO SOYAD/AD               S KLT CKIN  SALON"].concat(out)}},"dcs");
 kom("D1Y","1/y","yolcu bilgisindeyken: VIP salona geldi",/^1\/Y$/,function(){var p=S.acik;if(!p)return hata("ONCE YOLCU BILGISINI ACIN · ORNEK |SIMSEK");if(p.off)return hata("PASSENGER OFFLOADED");if(p.salon)return hata("ZATEN GELDI "+p.salon);p.salon=new Date().toTimeString().slice(0,5);return{ekran:["OK","",numara(p)+"."+p.soy+"/"+p.ad+"  VIP SALONA GELDI "+p.salon],degisti:1}},"dcs");
@@ -485,12 +528,12 @@ kom("KOD","SC*IST · SP*ESB · SA*TK · SN*TR · SP*/ESENBOGA","kod çözme (şe
 /* ---------- TROYA ekranları (gerçek ekran biçimi) ---------- */
 function soyKes(p){var s=p.soy.replace(/[^A-Z]/g,"");return s.length>8?s.slice(0,8)+"|"+p.ad[0]:(s+"         ").slice(0,9)+p.ad[0]}
 function adKes(p){var a=p.ad;return a.length>8?a.slice(0,8)+"|":(a+"         ").slice(0,9)}
-function bag(p){return p.ci?((p.id%3)+"/"+(p.id%3?(p.id*7%20+5):0)):"0/0"}
+function bag(p){if(p.bg)return p.bg;return p.ci?((p.id%3)+"/"+(p.id%3?(p.id*7%20+5):0)):"0/0"}
 function ciByVip(){var L=sirali().filter(function(p){return!p.off}),c=sayim(L),out=[];
- L.forEach(function(p,i){var n=String(i+1)+".";out.push(("   "+n).slice(-4)+soyKes(p)+" "+S.arr+" "+p.sinif+" "+(p.ci?"*":"@")+"  "+((p.gk||"")+"    ").slice(0,4)+"  "+k3(p.koltuk)+"-"+(p.cins||"M")+" "+(bag(p)+"     ").slice(0,6)+"   "+adKes(p)+"6N      S K")});
+ L.forEach(function(p,i){var n=String(i+1)+".";out.push(("   "+n).slice(-4)+soyKes(p)+" "+S.arr+" "+p.sinif+" "+(p.ci?"*":"@")+"  "+((p.gk||"")+"    ").slice(0,4)+"  "+k3(p.koltuk)+"-"+(p.cins||"M")+" "+(bag(p)+"     ").slice(0,6)+"   "+adKes(p)+"6N      S K"+(opKod(p)?" OP":""))});
  out.push("END NAMES");EKR.baslik=S.no+"  "+TARIH+" "+S.dep+" **/CHECK-IN BY VIP/**     0  F "+c.c+"  C "+c.y+" Y";return out}
 function cPax(){var L=sirali().filter(function(p){return!p.off}),c=sayim(L),out=[];
- L.forEach(function(p,i){var n=String(i+1)+".";out.push(("   "+n).slice(-4)+soyKes(p)+" "+S.arr+" "+p.sinif+" "+(p.ci?"*":"@")+"  "+((p.gk||"")+"    ").slice(0,4)+"  "+k3(p.koltuk)+"-"+(p.cins||"M")+" "+(bag(p)+"     ").slice(0,6)+"                  6L      S K");out.push("      "+p.not.replace(/!VIP!/g,"|VIP|")+(p.inf?"  INF/"+p.inf:""))});
+ L.forEach(function(p,i){var n=String(i+1)+".";out.push(("   "+n).slice(-4)+soyKes(p)+" "+S.arr+" "+p.sinif+" "+(p.ci?"*":"@")+"  "+((p.gk||"")+"    ").slice(0,4)+"  "+k3(p.koltuk)+"-"+(p.cins||"M")+" "+(bag(p)+"     ").slice(0,6)+"                  6L      S K");out.push("      "+p.not.replace(/!VIP!/g,"|VIP|")+(p.inf?"  INF/"+p.inf:""));var oz=opSatir(p);if(oz)out.push("      "+oz)});
  out.push("END NAMES");EKR.baslik=S.no+"  "+TARIH+" "+S.dep+" COMMENTED PAX      0  F "+c.c+"  C "+c.y+" Y";return out}
 function ekranYaz(sat,bas){if(sat){EKR.sat=sat;EKR.bas=0;EKR.tur=bas||"";if(bas!=="VIP"&&bas!=="CPAX")EKR.baslik=""}ekranCiz()}
 var GIRDI="";
@@ -507,15 +550,15 @@ function gecmis(t,c){GEC.push({t:new Date().toTimeString().slice(0,5)+"  "+t,c:c
 function ciz(){var c=sayim(S.pax.filter(function(p){return!p.off}));
  $("ucus").textContent="Uçuş: "+S.no+" / "+TARIH+"   "+S.dep+" → "+S.arr+"   "+TIP[S.tip].ad+"   Kapı: "+S.kapi;
  $("toplam").textContent="Toplam "+c.c+" C "+c.y+" Y Yolcu";
- listeCiz();haritaCiz();secCiz();ekranYenile();planCiz()}
+ listeCiz();haritaCiz();secCiz();ekranYenile();planCiz();ricalCiz();notCiz()}
 function listeCiz(){var tb=$("liste");while(tb.firstChild)tb.removeChild(tb.firstChild);var L=sirali(),boy=+$("boy").value,top=boy?Math.max(1,Math.ceil(L.length/boy)):1;if(SAYFA>top)SAYFA=top;var bas=boy?(SAYFA-1)*boy:0,P=boy?L.slice(bas,bas+boy):L;
  P.forEach(function(p,i){var tr=el("tr",(SEC===p.id?"sec ":"")+(p.off?"of":""));tr.draggable=!p.off;tr.dataset.id=p.id;
   var ci=el("td");if(p.off){var o=el("span","off","↓");o.title="Offload";ci.appendChild(o)}else if(p.ci)ci.textContent="✔";
-  [String(bas+i+1),p.pnr,p.gk,p.koltuk?k3(p.koltuk):"",(p.brd?"B":"")+(p.inf?(p.brd?" ":"")+"INF":""),p.ci?secYaz(p):"",null,p.sinif,p.soy,p.ad,p.not].forEach(function(v){if(v===null){tr.appendChild(ci);return}tr.appendChild(el("td","",v))});
-  tr.addEventListener("click",function(){SEC=SEC===p.id?null:p.id;listeCiz();haritaCiz();secCiz()});
+  var FL=["","","","klt","","","","","","","bgj","c"];[String(bas+i+1),p.pnr,p.gk,p.koltuk?k3(p.koltuk):"",(p.brd?"B":"")+(p.inf?(p.brd?" ":"")+"INF":""),p.ci?secYaz(p):"",null,p.sinif,p.soy,p.ad,bag(p),p.not].forEach(function(v,j){if(v===null){ci.dataset.f="ci";tr.appendChild(ci);return}var td=el("td",FL[j]?"ed":"",v);if(FL[j])td.dataset.f=FL[j];tr.appendChild(td)});
+  tr.addEventListener("click",function(e){var f=e.target.dataset&&e.target.dataset.f;if(f&&SEC===p.id&&!p.off){hucreAc(e.target,p,f);return}SEC=SEC===p.id?null:p.id;listeCiz();haritaCiz();secCiz();ricalCiz()});
   tr.addEventListener("dragstart",function(e){e.dataTransfer.setData("text/plain",String(p.id));SEC=p.id});
   tb.appendChild(tr)});
- if(boy&&top>1){var pt=el("tr"),pc=el("td","sayfa");pc.colSpan=11;for(var k=1;k<=top;k++){if(k===SAYFA)pc.appendChild(el("span","",String(k)));else{var a=el("a","",String(k));a.href="javascript:void('Page$"+k+"')";a.dataset.p=k;a.addEventListener("click",function(e){e.preventDefault();SAYFA=+this.dataset.p;listeCiz()});pc.appendChild(a)}}pt.appendChild(pc);tb.appendChild(pt)}}
+ if(boy&&top>1){var pt=el("tr"),pc=el("td","sayfa");pc.colSpan=12;for(var k=1;k<=top;k++){if(k===SAYFA)pc.appendChild(el("span","",String(k)));else{var a=el("a","",String(k));a.href="javascript:void('Page$"+k+"')";a.dataset.p=k;a.addEventListener("click",function(e){e.preventDefault();SAYFA=+this.dataset.p;listeCiz()});pc.appendChild(a)}}pt.appendChild(pc);tb.appendChild(pt)}}
 function haritaCiz(){var T=TIP[S.tip],h=$("harita");while(h.firstChild)h.removeChild(h.firstChild);var D=koltukDolu(),sp=SEC?S.pax.filter(function(p){return p.id===SEC})[0]:null;
  var harf=[];T.eg.forEach(function(g,i){if(i)harf.push("");g.forEach(function(x){harf.push(x)})});
  for(var r=T.biz[0];r<=T.eko[1];r++){if(T.atla.indexOf(r)>=0||(r>T.biz[1]&&r<T.eko[0]))continue;if(r===T.eko[0]){var ar=el("tr","ara");ar.appendChild(el("td"));h.appendChild(ar)}
@@ -530,7 +573,7 @@ function koltukTik(k){if($("blkMod").checked){var D=koltukDolu();if(D[k]||S.dig[
 function calistirQC(c){calistir(c,"Quick Check")}
 function secCiz(){var b=$("secb");while(b.firstChild)b.removeChild(b.firstChild);var p=SEC?S.pax.filter(function(x){return x.id===SEC})[0]:null;if(!p)return;var d=el("div","secb");d.appendChild(el("b","",numara(p)+". "+p.soy+" "+p.ad+" · "+(p.koltuk?k3(p.koltuk):"koltuk yok")));
  [["Check-in",function(){calistirQC("CI "+numara(p))},!p.ci&&!p.off&&!!p.koltuk],["Check-in iptal",function(){calistirQC("CX "+numara(p))},p.ci],["Boarding",function(){calistirQC("BRD "+numara(p))},p.ci&&!p.brd],["Offload",function(){if(p.koltuk||p.sec){calistirQC("@Z/"+(p.koltuk?kk(p.koltuk):secYaz(p)));calistirQC("@Y")}else calistirQC("OFF "+numara(p))},!p.off],["Listeden çıkar",function(){S.pax=S.pax.filter(function(x){return x!==p});SEC=null;gecmis("Quick Check · "+p.soy+"/"+p.ad+" listeden çıkarıldı","qc");ciz()},true]].forEach(function(x){var bt=el("button",x[0]==="Listeden çıkar"||x[0]==="Offload"?"kr":"ik",x[0]);bt.type="button";bt.disabled=!x[2];bt.addEventListener("click",x[1]);d.appendChild(bt)});
- d.appendChild(el("span","",p.koltuk?"Yeni koltuk için haritada boş koltuğa dokunun":"Koltuk vermek için haritada boş koltuğa dokunun"));b.appendChild(d)}
+ d.appendChild(el("span","",p.koltuk?"Yeni koltuk için haritada boş koltuğa dokunun":"Koltuk vermek için haritada boş koltuğa dokunun"));b.appendChild(d);opDuzen(b,p)}
 
 /* ---------- Senaryo oluşturucu ---------- */
 function bosKoltuk(biz){var D=koltukDolu();return koltuklar(S.tip).filter(function(k){return!D[k]&&!S.dig[k]&&!S.blk[k]&&bizMi(k)===!!biz})}
@@ -570,6 +613,130 @@ function planCiz(){var b=$("plan");if(!b)return;while(b.firstChild)b.removeChild
    var kt=el("span","kt");var s1=el("s","",a.a?k3(a.a):"---");kt.appendChild(s1);kt.appendChild(document.createTextNode(" → "+(a.b?k3(a.b):"---")));li.appendChild(kt);var c=ipucu(a);if(c){var bt=el("button","",(komMod(c)?komMod(c)+" · ":"")+c);bt.type="button";bt.title="Komutu TROYA’ya yaz";bt.addEventListener("click",function(){komutYaz(c)});li.appendChild(bt)}ol.appendChild(li)});b.appendChild(ol)}
  else b.appendChild(el("div","tamam","Quick Check, RITA planıyla aynı. Tüm VIP’ler olması gereken koltukta."));
  if(PLAN.gelmez.length)b.appendChild(el("div","yok","Alınmayan kayıt: "+PLAN.gelmez.map(function(g){return g.ad+" ("+g.neden+")"}).join(" · ")))}
+
+/* ---------- Canlı rical ve operasyon: rical sırası, TROYA düzeni, satır içi düzenleme, operasyon notları ---------- */
+var SK="liste";
+/* Rical maddesi (Başkent Protokol Listesi): makam metninden; yardımcı biçimleri asıldan önce */
+var RNK=[[/CUMHURBASKANI YARDIMCISI/,3],[/CUMHURBASKANI\b/,1],[/TBMM BASKANI\b/,2],[/ANAYASA MAHKEMESI BASKANI/,6],[/YARGITAY BASKANI/,7],[/DANISTAY BASKANI/,8],[/BAKAN YARDIMCISI/,36],[/BAKANI\b/,9],[/GENELKURMAY BASKANI/,11],[/\bORGENERAL|\bORAMIRAL/,12],[/\bMV\b|MILLETVEKILI/,21],[/ANKARA VALISI/,39],[/KORGENERAL|KORAMIRAL/,44],[/TUMGENERAL|TUMAMIRAL/,57],[/DANISTAY .*DAIRE BASKANI|YARGITAY .*DAIRE BASKANI/,62],[/REKTORU/,70],[/BUYUKELCI\b|BUYUKELCISI/,71],[/VALISI/,73],[/TUGGENERAL|TUGAMIRAL/,82]];
+var ROLK=/\bESI\b|KORUMA|\bEMN\b|MAIYET|\bMAI\b|DANISMAN|PROTOKOL|OZEL KALEM|YAKINI|\bGAZI\b|PERSONELI|SEKRETER|\bSN\b|UCMAYACAK|OGLU|KIZI|KARDESI|ANNESI|BABASI/;
+var BAGK=/KORUMA|\bEMN\b|MAIYET|\bMAI\b|DANISMAN|PROTOKOL|OZEL KALEM|SEKRETER/;
+function notSade(n){return sade(n).replace(/!VIP!|\|VIP\||\bIVIP\b|\bVIP\b|\bCIP\b/g," ").replace(/\s+/g," ").trim()}
+function makamRank(n){n=notSade(n);if(!n||ROLK.test(n))return 0;for(var i=0;i<RNK.length;i++)if(RNK[i][0].test(n))return RNK[i][1];return 0}
+function mkSoz(n){return notSade(n).replace(/BAKANLIGI/g,"BAKANI").split(" ").map(function(w){return w.replace(/(KORUMASI|KORUMA|EMN|MAIYETI|MAIYET|MAI|DANISMANI|DANISMAN|PROTOKOL|PROTOKOLU|GOREVLISI|AMIRI|OZEL|KALEM|MUDURU|SEKRETERI|SN)$/,"")}).filter(function(w){return w.length>=3&&!/^\d/.test(w)})}
+/* Her yolcu için rol: rical · es · bagli · ilave · gelmez */
+function ricalHesap(){var L=S.pax,R=[],E={};
+ L.forEach(function(p){var n=sade(p.not),e={p:p,rank:0,rol:"ilave",bas:null,neden:""};E[p.id]=e;
+  if(p.off||/UCMAYACAK/.test(n)){e.rol="gelmez";e.neden=p.off?"Offload":"Uçmayacak";return}
+  var c=p.sinif==="Y"&&L.filter(function(q){return q!==p&&q.sinif==="C"&&q.soy===p.soy&&q.ad===p.ad&&!q.off})[0];
+  if(c&&!/\bESI\b|OGLU|KIZI|KARDESI|ANNESI|BABASI|YAKINI/.test(n)){e.rol="gelmez";e.neden="Mükerrer (C kaydı esas)";return}
+  var r=makamRank(p.not);if(r){e.rank=r;e.rol="rical";R.push(e)}});
+ L.forEach(function(p){var e=E[p.id],n=sade(p.not);if(e.rol!=="ilave")return;
+  if(/\bESI\b/.test(n)){var r=R.filter(function(x){return x.p.soy===p.soy})[0];if(r){e.rol="es";e.bas=r;return}}
+  if(BAGK.test(n)&&p.sinif!=="C"){var W=mkSoz(p.not),en=null,ep=0;R.forEach(function(x){if(new RegExp("\bSN\.?\s?"+x.p.soy+"\b").test(n)){en=x;ep=99;return}var Y=mkSoz(x.p.not),k=W.filter(function(w){return Y.indexOf(w)>=0}).length;if(W.length&&k===W.length&&k>ep){en=x;ep=k}});if(en){e.rol="bagli";e.bas=en}}});
+ var A=L.map(function(p){var e=E[p.id],b=e.rol==="rical"?e:e.bas,ust=b&&b.rank<=15;var g=e.rol==="gelmez"?9999:b?b.rank:999;e.ust=ust;e.k=[g,b?b.p.id:p.id,e.rol==="es"?1:e.rol==="bagli"?2:0,p.id];return e});
+ A.sort(function(a,b){for(var i=0;i<4;i++)if(a.k[i]!==b.k[i])return a.k[i]-b.k[i];return 0});return A}
+function ricalSira(){var A=ricalHesap();if(!S.elle||!S.elle.length)return A;var M={};A.forEach(function(e){M[e.p.id]=e});var out=[],kul={};S.elle.forEach(function(id){if(M[id]&&!kul[id]){out.push(M[id]);kul[id]=1}});
+ A.forEach(function(e,i){if(kul[e.p.id])return;var j=-1;for(var t=i-1;t>=0;t--){var q=out.indexOf(M[A[t].p.id]);if(q>=0){j=q;break}}out.splice(j+1,0,e);kul[e.p.id]=1});return out}
+function rolAd(e){var b=e.bas?e.bas.p:null;return e.rol==="rical"?notSade(e.p.not):e.rol==="es"?"Eşi · "+b.soy+" "+b.ad:e.rol==="bagli"?gorevK(e.p.not)+" · "+b.soy:e.rol==="gelmez"?e.neden:(gorevK(e.p.not)||"İlave VIP")}
+function gorevK(n){return notSade(n).replace(/\bCAM KENARI ISTER\b/,"").trim().slice(0,46)}
+function elleBaslat(){if(!S.elle)S.elle=ricalSira().map(function(e){return e.p.id})}
+function sirayaTasi(id,yer){elleBaslat();var i=S.elle.indexOf(id);if(i<0)return false;yer=Math.max(0,Math.min(S.elle.length-1,yer));if(yer===i)return false;S.elle.splice(i,1);S.elle.splice(yer,0,id);return true}
+function oynat(id,d){elleBaslat();var i=S.elle.indexOf(id);if(i<0||!sirayaTasi(id,i+d))return;var p=paxId(id);gecmis("RITA · "+p.soy+"/"+p.ad+" rical sırası "+(i+1)+" → "+(i+1+d),"rita");ciz()}
+function paxId(id){return S.pax.filter(function(x){return x.id===id})[0]}
+/* Operasyon notları: kısa TROYA kodu + açık metin */
+var OPK=[["APRN","Makam aracı aprona girecek"],["REFK","Refakatçi var"],["BGJO","Bagaj öncelikli"],["SALN","Salon kullanımı"]];
+var KRD=[["","—"],["KB","Karşılanacak"],["KT","Karşılandı"],["UB","Uğurlanacak"],["UT","Uğurlandı"]];
+function opKod(p){return(p.op||[]).join("/")}
+function opSatir(p){var t=[];if(p.op&&p.op.length)t.push("OPS/"+p.op.join("/"));if(p.kar)t.push("KRS/"+p.kar);if(p.opn)t.push("NOT/"+sade(p.opn));return t.join(" ")}
+function opAd(k){for(var i=0;i<OPK.length;i++)if(OPK[i][0]===k)return OPK[i][1];return k}
+function krAd(k){for(var i=0;i<KRD.length;i++)if(KRD[i][0]===k)return KRD[i][1];return""}
+function vipKod(p){var n=sade(p.not);return/!VIP!/.test(n)?"!VIP!":/\bCIP\b/.test(n)?"CIP":/\bVIP\b/.test(n)?"VIP":""}
+function vipKodYaz(p,c){var g=sade(p.not).replace(/!VIP!|\bVIP\b|\bCIP\b/g," ").replace(/\s+/g," ").trim();p.not=(c?c+" ":"")+g}
+/* Satır içi düzenleme */
+function hucreAc(td,p,f){if(f==="ci"){calistirQC((p.ci?"CX ":"CI ")+numara(p));listeCiz();return}if(td.querySelector("input"))return;
+ var inp=el("input","hd-in");inp.value=f==="klt"?(p.koltuk?k3(p.koltuk):""):f==="bgj"?bag(p):p.not;inp.setAttribute("aria-label",f==="klt"?"Koltuk":f==="bgj"?"Bagaj":"Açıklama");td.textContent="";td.appendChild(inp);inp.focus();inp.select();var bitti=false;
+ function son(ok){if(bitti)return;bitti=true;if(ok)alanYaz(p,f,inp.value);else listeCiz()}
+ inp.addEventListener("keydown",function(e){e.stopPropagation();if(e.key==="Enter"){e.preventDefault();son(1)}else if(e.key==="Escape"){e.preventDefault();son(0)}});
+ inp.addEventListener("blur",function(){son(1)});inp.addEventListener("click",function(e){e.stopPropagation()})}
+function alanYaz(p,f,v){v=String(v||"").trim();
+ if(f==="klt"){koltukDegis(p,v);return}
+ if(f==="bgj"){if(v===bag(p)){listeCiz();return}var m=v.match(/^(\d{1,2})\s*\/\s*(\d{1,3})$/);if(!m){ipucu2("Bagaj biçimi parça/kg olmalı, örnek 1/15",1);listeCiz();return}p.bg=+m[1]+"/"+ +m[2];gecmis("Quick Check · "+p.soy+"/"+p.ad+" bagaj "+p.bg,"qc");ciz();return}
+ if(f==="c"){var n=sade(v).replace(/\s*\[[A-Z\/]*\]$/,"");if(n===p.not){listeCiz();return}p.not=n;gecmis("Quick Check · "+p.soy+"/"+p.ad+" açıklama: "+n,"qc");ciz()}}
+function koltukDegis(p,v){if(!v){if(p.koltuk)calistirQC("SCX "+numara(p));listeCiz();return}var k=kol(v);if(!k){ipucu2("Geçersiz koltuk: "+v,1);listeCiz();return}if(k===p.koltuk){listeCiz();return}
+ if(S.blk[k])calistirQC("BRX/"+k);if(p.koltuk)calistirQC("@C/"+kk(p.koltuk)+"*"+kk(k));else calistirQC("SC "+numara(p)+" "+k);listeCiz()}
+/* Seçili yolcu: operasyon bilgisi düzenleme (Yolcu listesi altında) */
+function opDuzen(d,p){var w=el("div","opd");
+ var v=el("label","","VIP kodu ");var sv=el("select");["!VIP!","VIP","CIP",""].forEach(function(c){var o=el("option","",c||"—");o.value=c;sv.appendChild(o)});sv.value=vipKod(p);sv.addEventListener("change",function(){vipKodYaz(p,sv.value);gecmis("Quick Check · "+p.soy+"/"+p.ad+" VIP kodu "+(sv.value||"yok"),"qc");ciz()});v.appendChild(sv);w.appendChild(v);
+ var u=el("label","","Unvan ");var ui=el("input");ui.value=notSade(p.not);ui.size=26;ui.addEventListener("change",function(){var c=vipKod(p);p.not=(c?c+" ":"")+sade(ui.value);gecmis("Quick Check · "+p.soy+"/"+p.ad+" unvan: "+sade(ui.value),"qc");ciz()});u.appendChild(ui);w.appendChild(u);
+ var b=el("label","","Bagaj ");var bi=el("input");bi.value=bag(p);bi.size=5;bi.addEventListener("change",function(){alanYaz(p,"bgj",bi.value)});b.appendChild(bi);w.appendChild(b);
+ var k=el("label","","Karşılama ");var sk=el("select");KRD.forEach(function(x){var o=el("option","",x[1]);o.value=x[0];sk.appendChild(o)});sk.value=p.kar||"";sk.addEventListener("change",function(){p.kar=sk.value;gecmis("RITA · "+p.soy+"/"+p.ad+" "+(krAd(p.kar)||"karşılama durumu kaldırıldı"),"rita");ciz()});k.appendChild(sk);w.appendChild(k);
+ var o2=el("div","opk");OPK.forEach(function(x){var l=el("label","");var c=el("input");c.type="checkbox";c.checked=(p.op||[]).indexOf(x[0])>=0;c.addEventListener("change",function(){opDegis(p,x[0],c.checked);ciz()});l.appendChild(c);l.appendChild(document.createTextNode(" "+x[1]+" ("+x[0]+")"));o2.appendChild(l)});w.appendChild(o2);
+ var n=el("label","nt","Not ");var ni=el("input");ni.value=p.opn||"";ni.placeholder="Kısa operasyon notu";ni.addEventListener("change",function(){p.opn=ni.value.trim();gecmis("RITA · "+p.soy+"/"+p.ad+" not: "+(p.opn||"silindi"),"rita");ciz()});n.appendChild(ni);w.appendChild(n);d.appendChild(w)}
+function opDegis(p,k,ac){p.op=(p.op||[]).filter(function(x){return x!==k});if(ac)p.op.push(k);p.op.sort(function(a,b){return OPK.map(function(x){return x[0]}).indexOf(a)-OPK.map(function(x){return x[0]}).indexOf(b)});gecmis("RITA · "+p.soy+"/"+p.ad+" "+(ac?"":"kaldırıldı: ")+opAd(k)+" ("+k+")","rita")}
+/* Rical sıralaması (sağ panel, RITA planı sekmesi) */
+var SURUK=null;
+function ricalCiz(){var b=$("rsl");if(!b||!S)return;while(b.firstChild)b.removeChild(b.firstChild);var A=ricalSira(),ri=A.filter(function(e){return e.rol==="rical"}),ud=ri.filter(function(e){return e.ust}).length;
+ var h=el("div","rsh");var t=el("h3","","RİCAL SIRALAMASI");t.appendChild(el("small",""," · "+ri.length+" rical"+(ud?" · "+ud+" üst düzey":"")+(S.elle?" · elle sıra":"")));h.appendChild(t);
+ var bt=el("div","rsb");var ap=el("button",S.trSira==="rical"?"ik":"",S.trSira==="rical"?"TROYA düzenini güncelle":"TROYA düzenini uygula");ap.type="button";ap.id="trd";ap.title="Alt + R";ap.addEventListener("click",function(){trDuzen("R")});bt.appendChild(ap);
+ if(S.trSira==="rical"){var al=el("button","ik","Alfabetik düzen");al.type="button";al.addEventListener("click",function(){trDuzen("A")});bt.appendChild(al)}
+ if(S.elle){var sf=el("button","ik","Elle sırayı sıfırla");sf.type="button";sf.addEventListener("click",function(){S.elle=null;gecmis("RITA · elle sıra sıfırlandı, rical sırası","rita");ciz()});bt.appendChild(sf)}h.appendChild(bt);b.appendChild(h);
+ b.appendChild(el("div","rsd",S.trSira==="rical"?"TROYA ve Quick Check listesi rical sırasıyla numaralı":"TROYA listesi alfabetik · rical sırası yalnız bu tabloda"));
+ var tw=el("div","tw"),tb=el("table","rs"),th=el("thead"),hr=el("tr");["Sıra","","Madde","Yolcu","Makam · rol","Klt","S","Operasyon","Durum"].concat(PLAN&&PLAN.no===S.no?["Olması gereken"]:[]).forEach(function(x){hr.appendChild(el("th","",x))});th.appendChild(hr);tb.appendChild(th);var bd=el("tbody");
+ var PL={};if(PLAN&&PLAN.no===S.no)PLAN.rical.forEach(function(r){[r].concat(r.bag).forEach(function(x){if(x.qc)PL[x.qc]=x})});
+ A.forEach(function(e,i){var p=e.p,tr=el("tr",(e.rol==="rical"?"rc":e.rol==="gelmez"?"gz":"bg")+(e.ust?" ud":"")+(SEC===p.id?" sec":""));tr.dataset.id=p.id;tr.draggable=true;
+  var n=el("td","no",String(i+1));if(S.trSira==="rical")n.title="TROYA no "+numara(p);tr.appendChild(n);
+  var ok=el("td","ok2");[["▲",-1,"Yukarı"],["▼",1,"Aşağı"]].forEach(function(x){var u=el("button","ok3",x[0]);u.type="button";u.title=x[2];u.setAttribute("aria-label",x[2]+": "+p.soy);u.disabled=x[1]<0?i===0:i===A.length-1;u.addEventListener("click",function(ev){ev.stopPropagation();oynat(p.id,x[1])});ok.appendChild(u)});tr.appendChild(ok);
+  tr.appendChild(el("td","md",e.rol==="rical"?String(e.rank):e.rol==="gelmez"?"—":e.bas?"↳":"İlave"));
+  var a=el("td","ad",p.soy+" "+p.ad);tr.appendChild(a);
+  var r=el("td","rl");r.appendChild(document.createTextNode(rolAd(e)));if(e.ust&&e.rol==="rical")r.insertBefore(el("span","ust2","ÜST DÜZEY"),r.firstChild);tr.appendChild(r);
+  tr.appendChild(el("td","kt",p.koltuk?k3(p.koltuk):"—"));tr.appendChild(el("td","",p.sinif));
+  var o=el("td","op");(p.op||[]).forEach(function(k){var s=el("span","oc",k);s.title=opAd(k);o.appendChild(s)});if(p.opn){var s2=el("span","on",p.opn);o.appendChild(s2)}tr.appendChild(o);
+  tr.appendChild(el("td","dr"+(p.kar==="KT"||p.kar==="UT"?" tm":""),e.rol==="gelmez"?"Alınmaz":(krAd(p.kar)||(p.brd?"Uçakta":p.ci?"Check-in":"—"))));
+  if(PLAN&&PLAN.no===S.no){var x=p.koltuk&&PL[p.koltuk],td=el("td",x?(x.rita===x.qc?"ok":"dg"):"",x?(x.rita?k3(x.rita):"koltuk yok"):"");tr.appendChild(td)}
+  tr.addEventListener("click",function(){SEC=SEC===p.id?null:p.id;listeCiz();haritaCiz();secCiz();ricalCiz()});
+  tr.addEventListener("dragstart",function(ev){SURUK=p.id;ev.dataTransfer.effectAllowed="move";ev.dataTransfer.setData("text/plain",String(p.id));tr.classList.add("sur")});
+  tr.addEventListener("dragend",function(){SURUK=null;tr.classList.remove("sur")});
+  tr.addEventListener("dragover",function(ev){if(SURUK==null)return;ev.preventDefault();tr.classList.add("hdf")});tr.addEventListener("dragleave",function(){tr.classList.remove("hdf")});
+  tr.addEventListener("drop",function(ev){ev.preventDefault();tr.classList.remove("hdf");var id=SURUK!=null?SURUK:+ev.dataTransfer.getData("text/plain");SURUK=null;if(!id||id===p.id)return;elleBaslat();var yer=S.elle.indexOf(p.id),q=paxId(id),eski=S.elle.indexOf(id);if(sirayaTasi(id,yer)){gecmis("RITA · "+q.soy+"/"+q.ad+" rical sırası "+(eski+1)+" → "+(yer+1),"rita");ciz()}});
+  bd.appendChild(tr)});
+ tb.appendChild(bd);tw.appendChild(tb);b.appendChild(tw)}
+function trDuzen(m){var once=S.trSira;S.trSira=m==="R"?"rical":"alfa";gecmis("RITA · TROYA düzeni "+(S.trSira==="rical"?(once==="rical"?"güncellendi":"uygulandı")+" · rical sırası":"alfabetik"),"rita");ciz();if(EKR.tur!=="VIP"&&EKR.tur!=="CPAX")ekranYaz(ciByVip(),"VIP")}
+/* Uçuş ve notlar: uçuş bilgisi, sayım, operasyon notları, dışa aktarma */
+function sayimOz(){var A=ricalSira(),o={top:0,c:0,y:0,rical:0,ust:0,bag:0,ilave:0,gelmez:0,ci:0,brd:0};A.forEach(function(e){if(e.rol==="gelmez"){o.gelmez++;return}o.top++;e.p.sinif==="C"?o.c++:o.y++;if(e.rol==="rical"){o.rical++;if(e.ust)o.ust++}else if(e.rol==="ilave")o.ilave++;else o.bag++;if(e.p.ci)o.ci++;if(e.p.brd)o.brd++});return o}
+function notCiz(){var b=$("notu");if(!b||!S)return;while(b.firstChild)b.removeChild(b.firstChild);var o=sayimOz(),A=ricalSira();
+ var kt=el("div","ukart");[["Uçuş",S.no+" / "+TARIH],["Hat",S.dep+" → "+S.arr],["Uçak",TIP[S.tip].ad],["Kapı",S.kapi],["STD / STA",S.std.slice(0,2)+":"+S.std.slice(2)+" / "+S.sta.slice(0,2)+":"+S.sta.slice(2)]].forEach(function(x){var d=el("div");d.appendChild(el("small","",x[0]));d.appendChild(el("b","",x[1]));kt.appendChild(d)});b.appendChild(kt);
+ var sy=el("div","sayi");[["VIP",o.top],["Rical",o.rical],["Üst düzey",o.ust],["Eşi / maiyet / koruma",o.bag],["İlave VIP",o.ilave],["Check-in",o.ci],["Uçakta",o.brd],["Alınmaz",o.gelmez]].forEach(function(x){var d=el("div");d.appendChild(el("b","",String(x[1])));d.appendChild(el("small","",x[0]));sy.appendChild(d)});b.appendChild(sy);
+ var bt=el("div","rsb");[["Metni kopyala",ozetKopyala],["Yazdır",function(){yazdir("liste")}],["Karşılama kartları",function(){yazdir("kart")}]].forEach(function(x){var u=el("button",x[0]==="Metni kopyala"?"":"ik",x[0]);u.type="button";u.addEventListener("click",x[1]);bt.appendChild(u)});b.appendChild(bt);
+ b.appendChild(el("h3","","KARŞILAMA VE UĞURLAMA"));var g=el("div","kartlar");
+ A.filter(function(e){return e.rol==="rical"||e.p.kar||(e.p.op&&e.p.op.length)||e.p.opn}).filter(function(e){return e.rol!=="gelmez"}).forEach(function(e){g.appendChild(kartEl(e,A))});
+ if(!g.firstChild)g.appendChild(el("div","yok","Rical ya da operasyon notu olan yolcu yok."));b.appendChild(g)}
+function kartEl(e,A){var p=e.p,k=el("div","kart"+(e.ust?" ud":""));var u=el("div","ku");u.appendChild(el("b","",(e.rol==="rical"?"Rical "+e.rank+" · ":"")+p.soy+" "+p.ad));u.appendChild(el("span","kk",p.koltuk?k3(p.koltuk)+" · "+(bizMi(p.koltuk)?"Business":"Ekonomi"):"Koltuk yok"));k.appendChild(u);
+ k.appendChild(el("div","km",rolAd(e)));var bag2=A.filter(function(x){return x.bas===e&&x.rol!=="gelmez"});if(bag2.length)k.appendChild(el("div","kb",bag2.map(function(x){return(x.rol==="es"?"Eşi":gorevK(x.p.not)||"Maiyet")+" · "+x.p.soy+" "+x.p.ad+" · "+(x.p.koltuk?k3(x.p.koltuk):"—")}).join("\n")));
+ var op=(p.op||[]).map(opAd);if(p.opn)op.push(p.opn);if(op.length)k.appendChild(el("div","ko",op.join(" · ")));
+ var s=el("div","ks");var sel=el("select");sel.setAttribute("aria-label","Karşılama durumu: "+p.soy);KRD.forEach(function(x){var o=el("option","",x[1]);o.value=x[0];sel.appendChild(o)});sel.value=p.kar||"";sel.addEventListener("change",function(){p.kar=sel.value;gecmis("RITA · "+p.soy+"/"+p.ad+" "+(krAd(p.kar)||"karşılama durumu kaldırıldı"),"rita");ciz()});s.appendChild(sel);s.appendChild(el("span","",(p.brd?"Uçakta":p.ci?"Check-in yapıldı":"Check-in yok")+" · Bagaj "+bag(p)));k.appendChild(s);return k}
+function ozetMetin(){var o=sayimOz(),A=ricalSira(),L=[S.no+" / "+TARIH+"  "+S.dep+" → "+S.arr+"  "+TIP[S.tip].ad+"  Kapı "+S.kapi+"  STD "+S.std.slice(0,2)+":"+S.std.slice(2),"VIP "+o.top+" · Rical "+o.rical+" · Üst düzey "+o.ust+" · Eşi/maiyet/koruma "+o.bag+" · İlave "+o.ilave+" · Check-in "+o.ci+(o.gelmez?" · Alınmaz "+o.gelmez:""),""];var i=0;
+ A.forEach(function(e){var p=e.p;if(e.rol==="gelmez")return;i++;var op=(p.op||[]).map(opAd);if(p.opn)op.push(p.opn);L.push(i+". "+(e.rol==="rical"?"[R"+e.rank+(e.ust?" ÜST DÜZEY":"")+"] ":"     ")+p.soy+" "+p.ad+" · "+(p.koltuk?k3(p.koltuk):"---")+" "+p.sinif+" · "+rolAd(e)+(p.kar?" · "+krAd(p.kar):"")+(op.length?" · "+op.join(", "):""))});
+ var G=A.filter(function(e){return e.rol==="gelmez"});if(G.length)L.push("","Alınmaz: "+G.map(function(e){return e.p.soy+" "+e.p.ad+" ("+e.neden+")"}).join(" · "));return L.join("\n")}
+function ozetKopyala(){var t=ozetMetin();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){gecmis("Özet panoya kopyalandı","rita");ipucu2("Uçuş özeti panoya kopyalandı.")},function(){ipucu2("Kopyalanamadı.",1)})}
+function yazdir(tur){var y=$("yzd");while(y.firstChild)y.removeChild(y.firstChild);var A=ricalSira();y.appendChild(el("h1","",S.no+" / "+TARIH+" · "+S.dep+" → "+S.arr+" · "+TIP[S.tip].ad+" · Kapı "+S.kapi));
+ if(tur==="kart"){var g=el("div","kartlar");A.filter(function(e){return e.rol!=="gelmez"&&(e.rol==="rical"||e.p.kar||(e.p.op&&e.p.op.length)||e.p.opn)}).forEach(function(e){var k=kartEl(e,A),s=k.querySelector(".ks select");if(s){var v=el("b","",krAd(s.value)||"—");s.parentNode.replaceChild(v,s)}g.appendChild(k)});y.appendChild(g)}
+ else y.appendChild(el("pre","",ozetMetin()));
+ document.body.classList.add("yzd-on");var bit=function(){document.body.classList.remove("yzd-on");window.removeEventListener("afterprint",bit)};window.addEventListener("afterprint",bit);try{window.print()}catch(e){}setTimeout(bit,1500)}
+/* TROYA deneme komutları: rical düzeni ve operasyon notları */
+kom("SIRA","SIRA R · SIRA A · SIRA 5 2","TROYA listesi rical (R) ya da alfabetik (A) · yolcuyu rical sırasında taşı",/^SIRA(?:\s+(R|A)|\s+(\d{1,3})\s+(\d{1,3}))?$/,function(m){if(m[1]){S.trSira=m[1]==="R"?"rical":"alfa";return{ekran:ciByVip(),baslik:"VIP",degisti:1}}
+ if(m[2]){var p=sirali()[+m[2]-1];if(!p)return hata("NO PAX "+m[2]);elleBaslat();var i=S.elle.indexOf(p.id);if(!sirayaTasi(p.id,+m[3]-1))return{ekran:["OK","",p.soy+"/"+p.ad+" ZATEN "+m[3]+". SIRADA"]};return{ekran:["OK","",p.soy+"/"+p.ad+"  RICAL SIRASI "+(i+1)+" -> "+m[3]],degisti:1}}
+ return{ekran:["RICAL SIRASI  ("+(S.trSira==="rical"?"TROYA RICAL DUZENINDE":"TROYA ALFABETIK")+")",""].concat(ricalSira().map(function(e,i){return(("   "+(i+1)+".").slice(-4)+(e.p.soy+"/"+e.p.ad+"                         ").slice(0,24)+" "+(e.rol==="rical"?("R"+e.rank+"   ").slice(0,5):e.rol==="gelmez"?"---  ":e.bas?"  >  ":"ILV  ")+(e.p.koltuk?k3(e.p.koltuk):"---")+" "+e.p.sinif+"  "+sade(rolAd(e)).slice(0,30))}))}});
+kom("OPS","OPS 5 APRN/REFK · OPS 5 X","operasyon notu (APRN apron aracı · REFK refakatçi · BGJO bagaj öncelikli · SALN salon)",/^OPS\s+(\d{1,3})(?:\s+([A-Z\/]+))?$/,function(m){var p=sirali()[+m[1]-1];if(!p)return hata("NO PAX "+m[1]);
+ if(m[2]){if(m[2]==="X"){p.op=[];gecmis("RITA · "+p.soy+"/"+p.ad+" operasyon notları silindi","rita")}else{var K=m[2].split("/").filter(Boolean),G=OPK.map(function(x){return x[0]}),y=K.filter(function(k){return G.indexOf(k)<0});if(y.length)return hata("INVALID CODE "+y.join("/")+" · APRN REFK BGJO SALN");K.forEach(function(k){if((p.op||[]).indexOf(k)<0)opDegis(p,k,true)})}}
+ return{ekran:[numara(p)+"."+p.soy+"/"+p.ad+"  "+(p.koltuk?k3(p.koltuk):"SBY"),"",opSatir(p)||"OPS YOK"].concat((p.op||[]).map(function(k){return"  "+k+"  "+sade(opAd(k))})),degisti:1}});
+kom("KAR","KAR 5 KB · KAR 5 KT · KAR 5 X","karşılama/uğurlama (KB karşılanacak · KT karşılandı · UB uğurlanacak · UT uğurlandı)",/^KAR\s+(\d{1,3})\s+(KB|KT|UB|UT|X)$/,function(m){var p=sirali()[+m[1]-1];if(!p)return hata("NO PAX "+m[1]);p.kar=m[2]==="X"?"":m[2];return{ekran:["OK","",numara(p)+"."+p.soy+"/"+p.ad+"  "+(p.kar?"KRS/"+p.kar+" "+sade(krAd(p.kar)):"KRS SILINDI")],degisti:1}});
+kom("BAG","BAG 5 1/15","bagaj parça/kg",/^BAG\s+(\d{1,3})\s+(\d{1,2})\/(\d{1,3})$/,function(m){var p=sirali()[+m[1]-1];if(!p)return hata("NO PAX "+m[1]);p.bg=+m[2]+"/"+ +m[3];return{ekran:["OK","",numara(p)+"."+p.soy+"/"+p.ad+"  BAG "+p.bg],degisti:1}});
+/* Kısayollar: Alt+1…4 sekme · Alt+R TROYA rical düzeni · Alt+↑/↓ seçili yolcunun sırası · / komut satırı · Esc seçimi bırak */
+document.addEventListener("keydown",function(e){var t=e.target,yz=t&&(/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName));
+ if(e.altKey&&!e.ctrlKey&&!e.metaKey){var sk={"1":"liste","2":"harita","3":"plan","4":"not"}[e.key];if(sk){e.preventDefault();skAc(sk);return}
+  if(e.code==="KeyR"){e.preventDefault();trDuzen(S.trSira==="rical"?"A":"R");return}
+  if((e.key==="ArrowUp"||e.key==="ArrowDown")&&SEC){e.preventDefault();oynat(SEC,e.key==="ArrowUp"?-1:1);return}}
+ if(yz)return;if(e.key==="/"){e.preventDefault();$("kmt").focus();return}if(e.key==="Escape"&&SEC){SEC=null;listeCiz();haritaCiz();secCiz();ricalCiz()}});
 
 /* ---------- Prosedür araması: büyük/küçük harf ve Türkçe/İngilizce harf farkı yok; kısaltma, eksik yazım ve eş anlamlıları tanır ---------- */
 function nrm(t){return String(t||"").toLocaleLowerCase("tr").replace(/(^|[^a-zçğıöşü])çip/g,"$1chip").replace(/[ıİ]/g,"i").replace(/ç/g,"c").replace(/ş/g,"s").replace(/ğ/g,"g").replace(/ü/g,"u").replace(/ö/g,"o").replace(/[âà]/g,"a").replace(/[îì]/g,"i").replace(/[ûù]/g,"u").replace(/[^a-z0-9@*.\/ ]+/g," ").replace(/\s+/g," ").trim()}
@@ -789,7 +956,7 @@ function cekKapat(){$("cek").hidden=true;$("kmt").focus()}
 [].forEach.call(document.querySelectorAll("#cek .t"),function(b){b.addEventListener("click",function(){cekAc(b.dataset.cp)})});
 $("cek-x").addEventListener("click",cekKapat);
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("cek").hidden)cekKapat()});
-function skAc(k){[].forEach.call(document.querySelectorAll(".sek button[data-sk]"),function(b){b.classList.toggle("on",b.dataset.sk===k)});$("sk-liste").hidden=k!=="liste";$("sk-harita").hidden=k!=="harita";$("sk-plan2").hidden=k!=="plan"}
+function skAc(k){[].forEach.call(document.querySelectorAll(".sek button[data-sk]"),function(b){b.classList.toggle("on",b.dataset.sk===k)});$("sk-liste").hidden=k!=="liste";$("sk-harita").hidden=k!=="harita";$("sk-plan2").hidden=k!=="plan";$("sk-not").hidden=k!=="not";SK=k}
 [].forEach.call(document.querySelectorAll(".sek button[data-sk]"),function(b){b.addEventListener("click",function(){skAc(b.dataset.sk)})});
 dersCiz();oiaYaz();
 
