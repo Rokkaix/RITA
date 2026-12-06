@@ -951,8 +951,8 @@ function chFor(n){const L=allCh();if(!_ACH)return chFor0(n,L);if(!_ACH.m){const 
 function chFor0(n,L){const k=nk(n);return L.filter(c=>c.durum!=='yoksayildi'&&((c.eski&&nk(c.eski)===k)||(c.yeni&&nk(c.yeni)===k))&&(new Date()-new Date(String(c.tarih).length===4?c.tarih+'-07-01':c.tarih))<120*864e5)}
 function alerts(){const C=allCh();if(alerts.c===C)return alerts.v;alerts.c=C;return alerts.v=alerts0(C)}
 function alerts0(C){const pend=C.filter(c=>c.durum==='beklemede');
-  const mkK=m=>norm(String(m||'').replace(/^.*\(([A-ZÇĞİÖŞÜ]{2,})\)\s*/,'$1 ')),last={};C.slice().reverse().forEach(c=>{last[mkK(c.makam)]=c});
-  const vac=Object.values(last).filter(c=>!c.yeni&&c.durum!=='yoksayildi');
+  const mkK=m=>norm(String(m||'').replace(/\s*\([^)]*(Bakanlığı|Başkanlığı)\)\s*$/,'').replace(/^.*\(([A-ZÇĞİÖŞÜ]{2,})\)\s*/,'$1 ')),last={};C.slice().reverse().forEach(c=>{last[mkK(c.makam)]=c});
+  const vacG=new Set(),vac=Object.values(last).filter(c=>{if(c.yeni||c.durum==='yoksayildi'||c.tur==='vefat'||/^eski\s/i.test(String(c.makam||'').trim()))return false;const k=nk(c.eski||'')+'|'+c.tarih;if(c.eski&&vacG.has(k))return false;vacG.add(k);return true});
   const terms=CHG0.terms.map(t=>({...t,d:daysTo(t.bitis)})).filter(t=>t.d>=-30&&t.d<=90);
   const unv=people().filter(x=>x.dg).length;
   const age=-daysTo(DATA_VER.split('.').reverse().join('-'));
