@@ -192,6 +192,8 @@ table.rs td.dr.tm,table.rs td.ok{color:var(--ok);font-weight:700}table.rs td.dg{
 .kart .km{color:#374151}.kart .kb{color:var(--mut);white-space:pre-line;font-size:11.5px}.kart .ko{color:var(--warn);font-weight:600}
 .kart .ks{display:flex;gap:8px;align-items:center;color:var(--mut);font-size:11.5px}.kart .ks select{font-size:12px;padding:2px 4px;min-height:26px}
 #yzd{display:none}
+.cnb{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;background:#ecfdf3;border:1px solid #a6e3bf;border-radius:6px;padding:6px 10px;margin-bottom:8px;font-size:12px;color:#14532d}.cnb[hidden]{display:none}.cnb button{font-size:12px;padding:3px 10px;min-height:26px;margin-left:auto}
+button:disabled{opacity:.45;cursor:not-allowed}
 @media print{body.yzd-on>*:not(#yzd){display:none!important}body.yzd-on #yzd{display:block;font:12px Arial,sans-serif;color:#000}#yzd h1{font-size:15px;margin:0 0 10px}#yzd pre{white-space:pre-wrap;font:11.5px "Courier New",monospace}#yzd .kart{break-inside:avoid;border:1px solid #999}#yzd .kartlar{grid-template-columns:1fr 1fr}}
 </style></head><body>
 <div class="ust"><b>RITA · SİMÜLASYON</b>
@@ -204,7 +206,7 @@ table.rs td.dr.tm,table.rs td.ok{color:var(--ok);font-weight:700}table.rs td.dg{
 </section>
 <section>
 <div class="kutu"><div class="sek" role="tablist"><button type="button" data-sk="liste" class="on">Yolcu listesi</button><button type="button" data-sk="harita">Koltuk planı</button><button type="button" data-sk="plan" id="sk-plan">RITA planı · rical</button><button type="button" data-sk="not">Uçuş ve notlar</button><span class="sy" id="toplam"></span></div>
-<div class="qcust" id="ucus"></div>
+<div class="cnb" id="cnb" hidden></div><div class="qcust" id="ucus"></div>
 <div class="sk" id="sk-liste"><div class="tw"><table class="l"><thead><tr><th>#</th><th>Pnr</th><th>GK</th><th>Klt</th><th>CT</th><th>Güv</th><th>CI</th><th>S</th><th>Yolcu Soyadı</th><th>Ad</th><th>Bgj</th><th>C</th></tr></thead><tbody id="liste"></tbody></table></div>
 <div class="alt2"><div id="secb"></div><label class="mod">Sayfa boyu <select id="boy"><option value="10">10</option><option value="0">Tümü</option></select></label></div></div>
 <div class="sk" id="sk-harita" hidden><div class="mod" style="margin-bottom:6px"><label class="mod"><input type="checkbox" id="blkMod"> Bloke düzenle</label></div>
@@ -301,7 +303,7 @@ var SEN={
 var RICAL_EK=[["KUCUK","ABDULLAH","!VIP! ADIYAMAN VALISI"],["SOZBIR","NEDIM","!VIP! DUZCE UNIVERSITESI REKTORU"],["CANTIMUR","ABDULLAHERDEM","!VIP! HAZINE VE MALIYE BAKAN YARDIMCISI"],["BASKAN","ABDURRAHMAN","!VIP! ANTALYA MV"],["BABACAN","ABDURRAHMAN","!VIP! MALATYA MV"],["DUSAK","ABDURRAHIM","!VIP! SANLIURFA MV"],["TUFEKCI","ADIL","!VIP! TUGAMIRAL"]];
 
 var PLAN=null,S=null,SEC=null,SAYFA=1,EKR={sat:[],bas:0,baslik:""},GEC=[];
-function yukle(ad,tip){PLAN=null;var s=SEN[ad];tip=tip||s.tip;var R=rnd(ad.length*977+tip.length*31);
+function yukle(ad,tip){if(/^canli:/.test(ad)){canliKur(ad.slice(6),1);return}PLAN=null;var s=SEN[ad];tip=tip||s.tip;var R=rnd(ad.length*977+tip.length*31);
  S={mod:"UA",acik:null,sen:ad,tip:tip,no:s.no,dep:s.dep,arr:s.arr,kapi:s.kapi,std:s.std,sta:s.sta,pax:[],blk:{},dig:{},sira:1,fone:{},rmk:{},his:{}};AKT=null;
  var K=koltuklar(tip),var1={};K.forEach(function(k){var1[k]=1});
  Object.keys(s.blk).forEach(function(k){if(var1[k])S.blk[k]=s.blk[k]});
@@ -549,7 +551,7 @@ function gecmis(t,c){GEC.push({t:new Date().toTimeString().slice(0,5)+"  "+t,c:c
 
 /* ---------- Quick Check benzeri görünüm ---------- */
 function ciz(){var c=sayim(S.pax.filter(function(p){return!p.off}));
- $("ucus").textContent="Uçuş: "+S.no+" / "+TARIH+"   "+S.dep+" → "+S.arr+"   "+TIP[S.tip].ad+"   Kapı: "+S.kapi;
+ $("ucus").textContent=(S.canli?"Canlı kopya "+S.no+" · "+TARIH:"Uçuş: "+S.no+" / "+TARIH)+"   "+S.dep+" → "+S.arr+"   "+TIP[S.tip].ad+"   Kapı: "+S.kapi;if(S.canli)S.deg=1;canliBar();
  $("toplam").textContent="Toplam "+c.c+" C "+c.y+" Y Yolcu";
  listeCiz();haritaCiz();secCiz();ekranYenile();planCiz();ricalCiz();notCiz()}
 function listeCiz(){var tb=$("liste");while(tb.firstChild)tb.removeChild(tb.firstChild);var L=sirali(),boy=+$("boy").value,top=boy?Math.max(1,Math.ceil(L.length/boy)):1;if(SAYFA>top)SAYFA=top;var bas=boy?(SAYFA-1)*boy:0,P=boy?L.slice(bas,bas+boy):L;
@@ -591,7 +593,7 @@ $("kopya").addEventListener("click",function(){var t=$("ekran").textContent.repl
 $("boy").addEventListener("change",function(){SAYFA=1;listeCiz()});
 Object.keys(SEN).forEach(function(k){var o=el("option","",SEN[k].ad);o.value=k;$("senaryo").appendChild(o)});
 Object.keys(TIP).forEach(function(k){var o=el("option","",TIP[k].ad);o.value=k;$("tip").appendChild(o)});
-function baslat(ad,tip){DS=null;dersCiz();yukle(ad,tip);$("senaryo").value=ad;$("tip").value=S.tip;GEC=[];gecmis("Senaryo yüklendi · "+SEN[ad].ad+" · "+TIP[S.tip].ad,"");ciz();calistir("VIP")}
+function baslat(ad,tip){if(/^canli:/.test(ad)){canliIste();if(!canliKur(ad.slice(6)))baslat("ankara");return}DS=null;dersCiz();yukle(ad,tip);$("senaryo").value=ad;$("tip").value=S.tip;GEC=[];gecmis("Senaryo yüklendi · "+SEN[ad].ad+" · "+TIP[S.tip].ad,"");ciz();calistir("VIP")}
 $("senaryo").addEventListener("change",function(){baslat(this.value)});
 $("tip").addEventListener("change",function(){if(this.value===S.tip)return;baslat(S.sen,this.value)});
 $("sifirla").addEventListener("click",function(){baslat(S.sen,S.tip)});
@@ -738,6 +740,54 @@ document.addEventListener("keydown",function(e){var t=e.target,yz=t&&(/^(INPUT|S
   if(e.code==="KeyR"){e.preventDefault();trDuzen(S.trSira==="rical"?"A":"R");return}
   if((e.key==="ArrowUp"||e.key==="ArrowDown")&&SEC){e.preventDefault();oynat(SEC,e.key==="ArrowUp"?-1:1);return}}
  if(yz)return;if(e.key==="/"){e.preventDefault();$("kmt").focus();return}if(e.key==="Escape"&&SEC){SEC=null;listeCiz();haritaCiz();secCiz();ricalCiz()}});
+
+/* ---------- Canlı Quick Check kopyası: açık RITA sekmelerinden (BroadcastChannel "rita-qc", yalnız bellek) gelen yer imi verisi
+   TROYA ekranı ve Quick Check görünümü olarak açılır. Burada yapılan değişiklikler YALNIZ simülasyondadır; RITA'ya ve Quick Check'e gitmez. ---------- */
+var CQ={},CBC=null,LU=null;
+try{CBC=new BroadcastChannel("rita-qc")}catch(e){}
+function tkNoS(n){var d=String(n||"").replace(/\D/g,"");return d?"TK"+parseInt(d,10):""}
+function canliAl(m){if(!m||typeof m!=="object"||m.kaynak!=="yerimi"||m.tur!=="tam"||m.demo===1||!m.ucus||!Array.isArray(m.yolcular))return;var no=tkNoS(m.ucus.no);if(!/^TK\d{1,5}$/.test(no)||/^TK99\d\d$/.test(no))return;
+ var o=CQ[no]||{no:no,r:{}};if(m.ucus.tarih)o.tarih=String(m.ucus.tarih).toUpperCase().slice(0,5);if(m.ucus.kapi&&/^[A-Z0-9]{1,6}$/i.test(m.ucus.kapi))o.kapi=String(m.ucus.kapi).toUpperCase();
+ if(m.ekran!==1&&m.yolcular.some(function(y){return y&&y.no}))Object.keys(o.r).forEach(function(k){if(k.charAt(0)==="k")delete o.r[k]});
+ m.yolcular.forEach(function(y){if(!y||!y.soyad)return;var k=y.no?"n"+y.no:"k"+y.k;o.r[k]=y});
+ var bek=+m.beklenen||0;if(bek)o.bek=bek;if(o.bek){var n=Object.keys(o.r).length;if(n>o.bek)Object.keys(o.r).filter(function(k){return k.charAt(0)==="n"&&+k.slice(1)>o.bek}).forEach(function(k){delete o.r[k]})}
+ if(m.koltuklar&&typeof m.koltuklar==="object"&&Object.keys(m.koltuklar).length>=12)o.k=m.koltuklar;o.zaman=Date.now();o.v=(o.v||0)+1;CQ[no]=o;senListe();
+ if(S&&S.canli===no){if(!S.deg)canliKur(no,1);else canliBar()}}
+if(CBC){CBC.onmessage=function(e){canliAl(e.data)};try{CBC.postMessage({tur:"iste"})}catch(e){}}
+function canliIste(){if(CBC)try{CBC.postMessage({tur:"iste"})}catch(e){}}
+fetch("../data/ucuslar.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){LU=j&&j.ucuslar||{};if(S&&S.canli&&!S.deg)canliKur(S.canli,1)}).catch(function(){LU={}});
+function ucusBilgi(no){var gun=gunYerel().replace(/-/g,""),x=null;Object.keys(LU||{}).forEach(function(k){var u=LU[k];if(u&&u.no===no&&(!x||(k.indexOf(gun)>0&&u.yon==="gidis")))x=u});return x}
+/* Kabin düzeni Quick Check koltuk haritasından: en sık dizilim ekonomi, baştaki farklı (daha az koltuklu) sıralar business */
+function tipOgren(K,ad){var R={};Object.keys(K||{}).forEach(function(k){var m=String(k).match(/^(\d{1,2})([A-K])$/);if(!m)return;(R[+m[1]]=R[+m[1]]||[]).push(m[2])});var rows=Object.keys(R).map(Number).sort(function(a,b){return a-b});if(rows.length<5)return null;
+ var genis=rows.some(function(r){return R[r].some(function(h){return h>"F"})}),grp=function(h){return genis?(h<="C"?0:h<="G"?1:2):(h<="C"?0:1)};
+ var sb={};rows.forEach(function(r){R[r].sort();var s=R[r].join("");sb[s]=(sb[s]||0)+1});var eS=Object.keys(sb).sort(function(a,b){return sb[b]-sb[a]||b.length-a.length})[0],eL=eS.split("");
+ var biz=[];for(var i=0;i<rows.length;i++){var s=R[rows[i]].join("");if(s!==eS&&R[rows[i]].length<eL.length)biz.push(rows[i]);else break}
+ var gr=function(L){var G=[[],[],[]];L.forEach(function(h){G[grp(h)].push(h)});return G.filter(function(g){return g.length})};
+ var bL={};biz.forEach(function(r){R[r].forEach(function(h){bL[h]=1})});var bg=biz.length?gr(Object.keys(bL).sort()):[];
+ var e0=biz.length?rows[biz.length]:rows[0],e1=rows[rows.length-1],T={ad:ad||"QC",biz:biz.length?[biz[0],biz[biz.length-1]]:[e0,e0-1],bg:bg,eko:[e0,e1],eg:gr(eL),atla:[],yok:[]};
+ for(var r=T.biz[0];r<=e1;r++){if(r>T.biz[1]&&r<e0)continue;if(!R[r]){T.atla.push(r);continue}var bek=r<=T.biz[1]?Object.keys(bL):eL;bek.forEach(function(h){if(R[r].indexOf(h)<0)T.yok.push(r+h)})}
+ return T}
+function canliKur(no,sessiz){var o=CQ[no];if(!o)return false;var u=ucusBilgi(no),hat=(u&&u.hat||"IST-???").split("-"),tad=u?(u.ad?sade(u.ad).replace(/^(AIRBUS|BOEING) /,""):u.tip||""):"";
+ var T=tipOgren(o.k,tad||"QC");if(!T){T=JSON.parse(JSON.stringify(TIP.B738));T.ad=(tad||"B738")+" (kabin alınamadı)"}TIP.CANLI=T;
+ var tr=S&&S.trSira,gl=u&&u.yon==="gelis",st=function(t){return/^\d{1,2}:\d{2}$/.test(t||"")?t.replace(":","").padStart(4,"0"):"0000"};
+ S={mod:"UA",acik:null,sen:"canli:"+no,canli:no,tip:"CANLI",no:no,dep:hat[0]||"IST",arr:hat[1]||"???",kapi:o.kapi||(u&&u.kapi)||"-",std:st(u&&u.kalkis),sta:st(u&&u.inis),pax:[],blk:{},dig:{},sira:1,fone:{},rmk:{},his:{},secNo:0,brdAcik:false,onay:null,trSira:tr,cv:o.v,cz:o.zaman,deg:0};AKT=null;PLAN=null;
+ var var1={};koltuklar("CANLI").forEach(function(k){var1[k]=1});
+ Object.keys(o.r).map(function(k){return o.r[k]}).sort(function(a,b){return(a.no||1e4)-(b.no||1e4)}).forEach(function(y){var k=kol(y.koltuk||"");if(!var1[k])k="";var dol=koltukDolu();if(k&&dol[k])k="";
+  var p={id:S.sira++,soy:sade(y.soyad).replace(/[^A-Z ]/g,"").trim()||"-",ad:sade(y.adBas||"").replace(/[^A-Z]/g,"")||"-",sinif:/^[A-Z]$/.test(y.sinif||"")?(y.sinif==="C"||y.sinif==="J"?"C":"Y"):"Y",koltuk:k,ci:!!y.ci&&!!k,cins:"M",not:sade(y.not||"")||"!VIP!",off:!!y.off,brd:false,pnr:"",gk:String(y.k||"").split("|")[2]||"",qno:y.no||0};
+  S.pax.push(p)});
+ S.pax.forEach(function(p){if(p.ci)p.sec=++S.secNo});
+ var D=koltukDolu();Object.keys(o.k||{}).forEach(function(k){var kk2=kol(k),d=o.k[k];if(!var1[kk2]||D[kk2])return;if(d==="dolu")S.dig[kk2]=1;else if(d==="bloke")S.blk[kk2]="blk";else if(d==="soft")S.blk[kk2]="soft";else if(d==="bos-son")S.blk[kk2]="son"});
+ SEC=null;SAYFA=1;$("senaryo").value=S.sen;$("tip").disabled=true;
+ if(!sessiz){DS=null;dersCiz();GEC=[];gecmis("Canlı Quick Check kopyası açıldı · "+no+" · "+S.pax.length+" VIP · değişiklikler yalnız simülasyonda","rita");ciz();calistir("VIP")}else{gecmis("Quick Check’ten güncellendi · "+no,"rita");ciz()}
+ S.deg=0;canliBar();return true}
+function canliBar(){var b=$("cnb");if(!b)return;while(b.firstChild)b.removeChild(b.firstChild);var ri=$("ritaya");if(ri){ri.disabled=!!(S&&S.canli);ri.title=S&&S.canli?"Canlı kopyada kullanılmaz: değişiklikler yalnız simülasyonda kalır":""}
+ if(!S||!S.canli){b.hidden=true;$("tip").disabled=false;return}b.hidden=false;var o=CQ[S.canli]||{};
+ b.appendChild(el("b","","CANLI KOPYA · Quick Check"));b.appendChild(el("span","",S.no+" · son veri "+(o.zaman?new Date(o.zaman).toTimeString().slice(0,8):"—")+(o.bek?" · "+Object.keys(o.r||{}).length+" / "+o.bek+" satır":"")+" · değişiklikler yalnız simülasyonda"));
+ if(S.deg&&o.v!==S.cv){var g=el("button","","Yeni Quick Check verisi · Güncelle");g.type="button";g.addEventListener("click",function(){canliKur(S.canli,1)});b.appendChild(g)}
+ else if(S.deg){var s=el("button","ik","Quick Check hâline dön");s.type="button";s.addEventListener("click",function(){canliKur(S.canli,1)});b.appendChild(s)}}
+function senListe(){var sel=$("senaryo");if(!sel)return;var og=sel.querySelector("optgroup[data-canli]");if(!og){og=el("optgroup");og.label="Canlı Quick Check";og.dataset.canli="1";sel.insertBefore(og,sel.firstChild)}var v=sel.value;while(og.firstChild)og.removeChild(og.firstChild);
+ var N=Object.keys(CQ).sort(function(a,b){return CQ[b].zaman-CQ[a].zaman});if(!N.length){var o0=el("option","","Canlı veri yok · RITA açıkken yer imine dokunun");o0.value="";o0.disabled=true;og.appendChild(o0)}
+ N.forEach(function(no){var o=el("option","",no+" · "+Object.keys(CQ[no].r).length+" VIP · "+new Date(CQ[no].zaman).toTimeString().slice(0,5));o.value="canli:"+no;og.appendChild(o)});if(v)sel.value=v}
 
 /* ---------- Prosedür araması: büyük/küçük harf ve Türkçe/İngilizce harf farkı yok; kısaltma, eksik yazım ve eş anlamlıları tanır ---------- */
 function nrm(t){return String(t||"").toLocaleLowerCase("tr").replace(/(^|[^a-zçğıöşü])çip/g,"$1chip").replace(/[ıİ]/g,"i").replace(/ç/g,"c").replace(/ş/g,"s").replace(/ğ/g,"g").replace(/ü/g,"u").replace(/ö/g,"o").replace(/[âà]/g,"a").replace(/[îì]/g,"i").replace(/[ûù]/g,"u").replace(/[^a-z0-9@*.\/ ]+/g," ").replace(/\s+/g," ").trim()}

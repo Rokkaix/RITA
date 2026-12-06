@@ -147,4 +147,25 @@ ok('Alt+4 notlar; karşılama durumu kartta seçilir, TROYA’ya KRS kodu düşe
 const oz=await q.evaluate(()=>ozetMetin());ok('özet metni rical sırasıyla',/1\. \[R2 ÜST DÜZEY\] KURTULMUS NUMAN/.test(oz)&&/Makam aracı aprona girecek/.test(oz)&&/Alınmaz: /.test(oz),oz.split('\n')[2]);
 await q.evaluate(()=>yazdir('kart'));ok('karşılama kartı çıktısı hazırlanır',(await q.$$('#yzd .kart')).length>=17);
 await q.close()}
+/* Canlı Quick Check kopyası: RITA'daki yer imi verisi simülasyonda TROYA ekranı olarak açılır; değişiklikler RITA'ya gitmez */
+{const K={};for(let r=1;r<=30;r++)(r<=4?'ABEF':'ABCDEF').split('').forEach(h=>{K[r+h]='bos'});['5B','7C','9D','12A'].forEach(k=>K[k]='dolu');K['2A']='bloke';K['6A']='soft';K['6F']='bos-son';K['1A']='dolu';K['8C']='dolu';delete K['8A'];
+const Y=[{no:1,soyad:'DENEMEKAN',adBas:'A',koltuk:'1A',ci:true,sinif:'C',not:'!VIP! ICISLERI BAKANI',k:'DENEMEKAN|A|G1'},{no:2,soyad:'DENEMEKAN',adBas:'B',koltuk:'8C',ci:false,sinif:'Y',not:'!VIP! ICISLERI BAKANI ESI',k:'DENEMEKAN|B|G1'},{no:3,soyad:'DENEMEMV',adBas:'C',koltuk:'14D',ci:false,sinif:'Y',not:'!VIP! SIVAS MV',k:'DENEMEMV|C|'}];
+await rita.evaluate(([Y,K])=>yerimiAl({kaynak:'yerimi',tur:'tam',surum:3,ucus:{no:'TK2122',tarih:'06DEC',kapi:'A5'},yolcular:Y,koltuklar:K,beklenen:3,zaman:Date.now()}),[Y,K]);await rita.waitForTimeout(1200);
+const q=await ctx.newPage();q.on('dialog',d=>d.accept());await q.goto('https://rokkaix.github.io/RITA/simulasyon/');await q.waitForTimeout(1500);
+const op=await q.$$eval('#senaryo optgroup[data-canli] option',o=>o.map(x=>x.value));ok('açık RITA’daki Quick Check verisi simülasyonda seçilebilir',op.includes('canli:TK2122'),op.join(','));
+await q.selectOption('#senaryo','canli:TK2122');await q.waitForTimeout(300);
+const e=await q.textContent('#ekran');ok('canlı kopya TROYA ekranında (CHECK-IN BY VIP)',/TK2122/.test(e)&&/DENEMEKA\|A/.test(e)&&/01A/.test(e),e.split('\n').slice(1,4).join(' / '));
+const st=await q.evaluate(()=>[TIP.CANLI.biz.join('-'),TIP.CANLI.eko.join('-'),TIP.CANLI.yok.join(','),!!S.dig['5B'],S.blk['2A'],S.blk['6A'],S.blk['6F'],S.pax.length,document.getElementById('ritaya').disabled,!document.getElementById('cnb').hidden]);
+ok('kabin düzeni ve koltuk durumları Quick Check haritasından',st[0]==='1-4'&&st[1]==='5-30'&&st[2]==='8A'&&st[3]&&st[4]==='blk'&&st[5]==='soft'&&st[6]==='son'&&st[7]===3,JSON.stringify(st));
+ok('canlı kopyada RITA’ya gönder kapalı, CANLI KOPYA şeridi açık',st[8]&&st[9]);
+const r=await q.evaluate(()=>ricalSira().map(x=>x.p.soy+':'+x.rol));ok('canlı kopyada rical sırası',r[0]==='DENEMEKAN:rical'&&r[1]==='DENEMEKAN:es',r.join(' '));
+const bos=await q.evaluate(()=>bosKoltuk(true)[0]);const sc=await (async()=>{await q.fill('#kmt','@c/14d*'+bos.toLowerCase());await q.press('#kmt','Enter');await q.waitForTimeout(100);return q.textContent('#ekran')})();
+ok('komut canlı kopyada çalışır',/OK/.test(sc)&&await q.evaluate(b=>S.pax[2].koltuk===b,bos));
+const rq=await rita.evaluate(()=>{const s=QCK.sy&&QCK.sy.TK2122;return s?[...s.r.values()].map(y=>y.koltuk).join(','):'yok'});ok('simülasyondaki değişiklik RITA’ya gitmez',rq==='1A,8C,14D',rq);
+await rita.evaluate(([Y,K])=>{Y[2].koltuk='15D';yerimiAl({kaynak:'yerimi',tur:'tam',surum:3,ucus:{no:'TK2122',tarih:'06DEC'},yolcular:Y,koltuklar:K,beklenen:3,zaman:Date.now()})},[Y,K]);await q.waitForTimeout(1500);
+ok('değişiklik yapılmışsa yeni veri üzerine yazmaz, Güncelle önerir',await q.evaluate(b=>S.pax[2].koltuk===b,bos)&&/Güncelle/.test(await q.textContent('#cnb')));
+await q.click('#cnb button');await q.waitForTimeout(200);ok('Güncelle Quick Check’in son hâlini açar',await q.evaluate(()=>S.pax[2].koltuk==='15D'));
+const rj=await rita.evaluate(()=>yerimiAl({kaynak:'yerimi',tur:'tam',demo:1,surum:3,ucus:{no:'TK2122',tarih:'06DEC'},yolcular:[{no:1,soyad:'SAHTE',adBas:'X',koltuk:'1A',not:'!VIP!',k:'SAHTE|X|'}],beklenen:1,zaman:Date.now()}));
+ok('RITA, simülasyon/deneme sayfasından gerçek uçuş numarasıyla gelen veriyi reddeder',rj===false);
+await q.close()}
 console.log('err',er);await b.close()})();
