@@ -32,8 +32,9 @@ await k('UA');ok('mod adı yazılınca mod değişir',await p.evaluate(()=>S.mod
 await k('UR');ok('UR modunda br/ çalışmaz',/UC modunda/.test(await k('br/30a')));await k('UA');
 {const v0=await k('.vip');ok('.vip listesi (UA)',/\.VIP/.test(v0)&&/SALONA GELEN 0 \//.test(v0));
 ok('1/y yolcu bilgisi açılmadan reddedilir',/NO PAX DISPLAYED/.test(await k('1/y')));
-const pb=await k('PAX SIMSEK');const g1=await k('1/y');await k('.vip');const v1=await p.evaluate(()=>EKR.sat.join('\n'));
-ok('PAX + 1/y: VIP salona geldi, .vip listesinde saatiyle',/YOLCU BILGISI/.test(pb)&&/VIP SALONA GELDI \d\d:\d\d/.test(g1)&&/SIMSEK\/MEHMET.*SALON \d\d:\d\d/.test(v1)&&/SALONA GELEN 1 \//.test(v1));}
+const pb=await k('isimsek');const g1=await k('1/y');await k('.vip');const v1=await p.evaluate(()=>EKR.sat.join('\n'));
+ok('isoyad + 1/y: VIP salona geldi, .vip listesinde saatiyle',/YOLCU BILGISI/.test(pb)&&/VIP SALONA GELDI \d\d:\d\d/.test(g1)&&/SIMSEK\/MEHMET.*SALON \d\d:\d\d/.test(v1)&&/SALONA GELEN 1 \//.test(v1));}
+{const pk=await p.evaluate(()=>px('SIMSEK').koltuk.toLowerCase());ok('i + koltuk yolcu bilgisini açar',/YOLCU BILGISI[\s\S]*SIMSEK/.test(await k('i'+pk)));ok('I tek başına yine ignore',/TRANSACTION IGNORED|NO TRANSACTION/.test(await k('I')));}
 ok('@c yıldızsız reddedilir',/YILDIZ \(\*\) EKSIK/.test(await k('@c/9d 2e'))&&/YILDIZ/.test(await k('@c/9d-2e')));
 const bz=await p.evaluate(()=>bosKoltuk(true)[0].toLowerCase());const c1=await k('@c/'+(await p.evaluate(()=>px('SIMSEK').koltuk.toLowerCase()))+'*'+bz);
 ok('@c/eski*yeni koltuk değiştirir',/OK/.test(c1)&&await p.evaluate(b=>px('SIMSEK').koltuk.toLowerCase()===b,bz),c1.split('\n').slice(0,3).join(' / '));
@@ -71,7 +72,7 @@ ok('PMB sayım',/TTL\s+\d+/.test(await k('PMB'+U+'-B')));
 ok('arama: PNR kartı',(await (async()=>{await p.route('https://rita-bildirim.rita-8c559a.workers.dev/**',r=>r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify({kod:'S',yon:'gidis',tescil:'TC-LSA',kalkis:{apt:'IST',plan:'10:00',tahmini:'10:25',tur:'Estimated',kapi:'G2B'},inis:{apt:'ESB',plan:'11:10',tahmini:'11:32',tur:'Estimated'},kapi:'G2B'})}));
 await k('*1993');await p.waitForTimeout(700);{const c=await ek();ok('*1993 canlı uçuş kartı',/UCUS KODU\s+TK1993/.test(c)&&/IST - ESB/.test(c)&&/10:00 \/ 11:10/.test(c)&&/GECIKMELI \+25 DK/.test(c)&&/G2B/.test(c)&&/TC-LSA/.test(c),c.split('\n').slice(1,8).join(' | '))}
 await p.unroute('https://rita-bildirim.rita-8c559a.workers.dev/**');await p.route('https://rita-bildirim.rita-8c559a.workers.dev/**',r=>r.abort());
-await k('*7');await p.waitForTimeout(700);{const c=await ek();ok('canlı veri yoksa saat yazılmaz',/ALINAMADI/.test(c)&&!/STD \/ STA/.test(c))}
+await k('*9979');await p.waitForTimeout(700);{const c=await ek();ok('canlı veri yoksa saat yazılmaz',/ALINAMADI/.test(c)&&!/STD \/ STA/.test(c))}
 await p.unroute('https://rita-bildirim.rita-8c559a.workers.dev/**');
 ok('gerçek uçuşta PNR/liste reddedilir',/NO ACCESS[\s\S]*yolcu ekranlarına erişemem/.test(await k('*TK1993/06DECIST-YILMAZ'))&&/NO ACCESS/.test(await k('LCTK1993/06DEC')));
 ok('? komut: kılavuz açıklaması',/KOLTUK DEGISTIR/.test(await k('? @c')));
