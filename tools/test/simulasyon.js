@@ -24,6 +24,9 @@ ok('Quick Check haritasında taşıma TROYA geçmişine düşer',new RegExp('Qui
 await k('ALIAS PV=VIP');ok('kendi komut adı (ALIAS)',/CHECK-IN BY VIP/.test(await k('PV')));await k('ALIAS SIL PV');
 ok('tanımsız komut',/TANIMSIZ/.test(await k('XYZ')));
 /* gerçek TROYA check-in komutları: @c/eski*yeni, @z + @y, @q/b + @y + @q/koltuk */
+{const bk=await p.evaluate(()=>{const T=koltuklar(S.tip),D=koltukDolu();return T.find(k=>!D[k]&&!S.dig[k]&&!S.blk[k])});
+ok('br/ bloke eder, brx/ açar',/BLOCKED/.test(await k('br/'+bk.toLowerCase()))&&await p.evaluate(b=>!!S.blk[b],bk)&&/NOT BLOCKED/.test(await k('brx/'+bk.toLowerCase()+'x'))===false&&/UNBLOCKED/.test(await k('brx/'+bk.toLowerCase()))&&await p.evaluate(b=>!S.blk[b],bk));
+ok('brx/ bloke olmayan koltukta hata',/NOT BLOCKED/.test(await k('brx/'+bk.toLowerCase())));}
 ok('@c yıldızsız reddedilir',/YILDIZ \(\*\) EKSIK/.test(await k('@c/9d 2e'))&&/YILDIZ/.test(await k('@c/9d-2e')));
 const bz=await p.evaluate(()=>bosKoltuk(true)[0].toLowerCase());const c1=await k('@c/'+(await p.evaluate(()=>px('SIMSEK').koltuk.toLowerCase()))+'*'+bz);
 ok('@c/eski*yeni koltuk değiştirir',/OK/.test(c1)&&await p.evaluate(b=>px('SIMSEK').koltuk.toLowerCase()===b,bz),c1.split('\n').slice(0,3).join(' / '));
@@ -74,7 +77,7 @@ const r=await rita.evaluate(()=>{const f=D.F.find(x=>/TK9980/.test(x));if(!f)ret
 ok('RITA’ya gönder: uçuş ve VIP’ler RITA’da',r&&r.n>=18,JSON.stringify(r));
 ok('bakan korumasi bakana bağlanır (bakan yardımcısına değil)',r&&r.fidan>=1,JSON.stringify(r));
 await p.waitForFunction(()=>!!PLAN,null,{timeout:20000}).catch(()=>{});const pl=await p.evaluate(()=>PLAN&&{n:PLAN.rical.length,a:PLAN.adim.length,ilk:(PLAN.rical[0]||{}).sira,btn:(document.querySelector('#plan .adm button')||{}).textContent||''});
-ok('RITA planı simülasyona döner (rical sırası + adımlar)',pl&&pl.n>=15&&pl.ilk===2&&pl.a>0&&/^(@c\/\d+[a-f]\*\d+[a-f]|UBLK \d+[a-f])$/.test(pl.btn),JSON.stringify(pl));
+ok('RITA planı simülasyona döner (rical sırası + adımlar)',pl&&pl.n>=15&&pl.ilk===2&&pl.a>0&&/^(@c\/\d+[a-f]\*\d+[a-f]|brx\/\d+[a-f])$/.test(pl.btn),JSON.stringify(pl));
 await p.fill('#kmt',pl.btn);await p.press('#kmt','Enter');await p.waitForTimeout(3500);
 const pl2=await p.evaluate(()=>PLAN&&PLAN.adim.length);ok('adım uygulanınca plan kendiliğinden güncellenir',pl2!=null&&pl2<pl.a,pl.a+' → '+pl2);
 const ara=async q=>{await p.fill('#ara',q);await p.waitForTimeout(300);return p.evaluate(()=>[...document.querySelectorAll('#sonuc .pk h4')].map(h=>h.textContent))};
