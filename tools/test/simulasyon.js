@@ -23,6 +23,30 @@ await p.click('#harita td[data-k="'+B[0]+'"]');await p.click('#harita td[data-k=
 ok('Quick Check haritasında taşıma TROYA geçmişine düşer',new RegExp('Quick Check · SC \\d+ '+B[1]).test(await p.textContent('#gec')));
 await k('ALIAS PV=VIP');ok('kendi komut adı (ALIAS)',/CHECK-IN BY VIP/.test(await k('PV')));await k('ALIAS SIL PV');
 ok('tanımsız komut',/TANIMSIZ/.test(await k('XYZ')));
+/* TROYA rezervasyon biçimi: PNR çağırma, Ap Fax, 4G koltuk, received/E, yeni PNR, listeler */
+const T=await p.evaluate(()=>TARIH),U='TK9980/'+T;
+await k('YARDIM');const y0=await p.evaluate(()=>EKR.sat.join('\n'));ok('YARDIM iki bölüm',/TROYA REZERVASYON BICIMI/.test(y0)&&/CHECK-IN DENEME KOMUTLARI/.test(y0)&&/4G4E/.test(y0));
+const pn=await k('*'+U+'IST-SIMSEK');ok('PNR soyadla çağrılır, VIP Ap Fax görünür',/1\.1SIMSEK\/MEHMETMR/.test(pn)&&/SSR OTHS TK VIP HAZINE VE MALIYE BAKANI/.test(pn));
+ok('4G dolu koltuk: 04 OCCUPIED',/04 SEAT 12C OCCUPIED/.test(await k('4G12C')));
+ok('4G başka kabin: 05 NOT AVAILABLE',/05 SEAT 1A NOT AVAILABLE/.test(await k('4G1A')));
+await k('4GW');ok('received yoksa kaydedilmez',/NEED RCVD\/RLOC/.test(await k('E')));
+await k('6PSGR');const er1=await k('ER');const ys=await p.evaluate(()=>S.pax.find(x=>x.soy==='SIMSEK').koltuk);
+ok('ER ile kaydedilir, koltuk Quick Check’e yansır',/^[0-9]+[AF]$/.test(ys)&&ys!=='9D'&&er1.includes('SEAT '+ys.padStart(3,'0')),ys);
+ok('*H geçmişte A4 satırı',/A4 SEAT/.test(await k('*H')));
+await k('4FWCHRHK1');ok('başka PNR için önce E ya da I',/FIN OR IGN/.test(await k('*'+U+'-FIDAN')));ok('I işlemi bırakır',/TRANSACTION IGNORED/.test(await k('I')));
+ok('bekleyen giriş I ile kaydedilmez',await p.evaluate(()=>!(S.pax.find(x=>x.soy==='SIMSEK').ssr||[]).length));
+ok('check-in yapan yolcuda 4G: 01',/01 ADVANCE SEATING LIMIT REACHED/.test((await k('*'+U+'-AKGUL'),await k('4G12A'))));await k('I');
+await k('-DENEMEYENI/ALIMR');const sr=[];for(const c of ['E','0TK9980Y'+T+'ISTESBNN1','E','9T*0212 000 00 00','E','7O*TOD','E']){const r=await k(c);if(c==='E')sr.push((r.match(/NEED [A-Z\/ ]+/)||[''])[0].trim())}
+await k('4F VIP ANKARA VALISI');await k('6PSGR');const yp=await k('E');const yn=await p.evaluate(()=>{const x=S.pax.find(q=>q.soy==='DENEMEYENI');return x&&[x.sinif,x.not]});
+ok('yeni PNR: eksik saha mesajları sırayla',sr.join('|')==='NEED INDEXABLE SEG|NEED PHONE/RLOC|NEED TKT OR T/L ITEM|NEED RCVD/RLOC',sr.join('|'));
+ok('yeni PNR kaydedilir, Quick Check listesine VIP olarak düşer',/^OK [A-Z2-9]{6}$/.test(yp.trim().split('\n')[0])&&yn&&yn[0]==='Y'&&yn[1]==='!VIP! ANKARA VALISI',JSON.stringify(yn));
+ok('LV listesi yeni yolcuyu gösterir',/DENEMEYENI\/ALIMR/.test(await k('LV')+await k('MD')));
+ok('LC başka uçuş: NO FLIGHT',/NO FLIGHT TK9981/.test(await k('LCTK9981/'+T)));
+ok('*S1/ALL koltuk planı (bloke X)',/\*S1\/ALL/.test(await k('*S1/ALL'))&&/ 04 .*X X/.test(await k('*S1/ALL')));
+ok('kod çözme',/ANKARA ESENBOGA/.test(await k('SP*ESB'))&&/ESB$/m.test(await k('SP*/ESENBOGA')));
+ok('PMB sayım',/TTL\s+\d+/.test(await k('PMB'+U+'-B')));
+ok('arama: PNR kartı',(await (async()=>{await p.fill('#ara','pnr nasıl çağrılır');await p.waitForTimeout(300);return p.evaluate(()=>[...document.querySelectorAll('#sonuc .pk h4')].map(h=>h.textContent)[0])})())==='PNR çağırma ve görüntüleme');
+await p.fill('#ara','');await k('RESET');
 await p.click('#ritaya');await p.waitForTimeout(4000);
 const r=await rita.evaluate(()=>{const f=D.F.find(x=>/TK9980/.test(x));if(!f)return null;const P=D.P[f]||[];return{n:P.length,fidan:(P.find(q=>/Fidan/.test(q.n))||{}).mai||0,kurt:(P.find(q=>/Kurtulmuş/.test(q.n))||{}).seat||''}});
 ok('RITA’ya gönder: uçuş ve VIP’ler RITA’da',r&&r.n>=18,JSON.stringify(r));
