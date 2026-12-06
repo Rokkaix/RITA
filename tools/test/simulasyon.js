@@ -32,9 +32,9 @@ await k('UA');ok('mod adı yazılınca mod değişir',await p.evaluate(()=>S.mod
 await k('UR');ok('UR modunda br/ çalışmaz',/UC modunda/.test(await k('br/30a')));await k('UA');
 {const v0=await k('.vip');ok('.vip listesi (UA)',/\.VIP/.test(v0)&&/SALONA GELEN 0 \//.test(v0));
 ok('1/y yolcu bilgisi açılmadan reddedilir',/NO PAX DISPLAYED/.test(await k('1/y')));
-const pb=await k('isimsek');const g1=await k('1/y');await k('.vip');const v1=await p.evaluate(()=>EKR.sat.join('\n'));
-ok('isoyad + 1/y: VIP salona geldi, .vip listesinde saatiyle',/YOLCU BILGISI/.test(pb)&&/VIP SALONA GELDI \d\d:\d\d/.test(g1)&&/SIMSEK\/MEHMET.*SALON \d\d:\d\d/.test(v1)&&/SALONA GELEN 1 \//.test(v1));}
-{const pk=await p.evaluate(()=>px('SIMSEK').koltuk.toLowerCase());ok('i + koltuk yolcu bilgisini açar',/YOLCU BILGISI[\s\S]*SIMSEK/.test(await k('i'+pk)));ok('I tek başına yine ignore',/TRANSACTION IGNORED|NO TRANSACTION/.test(await k('I')));}
+const pb=await k('|simsek');const g1=await k('1/y');await k('.vip');const v1=await p.evaluate(()=>EKR.sat.join('\n'));
+ok('|soyad + 1/y: VIP salona geldi, .vip listesinde saatiyle',/YOLCU BILGISI/.test(pb)&&/VIP SALONA GELDI \d\d:\d\d/.test(g1)&&/SIMSEK\/MEHMET.*SALON \d\d:\d\d/.test(v1)&&/SALONA GELEN 1 \//.test(v1));}
+{const pk=await p.evaluate(()=>px('SIMSEK').koltuk.toLowerCase());ok('| + koltuk yolcu bilgisini açar',/YOLCU BILGISI[\s\S]*SIMSEK/.test(await k('|'+pk)));ok('I tek başına yine ignore',/TRANSACTION IGNORED|NO TRANSACTION/.test(await k('I')));}
 ok('@c yıldızsız reddedilir',/YILDIZ \(\*\) EKSIK/.test(await k('@c/9d 2e'))&&/YILDIZ/.test(await k('@c/9d-2e')));
 const bz=await p.evaluate(()=>bosKoltuk(true)[0].toLowerCase());const c1=await k('@c/'+(await p.evaluate(()=>px('SIMSEK').koltuk.toLowerCase()))+'*'+bz);
 ok('@c/eski*yeni koltuk değiştirir',/OK/.test(c1)&&await p.evaluate(b=>px('SIMSEK').koltuk.toLowerCase()===b,bz),c1.split('\n').slice(0,3).join(' / '));
