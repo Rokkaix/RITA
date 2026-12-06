@@ -904,7 +904,7 @@ const RDB={collection:c=>({onSnapshot(cb){RL[c]=cb;if(RSTORE)rEmit(c);else rLoad
   add:d=>rWrite(c,'y'+Date.now().toString(36),d,'set')})};
 async function ritaDb(){return window.RITA_STANDALONE?RDB:null}
 /* yeni sürüm denetimi: açılışta, uygulama öne gelince ve 10 dakikada bir; yeni sürüm varsa yenilenir */
-const SURUM='RITA 31.10';let SURUM_YENI=false;
+const SURUM='RITA 32.0';let SURUM_YENI=false;
 async function surumBak(){if(!window.RITA_STANDALONE)return;try{const r=await fetch('./?sv='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const SURUM='([^']+)'/);
   if(m&&m[1]!==SURUM&&!SURUM_YENI){SURUM_YENI=true;try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
     const kos=()=>{if(!busy()){location.reload()}else setTimeout(kos,4000)};const b=document.createElement('div');b.className='surum-bar';b.innerHTML='<span>Yeni sürüm hazır ('+m[1]+'). Yenileniyor…</span><button type="button">Şimdi yenile</button>';b.querySelector('button').onclick=()=>location.reload();document.body.appendChild(b);setTimeout(kos,2500)}}catch(e){}}
@@ -2357,7 +2357,7 @@ function mkBag(L,o){const ham=String(o.yorum||'')+' '+String(o.ham||'').replace(
   if(!/\b(mai|maiyet\w*|koruma\w*|emn\w*|danisman\w*|protokol|amiri|ozel kalem|katip|sekreter\w*|sofor\w*|musavir\w*|refakat\w*)\b/.test(nt))return-1;
   const T=mkTok(mkAc(nt));if(!T.length)return-1;const KW=[/\bbakan(i|in)?\b/,/\b(genel mud\w*|genel md|gn mud\w*|gm)\b/,/\bbuyukelci\w*/,/\bvali(si)?\b/,/\b(milletvekil\w*|mv)\b/,/\brektor/].filter(r=>r.test(nt));
   const C=L.map((r,j)=>[r,j]).filter(([r])=>r.rol==='rical'&&r.m&&r!==o).map(([r,j])=>[r,j,String(r.m.x.t||'').split(' · ')[0]+' '+(r.m.mk?String(r.yorum||''):'')+' '+String(r.soy||'')]);
-  const C2=KW.length?C.filter(([,,u])=>KW.every(k=>k.test(norm(u)))):C,CC=C2.length?C2:C;let best=-1,bs=0,two=0;
+  const C2a=KW.length?C.filter(([,,u])=>KW.every(k=>k.test(norm(u)))):C,YR=/\b(yardimci\w*|yrd|vekil\w*|uye\w*|mustesar\w*)\b/,C2b=YR.test(nt)?C2a:C2a.filter(([,,u])=>!YR.test(norm(u))),C2=C2b.length?C2b:C2a,CC=C2.length?C2:C;let best=-1,bs=0,two=0;
   CC.forEach(([r,j,u])=>{const R=mkTok(u);const n=T.filter(t=>R.some(w=>w.slice(0,Math.min(4,t.length))===t.slice(0,4))).length;if(n>bs){two=bs;bs=n;best=j}else if(n>two)two=n});
   return bs>=1&&bs>two?best:-1}
 function opxRoles(){const L=OPX;L.forEach(o=>{o.m=paxMatch(o);o.vtip=opxTip(o.yorum||o.ham||'');o.yak=o.vtip==='yakin'?yakinlik(o.yorum||o.ham||''):null;if(!(o.m&&o.m.s>=0.65)&&o.vtip!=='yakin'&&(o.vip||o.yorum)){const x=makamTani(o);if(x){x.n=String(o.soy||'').toLocaleLowerCase('tr').replace(/^./,c=>c.toLocaleUpperCase('tr'))+((o.ad||o.ini)?' '+String(o.ad||o.ini).toLocaleUpperCase('tr'):'');o.m={x,s:0.9,cift:false,mk:1};o.vtip=''}}});const vipG={};L.forEach((o,i)=>{if(o.m&&o.m.s>=0.65&&!(o.vtip&&!o.ad)&&o.vtip!=='yakin'){o.rol='rical';(vipG[o.grup]=vipG[o.grup]||[]).push(i)}});
@@ -3149,7 +3149,7 @@ const A={
  qcGelmez(d){const no=flNo(D.cur);QCK.elle=QCK.elle||{};const E=QCK.elle[no]=QCK.elle[no]||{};if(E[d.k])delete E[d.k];else E[d.k]=1;const f=D.F.find(x=>flNo(x)===no);if(f)QCK.imza[f]=null;canliGunluk(no,(E[d.k]?'Elle “gelmiyor” işaretlendi: ':'“Gelmiyor” geri alındı: ')+String(d.k).split('|').slice(0,2).join(' '));canliUygula(no);render()},
  adimOk(d){const f=D.cur;QCK.aOk=QCK.aOk||{};const O=QCK.aOk[f]=QCK.aOk[f]||{};O[d.k]=!O[d.k];render()},
  qcKopya(d){try{navigator.clipboard.writeText(d.k).then(()=>toast(d.k+' kopyalandı'),()=>toast(d.k))}catch(e){toast(d.k)}},
- sahaAc(){/* aynı sekmede Soren; dönüşte yönetici oturumu kilit süresi içinde sürer (yalnız bu sekme) */try{if(isAdmin())sessionStorage.setItem('rita-don',JSON.stringify({r:'admin',t:Date.now()+(D.lock||10)*60000,tab}))}catch(e){}location.href='saha/'},
+ simAc(){try{cekmeceKapat&&cekmeceKapat()}catch(e){}window.open('simulasyon/','rita_sim')},sahaAc(){/* aynı sekmede Soren; dönüşte yönetici oturumu kilit süresi içinde sürer (yalnız bu sekme) */try{if(isAdmin())sessionStorage.setItem('rita-don',JSON.stringify({r:'admin',t:Date.now()+(D.lock||10)*60000,tab}))}catch(e){}location.href='saha/'},
  qcSayfa(d){QCK.ls=QCK.ls||{};QCK.ls[flNo(D.cur)]=+d.k||1;render()},
  yerimiYapistir(){if(!navigator.clipboard||!navigator.clipboard.readText){toast('Bu tarayıcı panoyu okuyamıyor; Ctrl+V ile yapıştırın');return}navigator.clipboard.readText().then(t=>{if(!yerimiMetin(t))toast('Panoda Quick Check verisi yok. Önce Quick Check’te RITA yer imine dokunun.')},()=>toast('Pano izni verilmedi'))},
  useBlk(d,el){D.useBlk=el.checked?1:0;if(assigned())assign();save();render();toast(el.checked?'Bloke koltuklar rical için kullanılabilir':'Bloke koltuklar kullanılmayacak')},
@@ -3583,7 +3583,7 @@ function menuHtml(){if(!role||role==='gorev')return'';const adm=isAdmin(),bugun=
   const o=(ik,l,a,on_,say,ek)=>'<button type="button" class="mn-o'+(on_?' on':'')+'" '+a+'><svg viewBox="0 0 24 24" aria-hidden="true">'+MI[ik]+'</svg><span>'+l+'</span>'+(say?'<b>'+say+'</b>':'')+'</button>'+(ek||'');
   const ucl=vipF.slice(0,6).map(f=>{const P=D.P[f],u=P.filter(p=>ustMu(p.rank)).length;return'<button type="button" class="mn-u'+(f===D.cur&&tab==='ucus'?' on':'')+'" data-a="meUcus" data-f="'+esc(f)+'"><span>'+esc(f.split(' ')[0])+' · '+esc(((hatOf(f)||'').split('-')[1])||'')+' '+esc(f.split(' ').pop())+'</span><i>'+P.length+' VIP'+(u?' · '+u+' üst düzey':'')+'</i></button>'}).join('');
   return'<div class="mn-b">OPERASYON</div>'+o('uc','Uçuşlar','data-a="ckGit" data-k="ucus"',tab==='ucus',vipF.length?vipF.length+' VIP':'',ucl?'<div class="mn-ul">'+ucl+'</div>':'')+o('ka','Karşılama','data-a="ckGit" data-k="kars"',tab==='kars',(c=>c.t?c.g+'/'+c.t:'')(krSay()))
-   +(adm?o('at','Atama','data-a="ckGit" data-k="ops"',tab==='ops',atBek||''):'')
+   +(adm?o('at','Atama','data-a="ckGit" data-k="ops"',tab==='ops',atBek||''):'')+(adm?o('uc','Simülasyon','data-a="simAc"',false):'')
    +'<div class="mn-b">REHBER</div>'+o('rc','Rical rehberi','data-a="ckGit" data-k="rical"',REHBER.includes(tab))+o('ku','Soren · saha rehberi','data-a="sahaAc"',false)
    +(adm?'<div class="mn-b">YÖNETİM</div>'+o('oz','Mesajlar','data-a="msjAc"',false,msjYeni()||'')+o('ay','Yönetim ve ayarlar','data-a="ckGit" data-k="ayar" data-y="ozet"',tab==='ayar'||tab==='gunluk',uy||'')
      :o('ay','Hesap','data-a="ckGit" data-k="ayar"',tab==='ayar'))}

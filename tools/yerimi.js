@@ -4,7 +4,7 @@
    Kurallar: yalnız blok yorum, her deyim noktalı virgülle biter (tek satıra indirilebilsin). */
 (function () {
   var SURUM = 13, RITA = "https://rokkaix.github.io", ADRES = RITA + "/RITA/#qc";
-  var demo = location.origin === RITA && /\/RITA\/yerimi\/deneme/.test(location.pathname);
+  var demo = location.origin === RITA && /\/RITA\/(yerimi\/deneme|simulasyon)/.test(location.pathname);
   if (location.hostname !== "checkin.thy.com" && !demo) { alert("RITA: Bu düğme yalnız Quick Check sayfasında çalışır."); return; }
   if (/Login\.aspx/i.test(location.href) || document.querySelector("input[type=password]")) { alert("RITA: Giriş sayfasında çalışmaz. Önce uçuşu açın."); return; }
   var sade = function (t) { return String(t || "").replace(/\s+/g, " ").trim().replace(/[iı]/g, function (c) { return c === "i" ? "İ" : "I"; }).toUpperCase().replace(/İ/g, "I").replace(/Ş/g, "S").replace(/Ğ/g, "G").replace(/Ü/g, "U").replace(/Ö/g, "O").replace(/Ç/g, "C"); };

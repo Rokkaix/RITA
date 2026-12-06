@@ -48,8 +48,8 @@ open(os.path.join(OUT, "g", "index.html"), "w", encoding="utf-8").write('''<!doc
 import json
 _k = re.sub(r"/\*[\s\S]*?\*/", "", open(os.path.join(R, "tools", "yerimi.js"), encoding="utf-8").read())
 _k = " ".join(s.strip() for s in _k.splitlines() if s.strip())
-for _ad in ("index.html", "deneme.html"):
-    _y = os.path.join(OUT, "yerimi", _ad)
+for _ad in ("yerimi/index.html", "yerimi/deneme.html", "simulasyon/index.html"):
+    _y = os.path.join(OUT, _ad)
     _s = open(_y, encoding="utf-8").read().replace("__YERIMI__", json.dumps(_k, ensure_ascii=False)).replace("__YSURUM__", (re.search(r"SURUM = (\d+)", _k) or [0, "?"])[1])
     open(_y, "w", encoding="utf-8").write(_s)
 print("site hazır:", OUT, "sürüm", ver)
