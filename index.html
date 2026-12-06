@@ -531,7 +531,7 @@ details.bilgi[open]>summary{margin-bottom:2px}
 .mo-op{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:7px 10px;border:0;border-radius:8px;background:none;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
 .mo-op:hover,.mo-op:focus{background:#eef2f8;outline:none}.mo-op:focus-visible{box-shadow:inset 0 0 0 2px var(--navy)}.mo-op>b{font-size:15px;min-width:46px}.mo-op .tx{flex:1;min-width:0;font-size:13.5px}.mo-op small{display:block;font-size:11.5px;color:#475467;margin-top:1px}
 .mo-dr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:12px 0 6px;font-size:13px;color:#344054}.mo-d b{font-family:var(--mono);margin-right:3px}.mo-d.iy b{color:#067647}.mo-d.kt{color:#b42318;font-weight:600}.mo-dr .sp{flex:1}
-.mo-uzi{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0}.mo-tz{display:grid;gap:8px}.mo-tz .btn{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:11px 14px;height:auto}.mo-tz small{font-weight:400;font-size:12px;opacity:.75}
+.mo-onl{display:grid;gap:6px;max-height:60vh;overflow:auto}.mo-on{display:grid;grid-template-columns:1fr minmax(170px,46%);gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px}.mo-on small{display:block;color:#667085;font-size:12px}.mo-on .field{margin:0}.mo-uzi{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0}.mo-tz{display:grid;gap:8px}.mo-tz .btn{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:11px 14px;height:auto}.mo-tz small{font-weight:400;font-size:12px;opacity:.75}
 .mo-oto{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#344054;cursor:pointer}.mo-oto input{width:18px;height:18px}
 .mg-lj{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11.5px;color:#475467;margin:8px 0 4px}.mg-lj span{display:inline-flex;align-items:center;gap:5px}.mg-lj i{width:14px;height:10px;border-radius:3px;display:inline-block}
 .mg-lj .gi{background:#2f4a7a}.mg-lj .gl{background:#17695f}.mg-lj .kr{background:#fff;box-shadow:inset 0 0 0 2px #a3192e}.mg-lj .ek{background:#fff;box-shadow:inset 0 0 0 1.5px #a3192e;border-style:dashed}
@@ -2087,7 +2087,7 @@ function moDenetle(g,sessiz){if(!PER().length)return 0;const C=moCtx(g);let deg=
     if(!izin&&!dg)return;
     D.GOR=GOR().filter(x=>x!==a);deg++;const o=moSec(C,j);if(o)moEkle(C,j,o);
     L.push(flNo(a.f)+(izin?' · '+per.ad+' '+ROLLER[moRol(a.per,g)].toLowerCase():(kay?' saat '+(kay>0?'+':'')+kay+' dk':' görev saati değişti')+' · '+per.ad+' '+flNo(c.f)+' ile yetişemiyor')+' → '+(o?o.x.ad+' atandı':'müsait personel yok'))});
-  if(D.MOA!==false){const n=moDoldur(C);if(n){deg+=n;L.push(n+' görev otomatik atandı')}}
+  if(D.MOA!==false&&!(window._moOner>Date.now())){const n=moDoldur(C);if(n){deg+=n;L.push(n+' görev otomatik atandı')}}
   L.forEach(m=>moLog(g,m));if(deg)save();if(L.length&&!sessiz)toast(L[L.length-1]);return deg}
 function atamaBekleyen(){const C=moCtx(gunYerel());return C.J.filter(j=>!j.ip&&!j.bit&&moAt(C,j.f).length<j.b.n).map(j=>j.f)}
 function cakisma(pid,f,gun){const C=moCtx(gun),j=C.by[f];return j&&!j.ip?moCak(C,pid,j):null}
@@ -2103,6 +2103,18 @@ function moPerTopluOku(t){const out=[],vr=[],ht=[],gor=new Set(PER().map(x=>nk(x
     x.ad=ad.join(' ');if(ad.length<2){ht.push(l);return}
     if(gor.has(nk(x.ad))){vr.push(x.ad);return}gor.add(nk(x.ad));out.push(x)});
   return{out,var:vr,hata:ht}}
+/* öneri: planı değiştirmeden dener (eksikleri doldur, istenirse dengele), farkı döndürür, eski hâle getirir */
+function moSim(g,dengele){const C=moCtx(g),n0=GOR().length,once=GOR().map(a=>[a,a.per]);moDoldur(C);if(dengele)moDengele(C);
+  const R_=GOR().slice(n0).map(a=>({f:a.f,eski:'',per:a.per})).concat(once.filter(([a,p])=>a.per!==p).map(([a,p])=>({id:a.id,f:a.f,eski:p,per:a.per})));
+  once.forEach(([a,p])=>{a.per=p});D.GOR=GOR().slice(0,n0);const by=moCtx(g).by;return R_.filter(r=>by[r.f]).sort((a,b)=>by[a.f].s-by[b.f].s)}
+function moPlanSim(g){const snap=GOR().map(a=>Object.assign({},a)),d=moPlanla(g),C=moCtx(g),e=C.J.filter(j=>!j.ip&&moAt(C,j.f).length<j.b.n).length;D.GOR=snap;return{d,e}}
+function moOnerAc(baslik,alt,R_,F){const g=opsGun;(F||[]).forEach(f=>{if(!R_.some(r=>r.f===f&&!r.eski))R_.push({f,eski:'',per:''})});{const by=moCtx(g).by;R_=R_.filter(r=>by[r.f]).sort((a,b)=>by[a.f].s-by[b.f].s)}if(!R_.length){window._moOner=0;return false}window._moO={g,R:R_};window._moOner=Date.now()+6e5;const C=moCtx(g),ad=id=>esc((PER().find(x=>x.id===id)||{}).ad||'—');
+  sheet('<h2>'+esc(baslik)+'</h2><p class="sub">'+esc(alt)+'</p><div class="mo-onl">'+R_.map((r,i)=>{const j=C.by[r.f],RR=moRadar(C,j),O=RR.filter(o=>o.s>0&&o.x.id!==r.per&&o.x.id!==r.eski).slice(0,6),K=r.per?[]:RR.filter(o=>!o.s&&/^Yetişemez/.test(o.n)).slice(0,6);
+    return'<div class="mo-on"><span class="tx"><b class="mono">'+esc(flNo(r.f))+'</b> <span class="mono">'+moHm(j.t)+'</span> · '+(j.ge?'Geliş':'Gidiş')+'<small'+(r.per?'':' class="uy"')+'>'+(r.eski?ad(r.eski)+' yerine':r.per?'Boşta':'Boşta · müsait personel yok')+'</small></span>'
+     +'<label class="sr" for="mo-on'+i+'">'+esc(flNo(r.f))+' personeli</label><select class="field" id="mo-on'+i+'">'+(r.per?'<option value="'+r.per+'" selected>★ '+ad(r.per)+'</option>':'<option value="" selected>Boş bırak</option>')+O.map(o=>'<option value="'+o.x.id+'">'+ad(o.x.id)+' · '+o.s+'%</option>').join('')+K.map(o=>'<option value="!'+o.x.id+'">'+ad(o.x.id)+' · saati çakışır</option>').join('')+(r.per?'<option value="">'+(r.eski?'Değiştirme':'Boş bırak')+'</option>':'')+'</select></div>'}).join('')+'</div>'
+   +(()=>{const bos=R_.filter(r=>!r.per).length;if(!bos)return'';const e0=C.J.filter(j=>!j.ip&&moAt(C,j.f).length<j.b.n).length-R_.filter(r=>r.per&&!r.eski).length,ps=moPlanSim(g);
+      return ps.e<e0?'<p class="note uy" style="margin:10px 0 0">'+bos+' uçuş için müsait personel yok. Planın tamamı yeniden dağıtılırsa eksik '+e0+' → '+ps.e+' olur ('+ps.d+' atama değişir).</p><button class="btn" data-a="moOnerPlan" type="button" style="margin-top:6px">Planı yeniden dağıt</button>':'<p class="note uy" style="margin:10px 0 0">'+bos+' uçuş için müsait personel yok; yeniden dağıtım da yetmiyor. Personel ekleyin ya da “saati çakışır” seçeneğiyle elle atayın.</p>'})()
+   +'<div class="row-btns" style="margin-top:12px"><button class="btn pri" data-a="moOnerUygula" type="button">Önerileri uygula</button><button class="btn" data-a="moOnerKapat" type="button">Değişiklik yapma</button></div>');return true}
 function moGorevOzet(C){const H=PER().filter(x=>moRol(x.id,C.g)==='havuz');if(!H.length||!C.J.length)return'';const N=H.map(x=>moYuk(C,x.id).n),t=N.reduce((a,b)=>a+b,0),az=N.filter(n=>n<MO.gMin).length,cok=N.filter(n=>n>MO.gMax).length;
   return'<span class="mo-d'+(cok?' kt':'')+'" title="Günlük hedef '+MO.gMin+'–'+MO.gMax+' görev"><b>'+(t/H.length).toFixed(1).replace('.',',')+'</b> görev / kişi · '+Math.min(...N)+'–'+Math.max(...N)+(cok?' · '+cok+' kişi '+MO.gMax+' üstü':'')+(az&&!cok&&t>=H.length*MO.gMin?' · '+az+' kişi '+MO.gMin+' altı':'')+'</span>'}
 function moKadro(g){const o={havuz:0,filling:0,masa:0,izin:0};PER().forEach(x=>o[moRol(x.id,g)]++);return o}
@@ -3823,21 +3835,34 @@ Object.assign(A,{
    +'<label class="lbl" for="pt-l">Personel listesi</label><textarea class="field" id="pt-l" style="min-height:220px" placeholder="Ahmet Yılmaz\nAyşe Demir tecrübeli\nMehmet Kaya ankara tam\nZeynep Çelik masa"></textarea>'
    +'<p class="note" id="pt-s">Satır sonuna isteğe bağlı: tecrübeli · ankara az / orta / tam · filling · masa · sicil no</p>'
    +'<div class="row-btns" style="margin-top:10px"><button class="btn pri" data-a="moPerTopluKaydet" type="button">Tümünü ekle</button></div>');setTimeout(()=>{const e=$('pt-l');if(e)e.focus()},60)},
+ moOnerPlan(){const g=opsGun;window._moOner=0;window._moO=null;const d=moPlanla(g);moLog(g,'Plan yeniden dağıtıldı · '+d+' değişiklik');save();closeSheet();render();toast('Plan yeniden dağıtıldı · '+d+' değişiklik')},
+ moOnerKapat(){window._moOner=0;window._moO=null;closeSheet();render()},
+ moOnerUygula(){const O=window._moO;if(!O)return closeSheet();const g=O.g,C=moCtx(g);let n=0,at=0;
+  let zor=0;O.R.forEach((r,i)=>{let v=(($('mo-on'+i)||{}).value)||'';const j=C.by[r.f],z=v[0]==='!';if(z)v=v.slice(1);if(!v||!j)return;const oto=v===r.per?1:0;
+    if(z){if(moAt(C,r.f).some(q=>q.per===v))return;const a=moEkle(C,j,{x:{id:v}});a.oto=0;n++;zor++;return}
+    if(r.id){const a=GOR().find(z=>z.id===r.id);if(!a||a.per===v)return;const t=a.per;a.per='-';const c=moCak(C,v,j);a.per=t;if(c||moAt(C,r.f).some(z=>z.per===v)){at++;return}a.per=v;a.oto=oto;a.sg=j.s+'|'+j.e;n++}
+    else{if(moAt(C,r.f).length>=j.b.n||moCak(C,v,j)||moAt(C,r.f).some(z=>z.per===v)){at++;return}const a=moEkle(C,j,{x:{id:v}});a.oto=oto;n++}});
+  window._moOner=0;window._moO=null;moLog(g,n+' öneri uygulandı'+(zor?' · '+zor+' saat çakışmasıyla':'')+(at?' · '+at+' çakıştığı için atlandı':''));save();closeSheet();render();toast(n+' atama yapıldı'+(zor?' · '+zor+' saat çakışmasıyla':'')+(at?' · '+at+' çakıştığı için atlandı':''))},
  moPerTopluKaydet(){const r=moPerTopluOku(($('pt-l')||{}).value);if(!r.out.length){const e=$('pt-l');if(e)e.classList.add('hata');return toast(r.var.length?'Hepsi zaten kadroda':'Ad ve soyad okunamadı')}
   const g=opsGun;r.out.forEach((x,i)=>{x.id='s'+Date.now()+'_'+i;const rol=x._r;delete x._r;PER().push(x);if(rol){const P=PGN()[g]=PGN()[g]||{};P[x.id]=rol}});
-  const d=moPlanla(g);moDenetle(g,1);moLog(g,r.out.length+' personel toplu eklendi'+(d?' · '+d+' atama yeniden dağıtıldı':''));save();closeSheet();render();
-  toast(r.out.length+' kişi eklendi'+(r.var.length?' · '+r.var.length+' zaten kadroda':'')+(r.hata.length?' · okunamayan: '+r.hata.join(', '):''))},
+  moLog(g,r.out.length+' personel toplu eklendi');save();closeSheet();render();
+  toast(r.out.length+' kişi eklendi'+(r.var.length?' · '+r.var.length+' zaten kadroda':'')+(r.hata.length?' · okunamayan: '+r.hata.join(', '):''));
+  moOnerAc(r.out.length+' kişi eklendi · önerilen dağılım','Uçuşlar en yüklü personelden yeni gelenlere',moSim(g,1))},
  moPerEkleKaydet(){const ad=(($('pe-a')||{}).value||'').trim().replace(/\s+/g,' ');if(ad.split(' ').length<2){const e=$('pe-a');if(e){e.classList.add('hata');e.focus()}return toast('Ad ve soyad yazın')}
   if(PER().some(x=>nk(x.ad)===nk(ad)))return toast(ad+' zaten kadroda');const g=opsGun,x={id:'s'+Date.now(),ad,tel:'',sic:'',kur:'',tel2:'',gr:'',nt:'',ank:+$('pe-ank').value||0,kd:!!$('pe-kd').checked},r=$('pe-r').value;
-  PER().push(x);if(r!=='havuz'){const P=PGN()[g]=PGN()[g]||{};P[x.id]=r}const d=moPlanla(g);moDenetle(g,1);moLog(g,ad+' vardiyaya eklendi ('+ROLLER[r]+')'+(d?' · '+d+' atama yeniden dağıtıldı':''));save();closeSheet();render();toast(ad+' eklendi'+(d?' · '+d+' atama yeniden dağıtıldı':''))},
+  PER().push(x);if(r!=='havuz'){const P=PGN()[g]=PGN()[g]||{};P[x.id]=r}moLog(g,ad+' vardiyaya eklendi ('+ROLLER[r]+')');save();closeSheet();render();toast(ad+' eklendi');
+  if(r==='havuz')moOnerAc(ad+' eklendi · önerilen uçuşlar','Yükü fazla olanlardan '+ad+'’a geçebilecek uçuşlar',moSim(g,1))},
  moPerCikar(){const g=opsGun,C=moCtx(g),ak=PER().filter(x=>moRol(x.id,g)!=='izin').sort((a,b)=>a.ad.localeCompare(b.ad,'tr')),cik=PER().filter(x=>moRol(x.id,g)==='izin');
   sheet('<h2>Personel çıkar</h2><p class="sub">Başlamış görevler korunur; gelecek uçuşları kalan personele dağıtılır.</p>'
    +'<label class="lbl" for="pc-n">Neden</label><select class="field" id="pc-n"><option>İzin</option><option>Rapor</option><option>Görev değişikliği</option><option>Vardiya bitti</option></select>'
    +'<div class="mo-pc" role="list">'+ak.map(x=>{const y=moYuk(C,x.id);return'<div class="mo-pci" role="listitem"><span class="tx"><b>'+esc(x.ad)+'</b><small>'+ROLLER[moRol(x.id,g)]+(y.n?' · '+y.n+' uçuş':'')+'</small></span><button class="btn sm dng" data-a="moPerCikarYap" data-k="'+x.id+'" type="button" aria-label="'+esc(x.ad)+' çıkar">Çıkar</button></div>'}).join('')+'</div>'
    +(cik.length?'<div class="os-t">ÇIKARILANLAR · '+cik.length+'</div><div class="mo-pc">'+cik.map(x=>'<div class="mo-pci sb"><span class="tx"><b>'+esc(x.ad)+'</b></span><button class="btn sm" data-a="moPerGeri" data-k="'+x.id+'" type="button" aria-label="'+esc(x.ad)+' geri al">Geri al</button></div>').join('')+'</div>':''))},
  moPerCikarYap(d){const g=opsGun,x=PER().find(y=>y.id===d.k);if(!x)return;const nd=(($('pc-n')||{}).value)||'İzin',once=GOR().filter(a=>a.gun===g&&a.per===x.id).length,P=PGN()[g]=PGN()[g]||{};P[x.id]='izin';
-  const d_=moPlanla(g);moDenetle(g,1);const kal=GOR().filter(a=>a.gun===g&&a.per===x.id).length;moLog(g,x.ad+' çıkarıldı ('+nd+') · '+(once-kal)+' uçuşu dağıtıldı'+(kal?' · '+kal+' başlamış görev korundu':''));save();render();A.moPerCikar();toast(x.ad+' çıkarıldı · '+(once-kal)+' uçuş dağıtıldı')},
- moPerGeri(d){const g=opsGun,x=PER().find(y=>y.id===d.k),P=PGN()[g]||{};if(!x)return;delete P[x.id];if(!Object.keys(P).length)delete PGN()[g];const d_=moPlanla(g);moDenetle(g,1);moLog(g,x.ad+' vardiyaya geri alındı'+(d_?' · '+d_+' atama yeniden dağıtıldı':''));save();render();A.moPerCikar();toast(x.ad+' geri alındı')},
+  const C=moCtx(g),bos=GOR().filter(a=>a.gun===g&&a.per===x.id&&C.by[a.f]&&!C.by[a.f].bas);D.GOR=GOR().filter(a=>!bos.includes(a));const kal=once-bos.length;
+  moLog(g,x.ad+' çıkarıldı ('+nd+') · '+bos.length+' uçuş boşta'+(kal?' · '+kal+' başlamış görev korundu':''));save();render();toast(x.ad+' çıkarıldı'+(bos.length?' · '+bos.length+' uçuş boşta':''));
+  if(!moOnerAc(x.ad+' çıkarıldı · boşta kalan '+bos.length+' uçuş','Her uçuş için önerilen personel; isterseniz değiştirin',moSim(g,0),bos.map(a=>a.f)))A.moPerCikar()},
+ moPerGeri(d){const g=opsGun,x=PER().find(y=>y.id===d.k),P=PGN()[g]||{};if(!x)return;delete P[x.id];if(!Object.keys(P).length)delete PGN()[g];moLog(g,x.ad+' vardiyaya geri alındı');save();render();toast(x.ad+' geri alındı');
+  if(!moOnerAc(x.ad+' geri alındı · önerilen uçuşlar','Yükü fazla olanlardan '+x.ad+'’a geçebilecek uçuşlar',moSim(g,1)))A.moPerCikar()},
  moKadroAc(){const n=PER().length,K=moKadro(opsGun);sheet('<h2>Kadro · '+esc(fmtD(opsGun))+'</h2><p class="sub">'+n+' kişi · '+K.havuz+' uçak takip · '+K.filling+' filling · '+K.masa+' masa'+(K.izin?' · '+K.izin+' izin / rapor':'')+'</p>'
    +(n<MO.kadro?'<button class="btn" data-a="moKadroOlus" type="button" style="width:100%;margin-bottom:8px">'+(MO.kadro-n)+' kişilik boş kayıt ekle (toplam '+MO.kadro+')</button>':'')
    +'<button class="btn" data-a="moPerToplu" type="button" style="width:100%;margin-bottom:8px">Toplu personel ekle</button>'

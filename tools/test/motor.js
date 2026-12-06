@@ -45,11 +45,11 @@ const t=await p.evaluate(()=>{const g=opsGun,C=moCtx(g);const a=GOR().find(a=>a.
 ok('rötar: personelin sonraki uçuşu korunur',t.korundu);ok('rötar: çakışan uçuş başka personele geçer, eksik yok, çakışma yok',t.alindi&&t.dolu&&t.cak===0,t.log);
 /* personel çıkar: görevleri diğerlerine dağıtılır; personel ekle: yeni kişiye iş düşer, denge korunur */
 const k=await p.evaluate(()=>{const g=opsGun,C=moCtx(g),x=PER().filter(x=>moRol(x.id,g)==='havuz').sort((a,b)=>moYuk(C,b.id).n-moYuk(C,a.id).n)[0];
-  A.moPerCikarYap({k:x.id});closeSheet();const C2=moCtx(g);const R={kalan:GOR().filter(a=>a.gun===g&&a.per===x.id).length,eksik:C2.J.filter(j=>moAt(C2,j.f).length<j.b.n).length,cak:GOR().filter(z=>z.gun===g&&moCak(C2,z.per,C2.by[z.f])).length,havuz:moKadro(g).havuz};
-  A.moPerEkle();$('pe-a').value='Yeni Görevli';$('pe-ank').value='3';$('pe-kd').checked=true;A.moPerEkleKaydet();const y=PER().find(z=>z.ad==='Yeni Görevli'),C3=moCtx(g),Y=PER().filter(z=>moRol(z.id,g)==='havuz').map(z=>moYuk(C3,z.id).n);
-  R.yeni=y?moYuk(C3,y.id).n:-1;R.fark=Math.max(...Y)-Math.min(...Y);R.havuz2=moKadro(g).havuz;A.moPerGeri({k:x.id});closeSheet();R.havuz3=moKadro(g).havuz;return R});
-ok('personel çıkarınca görevleri dağıtıldı, eksik ve çakışma yok',k.kalan===0&&k.eksik===0&&k.cak===0&&k.havuz===15,JSON.stringify(k));
-ok('personel ekleyince yeni kişiye uçuş verildi, denge korundu, geri alma çalışıyor',k.yeni>0&&k.fark<=2&&k.havuz2===16&&k.havuz3===17,JSON.stringify(k));
+  A.moPerCikarYap({k:x.id});const on1=window._moO?window._moO.R.length:0,bos1=moCtx(g).J.filter(j=>!j.bas&&moAt(moCtx(g),j.f).length<j.b.n).length;A.moOnerUygula();const C2=moCtx(g);const R={kalan:GOR().filter(a=>a.gun===g&&a.per===x.id).length,eksik:C2.J.filter(j=>moAt(C2,j.f).length<j.b.n).length,cak:GOR().filter(z=>z.gun===g&&moCak(C2,z.per,C2.by[z.f])).length,havuz:moKadro(g).havuz};
+  A.moPerEkle();$('pe-a').value='Yeni Görevli';$('pe-ank').value='3';$('pe-kd').checked=true;A.moPerEkleKaydet();const on2=window._moO?window._moO.R.filter(r=>r.per===PER().find(z=>z.ad==='Yeni Görevli').id).length:0,yk0=moYuk(moCtx(g),PER().find(z=>z.ad==='Yeni Görevli').id).n;A.moOnerUygula();const y=PER().find(z=>z.ad==='Yeni Görevli'),C3=moCtx(g),Y=PER().filter(z=>moRol(z.id,g)==='havuz').map(z=>moYuk(C3,z.id).n);
+  R.yeni=y?moYuk(C3,y.id).n:-1;R.on1=on1;R.bos1=bos1;R.on2=on2;R.yk0=yk0;R.fark=Math.max(...Y)-Math.min(...Y);R.havuz2=moKadro(g).havuz;A.moPerGeri({k:x.id});A.moOnerKapat();R.havuz3=moKadro(g).havuz;return R});
+ok('personel çıkarınca boşta kalan her uçuş için öneri sunuldu, onaydan sonra eksik ve çakışma yok',k.bos1>0&&k.on1===k.bos1&&k.kalan===0&&k.eksik===0&&k.cak===0&&k.havuz===15,JSON.stringify(k));
+ok('personel ekleyince yeni kişiye uçuş önerildi (onaysız değişmez), onayla denge korundu, geri alma çalışıyor',k.yk0===0&&k.on2>0&&k.yeni>0&&k.fark<=2&&k.havuz2===16&&k.havuz3===17,JSON.stringify(k));
 /* yeniden planla: elle atama korunur */
 const pl=await p.evaluate(()=>{const g=opsGun,C=moCtx(g),j=C.J.find(j=>!j.bas&&!j.ip),x=moRadar(C,j).find(o=>o.s>0);A.moAta({k:j.f,p:x.x.id});const id=GOR().find(a=>a.f===j.f&&a.per===x.x.id).id;moPlanla(g);return GOR().some(a=>a.id===id)});
 ok('yeniden planlamada elle atama korunur',pl);
@@ -70,7 +70,7 @@ ok('personel sayısı elle 3 yapılınca üçüncü kişi atanır',await p.evalu
 await p.evaluate(()=>{LIVE.ucuslar.y1={no:'TK7999',hat:'IST-ESB',kalkis:'23:10',kapi:'305',zaman:new Date().toISOString()};delete LIVE._k;opsF='';render()});
 await p.fill('#ops-q','7999');await p.waitForTimeout(250);const ac=await p.evaluate(()=>document.querySelectorAll('#ops-fl .mo-op').length);await p.press('#ops-q','Enter');await p.waitForTimeout(300);
 ok('otomatik tamamlama ile uçuş eklenir',ac===1&&await p.evaluate(()=>{const j=moCtx(opsGun).by['TK7999 IST-ESB 23:10'];return!!j&&opsF===j.f}),ac);
-const tp=await p.evaluate(()=>{const n0=PER().length;A.moPerToplu();$('pt-l').value='1. Deneme Kişi Bir\nDeneme Kişi İki tecrübeli ankara tam\nDeneme Üç masa 12345\nTek\nDeneme Kişi Bir';A.moPerTopluKaydet();
+const tp=await p.evaluate(()=>{const n0=PER().length;A.moPerToplu();$('pt-l').value='1. Deneme Kişi Bir\nDeneme Kişi İki tecrübeli ankara tam\nDeneme Üç masa 12345\nTek\nDeneme Kişi Bir';A.moPerTopluKaydet();A.moOnerKapat();
   const x2=PER().find(x=>x.ad==='Deneme Kişi İki'),x3=PER().find(x=>x.ad==='Deneme Üç');return{n:PER().length-n0,kd:!!(x2&&x2.kd&&x2.ank===3),masa:!!(x3&&moRol(x3.id,opsGun)==='masa'&&x3.sic==='12345')}});
 ok('toplu personel ekleme: 3 kişi, tecrübe/Ankara/masa/sicil okundu, tekrar ve tek kelime atlandı',tp.n===3&&tp.kd&&tp.masa,JSON.stringify(tp));
 /* elle müdahale ve toplu temizleme */
