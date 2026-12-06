@@ -533,6 +533,7 @@ details.bilgi[open]>summary{margin-bottom:2px}
 .mo-oz{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0;background:#fffaf0}.mo-oz .ic{width:32px;height:32px;flex:none;border-radius:50%;background:#fdecc8;color:#9a5b00;display:grid;place-items:center;font-weight:700}.mo-oz b{font-size:14.5px}.mo-oz small{display:block;color:#667085;font-size:12.5px;margin-top:2px}.mo-oz.iy{background:#fff}.mo-oz.iy .ic{background:#e3f2ef;color:#17695f}
 .mo-st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.mo-st button{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 13px;display:flex;gap:10px;align-items:center}.mo-st button:focus-visible{outline:2px solid #f5b301;outline-offset:2px}.mo-st .n{width:26px;height:26px;flex:none;border-radius:50%;background:#eef1f5;display:grid;place-items:center;font-weight:700;color:#344054;font-size:13px}.mo-st b{display:block;font-size:14px}.mo-st small{color:#667085;font-size:12px}.mo-st button.on{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}.mo-st button.on .n{background:var(--navy);color:#fff}
 .mo-br{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.mo-br>b{font-size:14px}.mo-br .sp{flex:1}.mo-br .btn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.mo-esw{margin-left:auto;margin-right:8px;align-self:center}.mo-es{all:unset;cursor:pointer;font-size:12px;color:#17695f;border:1px solid #cfe3df;border-radius:999px;padding:4px 10px;background:#f3f9f8}.mo-es.h{color:#b42318;border-color:#f0b4a8;background:#fff8f6}
 .mo-kg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}.mo-kc{border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:#fff}.mo-kc h3{margin:0 0 4px;font-size:14px;display:flex;align-items:center;gap:6px}.mo-kc h3 em{font-style:normal;font-size:10px;font-weight:600;letter-spacing:.05em;color:#667085}.mo-kc h3 span{margin-left:auto;font-weight:500;color:#667085;font-size:12px}.mo-kc.bek{border-color:#f0b4a8;background:#fff8f6}.mo-kc.bek h3{color:#b42318}
 .mo-u{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;gap:7px;align-items:center;padding:6px 2px;border-top:1px solid #f0f2f5;font-size:13px}.mo-u:first-of-type{border-top:0}.mo-u:hover,.mo-u.sel{background:#f4f6fa}.mo-u:focus-visible{outline:2px solid #f5b301}.mo-u .t{font-variant-numeric:tabular-nums;font-weight:600;min-width:42px}.mo-u .t i{display:block;font-style:normal;font-weight:400;font-size:10.5px;color:#98a2b3;text-decoration:line-through}.mo-u .y{font-size:10px;font-weight:700;letter-spacing:.04em;padding:2px 6px;border-radius:5px;color:#fff}.mo-u .y.gi{background:#2f4a7a}.mo-u .y.ge{background:#17695f}.mo-u .no{font-weight:600}.mo-u .kr{font-size:10.5px;color:#8f1d2c;font-weight:600}.mo-u .s{margin-left:auto;color:#667085;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.mo-u.c{background:#fdecea}.mo-u.c .s{color:#b42318}.mo-u.e .s{color:#b42318}
 .mo-kc .bas{margin-top:6px;height:4px;border-radius:3px;background:#eef1f5;overflow:hidden}.mo-kc .bas i{display:block;height:100%;background:var(--navy)}
@@ -819,7 +820,7 @@ function save(){_ACH=null;if(window._simOn)return;if(_svH){_svD=1;return}try{loc
   if(k==='KRS'&&v&&Array.isArray(v.l))return Object.assign({},v,{l:v.l.filter(x=>!x.c)});
   if(k==='YL')return Object.fromEntries(Object.entries(v).filter(([f,x])=>!(x&&x.canli)));
   /* business kontrol işaretleri: canlı (kaydedilmeyen) yolcularınki de kaydedilmez */
-  if(k==='BK')return Object.fromEntries(Object.entries(v).map(([f,m])=>{const L=D.P[f]||[];return[f,Object.fromEntries(Object.entries(m||{}).filter(([kk])=>L.some(p=>p.key===kk&&!p.canli)))]}))}return v}))}catch(e){}ksYerel()}
+  if(k==='BK')return Object.fromEntries(Object.entries(v).map(([f,m])=>{const L=D.P[f]||[];return[f,Object.fromEntries(Object.entries(m||{}).filter(([kk])=>L.some(p=>p.key===kk&&!p.canli)))]}))}return v}))}catch(e){}ksYerel();osYerel()}
 let role=null,tab='ucus',seg={rical:'kisi',kurum:'kisi'},q={ch:'',add:'',ri:'',rl:'',up:'',ku:'',nt:'',c9:'',km:'',ops:''},kmB='all',chF='all',c9g='all',c9open={},riCat='all',kuOrg='all',lim={ri:60,ku:60};
 const isAdmin=()=>role==='admin';
 
@@ -1545,10 +1546,10 @@ function krYenile(){const u=$('kr-ust'),l=$('kr-l'),rc=$('kr-ric'),op=$('kr-onay
 var KSY={k:null,id:'',son:'',snap:null,tm:0,pt:0,uyg:0,durum:'',st:'',hata:0,gonder:0};
 const ksB64=b=>{let s='';new Uint8Array(b).forEach(c=>s+=String.fromCharCode(c));return btoa(s)},ksB64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function ksTuret(p){const te=new TextEncoder(),b=await crypto.subtle.importKey('raw',te.encode('ubay|'+ADMIN_USER+'|'+p),'PBKDF2',false,['deriveBits']);
-  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:te.encode('rita-karsilama-es'),iterations:200000,hash:'SHA-256'},b,256);try{localStorage.setItem('rita-kes',ksB64(bits))}catch(e){}KSY.k=null;await ksHazir();ksCek()}
+  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:te.encode('rita-karsilama-es'),iterations:200000,hash:'SHA-256'},b,256);try{localStorage.setItem('rita-kes',ksB64(bits))}catch(e){}KSY.k=null;OSY.id='';await ksHazir();ksCek();osCek()}
 async function ksHazir(){if(KSY.k)return true;let r='';try{r=localStorage.getItem('rita-kes')||''}catch(e){}if(!r||!crypto.subtle)return false;
   try{const raw=ksB64d(r);KSY.k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);KSY.id=(await sha('kars|'+r)).slice(0,32);if(!KSY.snap)ksSnap();return true}catch(e){KSY.k=null;return false}}
-function ksSil(){try{localStorage.removeItem('rita-kes')}catch(e){}KSY.k=null;KSY.id='';KSY.snap=null}
+function ksSil(){try{localStorage.removeItem('rita-kes')}catch(e){}OSY.id='';KSY.k=null;KSY.id='';KSY.snap=null}
 const ksOz=x=>JSON.stringify(Object.assign({},x,{u:0}));
 const ksMeta=K=>JSON.stringify([K.ad||'',K.tip||'',K.kapi||'',K.dol||'',K.f||'']);
 function ksSnap(){const K=KR();KSY.snap={m:ksMeta(K),l:Object.fromEntries(K.l.map(x=>[x.id,ksOz(x)]))};KSY.son=JSON.stringify(K)}
@@ -1580,6 +1581,30 @@ async function ksCek(zorla){if(KSY.gonder||!(await ksHazir())||typeof BILDIRIM_U
 function ksHtml(){if(!localStorageVar('rita-kes'))return'<div class="kr-es"><button class="btn sm" data-a="ksAc" type="button">Telefonla eşitlemeyi aç</button></div>';
   return'<div class="kr-es"><button type="button" class="kr-esb" data-a="ksAc"><span class="note'+(KSY.hata?' kr-esh':'')+'">'+(KSY.durum?esc(KSY.durum):'Eşitleme açık'+(KSY.st?' · '+KSY.st:''))+(KSY.id?' · Kod '+KSY.id.slice(0,4).toUpperCase():'')+'</span></button></div>'}
 function localStorageVar(k){try{return!!localStorage.getItem(k)}catch(e){return false}}
+/* Uçak takip eşitleme: kadro ve plan aynı anahtarla şifrelenir; bütün olarak, en son elle düzenleyen cihaz geçerli */
+const OSK=['PER','GOR','PGN','MOX','OPU','OPH','MOR','MOA'];
+var OSY={h:'',id:'',gonder:0,uyg:0,oto:0,el:0,st:'',hata:0,tm:0};
+const osVeri=()=>{const o={};OSK.forEach(k=>{if(D[k]!=null)o[k]=D[k]});return o},osH=()=>JSON.stringify(osVeri());
+function osLS(){try{return JSON.parse(localStorage.getItem('rita-oss')||'{}')||{}}catch(e){return{}}}
+function osLSyaz(o){try{localStorage.setItem('rita-oss',JSON.stringify(o))}catch(e){}}
+['click','input','change','submit','keydown','paste','drop'].forEach(t=>document.addEventListener(t,()=>{if(typeof OSY!=='undefined')OSY.el=Date.now()},true));
+/* save sonrası: elle yapılan değişiklik sürüm alır; 60 sn'lik denetimin kendiliğinden değişikliği sürüm almaz */
+function osYerel(){if(typeof OSY==='undefined'||!OSY||OSY.uyg)return;let h='';try{h=osH()}catch(e){return}if(!OSY.h){OSY.h=h;return}if(h===OSY.h)return;OSY.h=h;
+  if(OSY.oto||Date.now()-OSY.el>4000)return;const L=osLS();L.t=Date.now();L.d=1;osLSyaz(L);if(KSY&&KSY.k){clearTimeout(OSY.tm);OSY.tm=setTimeout(()=>osCek(),1500)}}
+async function osCek(){if(OSY.gonder||!isAdmin()||!(await ksHazir())||typeof BILDIRIM_URL==='undefined'||!BILDIRIM_URL)return;OSY.gonder=1;
+  try{if(!OSY.id)OSY.id=(await sha('ops|'+localStorage.getItem('rita-kes'))).slice(0,32);if(!OSY.h)OSY.h=osH();
+    const j=await (await fetch(BILDIRIM_URL+'/kars?id='+OSY.id,{cache:'no-store'})).json();let U=null;if(j&&j.v){try{U=await ksCoz(j.v)}catch(e){throw new Error('anahtar')}}
+    const L=osLS(),v=L.v||0,yT=L.d?(L.t||0):v;
+    if(U&&U.t>yT&&U.d){const once=OSY.h;OSY.uyg=1;try{OSK.forEach(k=>{if(U.d[k]!=null)D[k]=U.d[k];else delete D[k]});save()}finally{OSY.uyg=0}
+      OSY.h=osH();osLSyaz({v:U.t});if(once!==OSY.h){if(v||L.d)toast(L.d?'Diğer cihazdaki daha yeni plan alındı':'Plan diğer cihazdan güncellendi');if(tab==='ops'&&!$('sheet').classList.contains('open'))render()}}
+    else if(!U||yT>U.t){const t=yT||Date.now(),sv=await ksSifrele({t,d:osVeri()}),r=await fetch(BILDIRIM_URL+'/kars',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:OSY.id,v:sv})});if(!r.ok)throw new Error('gönderilemedi');osLSyaz({v:t})}
+    OSY.st=new Date().toTimeString().slice(0,5);OSY.hata=0}
+  catch(e){OSY.hata=1}finally{OSY.gonder=0;osDurumYaz()}}
+function osHtml(){if(!localStorageVar('rita-kes'))return'<button class="btn sm" data-a="ksAc" type="button">Telefonla eşitlemeyi aç</button>';
+  return'<button type="button" class="mo-es'+(OSY.hata?' h':'')+'" data-a="ksAc">'+(OSY.hata?'Eşitleme bağlantısı yok':'Telefonla eşitli'+(OSY.st?' · '+OSY.st:''))+'</button>'}
+function osDurumYaz(){const e=$('mo-es');if(e)e.innerHTML=osHtml()}
+setInterval(()=>{if(role==='admin'&&!document.hidden&&localStorageVar('rita-kes'))osCek()},20000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&role==='admin'&&localStorageVar('rita-kes'))osCek()});
 function ksDurumYaz(){const e=$('kr-es');if(e&&!e.querySelector('#kr-esp:focus'))e.innerHTML=ksHtml()}
 setInterval(()=>{if(role==='admin'&&!document.hidden&&tab==='kars'&&localStorageVar('rita-kes'))ksCek()},6000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&role==='admin'&&localStorageVar('rita-kes'))ksCek()});
@@ -2099,6 +2124,7 @@ function moDenetle(g,sessiz){if(!PER().length||window._moOner>Date.now())return 
     L.push(flNo(a.f)+(izin?' · '+per.ad+' '+ROLLER[moRol(a.per,g)].toLowerCase():(kay?' saat '+(kay>0?'+':'')+kay+' dk':' görev saati değişti')+' · '+per.ad+' '+flNo(c.f)+' ile yetişemiyor')+' → '+(o?o.x.ad+' atandı':'müsait personel yok'))});
   if(D.MOA!==false&&!(window._moOner>Date.now())){const n=moDoldur(C);if(n){deg+=n;L.push(n+' görev otomatik atandı')}}
   L.forEach(m=>moLog(g,m));if(deg)save();if(L.length&&!sessiz)toast(L[L.length-1]);return deg}
+{const _md=moDenetle;moDenetle=function(){OSY.oto=1;try{return _md.apply(this,arguments)}finally{OSY.oto=0}}}
 function atamaBekleyen(){const C=moCtx(gunYerel());return C.J.filter(j=>!j.ip&&!j.bit&&moAt(C,j.f).length<j.b.n).map(j=>j.f)}
 function cakisma(pid,f,gun){const C=moCtx(gun),j=C.by[f];return j&&!j.ip?moCak(C,pid,j):null}
 function moPerTopluOku(t){const out=[],vr=[],ht=[],gor=new Set(PER().map(x=>nk(x.ad))),AN={yok:0,az:1,orta:2,tam:3};
@@ -2155,7 +2181,7 @@ function moGantt(C){const H=PER(),J=C.J;let a=Infinity,b=-Infinity;J.forEach(j=>
 function moTablo(C){if(!C.J.length)return'<p class="empty">Bu gün için takip edilen uçuş yok. Yukarıdaki arama kutusuna uçuş kodu ya da saat yazın.</p>';
   return'<div class="mt"><table><caption class="sr">Takip edilen uçuşlar</caption><thead><tr><th scope="col">Saat</th><th scope="col">Uçuş</th><th scope="col">Yön</th><th scope="col">Yolcu</th><th scope="col">Görev</th><th scope="col">Personel</th></tr></thead><tbody>'
    +C.J.map(j=>{const A=moAt(C,j.f),ek=!j.ip&&A.length<j.b.n;return'<tr class="'+(j.ip?'ip':j.bit?'bt':'')+(opsF===j.f?' sel':'')+'" data-a="moRadarAc" data-k="'+esc(j.f)+'" tabindex="0"><td class="mono"><b>'+moHm(j.t)+'</b>'+(Math.abs(j.t-dkOf(j.f))>=5?'<small class="rt">'+esc(j.f.split(' ').pop())+'</small>':'')+'</td><td><b class="mono">'+esc(flNo(j.f))+'</b><small>'+esc(hatOf(j.f)||'')+'</small></td><td><span class="os-y '+(j.ge?'gelis':'gidis')+'">'+(j.ge?'GELİŞ':'GİDİŞ')+'</span>'+(j.b.ank?'<small>Ankara</small>':'')+'</td><td class="mono">'+j.b.pax+(j.b.bakan?'<small class="kr">Bakan</small>':j.b.pax>=MO.yogun?'<small class="kr">12+</small>':j.b.vip>1?'<small>'+j.b.vip+' VIP</small>':'')+'</td><td class="mono">'+moHm(j.s)+'–'+moHm(j.e)+'<small>'+j.b.n+' kişi</small></td><td>'+(j.ip?'<span class="kr">İptal</span>':(A.map(a=>{const p=PER().find(x=>x.id===a.per)||{};return'<span class="mt-p">'+esc(p.ad||'—')+'</span>'}).join('')+(ek?'<span class="mt-e">Eksik '+A.length+'/'+j.b.n+'</span>':'')))+'</td></tr>'}).join('')+'</tbody></table></div>'}
-function vOps(){{const sin=new Date(Date.now()-7*864e5).toISOString().slice(0,10),n=GOR().length;D.GOR=GOR().filter(a=>a.gun>=sin);if(D.GOR.length!==n)save()}
+function vOps(){{const sin=new Date(Date.now()-7*864e5).toISOString().slice(0,10),n=GOR().length;D.GOR=GOR().filter(a=>a.gun>=sin);if(D.GOR.length!==n){OSY.oto=1;try{save()}finally{OSY.oto=0}}}
   if(opsGun===gunYerel())moDenetle(opsGun,1);
   const C=moCtx(opsGun),K=moKadro(opsGun),eks=C.J.filter(j=>!j.ip&&!j.bit&&moAt(C,j.f).length<j.b.n),cak=GOR().filter(a=>a.gun===opsGun&&C.by[a.f]&&!C.by[a.f].ip&&moCak(C,a.per,C.by[a.f])).length,L=(MOL()[opsGun]||[]).slice(0,3);
   const f=opsF&&C.by[opsF]?opsF:'',nU=C.J.filter(j=>!j.ip).length,H=PER().filter(x=>moRol(x.id,opsGun)==='havuz');
@@ -2174,7 +2200,7 @@ function vOps(){{const sin=new Date(Date.now()-7*864e5).toISOString().slice(0,10
   else ic='<div class="mo-br"><b>Kim hangi uçuşta</b><span class="sp"></span><label class="mo-oto"><input type="checkbox" id="mo-oto"'+(D.MOA!==false?' checked':'')+'> Otomatik ata</label><button class="btn'+(window._moGt?' on':'')+'" data-a="moGt" type="button" aria-pressed="'+!!window._moGt+'">Zaman çizelgesi</button><button class="btn pri" data-a="moPlanlaBas" type="button">Yeniden dağıt</button></div>'
     +(window._moGt?moGantt(C):moKartlar(C,eks))
     +(L.length?'<div class="mo-l" aria-label="Son işlemler">'+L.map(l=>'<span><i>'+new Date(l.t).toTimeString().slice(0,5)+'</i>'+esc(l.m)+'</span>').join('')+'</div>':'');
-  $('view').innerHTML='<section class="panel mo"><div class="mo-bas"><div><h2 class="h" style="margin:0">ATAMA</h2><span class="mo-alt">'+esc(fmtD(opsGun))+' vardiyası</span></div><label class="mo-gun"><span class="sr">Gün</span><input class="field ops-gun" id="ops-d" type="date" value="'+esc(opsGun)+'"></label></div>'
+  $('view').innerHTML='<section class="panel mo"><div class="mo-bas"><div><h2 class="h" style="margin:0">ATAMA</h2><span class="mo-alt">'+esc(fmtD(opsGun))+' vardiyası</span></div><span id="mo-es" class="mo-esw">'+osHtml()+'</span><label class="mo-gun"><span class="sr">Gün</span><input class="field ops-gun" id="ops-d" type="date" value="'+esc(opsGun)+'"></label></div>'
    +'<div class="mo-oz'+(durum[0]==='✓'?' iy':'')+'" role="status"><span class="ic" aria-hidden="true">'+durum[0]+'</span><div><b>'+esc(durum[1])+'</b><small>'+esc(durum[2])+'</small></div></div>'
    +'<div class="mo-st" role="group" aria-label="Adımlar">'+ad('per',1,'Personel',PER().length+' kişi'+(K.izin?' · '+K.izin+' izinli':''))+ad('ucus',2,'Uçuşlar',nU+' uçuş')+ad('plan',3,'Görev listesi',eks.length?eks.length+' bekliyor':cak?cak+' çakışma':'Kim hangi uçuşta')+'</div>'
    +'<div class="mo-ic">'+ic+'</div></section>'
@@ -3922,7 +3948,7 @@ Object.assign(A,{
   moRotarOner(g,r.out.map(u=>u.f))},
  moSil(d){const g=opsGun;OPU()[g]=(OPU()[g]||[]).filter(f=>f!==d.k);{const H=OPH()[g]=OPH()[g]||[];if(!H.includes(d.k))H.push(d.k)}delete MOX()[d.k];D.GOR=GOR().filter(a=>!(a.gun===g&&a.f===d.k));opsF='';save();render();toast('Uçuş takipten çıkarıldı')}
 });
-dbInit();sfInit();load();if(D.F.some(f=>/^ÖRNEK/.test(f)))ornekKaldir();{const pad=D.F.filter(f=>/^TK0\d/.test(flNo(f)));if(pad.length){pad.forEach(f=>{['P','S','C','FA','FT','SH','KD','ACX'].forEach(x=>{if(D[x])delete D[x][f]});if(D.AC)delete D.AC[flNo(f)]});D.F=D.F.filter(f=>!pad.includes(f));if(pad.includes(D.cur))D.cur=D.F[0]||'';save()}}if(D.rmig){Object.values(D.P).forEach(L=>L.forEach(p=>{const x=people().find(y=>nk(y.n)===nk(p.n));if(x){p.rank=x.r;if(!p.up&&x.u)p.up=x.u}}));delete D.rmig;save()}try{localStorage.removeItem('rita-pk')}catch(e){}if(/^#(g|gk|p)=/.test(location.hash))history.replaceState(null,'',location.pathname);{let dn=null;try{dn=JSON.parse(sessionStorage.getItem('rita-don')||'null');sessionStorage.removeItem('rita-don')}catch(e){}if(dn&&dn.r==='admin'&&dn.t>Date.now()){enter('admin');if(dn.tab&&dn.tab!=='ucus'){tab=dn.tab;render()}}else if(oturumVar())enter('admin');else showLogin()}window.addEventListener('hashchange',()=>{if(/^#(gk?|p)=/.test(location.hash))gorevAc()});
+dbInit();sfInit();load();try{OSY.h=osH()}catch(e){}setTimeout(()=>{if(role==='admin'&&localStorageVar('rita-kes'))osCek()},1500);if(D.F.some(f=>/^ÖRNEK/.test(f)))ornekKaldir();{const pad=D.F.filter(f=>/^TK0\d/.test(flNo(f)));if(pad.length){pad.forEach(f=>{['P','S','C','FA','FT','SH','KD','ACX'].forEach(x=>{if(D[x])delete D[x][f]});if(D.AC)delete D.AC[flNo(f)]});D.F=D.F.filter(f=>!pad.includes(f));if(pad.includes(D.cur))D.cur=D.F[0]||'';save()}}if(D.rmig){Object.values(D.P).forEach(L=>L.forEach(p=>{const x=people().find(y=>nk(y.n)===nk(p.n));if(x){p.rank=x.r;if(!p.up&&x.u)p.up=x.u}}));delete D.rmig;save()}try{localStorage.removeItem('rita-pk')}catch(e){}if(/^#(g|gk|p)=/.test(location.hash))history.replaceState(null,'',location.pathname);{let dn=null;try{dn=JSON.parse(sessionStorage.getItem('rita-don')||'null');sessionStorage.removeItem('rita-don')}catch(e){}if(dn&&dn.r==='admin'&&dn.t>Date.now()){enter('admin');if(dn.tab&&dn.tab!=='ucus'){tab=dn.tab;render()}}else if(oturumVar())enter('admin');else showLogin()}window.addEventListener('hashchange',()=>{if(/^#(gk?|p)=/.test(location.hash))gorevAc()});
 
 </script>
 
