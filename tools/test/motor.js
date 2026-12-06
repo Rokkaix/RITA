@@ -56,9 +56,10 @@ ok('yeniden planlamada elle atama korunur',pl);
 /* gönderim yok */
 ok('gönderim kodu yok (WhatsApp, bildirim, görev kartı)',await p.evaluate(()=>typeof opsWa==='undefined'&&!A.opsWa&&typeof bildirimGonder==='undefined'&&typeof gorevPaket==='undefined'&&typeof pkAc==='undefined'&&!/wa\.me|Görevlerim/.test(document.documentElement.innerHTML)));
 /* ekran */
-await p.evaluate(()=>{tab='ops';render()});await p.waitForTimeout(300);
-const ek=await p.evaluate(()=>({bl:document.querySelectorAll('.mg-b').length,sat:document.querySelectorAll('.mg-r').length,tr:document.querySelectorAll('.mt tbody tr').length,ou:document.querySelectorAll('.mo-u div').length}));
-ok('zaman çizelgesi ve uçuş tablosu çizildi',ek.bl>=40&&ek.sat>=22&&ek.tr===30,JSON.stringify(ek));
+await p.evaluate(()=>{tab='ops';moAdim='plan';window._moGt=0;render()});await p.waitForTimeout(300);
+const ek=await p.evaluate(()=>{const r={adim:document.querySelectorAll('.mo-st button').length,kart:document.querySelectorAll('.mo-kc').length,sat:document.querySelectorAll('.mo-kc .mo-u').length,oz:!!document.querySelector('.mo-oz')};
+  A.moGt();r.bl=document.querySelectorAll('.mg-b').length;r.gr=document.querySelectorAll('.mg-r').length;A.moGt();A.moAdim({k:'ucus'});r.tr=document.querySelectorAll('.mt tbody tr').length;A.moAdim({k:'per'});r.per=document.querySelectorAll('#per-l .mo-pl').length;A.moAdim({k:'ucus'});return r});
+ok('3 adımlı ekran: durum, görev listesi kartları, zaman çizelgesi, uçuş tablosu, personel',ek.adim===3&&ek.oz&&ek.kart>=16&&ek.sat>=40&&ek.bl>=40&&ek.gr>=22&&ek.tr===30&&ek.per>=20,JSON.stringify(ek));
 if(process.env.SHOT)await p.screenshot({path:process.env.SHOT+'/mo1.png',fullPage:false});
 await p.click('.mt tbody tr:nth-child(1)');await p.waitForTimeout(300);
 const rd=await p.evaluate(()=>({n:document.querySelectorAll('#ops-sec .mo-ri').length,sk:[...document.querySelectorAll('#ops-sec .mo-sk b')].map(b=>parseInt(b.textContent))}));
@@ -67,7 +68,7 @@ if(process.env.SHOT){const e=await p.$('#ops-sec');await e.screenshot({path:proc
 await p.evaluate(()=>{const f=opsF;$('mo-n').value='3';A.moBilgiKaydet({k:f})});await p.waitForTimeout(200);
 ok('personel sayısı elle 3 yapılınca üçüncü kişi atanır',await p.evaluate(()=>{const C=moCtx(opsGun);return moAt(C,opsF).length===3}));
 /* otomatik tamamlama: uçuş kodunu yaz, Enter ile takibe al */
-await p.evaluate(()=>{LIVE.ucuslar.y1={no:'TK7999',hat:'IST-ESB',kalkis:'23:10',kapi:'305',zaman:new Date().toISOString()};delete LIVE._k;opsF='';render()});
+await p.evaluate(()=>{LIVE.ucuslar.y1={no:'TK7999',hat:'IST-ESB',kalkis:'23:10',kapi:'305',zaman:new Date().toISOString()};delete LIVE._k;opsF='';moAdim='ucus';render()});
 await p.fill('#ops-q','7999');await p.waitForTimeout(250);const ac=await p.evaluate(()=>document.querySelectorAll('#ops-fl .mo-op').length);await p.press('#ops-q','Enter');await p.waitForTimeout(300);
 ok('otomatik tamamlama ile uçuş eklenir',ac===1&&await p.evaluate(()=>{const j=moCtx(opsGun).by['TK7999 IST-ESB 23:10'];return!!j&&opsF===j.f}),ac);
 const tp=await p.evaluate(()=>{const n0=PER().length;A.moPerToplu();$('pt-l').value='1. Deneme Kişi Bir\nDeneme Kişi İki tecrübeli ankara tam\nDeneme Üç masa 12345\nTek\nDeneme Kişi Bir';A.moPerTopluKaydet();A.moOnerKapat();
