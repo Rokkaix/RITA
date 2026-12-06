@@ -95,6 +95,21 @@ table.k tr.ara td{height:8px;background:transparent;cursor:default}
 .adm button{font:600 11.5px "Courier New",monospace;padding:3px 8px;min-height:26px;background:#fff;color:var(--nv)}
 .plan .lb{font-weight:700;margin-top:10px;font-size:12px;color:var(--nv)}
 .tamam{background:#ecfdf3;border:1px solid #a6e3bf;color:#14532d;border-radius:6px;padding:8px 10px;margin-top:8px;font-weight:700}
+/* Eğitim */
+.ders .dh{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.dk h4{margin:4px 0 2px;font-size:14px;color:var(--nv)}.dk .am{color:var(--mut);font-size:12px}
+.dk .kural{background:#fbf1f3;border-left:3px solid var(--crim);padding:6px 8px;margin:8px 0 4px;font-size:12px;border-radius:0 4px 4px 0}
+.dk ol{list-style:none;padding:0;margin:6px 0 0}
+.dk li{display:flex;gap:8px;padding:7px 0;border-top:1px solid #eef0f3}
+.dk li .no{flex:0 0 22px;height:22px;border-radius:50%;background:#e5e7eb;color:#4b5563;font-weight:700;font-size:11px;display:flex;align-items:center;justify-content:center}
+.dk li.su .no{background:var(--nv);color:#fff}.dk li.ok .no{background:var(--ok);color:#fff}
+.dk li.su{background:#f5f8ff;margin:0 -6px;padding:7px 6px;border-radius:6px}
+.dk li .tx{flex:1;min-width:0}.dk li.bek .tx{color:var(--mut)}.dk li.ok .tx{color:#374151}
+.dk .kr2{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:5px}
+.dk code{font:700 12.5px "Courier New",monospace;background:#0a0d0a;color:#8cf24a;border-radius:4px;padding:3px 8px}
+.dk .kr2 button{padding:3px 10px;min-height:26px;font-size:12px}
+.dk .sn{color:var(--ok);font-size:12px;margin-top:2px}.dk .hm{color:#b42318;font-size:12px;margin-top:4px}
+.pk.drs{border-left-color:var(--ok)}
 .uyari{background:#fff7d6;border:1px solid #e8d27a;border-radius:6px;padding:6px 8px;margin-top:8px;font-size:12px}
 </style></head><body>
 <div class="ust"><b>RITA · SİMÜLASYON</b><span class="not">Deneme ortamı · gerçek sisteme bağlı değildir · yolcular deneme kaydıdır</span>
@@ -103,6 +118,7 @@ table.k tr.ara td{height:8px;background:transparent;cursor:default}
 <div class="oneri" id="oneri"></div><div class="son" id="sonuc"></div></div></div>
 <main>
 <section>
+<div class="kutu ders" id="ders"><h3>EĞİTİM <small>· ders seçin, adımları sırayla yapın</small></h3><div id="ders-i"></div></div>
 <div class="kutu"><h3>TROYA <small>· deneme terminali</small></h3>
 <div class="term"><pre id="ekran"></pre><div class="alt"><span>&gt;</span><input id="kmt" autocomplete="off" spellcheck="false" aria-label="Komut"></div></div>
 <div class="kis" id="kis"></div>
@@ -232,7 +248,8 @@ function calistir(girdi,kaynak){var g=sade(girdi);if(!g)return;var A=ALIAS();Obj
  if(!sonuc)sonuc=hata("TANIMSIZ KOMUT · YARDIM yazin");
  gecmis((kaynak?kaynak+" · ":"")+g,sonuc.hata?"hata":kaynak==="Quick Check"?"qc":"");
  if(sonuc.hata){ekranYaz([sonuc.hata]);gecmis("  "+sonuc.hata,"hata")}else if(sonuc.ekran){ekranYaz(sonuc.ekran,sonuc.baslik)}else if(sonuc.yen)ekranCiz();
- if(sonuc.degisti)ciz();}
+ if(sonuc.degisti)ciz();
+ dersKontrol(g,sonuc);}
 function pY(p){var a=yolcuBul(p);if(!a)return hata("YOLCU BULUNAMADI: "+p);if(a.coklu)return hata("BIRDEN COK YOLCU: "+a.coklu.map(function(x){return numara(x)+"."+x.soy+"/"+x.ad[0]}).join(" ")+" · NUMARA YAZIN");return a}
 function koltukAta(p,k,zorla){k=kol(k);if(!k)return hata("GECERSIZ KOLTUK");if(koltuklar(S.tip).indexOf(k)<0)return hata("KOLTUK YOK: "+k);
  var D=koltukDolu();if(D[k]&&D[k]!==p)return hata("KOLTUK DOLU: "+k3(k)+" "+D[k].soy+"/"+D[k].ad[0]);if(S.dig[k])return hata("KOLTUK DOLU: "+k3(k)+" (VIP OLMAYAN YOLCU)");
@@ -454,13 +471,13 @@ $("kopya").addEventListener("click",function(){var t=$("ekran").textContent.repl
 $("boy").addEventListener("change",function(){SAYFA=1;listeCiz()});
 Object.keys(SEN).forEach(function(k){var o=el("option","",SEN[k].ad);o.value=k;$("senaryo").appendChild(o)});
 Object.keys(TIP).forEach(function(k){var o=el("option","",TIP[k].ad);o.value=k;$("tip").appendChild(o)});
-function baslat(ad,tip){yukle(ad,tip);$("senaryo").value=ad;$("tip").value=S.tip;GEC=[];gecmis("Senaryo yüklendi · "+SEN[ad].ad+" · "+TIP[S.tip].ad,"");ciz();calistir("VIP")}
+function baslat(ad,tip){DS=null;dersCiz();yukle(ad,tip);$("senaryo").value=ad;$("tip").value=S.tip;GEC=[];gecmis("Senaryo yüklendi · "+SEN[ad].ad+" · "+TIP[S.tip].ad,"");ciz();calistir("VIP")}
 $("senaryo").addEventListener("change",function(){baslat(this.value)});
 $("tip").addEventListener("change",function(){if(this.value===S.tip)return;baslat(S.sen,this.value)});
 $("sifirla").addEventListener("click",function(){baslat(S.sen,S.tip)});
 $("ritaya").addEventListener("click",function(){$("boy").value="0";SAYFA=1;listeCiz();gecmis("RITA’ya gönderildi · bundan sonraki değişiklikler kendiliğinden gider","rita");(0,eval)(KOD)});
 /* ---------- RITA planı: RITA, simülasyondan gelen deneme uçuşu için rical planını bu pencereye geri gönderir ---------- */
-window.addEventListener("message",function(e){if(e.origin!==location.origin)return;var m=e.data;if(!m||m.kaynak!=="rita"||m.tur!=="plan"||!S||m.no!==S.no)return;PLAN=m;planCiz()});
+window.addEventListener("message",function(e){if(e.origin!==location.origin)return;var m=e.data;if(!m||m.kaynak!=="rita"||m.tur!=="plan"||!S||m.no!==S.no)return;PLAN=m;planCiz();dersKontrol("",{})});
 function komutYaz(c){var i=$("kmt");i.value=c;i.focus();i.scrollIntoView({block:"center",behavior:"smooth"})}
 function ipucu(a){var D=koltukDolu(),p=a.a?D[a.a]:null;if(!p){var t=sade(a.ad).split(" ").pop();var L=S.pax.filter(function(x){return!x.off&&x.soy.indexOf(t.slice(0,8))===0});p=L.length===1?L[0]:null}if(!p)return"";if(!a.b)return"SCX "+numara(p);if(S.dig[a.b]){var H={};PLAN.rical.forEach(function(r){H[r.rita]=1;r.bag.forEach(function(x){H[x.rita]=1})});var B=bosKoltuk(false).filter(function(k){return!H[k]});return B.length?"MOVE "+a.b+" "+B[B.length-1]:""}return"SC "+numara(p)+" "+a.b+(S.blk[a.b]?"/F":"")}
 function planCiz(){var b=$("plan");if(!b)return;while(b.firstChild)b.removeChild(b.firstChild);if(!PLAN||!S||PLAN.no!==S.no){b.hidden=true;return}b.hidden=false;
@@ -487,40 +504,126 @@ function lev(a,b){if(Math.abs(a.length-b.length)>1)return 2;var m=[];for(var i=0
 function kelEsle(w,K){for(var i=0;i<K.length;i++){var k=K[i];if(k===w||(w.length>=3&&k.indexOf(w)===0)||(k.length>=4&&w.indexOf(k)===0&&w.length-k.length<=4)||(w.length>=5&&k.length>=5&&lev(w,k)<=1))return true}return false}
 var PR=[
  {t:"Boarding (biniş) işlemi",k:"boarding boardlama binis brd kapi",ad:["Yolcunun check-in yapılmış olması gerekir (CI sütununda ✔).","TROYA’da BRD ve yolcu numarasını yazın.","Ekranda BOARDED görünür; Quick Check listesinde CT sütununda B yazar.","Quick Check’te: yolcuyu listede seçin, Boarding düğmesine basın."],kom:["VIP","BRD 1"]},
- {t:"Check-in yapma",k:"check-in checkin ci kabul",ad:["Yolcunun koltuğu olmalı; yoksa önce SC ile koltuk verin.","TROYA’da CI ve yolcu numarasını yazın.","Quick Check’te: yolcuyu seçip Check-in düğmesine basın; CI sütununda ✔ görünür."],kom:["CI 1"]},
+ {t:"Check-in yapma",ders:"ci",k:"check-in checkin ci kabul",ad:["Yolcunun koltuğu olmalı; yoksa önce SC ile koltuk verin.","TROYA’da CI ve yolcu numarasını yazın.","Quick Check’te: yolcuyu seçip Check-in düğmesine basın; CI sütununda ✔ görünür."],kom:["CI 1"]},
  {t:"Check-in iptali",k:"check-in iptal cx geri al",ad:["TROYA’da CX ve yolcu numarasını yazın.","Boarding de iptal olur.","Quick Check’te: yolcuyu seçip Check-in iptal düğmesine basın."],kom:["CX 1"]},
- {t:"Offload (yolcuyu uçuştan çıkarma)",k:"offload off indirme dusurme ucmayacak",ad:["TROYA’da OFF ve yolcu numarasını yazın.","Quick Check listesinde CI sütununda ↓ görünür, satır soluklaşır.","RITA offload yolcuyu almaz; plandan düşer.","Quick Check’te: yolcuyu seçip Offload düğmesine basın."],kom:["OFF 1"]},
- {t:"Koltuk değiştirme",k:"koltuk degistirme sc yer tasima atama seat",ad:["TROYA’da SC, yolcu numarası (ya da soyadı) ve yeni koltuğu yazın.","Koltuk doluysa KOLTUK DOLU uyarısı çıkar; önce o yolcu taşınır.","Quick Check’te: listede yolcuya dokunun, sonra haritada boş koltuğa dokunun ya da satırı koltuğa sürükleyin."],kom:["SC 1 2A","SC SIMSEK 2A"]},
- {t:"Bloke koltuğu açma ve bloke koyma",k:"bloke blok blk ublk kilit soft hard son verilecek",ad:["Bloke kaldırma: UBLK ve koltuk.","Bloke koltuğa doğrudan atama: SC komutunun sonuna /F ekleyin.","Bloke koyma: BLK koltuk ve tür (SOFT, HARD, SON).","Quick Check’te: Bloke düzenle kutusunu işaretleyip koltuğa dokunun (boş → soft → hard → son verilecek)."],kom:["UBLK 4E","SC 1 4E/F","BLK 12C SOFT"]},
- {t:"VIP listesini görüntüleme",k:"vip liste cpax check-in by vip commented pax sayfa md mu",ad:["VIP: CHECK-IN BY VIP listesi.","CPAX: açıklamalı COMMENTED PAX listesi.","Sayfalar 20 satırdır; MD sonraki, MU önceki, MT ilk sayfa.","Ekran sonunda ) devamı var, END NAMES liste sonu demektir."],kom:["VIP","CPAX","MD"]},
+ {t:"Offload (yolcuyu uçuştan çıkarma)",ders:"muk",k:"offload off indirme dusurme ucmayacak",ad:["TROYA’da OFF ve yolcu numarasını yazın.","Quick Check listesinde CI sütununda ↓ görünür, satır soluklaşır.","RITA offload yolcuyu almaz; plandan düşer.","Quick Check’te: yolcuyu seçip Offload düğmesine basın."],kom:["OFF 1"]},
+ {t:"Koltuk değiştirme",ders:"bakan",k:"koltuk degistirme sc yer tasima atama seat",ad:["TROYA’da SC, yolcu numarası (ya da soyadı) ve yeni koltuğu yazın.","Koltuk doluysa KOLTUK DOLU uyarısı çıkar; önce o yolcu taşınır.","Quick Check’te: listede yolcuya dokunun, sonra haritada boş koltuğa dokunun ya da satırı koltuğa sürükleyin."],kom:["SC 1 2A","SC SIMSEK 2A"]},
+ {t:"Bloke koltuğu açma ve bloke koyma",ders:"bloke",k:"bloke blok blk ublk kilit soft hard son verilecek",ad:["Bloke kaldırma: UBLK ve koltuk.","Bloke koltuğa doğrudan atama: SC komutunun sonuna /F ekleyin.","Bloke koyma: BLK koltuk ve tür (SOFT, HARD, SON).","Quick Check’te: Bloke düzenle kutusunu işaretleyip koltuğa dokunun (boş → soft → hard → son verilecek)."],kom:["UBLK 4E","SC 1 4E/F","BLK 12C SOFT"]},
+ {t:"VIP listesini görüntüleme",ders:"liste",k:"vip liste cpax check-in by vip commented pax sayfa md mu",ad:["VIP: CHECK-IN BY VIP listesi.","CPAX: açıklamalı COMMENTED PAX listesi.","Sayfalar 20 satırdır; MD sonraki, MU önceki, MT ilk sayfa.","Ekran sonunda ) devamı var, END NAMES liste sonu demektir."],kom:["VIP","CPAX","MD"]},
  {t:"Yolcu arama",k:"yolcu ara bul pax sorgu",ad:["PAX ve soyadın başını yazın.","Sonuçta numara, sınıf, koltuk ve açıklama görünür."],kom:["PAX SIM"]},
  {t:"Uçuş durumu ve sayım",k:"durum st sayim ozet",ad:["ST: VIP sayısı (C/Y), check-in, offload, bebek, dolu koltuk ve bloke sayısı."],kom:["ST"]},
- {t:"Sonradan gelen VIP / rical ekleme",k:"vip ekle add sonradan rical yeni yolcu giris",ad:["TROYA’da: ADD SOYAD/AD sınıf (C ya da Y) koltuk açıklama.","Açıklamaya !VIP! ve görevi yazın (ör. !VIP! ANKARA VALISI).","Senaryo oluşturucudaki Sonradan rical ekle düğmesi örnek bir rical ekler.","RITA’ya gönderildiyse değişiklik kendiliğinden gider; RITA rical sırasına göre yeniden yerleştirir."],kom:["ADD DENEME/ALI Y 20C !VIP! ANKARA VALISI"]},
- {t:"Bebek (INF) ekleme",k:"bebek inf infant kucak bassinet ekle girilir",ad:["TROYA’da INF, ebeveynin numarası ve bebeğin adını yazın.","COMMENTED PAX ekranında açıklama satırında INF/AD görünür; Quick Check listesinde CT sütununda INF yazar.","Kaldırmak için INFX ve numara.","Rezervasyon biçiminde: PNR’ı çağırıp 41FINFT SOYAD/ADMSTR doğum tarihi, 6PSGR ve E.","Gerçek bebek bileti ve APIS girişleri için GOM ve TROYA notlarını açın."],kom:["INF 1 ELIF","INFX 1"]},
- {t:"VIP olmayan yolcuyu taşıma",k:"vip olmayan yolcu tasima move koltuk bosaltma",ad:["RITA planında hedef koltukta VIP olmayan yolcu varsa önce o taşınır.","TROYA’da: MOVE eski koltuk yeni koltuk."],kom:["MOVE 1A 20C"]},
- {t:"Koltuğu geçici kaldırma",k:"gecici koltuk kaldir scx bosalt",ad:["Karşılıklı yer değişiminde bir yolcunun koltuğu geçici kaldırılır.","TROYA’da SCX ve yolcu numarası; sonra SC ile asıl koltuğa alınır."],kom:["SCX 1"]},
- {t:"RITA’ya gönderme ve RITA planını uygulama",k:"rita gonder aktar plan rical sira yapilacaklar",ad:["Üstteki RITA’ya gönder düğmesine basın; RITA açılır ve uçuş gelir.","RITA PLANI paneli Quick Check görünümünün üstünde açılır: rical sırası, şu anki ve olması gereken koltuk.","Yapılacaklar listesindeki komutu TROYA’ya yazdırın (komut düğmesi) ve Enter’a basın.","Her değişiklik RITA’ya kendiliğinden gider; adım tamamlanınca listeden düşer.","Liste bitince: Quick Check, RITA planıyla aynı."],kom:[]},
- {t:"Rical sırası ve koltuk kuralları",k:"rical sira oncelik koltuk kural business ekonomi upgrade es koruma maiyet ust duzey",ad:["Sıra Başkent Protokol Listesi’ne göredir; elle değişmez.","Business: önce üst düzey (rical 1–15), sonra upgrade hakkı olan ricaller, rical sırasıyla önden arkaya.","Eşi ricalin yanında oturur.","Maiyet ve koruma ekonomidedir; business biletli olan kendi koltuğunda kalır.","Listede olmayan VIP ilave VIP’tir, ricallerden sonra gelir, upgrade almaz.","Check-in koltuğu sabitlemez; VIP olmayan yolcunun koltuğu alınmaz (iç hatta business hariç)."],kom:[]},
- {t:"Aynı kişinin iki rezervasyonu (mükerrer)",k:"mukerrer cift rezervasyon c y tekrar",ad:["Aynı soyad ve baş harfle biri C biri Y iki kayıt varsa aynı kişidir.","RITA C satırını esas alır, diğerini alınmayan kayıt sayar.","Senaryo oluşturucuda Mükerrer kayıt (C + Y) ile denenebilir."],kom:[]},
+ {t:"Sonradan gelen VIP / rical ekleme",ders:"yeni",k:"vip ekle add sonradan rical yeni yolcu giris",ad:["TROYA’da: ADD SOYAD/AD sınıf (C ya da Y) koltuk açıklama.","Açıklamaya !VIP! ve görevi yazın (ör. !VIP! ANKARA VALISI).","Senaryo oluşturucudaki Sonradan rical ekle düğmesi örnek bir rical ekler.","RITA’ya gönderildiyse değişiklik kendiliğinden gider; RITA rical sırasına göre yeniden yerleştirir."],kom:["ADD DENEME/ALI Y 20C !VIP! ANKARA VALISI"]},
+ {t:"Bebek (INF) ekleme",ders:"bebek",k:"bebek inf infant kucak bassinet ekle girilir",ad:["TROYA’da INF, ebeveynin numarası ve bebeğin adını yazın.","COMMENTED PAX ekranında açıklama satırında INF/AD görünür; Quick Check listesinde CT sütununda INF yazar.","Kaldırmak için INFX ve numara.","Rezervasyon biçiminde: PNR’ı çağırıp 41FINFT SOYAD/ADMSTR doğum tarihi, 6PSGR ve E.","Gerçek bebek bileti ve APIS girişleri için GOM ve TROYA notlarını açın."],kom:["INF 1 ELIF","INFX 1"]},
+ {t:"VIP olmayan yolcuyu taşıma",ders:"dolu",k:"vip olmayan yolcu tasima move koltuk bosaltma",ad:["RITA planında hedef koltukta VIP olmayan yolcu varsa önce o taşınır.","TROYA’da: MOVE eski koltuk yeni koltuk."],kom:["MOVE 1A 20C"]},
+ {t:"Koltuğu geçici kaldırma",ders:"takas",k:"gecici koltuk kaldir scx bosalt",ad:["Karşılıklı yer değişiminde bir yolcunun koltuğu geçici kaldırılır.","TROYA’da SCX ve yolcu numarası; sonra SC ile asıl koltuğa alınır."],kom:["SCX 1"]},
+ {t:"RITA’ya gönderme ve RITA planını uygulama",ders:"rita",k:"rita gonder aktar plan rical sira yapilacaklar",ad:["Üstteki RITA’ya gönder düğmesine basın; RITA açılır ve uçuş gelir.","RITA PLANI paneli Quick Check görünümünün üstünde açılır: rical sırası, şu anki ve olması gereken koltuk.","Yapılacaklar listesindeki komutu TROYA’ya yazdırın (komut düğmesi) ve Enter’a basın.","Her değişiklik RITA’ya kendiliğinden gider; adım tamamlanınca listeden düşer.","Liste bitince: Quick Check, RITA planıyla aynı."],kom:[]},
+ {t:"Rical sırası ve koltuk kuralları",ders:"takas",k:"rical sira oncelik koltuk kural business ekonomi upgrade es koruma maiyet ust duzey",ad:["Sıra Başkent Protokol Listesi’ne göredir; elle değişmez.","Business: önce üst düzey (rical 1–15), sonra upgrade hakkı olan ricaller, rical sırasıyla önden arkaya.","Eşi ricalin yanında oturur.","Maiyet ve koruma ekonomidedir; business biletli olan kendi koltuğunda kalır.","Listede olmayan VIP ilave VIP’tir, ricallerden sonra gelir, upgrade almaz.","Check-in koltuğu sabitlemez; VIP olmayan yolcunun koltuğu alınmaz (iç hatta business hariç)."],kom:[]},
+ {t:"Aynı kişinin iki rezervasyonu (mükerrer)",ders:"muk",k:"mukerrer cift rezervasyon c y tekrar",ad:["Aynı soyad ve baş harfle biri C biri Y iki kayıt varsa aynı kişidir.","RITA C satırını esas alır, diğerini alınmayan kayıt sayar.","Senaryo oluşturucuda Mükerrer kayıt (C + Y) ile denenebilir."],kom:[]},
  {t:"Kendi komut adını tanımlama",k:"alias kisayol kendi komut adi",ad:["ALIAS YENI=KOMUT ile kısayol tanımlanır (ör. ALIAS PV=VIP).","ALIAS tek başına listeyi gösterir; ALIAS SIL AD siler.","Kısayollar yalnız bu tarayıcıda saklanır."],kom:["ALIAS PV=VIP","ALIAS"]},
  {t:"Uçak tipi değiştirme ve sıfırlama",k:"ucak tipi b738 a321 a350 kabin sifirla reset",ad:["Üst çubuktaki tip seçimiyle kabin değişir; senaryo yeniden yüklenir.","Sıfırla ya da RESET senaryoyu başa alır."],kom:["RESET"]},
  {t:"TROYA ekranını RITA’ya aktarma",k:"troya ekran kopyala yapistir aktar pano",ad:["Ekranı kopyala düğmesiyle TROYA ekranı panoya alınır.","RITA uçuş ekranında Ctrl + V ile yapıştırılır."],kom:[]},
  {t:"PNR çağırma ve görüntüleme",k:"pnr cagirma goruntuleme rezervasyon kayit *r *n *i *a *h history gecmis soyad",ad:["Uçuştan soyadla: *TK + uçuş no / tarih + kalkış - SOYAD (ör. *TK9980/06DECIST-SIMSEK).","Aynı soyadlı birden çok kayıt varsa /AD ekleyin ya da PNR numarasıyla (*ABC123) çağırın.","Aktif PNR’da: *R tamamı, *N isimler, *I uçuşlar, *A tüm sahalar, *H geçmiş.","İş bitince E ile kaydedin ya da I ile bırakın."],kom:["*{U}{D}-{SOY}","*N","*H","I"]},
- {t:"Ap Fax: PNR’a özel talep girme",k:"ap fax ozel talep ssr 4f vip upgr inft wchr tekerlekli sandalye umnr yemek meda stcr petc docs sil",ad:["Biçim: 4 + yolcu no + (S segment) + F + kod + statü + açıklama. Yolcu no yazılmazsa tüm yolculara girilir.","VIP: 4F VIP GOREV · upgrade hakkı: 4F UPGR GOREV.","Bebek: 41FINFT SOYAD/ADMSTR doğum tarihi; INFT yazılmazsa NEED INFT KEYWORD.","Tekerlekli sandalye: 4FWCHRHK1 (WCHS, WCHC; WCOB NN1). İç hatta özel yemek girilmez.","Giriş E ile kaydedilene kadar * ile bekler. Satır silme: 41@ (1. satır), 41-3@ (1–3)."],kom:["*{U}{D}-{SOY}","4FWCHRHK1","6PSGR","ER"]},
+ {t:"Ap Fax: PNR’a özel talep girme",ders:"pnrvip",k:"ap fax ozel talep ssr 4f vip upgr inft wchr tekerlekli sandalye umnr yemek meda stcr petc docs sil",ad:["Biçim: 4 + yolcu no + (S segment) + F + kod + statü + açıklama. Yolcu no yazılmazsa tüm yolculara girilir.","VIP: 4F VIP GOREV · upgrade hakkı: 4F UPGR GOREV.","Bebek: 41FINFT SOYAD/ADMSTR doğum tarihi; INFT yazılmazsa NEED INFT KEYWORD.","Tekerlekli sandalye: 4FWCHRHK1 (WCHS, WCHC; WCOB NN1). İç hatta özel yemek girilmez.","Giriş E ile kaydedilene kadar * ile bekler. Satır silme: 41@ (1. satır), 41-3@ (1–3)."],kom:["*{U}{D}-{SOY}","4FWCHRHK1","6PSGR","ER"]},
  {t:"Rezervasyonda koltuk seçimi (4G) ve koltuk planı",k:"koltuk secimi seat selection 4g pencere koridor *s1 seat map plan",ad:["Belirli koltuk: 4G4E; iki yolcuya: 41/2G2AB.","Otomatik: 4GW pencere, 4GA koridor, 4GN genel.","04 SEAT … OCCUPIED dolu; 05 SEAT … NOT AVAILABLE yok, bloke ya da başka kabin; 01 ADVANCE SEATING LIMIT REACHED yolcu check-in yapmış; 03 INVALID NUMBER OF SEATS koltuk ve yolcu sayısı tutmuyor.","Koltuk planı: *S1 boşlar, *S1/ALL tüm durumlar, *S1/W pencere, *S1/12 tek sıra."],kom:["*S1/ALL","*S1/W"]},
  {t:"PNR kaydetme, received ve vazgeçme",k:"kaydet e er received 6 rcvd vazgec ignore i i*r need rcvd fin or ign",ad:["Değişikliği isteyen: 6PSGR (yolcu) ya da 6 + ad.","E kaydeder; ER kaydedip PNR’ı yeniden gösterir.","I işlemi bırakır (TRANSACTION IGNORED); I*R değişiklikleri atıp PNR’ı yeniden getirir.","Received yoksa NEED RCVD/RLOC; başka PNR çağırmadan önce E ya da I (FIN OR IGN)."],kom:["6PSGR","ER","I"]},
- {t:"Yeni PNR oluşturma",k:"yeni pnr olusturma isim segment fone telefon bilet opsiyon received sonradan vip",ad:["İsim: -SOYAD/ADMR (iki kişi: -2SOYAD/AD1MR/AD2MRS).","Segment: 0TK + uçuş no + sınıf + tarih + parkur + NN + kişi sayısı (C, D, Z, K, J business).","Telefon 9T*…, bilet ya da opsiyon 7…/8…, received 6PSGR, VIP bilgisi 4F VIP GOREV.","Eksik sahada E: NEED INDEXABLE SEG, NEED PHONE/RLOC, NEED TKT OR T/L ITEM, NEED RCVD/RLOC, INVALID NO IN PTY SEG 1.","Kaydedilen yolcu Quick Check listesine düşer."],kom:["-DENEME/ALIMR","0{N}Y{T}{R}NN1","9T*0212 000 00 00","7O*TOD","4F VIP ANKARA VALISI","6PSGR","E"]},
+ {t:"Yeni PNR oluşturma",ders:"yeni",k:"yeni pnr olusturma isim segment fone telefon bilet opsiyon received sonradan vip",ad:["İsim: -SOYAD/ADMR (iki kişi: -2SOYAD/AD1MR/AD2MRS).","Segment: 0TK + uçuş no + sınıf + tarih + parkur + NN + kişi sayısı (C, D, Z, K, J business).","Telefon 9T*…, bilet ya da opsiyon 7…/8…, received 6PSGR, VIP bilgisi 4F VIP GOREV.","Eksik sahada E: NEED INDEXABLE SEG, NEED PHONE/RLOC, NEED TKT OR T/L ITEM, NEED RCVD/RLOC, INVALID NO IN PTY SEG 1.","Kaydedilen yolcu Quick Check listesine düşer."],kom:["-DENEME/ALIMR","0{N}Y{T}{R}NN1","9T*0212 000 00 00","7O*TOD","4F VIP ANKARA VALISI","6PSGR","E"]},
  {t:"Uçuş yolcu listeleri (LC, LV, LX, LS)",k:"liste yolcu listesi lc lv lx ls lk lj lt la vip offload iptal ozel talep um cocuk yemek alfabetik",ad:["LC sınıflara göre, LC/A alfabetik; LCTK…/SOYADBAŞI ile süzülür.","LV VIP’ler, LX iptal ve offload, LS özel talebi olanlar.","LK refakatsiz çocuk (LK/N adet), LJ/N çocuk ve bebek adedi, LT yemek (LT/N adet).","LATK…-WCHR: o kodlu yolcular (UNTD biletsiz, DCSI no-show).","Simülasyonda uçuş yazılmazsa açık uçuş kullanılır."],kom:["LC{U}","LC/A{U}","LV","LX","LS","LJ/N"]},
  {t:"Uçuş sayıları, uçak ve rötar",k:"sayi pmb vis pbi mvt rotar gecikme kapasite satilan koltuk ucak tipi",ad:["PMBTK…-B kayıtlı yolcu sayısı.","VISTK… kapasite, satılan, bloke ve boş koltuk.","PBITK… uçak tipi, kabin düzeni, kapı, özel talepler.","MVT/TK…/tarih/kalkış: kalkış, iniş, gecikme."],kom:["PMB{U}-B","VIS{U}","PBI{U}","MVT/{U}/{D}"]},
  {t:"Kod çözme (şehir, havalimanı, havayolu)",k:"kod cozme sehir havalimani havayolu ulke decode encode",ad:["SC*IST şehir, SP*ESB havalimanı, SA*TK havayolu, SN*TR ülke.","Addan koda: SP*/ESENBOGA."],kom:["SP*ESB","SA*TK","SP*/ESENBOGA"]},
  {t:"Ekran kaydırma (MD, MU, MT, MB)",k:"ekran kaydirma sayfa md mu mt mb scroll devam",ad:["MD sonraki ekran, MU önceki, MT en baş, MB en son.","MD5, MU10: belirli satır kadar.","MD-SOYAD: o bilginin geçtiği ekrana gider."],kom:["MD","MB","MT"]}];
 PR.forEach(function(x){x.kay="Simülasyon";x.ix={t:nrm(x.t).split(" "),k:nrm(x.k).split(" "),b:nrm(x.ad.join(" ")+" "+x.kom.join(" ")).split(" ")}});
+
+/* ---------- Eğitim: adım adım dersler. Her adımda komut yazılır, sonuç durumdan denetlenir; doğru olunca sonraki adıma geçilir. ---------- */
+function px(s,a){return S.pax.filter(function(p){return p.soy===s&&(!a||p.ad===a)})[0]}
+function pn(s,a){var p=px(s,a);return p?numara(p):"?"}
+function kt(s,a){var p=px(s,a);return p?p.koltuk:""}
+function uc(){return"TK"+noS(S.no)+"/"+TARIH}
+function bosEko(on){var B=bosKoltuk(false);return on?B[0]:B[B.length-1]}
+function aktV(){return AKT&&!AKT.yeni?pnrY(AKT.pnr):[]}
+function bekV(re){return!!AKT&&AKT.bek.some(function(b){return re.test(b.g)})}
+var DS=null;
+var DERS=[
+ {id:"liste",t:"VIP listesini okuma",k:"vip liste okuma cpax md pax arama",am:"Uçuştaki VIP yolcuları, görevlerini ve sıra numaralarını görmek.",kr:"Açıklamasında !VIP! olan her satır RITA’ya gelir; rical sırası açıklamadaki göreve göre belirlenir.",
+  ad:[{a:"CHECK-IN BY VIP listesini açın.",k:"VIP",t:function(g){return g==="VIP"},s:"Satır: sıra no · soyad · varış · sınıf (C/Y) · @ check-in yok, * var · koltuk-cinsiyet · ad."},
+   {a:"Sonraki ekrana geçin. Ekranın altında ) varsa liste devam eder.",k:"MD",t:function(g){return/^MD?$/.test(g)},s:"END NAMES listenin sonudur."},
+   {a:"Açıklamalı listeyi açın.",k:"CPAX",t:function(g){return g==="CPAX"},s:"Her yolcunun altındaki |VIP| satırı Quick Check’teki !VIP! yorumudur."},
+   {a:"Bir yolcuyu soyadıyla arayın.",k:"PAX FIDAN",t:function(g,r){return/^PAX /.test(g)&&!r.hata},s:"Komutlarda bu sıra no ya da soyad kullanılır."}]},
+ {id:"bakan",t:"Bakanı business’a alma",k:"bakan business ust duzey koltuk degistirme sc upgrade",am:"Ekonomide oturan bakanı business’taki boş koltuğa almak.",kr:"Üst düzey ricaller (rical 1–15: TBMM Başkanı, bakanlar…) her zaman business’ta; business’ta önden arkaya rical sırası.",
+  ad:[{a:"Hazine ve Maliye Bakanı ŞİMŞEK ekonomide. Yolcuyu bulun.",k:"PAX SIMSEK",t:function(g){return/^PAX SIM/.test(g)},s:"Sınıf Y, koltuk 09D."},
+   {a:"Koltuk planında business’taki boş koltuklara bakın (. boş · * dolu · X bloke · / en son verilecek).",k:"*S1/ALL",t:function(g){return/^\*S/.test(g)}},
+   {a:"Bakanı business’taki boş koltuğa alın.",k:"SC SIMSEK 2E",t:function(){var k=kt("SIMSEK");return!!k&&bizMi(k)},s:"Quick Check’te yeni koltuk lacivert, eski koltuk boş."},
+   {a:"Listeden kontrol edin.",k:"VIP",t:function(g){return g==="VIP"}}]},
+ {id:"es",t:"Eşini ricalin yanına alma",k:"es esi yan koltuk rical yanina aile",am:"TBMM Başkanının eşini yan koltuğa almak.",kr:"Eşi ricalin bandında, yan koltukta oturur ve ricalle aynı upgrade hakkını kullanır.",
+  kur:function(){var e=px("KURTULMUS","DENEME");e.koltuk=bosEko();e.ci=false},
+  ad:[{a:"Başkan ve eşi aynı soyadlı: ikisini de bulun.",k:"PAX KURTULMUS",t:function(g){return/^PAX KUR/.test(g)},s:"Aynı soyadlı iki yolcu varsa komutta soyad değil sıra no yazılır."},
+   {a:function(){return"Eşini (sıra "+pn("KURTULMUS","DENEME")+") Başkanın yanına, 03B’ye alın."},k:function(){return"SC "+pn("KURTULMUS","DENEME")+" 3B"},t:function(){return kt("KURTULMUS","DENEME")==="3B"},s:"03A–03B yan yana."}]},
+ {id:"dolu",t:"Koltukta VIP olmayan yolcu varken",k:"dolu koltuk vip olmayan yolcu tasima move ic hat business bakan",am:"Dışişleri Bakanını business 01E’ye almak; koltukta VIP olmayan yolcu var.",kr:"VIP olmayan yolcunun koltuğu alınmaz; iç hatta business hariç (yolcu başka koltuğa taşınır).",
+  ad:[{a:"Bakanı 01E’ye almayı deneyin.",k:"SC FIDAN 1E",t:function(g,r){return(/^SC FIDAN 1E/.test(g)&&!!r.hata)||!S.dig["1E"]},s:"KOLTUK DOLU: koltukta VIP olmayan yolcu var."},
+   {a:function(){return"01E’deki yolcuyu ekonomideki boş koltuğa ("+k3(bosEko())+") taşıyın."},k:function(){return"MOVE 1E "+bosEko()},t:function(){return!S.dig["1E"]}},
+   {a:"Bakanı 01E’ye alın.",k:"SC FIDAN 1E",t:function(){return kt("FIDAN")==="1E"},s:"Check-in yapılmışsa yeni biniş kartı verilir."}]},
+ {id:"bloke",t:"Bloke koltuğu ricale açma",k:"bloke blok son verilecek ublk koltuk acma vali ekonomi onu",am:"Ankara Valisini ekonominin ilk sırasına (05A) almak; koltuk en son verilecek.",kr:"Ekonominin önü ricallere ayrılır; en son verilecek ve bloke koltuk ricale açılabilir.",
+  ad:[{a:"Valiyi 05A’ya almayı deneyin.",k:"SC CANBOLAT 5A",t:function(g,r){return(/^SC CANBOLAT 5A$/.test(g)&&!!r.hata)||!S.blk["5A"]},s:"BLOKE KOLTUK: önce bloke kaldırılır."},
+   {a:"Blokeyi kaldırın.",k:"UBLK 5A",t:function(){return!S.blk["5A"]}},
+   {a:"Valiyi 05A’ya alın. Tek adımda da yapılabilir: SC CANBOLAT 5A/F",k:"SC CANBOLAT 5A",t:function(){return kt("CANBOLAT")==="5A"}}]},
+ {id:"takas",t:"İki ricalin yerini değiştirme",k:"yer degistirme takas swap iki rical karsilikli gecici scx sira",am:"Milletvekili (rical 21) 12C’de, Vali (rical 39) 07A’da: rical sırasına göre yer değiştirmek.",kr:"Rical sırası önce olan öndeki koltuğa oturur. Dolu koltuğa doğrudan geçilmez: biri geçici kaldırılır.",
+  ad:[{a:"Valinin koltuğunu geçici kaldırın.",k:"SCX CANBOLAT",t:function(){return kt("CANBOLAT")!=="7A"},s:"07A boşaldı. Geçici kaldırmada check-in iptal olur."},
+   {a:"Milletvekilini 07A’ya alın.",k:"SC AKGUL 7A",t:function(){return kt("AKGUL")==="7A"}},
+   {a:"Valiyi 12C’ye alın.",k:"SC CANBOLAT 12C",t:function(){return kt("CANBOLAT")==="12C"&&kt("AKGUL")==="7A"},s:"Yer değişimi tamam."}]},
+ {id:"ci",t:"Check-in yapmış VIP’in koltuğunu değiştirme",k:"check-in yapilmis koltuk degistirme cx ci yeniden biniş karti",am:"Check-in yapmış Danıştay Daire Başkanını ekonominin önüne almak.",kr:"Check-in koltuğu sabitlemez: rical sırasına göre koltuk değişebilir.",
+  ad:[{a:"Check-in’i iptal edin.",k:"CX DOGAN",t:function(){var p=px("DOGAN");return!p.ci||p.koltuk===DS.v.h}},
+   {a:function(){return"Yolcuyu "+k3(DS.v.h)+" koltuğuna alın."},k:function(){return"SC DOGAN "+DS.v.h},t:function(){return kt("DOGAN")===DS.v.h}},
+   {a:"Yeniden check-in yapın.",k:"CI DOGAN",t:function(){var p=px("DOGAN");return p.ci&&p.koltuk===DS.v.h},s:"Quick Check’te CI sütununda ✔."}],
+  kur:function(){return{h:bosEko(1)}}},
+ {id:"muk",t:"Mükerrer kayıt (C + Y)",k:"mukerrer iki rezervasyon cift kayit offload c y",am:"Aynı kişinin iki rezervasyonundan ekonomideki fazlasını çıkarmak.",kr:"Aynı soyad ve baş harfle biri C biri Y iki kayıt aynı kişidir; business (C) satırı esas alınır.",
+  ad:[{a:"AĞRALI’yı arayın: iki kayıt var.",k:"PAX AGRALI",t:function(g){return/^PAX AGR/.test(g)}},
+   {a:function(){return"Ekonomideki kaydı (sıra "+numara(DS.v.y)+") offload edin."},k:function(){return"OFF "+numara(DS.v.y)},t:function(){return DS.v.y.off}},
+   {a:"Listeden kontrol edin: tek AĞRALI kaldı.",k:"VIP",t:function(g){return g==="VIP"}}],
+  kur:function(){return{y:S.pax.filter(function(p){return p.soy==="AGRALI"&&p.sinif==="Y"})[0]}}},
+ {id:"pnrvip",t:"PNR’a VIP bilgisi girme",k:"pnr vip bilgisi ap fax 4f received kaydet e rical gorunmuyor",am:"Açıklaması boş milletvekilinin PNR’ına VIP bilgisini girmek.",kr:"VIP bilgisi girilmemiş rical Quick Check’te !VIP! görünmez ve RITA’ya gelmez.",
+  kur:function(){px("OZEL").not="HATAY"},
+  ad:[{a:"PNR’ı uçuştan soyadla çağırın.",k:function(){return"*"+uc()+S.dep+"-OZEL"},t:function(){return aktV().indexOf(px("OZEL"))>=0}},
+   {a:"VIP bilgisini Ap Fax’a girin.",k:"4F VIP HATAY MV",t:function(){return bekV(/^VIP/)||/!VIP!/.test(px("OZEL").not)},s:"Kaydedilene kadar * ile bekler."},
+   {a:"Değişikliği isteyeni yazın (received).",k:"6PSGR",t:function(){return(!!AKT&&!!AKT.rcv)||/!VIP!/.test(px("OZEL").not)}},
+   {a:"Kaydedin.",k:"E",t:function(){return/!VIP!/.test(px("OZEL").not)},s:"Quick Check’te açıklama !VIP! HATAY MV oldu."}]},
+ {id:"bebek",t:"Bebek girme (INFT)",k:"bebek inft infant ap fax kucak",am:"Milletvekilinin PNR’ına kucakta bebek eklemek.",kr:"Bebek ebeveynin satırına INFT ile girilir; doğum tarihi yazılır.",
+  ad:[{a:"PNR’ı çağırın.",k:function(){return"*"+uc()+S.dep+"-DOGRU"},t:function(){return aktV().indexOf(px("DOGRU"))>=0}},
+   {a:"Bebeği girin: 4 + yolcu no + F + INFT + SOYAD/ADMISS + doğum tarihi.",k:"41FINFT DOGRU/ELIFMISS 01JAN26",t:function(){return bekV(/^INFT/)||!!px("DOGRU").inf}},
+   {a:"Received yazın.",k:"6PSGR",t:function(){return(!!AKT&&!!AKT.rcv)||!!px("DOGRU").inf}},
+   {a:"Kaydedin.",k:"E",t:function(){return!!px("DOGRU").inf},s:"COMMENTED PAX ekranında INF/ELIF; Quick Check’te CT sütununda INF."}]},
+ {id:"yeni",t:"Sonradan gelen ricale PNR açma",k:"yeni pnr sonradan rical ekleme isim segment fone bilet received",am:"Listede olmayan rektör için PNR açıp uçuşa eklemek ve koltuk vermek.",kr:"Sonradan gelen rical rical sırasına göre yerleşir; RITA’ya gönderilince plan yeniden hesaplanır.",
+  ad:[{a:"İsmi girin.",k:"-SOZBIR/NEDIMMR",t:function(){return(!!AKT&&!!AKT.yeni&&AKT.ad.length>0)||!!px("SOZBIR")}},
+   {a:"Uçuş segmentini girin (Y sınıfı, 1 kişi).",k:function(){return"0TK"+noS(S.no)+"Y"+TARIH+S.dep+S.arr+"NN1"},t:function(){return(!!AKT&&!!AKT.seg)||!!px("SOZBIR")}},
+   {a:"Telefon girin.",k:"9T*0212 000 00 00",t:function(){return(!!AKT&&AKT.fone.length>0)||!!px("SOZBIR")}},
+   {a:"Bilet ya da opsiyon girin.",k:"7O*TOD",t:function(){return(!!AKT&&!!AKT.tkt)||!!px("SOZBIR")}},
+   {a:"VIP bilgisini girin.",k:"4F VIP DUZCE UNIVERSITESI REKTORU",t:function(){return bekV(/^VIP/)||!!px("SOZBIR")}},
+   {a:"Received yazın.",k:"6PSGR",t:function(){return(!!AKT&&!!AKT.rcv)||!!px("SOZBIR")}},
+   {a:"Kaydedin.",k:"E",t:function(){return!!px("SOZBIR")},s:"Yolcu Quick Check listesine düştü (koltuksuz)."},
+   {a:"Ekonominin önündeki boş koltuğu verin.",k:function(){return"SC SOZBIR "+bosEko(1)},t:function(){return!!kt("SOZBIR")}}]},
+ {id:"rita",t:"RITA planına göre düzenleme",k:"rita plan gonder yapilacaklar rical sirasi otomatik yerlesim",am:"Uçuşu RITA’ya gönderip planın ilk adımını uygulamak.",kr:"RITA rical sırasını ve koltuk kurallarını uygular; Quick Check’te yapılacakları sırayla verir.",
+  ad:[{a:"Üstteki RITA’ya gönder düğmesine basın. RITA yeni sekmede açılır, plan burada RITA PLANI panelinde görünür.",t:function(){return!!PLAN}},
+   {a:"RITA PLANI’ndaki ilk komut düğmesine basın ve Enter’a basın.",b:function(){DS.v.a0=PLAN?PLAN.adim.length:0},t:function(){return!!PLAN&&DS.v.a0!=null&&PLAN.adim.length<DS.v.a0},s:"Adım listeden düştü; değişiklik RITA’ya kendiliğinden gitti."}]}
+];
+function dv(x){return typeof x==="function"?x():x}
+function dersBas(id){var d=DERS.filter(function(x){return x.id===id})[0];if(!d)return;baslat("ankara","B738");DS={d:d,i:0,v:{},n:0,e:0,h:""};if(d.kur)DS.v=d.kur()||{};ciz();if(d.ad[0].b)d.ad[0].b();gecmis("Ders başladı · "+d.t,"");dersCiz();var e=$("ders");if(e)e.scrollIntoView({block:"start",behavior:"smooth"})}
+function dersKontrol(g,r){if(!DS||DS.i>=DS.d.ad.length)return;if(g){DS.n++;if(r&&r.hata){DS.e++;DS.h=r.hata}}var deg=false;
+ while(DS.i<DS.d.ad.length){var st=DS.d.ad[DS.i];var ok=false;try{ok=!!st.t(g||"",r||{})}catch(e){}if(!ok)break;DS.i++;DS.h="";deg=true;var nx=DS.d.ad[DS.i];if(nx&&nx.b)nx.b();g="";r={}}
+ if(deg&&DS.i>=DS.d.ad.length)gecmis("Ders tamamlandı · "+DS.d.t,"");dersCiz()}
+function dersCiz(){var b=$("ders-i");if(!b)return;while(b.firstChild)b.removeChild(b.firstChild);
+ if(!DS){var o=el("div","oneri");DERS.forEach(function(d,i){var bt=el("button","",(i+1)+". "+d.t);bt.type="button";bt.addEventListener("click",function(){dersBas(d.id)});o.appendChild(bt)});b.appendChild(o);return}
+ var d=DS.d,dk=el("div","dk"),h=el("div","dh");h.appendChild(el("h4","",d.t));var bt=el("button","ik","Derslere dön");bt.type="button";bt.addEventListener("click",function(){DS=null;dersCiz()});h.appendChild(bt);dk.appendChild(h);
+ dk.appendChild(el("div","am",d.am));dk.appendChild(el("div","kural",d.kr));
+ var ol=el("ol");d.ad.forEach(function(s,i){var li=el("li",i<DS.i?"ok":i===DS.i?"su":"bek");li.appendChild(el("span","no",i<DS.i?"✓":String(i+1)));var tx=el("div","tx");tx.appendChild(el("div","",dv(s.a)));
+  if(i===DS.i){var c=dv(s.k);if(c){var r=el("div","kr2");r.appendChild(el("code","",c));var y=el("button","","Komutu yaz");y.type="button";y.addEventListener("click",function(){komutYaz(c)});r.appendChild(y);tx.appendChild(r)}if(DS.h)tx.appendChild(el("div","hm","Ekrandaki uyarı: "+DS.h))}
+  if(i<DS.i&&s.s)tx.appendChild(el("div","sn",s.s));li.appendChild(tx);ol.appendChild(li)});dk.appendChild(ol);
+ if(DS.i>=d.ad.length){var t=el("div","tamam","Ders tamamlandı · "+DS.n+" komut"+(DS.e?" · "+DS.e+" uyarı":""));dk.appendChild(t);var x=el("div","kis k2"),j=DERS.indexOf(d);var a=el("button","ik","Tekrar");a.type="button";a.addEventListener("click",function(){dersBas(d.id)});x.appendChild(a);if(DERS[j+1]){var nx=el("button","","Sonraki ders: "+DERS[j+1].t);nx.type="button";nx.addEventListener("click",function(){dersBas(DERS[j+1].id)});x.appendChild(nx)}dk.appendChild(x)}
+ b.appendChild(dk)}
+DERS.forEach(function(d){var A=d.ad.map(function(s){return typeof s.a==="string"?s.a:""}).filter(Boolean),K=d.ad.map(function(s){return typeof s.k==="string"?s.k:""}).filter(Boolean);var x={t:"Ders: "+d.t,k:d.k,ad:[d.am,d.kr].concat(A),kom:[],ders:d.id,kay:"Ders"};x.ix={t:nrm(x.t).split(" "),k:nrm(x.k).split(" "),b:nrm(x.ad.join(" ")+" "+K.join(" ")).split(" ")};PR.push(x)});
 var NOT=[];
 function sorgu(q){var W=nrm(q).split(" ").filter(function(w){return w&&DUR.indexOf(w)<0});if(!W.length)return[];
  var V=W.map(function(w){var k=kok(w),A=[w];if(k!==w)A.push(k);var E=esGrup(w).concat(k!==w?esGrup(k):[]).filter(function(x){return A.indexOf(x)<0});return{a:A,e:E}}),TUM=PR.concat(NOT);
  /* nadir kelime daha belirleyici: belge sıklığına göre ağırlık */
  V.forEach(function(v){var df=TUM.filter(function(x){return v.a.some(function(w){return kelEsle(w,x.ix.t)||kelEsle(w,x.ix.k)||kelEsle(w,x.ix.b)})}).length;v.w=1+Math.log((TUM.length+1)/(df+1))});
- return TUM.map(function(x){var s=0,h=0;V.forEach(function(v){var b=0;v.a.forEach(function(w){if(kelEsle(w,x.ix.t))b=Math.max(b,6);else if(kelEsle(w,x.ix.k))b=Math.max(b,4);else if(kelEsle(w,x.ix.b))b=Math.max(b,1.5)});v.e.forEach(function(w){if(kelEsle(w,x.ix.t))b=Math.max(b,3);else if(kelEsle(w,x.ix.k))b=Math.max(b,2.5);else if(kelEsle(w,x.ix.b))b=Math.max(b,.8)});if(b){h++;s+=b*v.w}});return{x:x,s:s+(x.kay==="Simülasyon"?.5:0),h:h}})
+ return TUM.map(function(x){var s=0,h=0;V.forEach(function(v){var b=0;v.a.forEach(function(w){if(kelEsle(w,x.ix.t))b=Math.max(b,6);else if(kelEsle(w,x.ix.k))b=Math.max(b,4);else if(kelEsle(w,x.ix.b))b=Math.max(b,1.5)});v.e.forEach(function(w){if(kelEsle(w,x.ix.t))b=Math.max(b,3);else if(kelEsle(w,x.ix.k))b=Math.max(b,2.5);else if(kelEsle(w,x.ix.b))b=Math.max(b,.8)});if(b){h++;s+=b*v.w}});return{x:x,s:s+(x.kay==="Simülasyon"||x.kay==="Ders"?.5:0),h:h}})
   .filter(function(r){return r.h>=Math.max(1,Math.ceil(V.length/2))&&r.s>=2.5}).sort(function(a,b){return b.s+b.h*2-(a.s+a.h*2)}).slice(0,6).map(function(r){return r.x})}
 function buyuk(z){return/^[a-zçğıöşü]/.test(z)?z.charAt(0).toLocaleUpperCase("tr")+z.slice(1):z}
 function parcala(t){var R=[];String(t||"").split(/\n+/).forEach(function(l){l=l.trim();if(!l)return;var ok=l.split(/\s*→\s*/);if(ok.length>=3&&!/\s·\s|;\s/.test(l)){var m=ok[0].match(/^([^:\/@]{2,40}):\s*(.+)$/);if(m){R.push({b:m[1]});ok[0]=m[2]}R.push({ad:ok});return}
@@ -530,10 +633,11 @@ var KMR=/(^|[\s(“"])((?:\d+\/[A-Z0-9İ\/…!@.\-]+)|(?:@[a-z]+(?:\/[a-z]+)?)|(
 function kodlu(e,t){var b=0,m;KMR.lastIndex=0;while((m=KMR.exec(t))){var i=m.index+m[1].length;if(i>b)e.appendChild(document.createTextNode(t.slice(b,i)));e.appendChild(el("code","",m[2]));b=i+m[2].length}if(b<t.length)e.appendChild(document.createTextNode(t.slice(b)));return e}
 function ornSoy(){var c={};S.pax.forEach(function(p){c[p.soy]=(c[p.soy]||0)+1});var p=sirali().filter(function(p){return!p.off&&c[p.soy]===1})[0];return p?p.soy:"SOYAD"}
 function yerTut(c){var n="TK"+noS(S.no);return c.replace(/\{U\}/g,n+"/"+TARIH).replace(/\{N\}/g,n).replace(/\{T\}/g,TARIH).replace(/\{R\}/g,S.dep+S.arr).replace(/\{D\}/g,S.dep).replace(/\{SOY\}/g,ornSoy())}
-function kartCiz(x){var d=el("div","pk"+(x.kay==="Simülasyon"?"":" gom"));d.appendChild(el("h4","",x.t));d.appendChild(el("div","kay",x.kay+(x.g?" · "+x.g:"")));
+function kartCiz(x){var d=el("div","pk"+(x.kay==="Simülasyon"?"":x.kay==="Ders"?" drs":" gom"));d.appendChild(el("h4","",x.t));d.appendChild(el("div","kay",x.kay+(x.g?" · "+x.g:"")));
  if(x.ad){var ol=el("ol");x.ad.forEach(function(a){ol.appendChild(el("li","",a))});d.appendChild(ol)}
  function blok(t){var ul=null;parcala(t).forEach(function(o){if(o.b){d.appendChild(el("div","alb",o.b));ul=null}else if(o.ad){var ol=el("ol");o.ad.forEach(function(a){ol.appendChild(kodlu(el("li"),a))});d.appendChild(ol);ul=null}else{if(!ul){ul=el("ul");d.appendChild(ul)}ul.appendChild(kodlu(el("li"),o.t))}})}
  if(x.a){blok(x.a.join("\n"))}if(x.s)blok(x.s);(x.d||[]).forEach(function(r){if(/^Kaynak$/i.test(r[0]))return;d.appendChild(el("div","lb",r[0]));blok(r[1])});
+ if(x.ders){var dd=DERS.filter(function(z){return z.id===x.ders})[0];if(dd){var db=el("div","dene"),bb=el("button","","Dersi başlat: "+dd.t);bb.type="button";bb.style.fontFamily="inherit";bb.addEventListener("click",function(){dersBas(dd.id)});db.appendChild(bb);d.appendChild(db)}}
  if(x.kom&&x.kom.length){var dn=el("div","dene");x.kom.forEach(function(c){c=yerTut(c);var b=el("button","",c);b.type="button";b.title="TROYA’ya yaz";b.addEventListener("click",function(){komutYaz(c)});dn.appendChild(b)});d.appendChild(dn)}return d}
 function araCiz(){var q=$("ara").value,b=$("sonuc");while(b.firstChild)b.removeChild(b.firstChild);if(!q.trim())return;var L=sorgu(q);
  if(!L.length){b.appendChild(el("div","yok",NOT.length?"Sonuç yok. Başka bir kelimeyle deneyin.":"Sonuç yok. GOM ve TROYA notları için Soren parolasıyla notları açın."));return}L.forEach(function(x){b.appendChild(kartCiz(x))});if(!NOT.length&&L.every(function(x){return x.kay==="Simülasyon"}))b.appendChild(el("div","yok","Gerçek prosedür (GOM, TROYA) için Soren parolasıyla notları açın."))}

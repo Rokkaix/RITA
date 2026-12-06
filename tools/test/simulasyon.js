@@ -47,6 +47,15 @@ ok('kod çözme',/ANKARA ESENBOGA/.test(await k('SP*ESB'))&&/ESB$/m.test(await k
 ok('PMB sayım',/TTL\s+\d+/.test(await k('PMB'+U+'-B')));
 ok('arama: PNR kartı',(await (async()=>{await p.fill('#ara','pnr nasıl çağrılır');await p.waitForTimeout(300);return p.evaluate(()=>[...document.querySelectorAll('#sonuc .pk h4')].map(h=>h.textContent)[0])})())==='PNR çağırma ve görüntüleme');
 await p.fill('#ara','');await k('RESET');
+/* Eğitim dersleri: önerilen komutlarla her ders baştan sona tamamlanır */
+const dersler=await p.evaluate(()=>DERS.map(d=>d.id).filter(x=>x!=='rita'));const dsn=[];
+for(const id of dersler){await p.evaluate(i=>dersBas(i),id);for(let n=0;n<15;n++){if(!await p.evaluate(()=>DS&&DS.i<DS.d.ad.length))break;const c=await p.$('#ders-i li.su .kr2 button');if(!c)break;await c.click();await p.press('#kmt','Enter');await p.waitForTimeout(40)}if(!await p.evaluate(()=>DS&&DS.i>=DS.d.ad.length&&!!document.querySelector('#ders-i .tamam')))dsn.push(id)}
+ok('eğitim: '+dersler.length+' ders önerilen komutlarla tamamlanır',dsn.length===0,dsn.join(','));
+await p.evaluate(()=>dersBas('dolu'));await k('SC FIDAN 1E');ok('eğitim: hatalı deneme uyarıyla sonraki adıma geçer',await p.evaluate(()=>DS.i===1&&/MOVE 1E/.test(document.querySelector('#ders-i li.su code').textContent)));
+await k('SC FIDAN 2A');ok('eğitim: yanlış komut adımı geçirmez',await p.evaluate(()=>DS.i===1));
+await p.fill('#ara','iki ricalin yerini nasıl değiştiririm');await p.waitForTimeout(300);ok('arama dersi getirir',(await p.evaluate(()=>[...document.querySelectorAll('#sonuc .pk h4')].map(h=>h.textContent)[0]))==='Ders: İki ricalin yerini değiştirme');
+await p.click('#sonuc .pk.drs .dene button');ok('aramadan ders başlar',await p.evaluate(()=>DS&&DS.d.id==='takas'));
+await p.fill('#ara','');await p.evaluate(()=>baslat('ankara'));
 await p.click('#ritaya');await p.waitForTimeout(4000);
 const r=await rita.evaluate(()=>{const f=D.F.find(x=>/TK9980/.test(x));if(!f)return null;const P=D.P[f]||[];return{n:P.length,fidan:(P.find(q=>/Fidan/.test(q.n))||{}).mai||0,kurt:(P.find(q=>/Kurtulmuş/.test(q.n))||{}).seat||''}});
 ok('RITA’ya gönder: uçuş ve VIP’ler RITA’da',r&&r.n>=18,JSON.stringify(r));
@@ -57,7 +66,7 @@ await p.fill('#kmt',pl.btn);await p.press('#kmt','Enter');await p.waitForTimeout
 const pl2=await p.evaluate(()=>PLAN&&PLAN.adim.length);ok('adım uygulanınca plan kendiliğinden güncellenir',pl2!=null&&pl2<pl.a,pl.a+' → '+pl2);
 const ara=async q=>{await p.fill('#ara',q);await p.waitForTimeout(300);return p.evaluate(()=>[...document.querySelectorAll('#sonuc .pk h4')].map(h=>h.textContent))};
 ok('arama: Boardlama nasıl yapılır',(await ara('Boardlama nasıl yapılır'))[0]==='Boarding (biniş) işlemi');
-ok('arama: Türkçe/İngilizce harf ve büyük harf farkı yok',(await ara('BEBEK NASIL GİRİLİR'))[0]==='Bebek (INF) ekleme'&&(await ara('bebek nasil girilir'))[0]==='Bebek (INF) ekleme');
+{const b1=(await ara('BEBEK NASIL GİRİLİR'))[0],b2=(await ara('bebek nasil girilir'))[0];ok('arama: Türkçe/İngilizce harf ve büyük harf farkı yok',b1===b2&&/^(Bebek \(INF\) ekleme|Ders: Bebek girme)/.test(b1),b1)}
 ok('arama: kısaltma ve eksik yazım',(await ara('ublk'))[0]==='Bloke koltuğu açma ve bloke koyma'&&(await ara('koltk degstr'))[0]==='Koltuk değiştirme'&&(await ara('chekin'))[0]==='Check-in yapma');
 ok('arama: anlamsal (offload = uçuştan çıkarma)',(await ara('yolcuyu uçuştan düşürme'))[0]==='Offload (yolcuyu uçuştan çıkarma)');
 await p.click('#ara');ok('sayfada parola kutusu yok (yer imi çalışır)',await p.evaluate(()=>!document.querySelector('input[type=password]')));
