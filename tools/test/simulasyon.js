@@ -8,7 +8,7 @@ const er=[];ctx.on('page',pg=>pg.on('pageerror',e=>er.push(e.message)));
 const ok=(a,v,x)=>console.log((v?'OK ':'HATA ')+a+(x!=null?' · '+x:''));
 const rita=await ctx.newPage();await rita.goto('https://rokkaix.github.io/RITA/');await rita.waitForTimeout(1200);await rita.evaluate(()=>{enter('admin');window.name='rita_qc'});await rita.waitForTimeout(300);
 const p=await ctx.newPage();p.on('dialog',d=>d.accept());await p.goto('https://rokkaix.github.io/RITA/simulasyon/');await p.waitForTimeout(600);
-const ek=()=>p.textContent('#ekran'),k=async c=>{await p.fill('#kmt',c);await p.press('#kmt','Enter');await p.waitForTimeout(60);return ek()};
+const ek=async()=>(await p.textContent('#ekran'))+'\n'+(await p.textContent('#ipu')),k=async c=>{await p.fill('#kmt',c);await p.press('#kmt','Enter');await p.waitForTimeout(60);return ek()};
 ok('açılışta CHECK-IN BY VIP ekranı',/CHECK-IN BY VIP/.test(await ek())&&/\)\s*$/m.test(await ek()));
 ok('MD sonraki sayfa',/END NAMES/.test(await k('MD')));
 const t1=await k('VIP'),t2=await k('MD');
@@ -17,21 +17,21 @@ ok('TROYA ekranı RITA okuyucusuyla eksiksiz',tp[0]===27&&tp[1]===27&&tp[2]&&tp[
 const c2=await k('CPAX');ok('COMMENTED PAX ekranı',/COMMENTED PAX/.test(c2)&&/\|VIP\|/.test(c2));
 const B=await p.evaluate(()=>bosKoltuk(false));const sc=await k('SC SIMSEK '+B[0]);await p.selectOption('#boy','0');const qc=await p.evaluate(()=>[...document.querySelectorAll('#liste tr')].map(t=>t.textContent).join('|'));
 ok('TROYA koltuk değişikliği Quick Check listesine yansır',/OK/.test(sc)&&qc.replace(/\s/g,'').includes(B[0].padStart(3,'0')+''),sc.split('\n').slice(0,3).join(' / '));
-ok('dolu koltuğa izin yok',/KOLTUK DOLU/.test(await k('SC SIMSEK 3A')));
-ok('bloke koltuk uyarısı',/BLOKE KOLTUK/.test(await k('SC SIMSEK 31A')));
-await p.click('#harita td[data-k="'+B[0]+'"]');await p.click('#harita td[data-k="'+B[1]+'"]');await p.waitForTimeout(100);
+ok('dolu koltuğa izin yok',/SEAT OCCUPIED/.test(await k('SC SIMSEK 3A')));
+ok('bloke koltuk uyarısı',/SEAT BLOCKED/.test(await k('SC SIMSEK 31A')));
+await p.evaluate(()=>skAc('harita'));await p.click('#harita td[data-k="'+B[0]+'"]');await p.click('#harita td[data-k="'+B[1]+'"]');await p.waitForTimeout(100);
 ok('Quick Check haritasında taşıma TROYA geçmişine düşer',new RegExp('Quick Check · @C/'+B[0]+'\\*'+B[1]).test(await p.textContent('#gec')));
 await k('ALIAS PV=VIP');ok('kendi komut adı (ALIAS)',/CHECK-IN BY VIP/.test(await k('PV')));await k('ALIAS SIL PV');
-ok('tanımsız komut',/TANIMSIZ/.test(await k('XYZ')));
+ok('tanımsız komut',/INVALID FORMAT/.test(await k('XYZ')));
 /* gerçek TROYA check-in komutları: @c/eski*yeni, @z + @y, @q/b + @y + @q/koltuk */
 await k('UC');{const bk=await p.evaluate(()=>{const T=koltuklar(S.tip),D=koltukDolu();return T.find(k=>!D[k]&&!S.dig[k]&&!S.blk[k])});
 ok('br/ bloke eder, brx/ açar',/BLOCKED/.test(await k('br/'+bk.toLowerCase()))&&await p.evaluate(b=>!!S.blk[b],bk)&&/NOT BLOCKED/.test(await k('brx/'+bk.toLowerCase()+'x'))===false&&/UNBLOCKED/.test(await k('brx/'+bk.toLowerCase()))&&await p.evaluate(b=>!S.blk[b],bk));
 ok('brx/ bloke olmayan koltukta hata',/NOT BLOCKED/.test(await k('brx/'+bk.toLowerCase())));}
-ok('yanlış modda komut çalışmaz (UC’de @c)',/INVALID ENTRY · BU KOMUT UA MODUNDA/.test(await k('@c/9d*2e'))&&await p.evaluate(()=>px('SIMSEK').koltuk!=='2E'));
+ok('yanlış modda komut çalışmaz (UC’de @c)',/INVALID ENTRY[\s\S]*UA modunda/.test(await k('@c/9d*2e'))&&await p.evaluate(()=>px('SIMSEK').koltuk!=='2E'));
 await k('UA');ok('mod adı yazılınca mod değişir',await p.evaluate(()=>S.mod==='UA'&&document.getElementById('mdp').textContent==='UA>'));
-await k('UR');ok('UR modunda br/ çalışmaz',/BU KOMUT UC MODUNDA/.test(await k('br/30a')));await k('UA');
+await k('UR');ok('UR modunda br/ çalışmaz',/UC modunda/.test(await k('br/30a')));await k('UA');
 {const v0=await k('.vip');ok('.vip listesi (UA)',/\.VIP/.test(v0)&&/SALONA GELEN 0 \//.test(v0));
-ok('1/y yolcu bilgisi açılmadan reddedilir',/ONCE YOLCU BILGISINI ACIN/.test(await k('1/y')));
+ok('1/y yolcu bilgisi açılmadan reddedilir',/NO PAX DISPLAYED/.test(await k('1/y')));
 const pb=await k('PAX SIMSEK');const g1=await k('1/y');await k('.vip');const v1=await p.evaluate(()=>EKR.sat.join('\n'));
 ok('PAX + 1/y: VIP salona geldi, .vip listesinde saatiyle',/YOLCU BILGISI/.test(pb)&&/VIP SALONA GELDI \d\d:\d\d/.test(g1)&&/SIMSEK\/MEHMET.*SALON \d\d:\d\d/.test(v1)&&/SALONA GELEN 1 \//.test(v1));}
 ok('@c yıldızsız reddedilir',/YILDIZ \(\*\) EKSIK/.test(await k('@c/9d 2e'))&&/YILDIZ/.test(await k('@c/9d-2e')));
@@ -62,14 +62,22 @@ ok('check-in yapan yolcuda 4G: 01',/01 ADVANCE SEATING LIMIT REACHED/.test((awai
 await k('-DENEMEYENI/ALIMR');const sr=[];for(const c of ['E','0TK9980Y'+T+'ISTESBNN1','E','9T*0212 000 00 00','E','7O*TOD','E']){const r=await k(c);if(c==='E')sr.push((r.match(/NEED [A-Z\/ ]+/)||[''])[0].trim())}
 await k('4F VIP ANKARA VALISI');await k('6PSGR');const yp=await k('E');const yn=await p.evaluate(()=>{const x=S.pax.find(q=>q.soy==='DENEMEYENI');return x&&[x.sinif,x.not]});
 ok('yeni PNR: eksik saha mesajları sırayla',sr.join('|')==='NEED INDEXABLE SEG|NEED PHONE/RLOC|NEED TKT OR T/L ITEM|NEED RCVD/RLOC',sr.join('|'));
-ok('yeni PNR kaydedilir, Quick Check listesine VIP olarak düşer',/^OK [A-Z2-9]{6}$/.test(yp.trim().split('\n')[0])&&yn&&yn[0]==='Y'&&yn[1]==='!VIP! ANKARA VALISI',JSON.stringify(yn));
+ok('yeni PNR kaydedilir, Quick Check listesine VIP olarak düşer',/^OK [A-Z2-9]{6}$/.test(yp.trim().split('\n').filter(l=>!l.startsWith('>'))[0])&&yn&&yn[0]==='Y'&&yn[1]==='!VIP! ANKARA VALISI',JSON.stringify(yn));
 ok('LV listesi yeni yolcuyu gösterir',/DENEMEYENI\/ALIMR/.test(await k('LV')+await k('MD')));
-ok('LC başka uçuş: NO FLIGHT',/NO FLIGHT TK9981/.test(await k('LCTK9981/'+T)));
+ok('LC başka uçuş: NO FLIGHT',/NO ACCESS/.test(await k('LCTK9981/'+T)));
 ok('*S1/ALL koltuk planı (bloke X)',/\*S1\/ALL/.test(await k('*S1/ALL'))&&/ 04 .*X X/.test(await k('*S1/ALL')));
 ok('kod çözme',/ANKARA ESENBOGA/.test(await k('SP*ESB'))&&/ESB$/m.test(await k('SP*/ESENBOGA')));
 ok('PMB sayım',/TTL\s+\d+/.test(await k('PMB'+U+'-B')));
-ok('arama: PNR kartı',(await (async()=>{await p.fill('#ara','pnr nasıl çağrılır');await p.waitForTimeout(300);return p.evaluate(()=>[...document.querySelectorAll('#sonuc .pk h4')].map(h=>h.textContent)[0])})())==='PNR çağırma ve görüntüleme');
-await p.fill('#ara','');await k('RESET');
+ok('arama: PNR kartı',(await (async()=>{await p.route('https://rita-bildirim.rita-8c559a.workers.dev/**',r=>r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify({kod:'S',yon:'gidis',tescil:'TC-LSA',kalkis:{apt:'IST',plan:'10:00',tahmini:'10:25',tur:'Estimated',kapi:'G2B'},inis:{apt:'ESB',plan:'11:10',tahmini:'11:32',tur:'Estimated'},kapi:'G2B'})}));
+await k('*1993');await p.waitForTimeout(700);{const c=await ek();ok('*1993 canlı uçuş kartı',/UCUS KODU\s+TK1993/.test(c)&&/IST - ESB/.test(c)&&/10:00 \/ 11:10/.test(c)&&/GECIKMELI \+25 DK/.test(c)&&/G2B/.test(c)&&/TC-LSA/.test(c),c.split('\n').slice(1,8).join(' | '))}
+await p.unroute('https://rita-bildirim.rita-8c559a.workers.dev/**');await p.route('https://rita-bildirim.rita-8c559a.workers.dev/**',r=>r.abort());
+await k('*7');await p.waitForTimeout(700);{const c=await ek();ok('canlı veri yoksa saat yazılmaz',/ALINAMADI/.test(c)&&!/STD \/ STA/.test(c))}
+await p.unroute('https://rita-bildirim.rita-8c559a.workers.dev/**');
+ok('gerçek uçuşta PNR/liste reddedilir',/NO ACCESS[\s\S]*yolcu ekranlarına erişemem/.test(await k('*TK1993/06DECIST-YILMAZ'))&&/NO ACCESS/.test(await k('LCTK1993/06DEC')));
+ok('? komut: kılavuz açıklaması',/KOLTUK DEGISTIR/.test(await k('? @c')));
+ok('? tanımsız komut',/NOT FOUND/.test(await k('? XYZQ')));
+await p.evaluate(()=>cekAc('ara'));await p.fill('#ara','pnr nasıl çağrılır');await p.waitForTimeout(300);return p.evaluate(()=>[...document.querySelectorAll('#sonuc .pk h4')].map(h=>h.textContent)[0])})())==='PNR çağırma ve görüntüleme');
+await p.evaluate(()=>cekAc('ara'));await p.fill('#ara','');await k('RESET');
 /* Eğitim dersleri: önerilen komutlarla her ders baştan sona tamamlanır */
 const dersler=await p.evaluate(()=>DERS.map(d=>d.id).filter(x=>x!=='rita'));const dsn=[];
 for(const id of dersler){await p.evaluate(i=>dersBas(i),id);for(let n=0;n<25;n++){if(!await p.evaluate(()=>DS&&DS.i<DS.d.ad.length))break;const c=await p.$('#ders-i li.su .kr2 button');if(!c)break;await c.click();await p.press('#kmt','Enter');await p.waitForTimeout(40)}if(!await p.evaluate(()=>DS&&DS.i>=DS.d.ad.length&&!!document.querySelector('#ders-i .tamam')))dsn.push(id)}
@@ -81,10 +89,10 @@ ok('gösterim: ders kendiliğinden oynar, sonunda “Şimdi ben yapayım”',awa
 await p.evaluate(()=>dersBas('bloke',1));await p.waitForFunction(()=>DS&&DS.demo!==1,null,{timeout:60000}).catch(()=>{});
 ok('gösterim mod geçişini de yazar (UC → UA)',await p.evaluate(()=>DS.demo===2&&px('CANBOLAT').koltuk==='5A'&&S.mod==='UA'));
 await p.evaluate(()=>{[...document.querySelectorAll('#ders-i .iz button')].find(b=>/Şimdi ben/.test(b.textContent)).click()});ok('“Şimdi ben yapayım” dersi baştan açar',await p.evaluate(()=>DS.demo===0&&DS.i===0));
-await p.fill('#ara','iki ricalin yerini nasıl değiştiririm');await p.waitForTimeout(300);ok('arama dersi getirir',(await p.evaluate(()=>[...document.querySelectorAll('#sonuc .pk h4')].map(h=>h.textContent)[0]))==='Ders: İki ricalin yerini değiştirme');
+await p.evaluate(()=>cekAc('ara'));await p.fill('#ara','iki ricalin yerini nasıl değiştiririm');await p.waitForTimeout(300);ok('arama dersi getirir',(await p.evaluate(()=>[...document.querySelectorAll('#sonuc .pk h4')].map(h=>h.textContent)[0]))==='Ders: İki ricalin yerini değiştirme');
 await p.click('#sonuc .pk.drs .dene button');ok('aramadan ders başlar',await p.evaluate(()=>DS&&DS.d.id==='takas'));
-await p.fill('#ara','');await p.evaluate(()=>baslat('ankara'));
-await p.click('#ritaya');await p.waitForTimeout(4000);
+await p.evaluate(()=>cekAc('ara'));await p.fill('#ara','');await p.evaluate(()=>baslat('ankara'));
+await p.evaluate(()=>cekKapat());await p.click('#ritaya');await p.waitForTimeout(4000);
 const r=await rita.evaluate(()=>{const f=D.F.find(x=>/TK9980/.test(x));if(!f)return null;const P=D.P[f]||[];return{n:P.length,fidan:(P.find(q=>/Fidan/.test(q.n))||{}).mai||0,kurt:(P.find(q=>/Kurtulmuş/.test(q.n))||{}).seat||''}});
 ok('RITA’ya gönder: uçuş ve VIP’ler RITA’da',r&&r.n>=18,JSON.stringify(r));
 ok('bakan korumasi bakana bağlanır (bakan yardımcısına değil)',r&&r.fidan>=1,JSON.stringify(r));
@@ -92,17 +100,17 @@ await p.waitForFunction(()=>!!PLAN,null,{timeout:20000}).catch(()=>{});const pl=
 ok('RITA planı simülasyona döner (rical sırası + adımlar)',pl&&pl.n>=15&&pl.ilk===2&&pl.a>0&&/^(UA · @c\/\d+[a-f]\*\d+[a-f]|UC · brx\/\d+[a-f])$/.test(pl.btn),JSON.stringify(pl));
 {const md=pl.btn.slice(0,2);if(md!=='UA')await k(md)}await p.fill('#kmt',pl.btn.slice(5));await p.press('#kmt','Enter');await p.waitForTimeout(3500);
 const pl2=await p.evaluate(()=>PLAN&&PLAN.adim.length);ok('adım uygulanınca plan kendiliğinden güncellenir',pl2!=null&&pl2<pl.a,pl.a+' → '+pl2);
-const ara=async q=>{await p.fill('#ara',q);await p.waitForTimeout(300);return p.evaluate(()=>[...document.querySelectorAll('#sonuc .pk h4')].map(h=>h.textContent))};
+const ara=async q=>{await p.evaluate(()=>cekAc('ara'));await p.fill('#ara',q);await p.waitForTimeout(300);return p.evaluate(()=>[...document.querySelectorAll('#sonuc .pk h4')].map(h=>h.textContent))};
 ok('arama: Boardlama nasıl yapılır',(await ara('Boardlama nasıl yapılır'))[0]==='Boarding (biniş) işlemi');
 {const b1=(await ara('BEBEK NASIL GİRİLİR'))[0],b2=(await ara('bebek nasil girilir'))[0];ok('arama: Türkçe/İngilizce harf ve büyük harf farkı yok',b1===b2&&/^(Bebek \(INF\) ekleme|Ders: Bebek girme)/.test(b1),b1)}
 ok('arama: kısaltma ve eksik yazım',(await ara('ublk'))[0]==='Bloke koltuğu açma ve bloke koyma'&&(await ara('koltk degstr'))[0]==='Koltuk değiştirme'&&(await ara('chekin'))[0]==='Check-in yapma');
 ok('arama: anlamsal (offload = uçuştan çıkarma)',(await ara('yolcuyu uçuştan düşürme'))[0]==='Offload (yolcuyu uçuştan çıkarma)');
-await p.click('#ara');ok('sayfada parola kutusu yok (yer imi çalışır)',await p.evaluate(()=>!document.querySelector('input[type=password]')));
+await p.evaluate(()=>cekAc('ara'));await p.click('#ara');ok('sayfada parola kutusu yok (yer imi çalışır)',await p.evaluate(()=>!document.querySelector('input[type=password]')));
 /* GOM notlarını açma: uydurma içerikli, deneme parolalı paket (gerçek Soren paketi ve parolası kullanılmaz) */
 const{webcrypto:wc}=require('crypto');const sahte='<script>var D=[\n{c:"salon",t:"Deneme CIP salonu",b:[],k:"cip salon giris",s:"Deneme salon metni.",d:[["Giriş","Kart ve biniş kartı gösterilir."]]}\n];\nvar KN='+JSON.stringify([{t:'Deneme boarding notu',k:'boarding binis',g:'Deneme',a:['Adımlar: A → B → C'],d:[]},{t:'Deneme bebek notu',k:'bebek inf',g:'Deneme',a:['Deneme'],d:[]}])+';\nekle("troya",["Deneme boarding notu"]);</'+'script>';
 const salt=wc.getRandomValues(new Uint8Array(16)),iv=wc.getRandomValues(new Uint8Array(12)),bk=await wc.subtle.importKey('raw',new TextEncoder().encode('deneme-parola'),'PBKDF2',false,['deriveKey']),key=await wc.subtle.deriveKey({name:'PBKDF2',salt,iterations:1000,hash:'SHA-256'},bk,{name:'AES-GCM',length:256},false,['encrypt']),ct=new Uint8Array(await wc.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(sahte))),B64=x=>Buffer.from(x).toString('base64');
 await p.route(/saha\/veri\.json/,r=>r.fulfill({contentType:'application/json',body:JSON.stringify({v:1,it:1000,s:B64(salt),i:B64(iv),c:B64(ct)})}));
-await p.click('#gka');await p.fill('.pp input','yanlis');await p.click('.pp button[type=submit]');await p.waitForTimeout(800);
+await p.evaluate(()=>cekAc('ara'));await p.click('#gka');await p.fill('.pp input','yanlis');await p.click('.pp button[type=submit]');await p.waitForTimeout(800);
 ok('yanlış parolada notlar açılmaz',await p.evaluate(()=>NOT.length===0&&!!document.querySelector('.pp')));
 await p.fill('.pp input','deneme-parola');await p.click('.pp button[type=submit]');await p.waitForTimeout(1200);
 const n=await p.evaluate(()=>[NOT.length,!document.querySelector('.pp'),!document.querySelector('input[type=password]')]);ok('doğru parolayla notlar açılır, parola kutusu kapanır',n[0]===3&&n[1]&&n[2],JSON.stringify(n));
