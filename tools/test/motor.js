@@ -73,6 +73,16 @@ ok('otomatik tamamlama ile uçuş eklenir',ac===1&&await p.evaluate(()=>{const j
 const tp=await p.evaluate(()=>{const n0=PER().length;A.moPerToplu();$('pt-l').value='1. Deneme Kişi Bir\nDeneme Kişi İki tecrübeli ankara tam\nDeneme Üç masa 12345\nTek\nDeneme Kişi Bir';A.moPerTopluKaydet();
   const x2=PER().find(x=>x.ad==='Deneme Kişi İki'),x3=PER().find(x=>x.ad==='Deneme Üç');return{n:PER().length-n0,kd:!!(x2&&x2.kd&&x2.ank===3),masa:!!(x3&&moRol(x3.id,opsGun)==='masa'&&x3.sic==='12345')}});
 ok('toplu personel ekleme: 3 kişi, tecrübe/Ankara/masa/sicil okundu, tekrar ve tek kelime atlandı',tp.n===3&&tp.kd&&tp.masa,JSON.stringify(tp));
+/* yoğun gün: 12 uçak takip, 14:30–23:10 arası 53 uçuş → herkes 5–7 görev, çakışma yok */
+const yg=await p.evaluate(()=>{const g0=opsGun,d=new Date(Date.now()+2*864e5),g=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');opsGun=g;
+  const P=PGN()[g]={};PER().forEach((x,i)=>{if(i>=16)P[x.id]='izin';else if(i<2)P[x.id]='filling';else if(i<4)P[x.id]='masa'});
+  const H=['ESB','ESB','ESB','ADB','AYT','TZX','DIY','GZT','KYA'],T=[];for(let i=0,t=870;t<=1390;t+=10,i++){const ge=i%2,h=H[i%H.length],no='TK'+(5000+i),hm=moHm(t),ek=i%5===0?' 2 2vip':i%9===0?' 5 bakan':' 3';
+    T.push(ge?no+' '+h+'-IST '+hm+ek:no+' '+hm+' '+h+ek);LIVE.ucuslar['yg'+i]={no,hat:ge?h+'-IST':'IST-'+h,kalkis:hm,inis:hm,yon:ge?'gelis':'gidis',zaman:new Date().toISOString()}}delete LIVE._k;
+  const o=moUcusOku(T.join('\n'),g);OPU()[g]=o.out.map(u=>u.f);o.out.forEach(u=>{const m={};if(u.pax!=null)m.pax=u.pax;if(u.vip!=null)m.vip=u.vip;if(u.bakan!=null)m.bakan=u.bakan;MOX()[u.f]=m});
+  moPlanla(g);const C=moCtx(g),N=PER().filter(x=>moRol(x.id,g)==='havuz').map(x=>moYuk(C,x.id).n);
+  const r={u:o.out.length,k:N.length,n:Math.min(...N)+'-'+Math.max(...N),eks:C.J.filter(j=>moAt(C,j.f).length<j.b.n).length,cak:GOR().filter(a=>a.gun===g&&moCak(C,a.per,C.by[a.f])).length};
+  delete PGN()[g];delete OPU()[g];D.GOR=GOR().filter(a=>a.gun!==g);opsGun=g0;return r});
+ok('yoğun gün: 12 kişiye 53 uçuş, herkes 5–7 görev, eksik ve çakışma yok',yg.k===12&&yg.u===53&&(([a,b])=>a>=5&&b<=7)(yg.n.split('-').map(Number))&&yg.eks===0&&yg.cak===0,JSON.stringify(yg));
 await p.evaluate(()=>{localStorage.setItem('x','1')});await p.reload();await p.waitForTimeout(900);
 ok('kalıcı: kadro görevleri ve uçuş bilgileri yenilemede kalır',await p.evaluate(()=>Object.keys(D.PGN||{}).length===1&&Object.keys(D.OPU||{}).length===1&&Object.keys(D.MOX||{}).length>=30&&PER().some(x=>x.ad==='Deneme Üç')));
 console.log('err',JSON.stringify(er));await b.close()})();
