@@ -107,6 +107,8 @@ const yg=await p.evaluate(()=>{const g0=opsGun,d=new Date(Date.now()+2*864e5),g=
 ok('yoğun gün: 12 kişiye 53 uçuş, herkes 5–7 görev, eksik ve çakışma yok',yg.k===12&&yg.u===53&&(([a,b])=>a>=5&&b<=7)(yg.n.split('-').map(Number))&&yg.eks===0&&yg.cak===0,JSON.stringify(yg));
 const fl=await p.evaluate(()=>{moAdim='ucus';tab='ops';render();const n=k=>{A.moFl({k});return document.querySelectorAll('.mo-tl .mo-tr').length};const r={hep:n('hep'),gi:n('gi'),ge:n('ge'),ank:n('ank'),sa:document.querySelectorAll('.mo-sa').length};A.moFl({k:'hep'});r.top=r.gi+r.ge===r.hep;return r});
 ok('uçuş listesi süzgeci (gidiş/geliş/Ankara) ve saat başlıkları',fl.top&&fl.ank>0&&fl.ank<fl.hep&&fl.sa>3,JSON.stringify(fl));
+const pt=await p.evaluate(()=>{const n0=PER().length,g0=GOR().length;A.moPerTemizle();A.moPerTemizleYap();const r={bos:PER().length===0&&GOR().length===0,toplu:!!$('pt-l')};undoFn();r.geri=PER().length===n0&&GOR().length===g0;closeSheet();return r});
+ok('personel listesi toplu temizlenir, yeni liste penceresi açılır, geri alınır',pt.bos&&pt.toplu&&pt.geri,JSON.stringify(pt));
 const gc=await p.evaluate(()=>{const d=new Date(Date.now()-864e5),g=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),g0=opsGun;opsGun=g;OPU()[g]=['TK8001 IST-ESB 09:00','TK8002 IST-ADB 10:00','TK8003 ESB-IST 11:00'];
   const r={bas:moCtx(g).J.every(j=>j.bas)};tab='ops';A.moAdim({k:'ucus'});render();r.x=document.querySelectorAll('.mo-tl .mo-tx').length;
   A.moSil({k:'TK8001 IST-ESB 09:00'});r.sil=moCtx(g).J.length===2;undoFn();r.geri=moCtx(g).J.length===3;
