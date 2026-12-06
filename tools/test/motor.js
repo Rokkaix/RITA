@@ -73,6 +73,12 @@ ok('otomatik tamamlama ile uçuş eklenir',ac===1&&await p.evaluate(()=>{const j
 const tp=await p.evaluate(()=>{const n0=PER().length;A.moPerToplu();$('pt-l').value='1. Deneme Kişi Bir\nDeneme Kişi İki tecrübeli ankara tam\nDeneme Üç masa 12345\nTek\nDeneme Kişi Bir';A.moPerTopluKaydet();A.moOnerKapat();
   const x2=PER().find(x=>x.ad==='Deneme Kişi İki'),x3=PER().find(x=>x.ad==='Deneme Üç');return{n:PER().length-n0,kd:!!(x2&&x2.kd&&x2.ank===3),masa:!!(x3&&moRol(x3.id,opsGun)==='masa'&&x3.sic==='12345')}});
 ok('toplu personel ekleme: 3 kişi, tecrübe/Ankara/masa/sicil okundu, tekrar ve tek kelime atlandı',tp.n===3&&tp.kd&&tp.masa,JSON.stringify(tp));
+/* rötar yazımı: TK… 15:00 (15:50) → çakışan atama için öneri, onaysız değişmez */
+const rt=await p.evaluate(()=>{const g=opsGun,C=moCtx(g);let a=null,b=null;for(const x of PER()){const L=GOR().filter(z=>z.gun===g&&z.per===x.id&&C.by[z.f]&&!C.by[z.f].bas).map(z=>[z,C.by[z.f]]).sort((p,q)=>p[1].s-q[1].s);for(let i=0;i+1<L.length;i++){if(!MOX()[L[i][1].f]||!MOX()[L[i][1].f].saat){a=L[i];b=L[i+1];break}}if(a)break}
+  const j=a[1],yeni=moHm(j.t+(b[1].s-j.e)+20),sat=flNo(j.f)+' '+hatOf(j.f)+' '+j.f.split(' ').pop()+' ('+yeni+')',per=a[0].per;
+  A.moUcusEkle();$('mo-ul').value=sat;A.moUcusKaydet();const O=window._moO,r={sat,acik:!!O,satir:O?O.R.some(x=>x.id===a[0].id&&x.eski===per):false,degismedi:a[0].per===per,saat:(MOX()[j.f]||{}).saat===yeni};
+  A.moOnerUygula();const C2=moCtx(g);r.cozuldu=!moCak(C2,a[0].per,C2.by[j.f])&&a[0].per!==per;r.cak=GOR().filter(z=>z.gun===g&&C2.by[z.f]&&moCak(C2,z.per,C2.by[z.f])).length;return r});
+ok('rötar yazımı (parantezli saat): çakışan atama için öneri sunulur, onaysız değişmez, onayla çakışma kalkar',rt.acik&&rt.satir&&rt.degismedi&&rt.saat&&rt.cozuldu&&rt.cak===0,JSON.stringify(rt));
 /* elle müdahale ve toplu temizleme */
 const em=await p.evaluate(()=>{const g=opsGun,C=moCtx(g),j=C.J.find(j=>!j.bas&&!j.ip&&j.b.n===1&&moAt(C,j.f).length===1),a=moAt(C,j.f)[0],p0=a.per,r={};
   A.opsSil({k:a.id});const C1=moCtx(g),A1=moAt(C1,j.f);r.yerine=A1.length===1&&A1[0].per!==p0;
