@@ -531,6 +531,7 @@ details.bilgi[open]>summary{margin-bottom:2px}
 .mo-op{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:7px 10px;border:0;border-radius:8px;background:none;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
 .mo-op:hover,.mo-op:focus{background:#eef2f8;outline:none}.mo-op:focus-visible{box-shadow:inset 0 0 0 2px var(--navy)}.mo-op>b{font-size:15px;min-width:46px}.mo-op .tx{flex:1;min-width:0;font-size:13.5px}.mo-op small{display:block;font-size:11.5px;color:#475467;margin-top:1px}
 .mo-dr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:12px 0 6px;font-size:13px;color:#344054}.mo-d b{font-family:var(--mono);margin-right:3px}.mo-d.iy b{color:#067647}.mo-d.kt{color:#b42318;font-weight:600}.mo-dr .sp{flex:1}
+.mo-uzi{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0}.mo-tz{display:grid;gap:8px}.mo-tz .btn{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:11px 14px;height:auto}.mo-tz small{font-weight:400;font-size:12px;opacity:.75}
 .mo-oto{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#344054;cursor:pointer}.mo-oto input{width:18px;height:18px}
 .mg-lj{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11.5px;color:#475467;margin:8px 0 4px}.mg-lj span{display:inline-flex;align-items:center;gap:5px}.mg-lj i{width:14px;height:10px;border-radius:3px;display:inline-block}
 .mg-lj .gi{background:#2f4a7a}.mg-lj .gl{background:#17695f}.mg-lj .kr{background:#fff;box-shadow:inset 0 0 0 2px #a3192e}.mg-lj .ek{background:#fff;box-shadow:inset 0 0 0 1.5px #a3192e;border-style:dashed}
@@ -782,7 +783,7 @@ const KEY='priora';
 function fresh(){return{v:7,R:RS.slice(),F:FL0.slice(),cur:'',S:{},P:{},C:{},U:UP0.slice(),add:[],del:[],EQ:{},lock:10,cred:null,N:{},C9:{b:[],s:[]},m9:1,GMn:{},PO:{},CH:[],CHx:{},AC:{}}}
 let D=fresh();
 function load(){let o=null;try{o=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
-  if(o){['R','F','cur','S','P','C','EQ','lock','cred','N','C9','GMn','PO','CH','CHx','AC','TT','sfSig','m10','FT','SH','ACX','FA','PER','GOR','FOTO','YL','TEY','KRS','KLT','EK','KUR','SAHA','SRN','duz','QCU','KD','BH','UPG','BK','ELLE','qcg','useBlk','MOX','OPU','PGN','MOL','MOA'].forEach(k=>{if(o[k]!=null)D[k]=o[k]});
+  if(o){['R','F','cur','S','P','C','EQ','lock','cred','N','C9','GMn','PO','CH','CHx','AC','TT','sfSig','m10','FT','SH','ACX','FA','PER','GOR','FOTO','YL','TEY','KRS','KLT','EK','KUR','SAHA','SRN','duz','QCU','KD','BH','UPG','BK','ELLE','qcg','useBlk','MOX','OPU','PGN','MOL','MOA','OPH','MOR'].forEach(k=>{if(o[k]!=null)D[k]=o[k]});
     if(Array.isArray(o.add))D.add=o.add.map(a=>a.length>=6?a:[a[0],a[1],a[2],a[3]||'',0,'','']);
     if(Array.isArray(o.del))D.del=o.del;
     ['EK','KLT'].forEach(k=>{if(D[k])Object.keys(D[k]).forEach(f=>{if(!D.F.includes(f))delete D[k][f]})});
@@ -1995,7 +1996,7 @@ const iptalMi=f=>{const u=liveRec(f);return!!(u&&u.durum_kod==='C')};
    Her uçuş için meşguliyet penceresi ve gereken personel sayısı hesaplanır; havuzdaki personel uygunluk puanıyla
    (çakışma = 0, iş yükü dengesi, Ankara/protokol tecrübesi, dinlenme) atanır. Başlamış ve gönderilmiş görevlere dokunulmaz. */
 const MO={gap:10,gidis:70,gidisYog:75,teslim:20,hazir:10,gelis:35,gelisKrt:55,yogun:12,sogu:20,ardisik:30,kadro:20,gMin:5,gMax:7};
-const MOX=()=>D.MOX=D.MOX||{},OPU=()=>D.OPU=D.OPU||{},PGN=()=>D.PGN=D.PGN||{},MOL=()=>D.MOL=D.MOL||{};
+const OPH=()=>D.OPH=D.OPH||{},MOR=()=>D.MOR=D.MOR||{},MOX=()=>D.MOX=D.MOX||{},OPU=()=>D.OPU=D.OPU||{},PGN=()=>D.PGN=D.PGN||{},MOL=()=>D.MOL=D.MOL||{};
 const ROLLER={havuz:'Uçak takip',filling:'Filling',masa:'Masa',izin:'İzin / rapor'};
 const moRol=(pid,g)=>(PGN()[g]||{})[pid]||'havuz';
 const moKidem=x=>!!(x&&(x.kd||(+x.ank||0)>=2));
@@ -2015,7 +2016,7 @@ function moBilgi(f){const V=D.P[f]||[],o=MOX()[f]||{};
 function moPencere(f){const b=moBilgi(f),t=moSaat(f);
   if(gelisMi(f)){const d=(b.bakan||b.pax>=MO.yogun)?MO.gelisKrt:MO.gelis;return{s:t-MO.hazir,e:t+d,t,b,ge:1,hz:t-MO.hazir}}
   const on=(b.pax>=MO.yogun||b.bakan)?MO.gidisYog:MO.gidis;return{s:t-on,e:t-MO.teslim,t,b,ge:0,hz:t-MO.teslim}}
-function moIsler(g){const S=new Set();D.F.forEach(f=>{if((D.P[f]||[]).length)S.add(f)});(OPU()[g]||[]).forEach(f=>S.add(f));GOR().forEach(a=>{if(a.gun===g)S.add(a.f)});
+function moIsler(g){const S=new Set();D.F.forEach(f=>{if((D.P[f]||[]).length)S.add(f)});(OPU()[g]||[]).forEach(f=>S.add(f));GOR().forEach(a=>{if(a.gun===g)S.add(a.f)});(OPH()[g]||[]).forEach(f=>S.delete(f));
   return[...S].map(f=>Object.assign({f,ip:iptalMi(f),m:(OPU()[g]||[]).includes(f)},moPencere(f))).sort((a,b)=>a.s-b.s||b.b.kritik-a.b.kritik||a.f.localeCompare(b.f))}
 /* bağlam önbelleği: aynı dakika ve aynı uçuş/atama/kapı verisinde yeniden hesaplanmaz */
 const _MOC={};function moCtx(g){const sig=[g,moSimdi(),D.F.length,D.F.reduce((s,f)=>s+(D.P[f]||[]).reduce((t,p)=>t+(p.pax||1)+(+p.mai||0)+(ustMu(p.rank)?100:0),0)+(D.P[f]||[]).length*1000,0),JSON.stringify(MOX()),JSON.stringify(OPU()[g]||[]),GOR().filter(a=>a.gun===g).map(a=>a.f).join('|'),LIVE&&LIVE.guncel].join('#');if(_MOC[g]&&_MOC[g].s===sig)return _MOC[g].c;const c=moCtx0(g);_MOC[g]={s:sig,c};return c}
@@ -2029,6 +2030,7 @@ function moIst(C){const H=PER().filter(x=>moRol(x.id,C.g)==='havuz').map(x=>moYu
 /* uygunluk puanı S (0 = atanamaz): yük dengesi (uçuş sayısı ve görev dakikası) + dinlenme + Ankara tecrübesi */
 function moSkor(C,x,j,ist){const r=moRol(x.id,C.g),y=moYuk(C,x.id);if(r!=='havuz')return{s:0,y,n:ROLLER[r]};
   if(GOR().some(a=>a.gun===C.g&&a.per===x.id&&a.f===j.f))return{s:0,y,n:'Bu uçuşta görevli'};
+  if(((MOR()[C.g]||{})[j.f]||[]).includes(x.id))return{s:0,y,n:'Bu uçuştan elle çıkarıldı'};
   const c=moCak(C,x.id,j);if(c)return{s:0,y,n:'Yetişemez · '+flNo(c.f)+' '+moHm(c.s)+'–'+moHm(c.e)};
   const ank=Math.min(3,+x.ank||0),N=[];let s=70-15*(y.n-ist.nMin)-0.12*(y.dk-ist.dkMin)+(j.ge?3:-3)*((y.n-y.ge)-y.ge)/Math.max(1,y.n);
   if(y.n>=MO.gMax){s-=40;N.push('günlük '+MO.gMax+' görev doldu')}
@@ -2132,7 +2134,7 @@ function vOps(){{const sin=new Date(Date.now()-7*864e5).toISOString().slice(0,10
    +'<div class="mo-vb" role="group" aria-label="Vardiya kadrosu">'+st(PER().length,'Kadro')+st(K.havuz,'Uçak takip')+st(K.filling,'Filling')+st(K.masa,'Masa')+st(K.izin,'İzin / rapor',K.izin?'gri':'')
    +'<div class="mo-vba"><button class="btn pri" data-a="moPerEkle" type="button">+ Personel ekle</button><button class="btn" data-a="moPerCikar" type="button">Personel çıkar</button><button class="btn" data-a="moKadroAc" type="button">Kadro</button></div></div>'
    +'<div class="mo-ara"><label class="lbl" for="ops-q">Uçuş ekle</label><div class="mo-cb"><input class="field" id="ops-q" data-q="ops" value="'+esc(opsQ)+'" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="ops-fl" aria-expanded="'+(opsQ?'true':'false')+'" placeholder="Uçuş kodu, saat ya da şehir · örn. 2122, 07:00, Ankara"><div id="ops-fl" class="mo-ac" role="listbox" aria-label="Eşleşen uçuşlar">'+opsFlHtml()+'</div></div><button class="btn sm mo-tp" data-a="moUcusEkle" type="button">Toplu giriş</button></div>'
-   +'<div class="mo-dr" role="status"><span class="mo-d"><b>'+C.J.filter(j=>!j.ip).length+'</b> uçuş</span><span class="mo-d'+(eks.length?' kt':' iy')+'"><b>'+eks.length+'</b> personel eksik</span><span class="mo-d'+(cak?' kt':' iy')+'"><b>'+cak+'</b> çakışma</span>'+moGorevOzet(C)+'<span class="sp"></span><label class="mo-oto"><input type="checkbox" id="mo-oto"'+(D.MOA!==false?' checked':'')+'> Otomatik ata</label><button class="btn sm" data-a="moPlanlaBas" type="button">Yeniden dengele</button></div>'
+   +'<div class="mo-dr" role="status"><span class="mo-d"><b>'+C.J.filter(j=>!j.ip).length+'</b> uçuş</span><span class="mo-d'+(eks.length?' kt':' iy')+'"><b>'+eks.length+'</b> personel eksik</span><span class="mo-d'+(cak?' kt':' iy')+'"><b>'+cak+'</b> çakışma</span>'+moGorevOzet(C)+'<span class="sp"></span><label class="mo-oto"><input type="checkbox" id="mo-oto"'+(D.MOA!==false?' checked':'')+'> Otomatik ata</label><button class="btn sm" data-a="moPlanlaBas" type="button">Yeniden dengele</button><button class="btn sm" data-a="moTemizle" type="button">Temizle</button></div>'
    +moGantt(C)
    +(L.length?'<div class="mo-l" aria-label="Son işlemler">'+L.map(l=>'<span><i>'+new Date(l.t).toTimeString().slice(0,5)+'</i>'+esc(l.m)+'</span>').join('')+'</div>':'')
    +'</section>'
@@ -2163,7 +2165,7 @@ function moRadarHtml(f){const C=moCtx(opsGun),j=C.by[f];if(!j)return'';const R=m
    +'<div class="os-t">UYGUN PERSONEL · '+uy.length+'</div>'
    +(uy.length?'<div class="mo-r" role="list">'+uy.map((r,i)=>'<div class="mo-ri" role="listitem"><span class="mo-sk" style="--p:'+r.s+'%" aria-label="Uygunluk yüzde '+r.s+'"><b>'+r.s+'%</b></span><span class="tx"><b>'+(i===0?'★ ':'')+esc(r.x.ad)+'</b>'+(moKidem(r.x)?' <span class="tag">TECRÜBELİ</span>':'')
      +'<small>Vardiyada '+r.y.n+' uçuş · '+r.y.dk+' dk'+(r.x.ank?' · Ankara '+r.x.ank+'/3':'')+(r.bos!=null?' · önceki görevden '+r.bos+' dk sonra':'')+'</small>'+(r.n?'<small class="uy">'+esc(r.n)+'</small>':'')+'</span><button class="btn sm gold" data-a="moAta" data-k="'+esc(f)+'" data-p="'+r.x.id+'" type="button" aria-label="'+esc(r.x.ad)+' ata">Ata</button></div>').join('')+'</div>':'<p class="note">Bu saatte müsait personel yok.</p>')
-   +(uz.length?'<details class="mo-uz"><summary>Uygun olmayan · '+uz.length+'</summary>'+uz.map(r=>'<div><b>'+esc(r.x.ad)+'</b> <small>'+esc(r.n)+'</small></div>').join('')+'</details>':'')}
+   +(uz.length?'<details class="mo-uz"><summary>Uygun olmayan · '+uz.length+'</summary>'+uz.map(r=>'<div class="mo-uzi"><span><b>'+esc(r.x.ad)+'</b> <small>'+esc(r.n)+'</small></span>'+(/^(Yetişemez|Bu uçuştan elle)/.test(r.n)?'<button class="btn sm" data-a="moAta" data-k="'+esc(f)+'" data-p="'+r.x.id+'" type="button" aria-label="'+esc(r.x.ad)+' yine de ata">Yine de ata</button>':'')+'</div>').join('')+'</details>':'')}
 function perListe(){const T=toks(perQ),C=moCtx(opsGun);return PER().filter(x=>!T.length||T.every(w=>norm([x.ad,x.sic,x.kur,x.gr].join(' ')).includes(w))).sort((a,b)=>a.ad.localeCompare(b.ad,'tr')).map(x=>{const r=moRol(x.id,opsGun),y=moYuk(C,x.id);
   return'<div class="li mo-pl'+(r!=='havuz'?' sb':'')+'"><button type="button" class="tx" data-a="perDuz" data-k="'+x.id+'"><span class="nm">'+esc(x.ad)+'</span>'+(moKidem(x)?' <span class="tag">TECRÜBELİ</span>':'')+'<br><span class="ti">'+esc([x.sic?'Sicil '+x.sic:'',x.ank?'Ankara '+x.ank+'/3':'',r==='havuz'?y.n+' uçuş · '+y.dk+' dk':''].filter(Boolean).join(' · '))+'</span>'
    +(y.L.length?'<span class="pg">'+y.L.sort((a,b)=>a.s-b.s).map(j=>'<i class="'+(moCak(C,x.id,j)?'c':'')+'">'+moHm(j.t)+' '+esc(flNo(j.f))+'</i>').join('')+'</span>':'')+'</button>'
@@ -3292,7 +3294,23 @@ const A={
  opsSec(d){opsF=d.k;opsYon=gelisMi(d.k)?'gelis':'gidis';render();setTimeout(()=>{const e=$('ops-sec');if(e)e.scrollIntoView({behavior:'smooth'})},50)},
  opsYon(d){opsYon=d.k;render()},
  yonSec(d){window._yon=d.k;window._hf='';const f=D.F.find(fOK);if(f&&!fOK(D.cur)){D.cur=f;save()}render()},
- opsSil(d){D.GOR=GOR().filter(x=>x.id!==d.k);save();render();toast('Atama silindi')},
+ opsSil(d){const a=GOR().find(x=>x.id===d.k);if(!a)return;const g=a.gun,R_=MOR()[g]=MOR()[g]||{},L=R_[a.f]=R_[a.f]||[],per=(PER().find(x=>x.id===a.per)||{}).ad||'';if(!L.includes(a.per))L.push(a.per);
+  const once=GOR().slice();D.GOR=GOR().filter(x=>x!==a);moDenetle(g,1);const yeni=GOR().filter(x=>x.gun===g&&x.f===a.f&&!once.includes(x)).map(x=>(PER().find(y=>y.id===x.per)||{}).ad).filter(Boolean);
+  moLog(g,flNo(a.f)+' · '+per+' elle çıkarıldı'+(yeni.length?' → '+yeni.join(', '):''));save();render();
+  toast(per+' çıkarıldı'+(yeni.length?' · yerine '+yeni.join(', '):''),()=>{D.GOR=once;R_[a.f]=(R_[a.f]||[]).filter(z=>z!==a.per);save();render()})},
+ moSabitle(d){const a=GOR().find(x=>x.id===d.k);if(!a)return;a.oto=a.oto?0:1;save();render();toast(a.oto?'Otomatik atamaya döndü':'Sabitlendi · yeniden dengelemede değişmez')},
+ moTemizle(){const g=opsGun,C=moCtx(g),n=C.J.filter(j=>!j.bas).length,a=GOR().filter(x=>x.gun===g&&C.by[x.f]&&!C.by[x.f].bas).length;
+  sheet('<h2>Temizle · '+esc(fmtD(opsGun))+'</h2><p class="sub">Başlamış görevlere dokunulmaz</p>'
+   +'<div class="mo-tz"><button class="btn" data-a="moTemizleYap" data-k="oto" type="button"><b>Otomatik atamaları kaldır</b><small>Elle ve sabitlenen atamalar kalır · otomatik atama kapanır</small></button>'
+   +'<button class="btn" data-a="moTemizleYap" data-k="ata" type="button"><b>Tüm atamaları kaldır · '+a+'</b><small>Uçuşlar kalır · otomatik atama kapanır</small></button>'
+   +'<button class="btn dng" data-a="moTemizleYap" data-k="hep" type="button"><b>Uçuşları ve atamaları temizle · '+n+' uçuş</b><small>Gün boş başlar</small></button></div>')},
+ moTemizleYap(d){const g=opsGun,C=moCtx(g),snap={opu:(OPU()[g]||[]).slice(),oph:(OPH()[g]||[]).slice(),gor:GOR().slice(),mor:JSON.stringify(MOR()[g]||{}),moa:D.MOA},bas=f=>C.by[f]&&C.by[f].bas;
+  let m='';
+  if(d.k==='oto'){D.GOR=GOR().filter(x=>!(x.gun===g&&x.oto&&!bas(x.f)));D.MOA=false;m='Otomatik atamalar kaldırıldı'}
+  else if(d.k==='ata'){D.GOR=GOR().filter(x=>!(x.gun===g&&!bas(x.f)));D.MOA=false;delete MOR()[g];m='Tüm atamalar kaldırıldı'}
+  else{const F=C.J.filter(j=>!j.bas).map(j=>j.f);D.GOR=GOR().filter(x=>!(x.gun===g&&!bas(x.f)));OPU()[g]=(OPU()[g]||[]).filter(f=>bas(f));const H=OPH()[g]=OPH()[g]||[];F.forEach(f=>{if(!H.includes(f))H.push(f)});delete MOR()[g];opsF='';m=F.length+' uçuş temizlendi'}
+  moLog(g,m);save();closeSheet();render();
+  toast(m,()=>{OPU()[g]=snap.opu;OPH()[g]=snap.oph;if(!snap.oph.length)delete OPH()[g];D.GOR=snap.gor;MOR()[g]=JSON.parse(snap.mor);D.MOA=snap.moa;save();render()})},
  perYeni(){sheet('<h2>Personel ekle</h2>'+perForm({})+'<div class="row-btns" style="margin-top:12px"><button class="btn pri" data-a="perKaydet" type="button">Kaydet</button></div>')},
  perDuz(d){const x=PER().find(y=>y.id===d.k);if(!x)return;sheet('<h2>Personel</h2>'+perForm(x)+'<div class="row-btns" style="margin-top:12px"><button class="btn pri" data-a="perKaydet" data-k="'+x.id+'" type="button">Kaydet</button><button class="btn dng" data-a="perSilSor" data-k="'+x.id+'" type="button">Listeden çıkar</button></div>')},
  perKaydet(d){const v=i=>($(i).value||'').trim(),ad=v('pe-a'),tel=v('pe-t'),sic=v('pe-s'),kur=v('pe-k'),tel2=v('pe-t2'),gr=v('pe-g'),nt=v('pe-n'),ank=+(($('pe-ank')||{}).value||0),kd=!!($('pe-kd')||{}).checked;
@@ -3759,9 +3777,9 @@ function opsSecHtml(f,V){const ge=gelisMi(f);opsYon=ge?'gelis':'gidis';const G=G
   return '<section class="panel" id="ops-sec"><div class="os-b"><div><div class="os-n mono">'+esc(f.split(' ')[0])+' · '+esc(rotaAd(f)||hatOf(f)||'')+'</div><span class="os-y '+(ge?'gelis':'gidis')+'">'+(ge?'GELİŞ · KARŞILAMA':'GİDİŞ · UĞURLAMA')+'</span>'+'</div><button class="btn sm" data-a="opsKapat" type="button" aria-label="Kapat">✕</button></div>'
    +saatSatir(f,opsGun)
    +'<div class="os-t">GÖREVLİ PERSONEL · '+G.length+' / '+((moCtx(opsGun).by[f]||{b:{n:1}}).b.n)+'</div>'
-   +(G.length?G.map(a=>{const per=P.find(x=>x.id===a.per)||{};return '<div class="uca-r"><span class="uca-a"><b>'+esc(per.ad||'—')+'</b><span>'+(a.oto?'Otomatik':'Elle')+'</span></span><button class="btn sm dng" data-a="opsSil" data-k="'+a.id+'" type="button" aria-label="'+esc(per.ad||'')+' görevini kaldır">Kaldır</button></div>'}).join(''):'<p class="note" style="margin:2px 0 6px">Henüz personel atanmadı.</p>')
+   +(G.length?G.map(a=>{const per=P.find(x=>x.id===a.per)||{};return '<div class="uca-r"><span class="uca-a"><b>'+esc(per.ad||'—')+'</b><span>'+(a.oto?'Otomatik':'Sabit')+'</span></span><button class="btn sm" data-a="moSabitle" data-k="'+a.id+'" type="button">'+(a.oto?'Sabitle':'Sabiti kaldır')+'</button><button class="btn sm dng" data-a="opsSil" data-k="'+a.id+'" type="button" aria-label="'+esc(per.ad||'')+' görevini kaldır">Kaldır</button></div>'}).join(''):'<p class="note" style="margin:2px 0 6px">Henüz personel atanmadı.</p>')
    +moRadarHtml(f)
-   +((OPU()[opsGun]||[]).includes(f)?'<div class="row-btns" style="margin-top:8px"><button class="btn sm dng" data-a="moSil" data-k="'+esc(f)+'" type="button">Takipten çıkar</button></div>':'')
+   +'<div class="row-btns" style="margin-top:8px"><button class="btn sm dng" data-a="moSil" data-k="'+esc(f)+'" type="button">Uçuşu listeden çıkar</button></div>'
    +'<div class="os-t">VIP YOLCULAR · '+V.length+'<span class="sp"></span><button class="btn sm" data-a="opsUcusAc" type="button">Uçuş ekranında aç ›</button></div>'
    +(V.length?V.map(p=>'<button type="button" class="li" data-a="opsPax" data-id="'+p.id+'"><span class="seatbadge'+(p.seat?(p.cab==='E'?' e':''):' none')+'" style="min-width:42px;padding:6px 4px;font-size:12.5px">'+esc(p.seat||'—')+'</span><span class="tx"><span class="nm">'+esc(p.n)+'</span><br><span class="ti">'+esc(String(p.sub||'').split(' · ')[0])+'</span>'+(p.qck&&p.seat&&p.qck!==p.seat?'<span class="qcf"> QC '+esc(p.qck)+' → '+esc(p.seat)+'</span>':'')+'</span><span class="pxdz">Düzenle ›</span></button>').join('')
      :'<p class="note">Bu uçuşta VIP yok. “Uçuş ekranında aç” ile ekleyin.</p>')
@@ -3782,10 +3800,12 @@ Object.assign(A,{
  moPlanlaBas(){if(!PER().length)return A.moKadroAc();const d=moPlanla(opsGun);moLog(opsGun,'Plan yeniden hesaplandı · '+d+' değişiklik');save();render();toast(d?'Plan yenilendi · '+d+' değişiklik':'Plan güncel')},
  moRadarAc(d){opsF=d.k;render();setTimeout(()=>{const e=$('ops-sec');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},50)},
  moAta(d){const C=moCtx(opsGun),j=C.by[d.k],x=PER().find(y=>y.id===d.p);if(!j||!x)return;const c=moCak(C,x.id,j);
-  const a={id:moId(),f:j.f,yon:j.ge?'gelis':'gidis',per:x.id,gun:opsGun,not:'',t:Date.now(),t0:j.t,sg:j.s+'|'+j.e};GOR().push(a);moLog(opsGun,flNo(j.f)+' → '+x.ad+' (elle)');save();render();toast(x.ad+' atandı');if(c)toast('Dikkat: '+flNo(c.f)+' ile çakışıyor')},
+  {const R_=(MOR()[opsGun]||{});if(R_[j.f])R_[j.f]=R_[j.f].filter(z=>z!==x.id)}
+  let yer='';{const A_=moAt(C,j.f);if(A_.length>=j.b.n){const o=A_.filter(z=>z.oto).pop();if(o){D.GOR=GOR().filter(z=>z!==o);yer=(PER().find(y=>y.id===o.per)||{}).ad||''}}}
+  const a={id:moId(),f:j.f,yon:j.ge?'gelis':'gidis',per:x.id,gun:opsGun,not:'',t:Date.now(),t0:j.t,sg:j.s+'|'+j.e};GOR().push(a);moLog(opsGun,flNo(j.f)+' → '+x.ad+' (elle)'+(yer?' · '+yer+' yerine':''));save();render();toast(x.ad+' atandı'+(yer?' · '+yer+' yerine':''));if(c)toast('Dikkat: '+flNo(c.f)+' ile çakışıyor')},
  moDegistir(d){const a=GOR().find(z=>z.id===d.k),x=PER().find(y=>y.id===d.p);if(!a||!x)return;const C=moCtx(opsGun),j=C.by[a.f];const eski=PER().find(y=>y.id===a.per)||{};D.GOR=GOR().filter(z=>z!==a);
   const b={id:moId(),f:a.f,yon:a.yon,per:x.id,gun:opsGun,not:a.not||'',t:Date.now(),oto:1,t0:j?j.t:null};GOR().push(b);moLog(opsGun,flNo(a.f)+' · '+(eski.ad||'—')+' → '+x.ad);save();render()},
- moTakip(d){const g=opsGun,L=OPU()[g]=OPU()[g]||[],yeni=!moCtx(g).by[d.k];if(!L.includes(d.k))L.push(d.k);opsQ='';moDenetle(g,1);save();A.moRadarAc({k:d.k});if(yeni)toast(flNo(d.k)+' takibe alındı')},
+ moTakip(d){const g=opsGun,L=OPU()[g]=OPU()[g]||[],yeni=!moCtx(g).by[d.k];if(!L.includes(d.k))L.push(d.k);if(OPH()[g])OPH()[g]=OPH()[g].filter(f=>f!==d.k);opsQ='';moDenetle(g,1);save();A.moRadarAc({k:d.k});if(yeni)toast(flNo(d.k)+' takibe alındı')},
  moBilgiKaydet(d){const f=d.k,o={},v=i=>(($(i)||{}).value||'').trim();const p=v('mo-pax'),vi=v('mo-vip'),bk=v('mo-bk'),n=v('mo-n'),sa=v('mo-sa');
   if(sa&&moDk(sa)==null){const e=$('mo-sa');if(e){e.classList.add('hata');e.focus()}return toast('Saat geçersiz · örn. 14:35')}
   if(p!=='')o.pax=Math.max(0,+p||0);if(vi!=='')o.vip=Math.max(0,+vi||0);if(bk!=='')o.bakan=+bk;if(n)o.n=+n;if(sa)o.saat=moHm(moDk(sa));
@@ -3828,9 +3848,9 @@ Object.assign(A,{
    PER().filter(x=>!P[x.id]).sort((a,b)=>moYuk(C,a.id).n-moYuk(C,b.id).n||moKidem(a)-moKidem(b)||(+a.ank||0)-(+b.ank||0)).forEach(x=>{if(var_<2){P[x.id]=r;var_++}})});
    const d=moPlanla(g);moLog(g,'2 Filling + 2 Masa belirlendi · '+d+' atama yeniden dağıtıldı');save();closeSheet();render();toast('Filling ve Masa belirlendi')},
  moUcusEkle(){sheet('<h2>Uçuş ekle · '+esc(fmtD(opsGun))+'</h2><p class="sub">Her satıra bir uçuş. Örnek: <b class="mono">TK2122 07:00 ESB 14 bakan</b> · <b class="mono">TK2125 ESB-IST 09:30 6 2vip</b></p><textarea class="field mono" id="mo-ul" style="min-height:170px" placeholder="TK2122 07:00 ESB 14 bakan"></textarea><div class="row-btns" style="margin-top:10px"><button class="btn pri" data-a="moUcusKaydet" type="button">Ekle</button><label class="btn" style="cursor:pointer">Fotoğraftan oku<input type="file" id="mo-uf" accept="image/*" hidden></label></div><p class="note" id="mo-us"></p>')},
- moUcusKaydet(){const g=opsGun,r=moUcusOku(($('mo-ul')||{}).value,g),L=OPU()[g]=OPU()[g]||[];r.out.forEach(u=>{if(!L.includes(u.f))L.push(u.f);const o=Object.assign({},MOX()[u.f]||{});if(u.pax!=null)o.pax=u.pax;if(u.vip!=null)o.vip=u.vip;if(u.bakan!=null)o.bakan=u.bakan;if(Object.keys(o).length)MOX()[u.f]=o});
+ moUcusKaydet(){const g=opsGun,r=moUcusOku(($('mo-ul')||{}).value,g),L=OPU()[g]=OPU()[g]||[];r.out.forEach(u=>{if(!L.includes(u.f))L.push(u.f);if(OPH()[g])OPH()[g]=OPH()[g].filter(f=>f!==u.f);const o=Object.assign({},MOX()[u.f]||{});if(u.pax!=null)o.pax=u.pax;if(u.vip!=null)o.vip=u.vip;if(u.bakan!=null)o.bakan=u.bakan;if(Object.keys(o).length)MOX()[u.f]=o});
   if(!r.out.length)return toast('Uçuş okunamadı: '+(r.hata[0]||''));moLog(g,r.out.length+' uçuş eklendi');moDenetle(g,1);save();closeSheet();render();toast(r.out.length+' uçuş eklendi'+(r.hata.length?' · okunamayan: '+r.hata.length:''))},
- moSil(d){const g=opsGun;OPU()[g]=(OPU()[g]||[]).filter(f=>f!==d.k);delete MOX()[d.k];D.GOR=GOR().filter(a=>!(a.gun===g&&a.f===d.k));opsF='';save();render();toast('Uçuş takipten çıkarıldı')}
+ moSil(d){const g=opsGun;OPU()[g]=(OPU()[g]||[]).filter(f=>f!==d.k);{const H=OPH()[g]=OPH()[g]||[];if(!H.includes(d.k))H.push(d.k)}delete MOX()[d.k];D.GOR=GOR().filter(a=>!(a.gun===g&&a.f===d.k));opsF='';save();render();toast('Uçuş takipten çıkarıldı')}
 });
 dbInit();sfInit();load();if(D.F.some(f=>/^ÖRNEK/.test(f)))ornekKaldir();{const pad=D.F.filter(f=>/^TK0\d/.test(flNo(f)));if(pad.length){pad.forEach(f=>{['P','S','C','FA','FT','SH','KD','ACX'].forEach(x=>{if(D[x])delete D[x][f]});if(D.AC)delete D.AC[flNo(f)]});D.F=D.F.filter(f=>!pad.includes(f));if(pad.includes(D.cur))D.cur=D.F[0]||'';save()}}if(D.rmig){Object.values(D.P).forEach(L=>L.forEach(p=>{const x=people().find(y=>nk(y.n)===nk(p.n));if(x){p.rank=x.r;if(!p.up&&x.u)p.up=x.u}}));delete D.rmig;save()}try{localStorage.removeItem('rita-pk')}catch(e){}if(/^#(g|gk|p)=/.test(location.hash))history.replaceState(null,'',location.pathname);{let dn=null;try{dn=JSON.parse(sessionStorage.getItem('rita-don')||'null');sessionStorage.removeItem('rita-don')}catch(e){}if(dn&&dn.r==='admin'&&dn.t>Date.now()){enter('admin');if(dn.tab&&dn.tab!=='ucus'){tab=dn.tab;render()}}else if(oturumVar())enter('admin');else showLogin()}window.addEventListener('hashchange',()=>{if(/^#(gk?|p)=/.test(location.hash))gorevAc()});
 

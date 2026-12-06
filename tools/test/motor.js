@@ -73,6 +73,17 @@ ok('otomatik tamamlama ile uçuş eklenir',ac===1&&await p.evaluate(()=>{const j
 const tp=await p.evaluate(()=>{const n0=PER().length;A.moPerToplu();$('pt-l').value='1. Deneme Kişi Bir\nDeneme Kişi İki tecrübeli ankara tam\nDeneme Üç masa 12345\nTek\nDeneme Kişi Bir';A.moPerTopluKaydet();
   const x2=PER().find(x=>x.ad==='Deneme Kişi İki'),x3=PER().find(x=>x.ad==='Deneme Üç');return{n:PER().length-n0,kd:!!(x2&&x2.kd&&x2.ank===3),masa:!!(x3&&moRol(x3.id,opsGun)==='masa'&&x3.sic==='12345')}});
 ok('toplu personel ekleme: 3 kişi, tecrübe/Ankara/masa/sicil okundu, tekrar ve tek kelime atlandı',tp.n===3&&tp.kd&&tp.masa,JSON.stringify(tp));
+/* elle müdahale ve toplu temizleme */
+const em=await p.evaluate(()=>{const g=opsGun,C=moCtx(g),j=C.J.find(j=>!j.bas&&!j.ip&&j.b.n===1&&moAt(C,j.f).length===1),a=moAt(C,j.f)[0],p0=a.per,r={};
+  A.opsSil({k:a.id});const C1=moCtx(g),A1=moAt(C1,j.f);r.yerine=A1.length===1&&A1[0].per!==p0;
+  A.moPlanlaBas();r.geriGelmedi=!moAt(moCtx(g),j.f).some(z=>z.per===p0);
+  const x=PER().find(y=>moRol(y.id,g)==='havuz'&&y.id!==A1[0].per&&!moCak(moCtx(g),y.id,j));A.moAta({k:j.f,p:x.id});const A2=moAt(moCtx(g),j.f);r.elle=A2.length===1&&A2[0].per===x.id&&!A2[0].oto;
+  A.moPlanlaBas();r.elleKaldi=moAt(moCtx(g),j.f).some(z=>z.per===x.id);
+  const n0=moCtx(g).J.length;A.moTemizleYap({k:'hep'});const C2=moCtx(g);r.bos=C2.J.length===0&&!GOR().some(z=>z.gun===g);
+  undoFn();const C3=moCtx(g);r.geriAl=C3.J.length===n0&&moAt(C3,j.f).some(z=>z.per===x.id);
+  A.moTemizleYap({k:'ata'});r.ataYok=!GOR().some(z=>z.gun===g)&&moCtx(g).J.length===n0&&D.MOA===false;undoFn();r.moa=D.MOA!==false;closeSheet();return r});
+ok('elle çıkarılan personel geri atanmaz, yerine başkası; elle atama dengelemede kalır',em.yerine&&em.geriGelmedi&&em.elle&&em.elleKaldi,JSON.stringify(em));
+ok('toplu temizleme: uçuşlar+atamalar ya da yalnız atamalar, geri alma çalışır',em.bos&&em.geriAl&&em.ataYok&&em.moa,JSON.stringify(em));
 /* yoğun gün: 12 uçak takip, 14:30–23:10 arası 53 uçuş → herkes 5–7 görev, çakışma yok */
 const yg=await p.evaluate(()=>{const g0=opsGun,d=new Date(Date.now()+2*864e5),g=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');opsGun=g;
   const P=PGN()[g]={};PER().forEach((x,i)=>{if(i>=16)P[x.id]='izin';else if(i<2)P[x.id]='filling';else if(i<4)P[x.id]='masa'});
