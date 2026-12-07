@@ -1,7 +1,7 @@
 /* yeni denetimler: canlı uyarılar, sefer doğrulama, elle yolcu, yerel gün, çakışma */
 const{chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1366,height:900}});const er=[];p.on('pageerror',e=>er.push(e.message));p.on('dialog',d=>d.accept());
 await p.goto((process.env.BASE||'http://localhost:8765')+'/');await p.waitForTimeout(900);await p.evaluate(()=>enter('admin'));await p.waitForTimeout(500);
-await p.addScriptTag({content:require('fs').readFileSync('tools/test/deneme_ucus.js','utf8')});await p.evaluate(()=>{A.demo();tab='ucus';render()});await p.waitForTimeout(500);
+await p.addScriptTag({content:require('fs').readFileSync(require('path').join(__dirname,'deneme_ucus.js'),'utf8')});await p.evaluate(()=>{A.demo();tab='ucus';render()});await p.waitForTimeout(500);
 const ok=(a,v,x)=>console.log((v?'OK ':'HATA ')+a+(x!=null?' · '+x:''));
 const r=await p.evaluate(()=>{const R={};
  R.v1=JSON.stringify(sefDogrula('tk 0056','ist esb','1800'));R.v2=sefDogrula('2190','','9.5').saat;R.v3=sefDogrula('TKX','IST-ESB','18:00').hata;R.v4=sefDogrula('TK1','ISTIST','18:00').hata;R.v5=sefDogrula('TK1','IST-ESB','25:00').hata;

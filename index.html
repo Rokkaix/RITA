@@ -585,7 +585,7 @@ details.bilgi[open]>summary{margin-bottom:2px}
 .mo-uz{margin-top:10px;font-size:12.5px}.mo-uz summary{cursor:pointer;color:#475467;min-height:32px}.mo-uz div{padding:3px 0}.mo-uz small{color:#475467}
 .mo-pl{display:flex;align-items:center;gap:8px}.mo-pl .tx{flex:1;min-width:0;border:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer;padding:0}.mo-rs{width:auto;flex:0 0 auto;padding:7px 8px;font-size:14px}.mo-pl.sb .nm{color:#667085}
 .mo-pc{display:flex;flex-direction:column;gap:4px;margin-top:10px;max-height:50vh;overflow:auto}.mo-pci{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid #eef0f3}.mo-pci .tx{flex:1;min-width:0}.mo-pci small{display:block;font-size:11.5px;color:#475467}.mo-pci.sb b{color:#667085}
-@media(max-width:640px){.mo-vb{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.mo-k{min-width:0;padding:2px 4px;border-right:0;text-align:center}.mo-k b{font-size:17px}.mo-k span{font-size:10.5px;line-height:1.2;display:block}.mo-vba{grid-column:1/-1;margin-left:0;width:100%}.mo-vba .btn{flex:1}.mo-f{grid-template-columns:1fr 1fr}.mo-zc{grid-template-columns:1fr 1fr}.mo-zc li:nth-child(2){border-right:0}.mo-zc li:nth-child(-n+2){border-bottom:1px solid var(--line)}.mo-bas{flex-wrap:nowrap;align-items:center}.mo-bas .h{font-size:12px}.mo-esw{margin-right:4px}.mo-gun .field{padding:5px 6px;font-size:14px;max-width:150px}}
+@media(max-width:640px){.mo-vb{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.mo-k{min-width:0;padding:2px 4px;border-right:0;text-align:center}.mo-k b{font-size:17px}.mo-k span{font-size:10.5px;line-height:1.2;display:block}.mo-vba{grid-column:1/-1;margin-left:0;width:100%}.mo-vba .btn{flex:1}.mo-f{grid-template-columns:1fr 1fr}.mo-zc{grid-template-columns:1fr 1fr}.mo-zc li:nth-child(2){border-right:0}.mo-zc li:nth-child(-n+2){border-bottom:1px solid var(--line)}.mo-bas{flex-wrap:nowrap;align-items:center}.mo-bas .h{font-size:12px}.mo-esw{margin-right:4px}.mo-gun .field{padding:5px 6px;font-size:16px;max-width:150px}}
 .pg{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.pg i{font:600 10.5px var(--mono);font-style:normal;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 6px}.pg i.c{background:#fff4f2;border-color:#f5c6bf;color:var(--bad)}
 
 /* ===== RITA 17 · bordo & gece mavisi kimlik ===== */
@@ -906,7 +906,7 @@ const RDB={collection:c=>({onSnapshot(cb){RL[c]=cb;if(RSTORE)rEmit(c);else rLoad
   add:d=>rWrite(c,'y'+Date.now().toString(36),d,'set')})};
 async function ritaDb(){return window.RITA_STANDALONE?RDB:null}
 /* yeni sürüm denetimi: açılışta, uygulama öne gelince ve 10 dakikada bir; yeni sürüm varsa yenilenir */
-const SURUM='RITA 32.1';let SURUM_YENI=false;
+const SURUM='RITA 34.19';let SURUM_YENI=false;
 async function surumBak(){if(!window.RITA_STANDALONE)return;try{const r=await fetch('./?sv='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const SURUM='([^']+)'/);
   if(m&&m[1]!==SURUM&&!SURUM_YENI){SURUM_YENI=true;try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
     const kos=()=>{if(!busy()){location.reload()}else setTimeout(kos,4000)};const b=document.createElement('div');b.className='surum-bar';b.innerHTML='<span>Yeni sürüm hazır ('+m[1]+'). Yenileniyor…</span><button type="button">Şimdi yenile</button>';b.querySelector('button').onclick=()=>location.reload();document.body.appendChild(b);setTimeout(kos,2500)}}catch(e){}}
