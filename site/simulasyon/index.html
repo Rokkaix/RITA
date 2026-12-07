@@ -421,16 +421,16 @@ function ekBilgi(p){var Z=[];if(p.gc)Z.push("GATE CMT  : "+sade(p.gc));if((p.cm|
 function zUtc(){var d=new Date();return String(d.getUTCDate()).padStart(2,"0")+AY[d.getUTCMonth()]+"/"+String(d.getUTCHours()).padStart(2,"0")+String(d.getUTCMinutes()).padStart(2,"0")+"Z"}
 var TERM="IST/T1/SIM001-RT";
 function ph(p,t){if(!p||p.dig)return;(p.his=p.his||[]).push(zUtc()+" "+TERM+" "+t)}
-function pnrOf(p){return p.pnr||("DNM"+String(100+p.id)).slice(0,6)}
+function pnrOf(p){if(S&&S.canli)return p.gk?"GRP "+p.gk:"";return p.pnr||("DNM"+String(100+p.id)).slice(0,6)}
 function cinsOf(p){return(p.apis&&p.apis.GEN)||(p.cins==="F"||/MRS|MS|MISS/.test(p.ad)?"F":"M")}
 function yolcuBilgi(p){S.acik=p;var ad=p.ad.replace(/\s*(MR|MRS|MS|MISS|MSTR)$/,""),un=(p.ad.match(/(MRS|MISS|MSTR|MS|MR)$/)||[])[1]||(cinsOf(p)==="F"?"MRS":"MR"),bt=p.bt||[],H=(p.his||[]).slice();
- if(p.ci&&!H.some(function(x){return/CHECKED IN/.test(x)}))H.unshift(TARIH+"/----Z "+TERM+" CHECKED IN");
+ if(p.ci&&!H.some(function(x){return/CHECKED IN/.test(x)}))H.unshift(TARIH+"/----Z "+TERM+" CHECKED IN");var cn=!!S.canli;if(cn)ad=ad+".";
  var Z=["TK"+noS(S.no).padStart(4,"0")+"  "+TARIH+" "+S.dep+" SELECTED PAX",p.soy+" "+ad+"  "+un,
-  (S.arr+" "+p.sinif+" "+p.sinif+"  "+(p.koltuk?"**"+k3(p.koltuk)+"-"+cinsOf(p):"SBY")+" "+bag(p)+(p.brd?"  BOARDED":"")+(p.off?"  OFFLOADED":"")+"                                        ").slice(0,48)+pnrOf(p)];
- if(p.ci)Z.push("CHECKED IN SIM001/IST T1  "+TARIH,"SECURITY NO. "+secYaz(p));else Z.push(p.off?"NOT CHECKED IN · OFFLOADED":"NOT CHECKED IN");
+  (S.arr+" "+(p.sk||p.sinif)+" "+p.sinif+"  "+(p.koltuk?"**"+k3(p.koltuk)+"-"+cinsOf(p):"SBY")+" "+bag(p)+(p.brd?"  BOARDED":"")+(p.off?"  OFFLOADED":"")+"                                        ").slice(0,48)+pnrOf(p)];
+ if(p.ci)Z.push(cn?"CHECKED IN  (QUICK CHECK)  "+TARIH:"CHECKED IN SIM001/IST T1  "+TARIH,"SECURITY NO. "+secYaz(p)+(cn?"  (SIMULASYON)":""));else Z.push(p.off?"NOT CHECKED IN · OFFLOADED":"NOT CHECKED IN");
  if(p.ffp)Z.push("FQTV -  "+p.ffp.replace("/"," /"));
  Z.push("COMMENTS");[p.not].concat(p.cm||[]).filter(Boolean).forEach(function(x){Z.push(" "+sade(x))});if(p.gc)Z.push(" GATE: "+sade(p.gc));if(p.js)Z.push(" JUMP SEAT");if(p.ud)Z.push(" "+p.ud);
- if(p.tkt!=="-")Z.push("** ET PAX TICKET: "+etkNo(p)+"/C1");if(p.inf)Z.push("INF "+p.inf+(p.itkt?"  ETKT "+p.itkt:""));
+ if(etkNo(p)&&p.tkt!=="-")Z.push("** ET PAX TICKET: "+etkNo(p)+"/C1");else if(cn)Z.push("** ET PAX TICKET: QUICK CHECK VERISINDE YOK");if(p.inf)Z.push("INF "+p.inf+(p.itkt?"  ETKT "+p.itkt:""));
  var a=p.apis||{};["DOB","GEN","NAT","PPT"].forEach(function(k){if(a[k])Z.push(k+" "+a[k])});if(a.AFN||a.SUR)Z.push("AFN "+(a.AFN||"")+"   / "+(a.SUR||""));if(a.DOC||a.ISS||a.EXP||a.RES)Z.push("DOC.TYPE/ISS.COUNTRY/EXP.DATE/RESIDENT :"+[a.DOC||"",a.ISS||"",a.EXP||"",a.RES||""].join("/"));if(p.apis)Z.push("APIS "+(a.ok?"APPROVED":"NOT APPROVED"));
  if(bt.length)Z.push("TAG DETAILS   TK  "+bt.map(function(b){return b.no.slice(2)+"*"+b.d+(b.t==="T"?" TRF":b.t==="L"?" LCL":"")}).join(" "));
  Z.push("PREVIOUS TRANSACTION HISTORY");if(H.length)H.forEach(function(x){Z.push(" "+x)});else Z.push(" NO HISTORY");
@@ -461,7 +461,7 @@ function dcsListe(bas,L,ek){if(!L.length)return{ekran:[ucusBas()+"  "+bas,"","NO
 function aktif(){return sirali().filter(function(p){return!p.off})}
 function icHat(){return ICHAT.indexOf(S.dep)>=0&&ICHAT.indexOf(S.arr)>=0}
 function kodVar(p,c){var t=" "+sade(p.not||"")+" "+(p.ssr||[]).join(" ")+" "+(p.cm||[]).join(" ")+" ";if(c==="INF")return!!p.inf;if(c==="CHLD"&&/\bCHD\b|\bCHLD\b|COCUK/.test(t))return true;if(c==="WCH")return/\bWCH/.test(t);if(c==="VIP")return/VIP/.test(t);return new RegExp("\\b"+c+"\\b").test(t)}
-function etkNo(p){return p.tkt||"235"+String(2100000000+p.id*7919).slice(0,10)}
+function etkNo(p){if(S&&S.canli)return p.tkt&&p.tkt!=="-"?p.tkt:"";return p.tkt||"235"+String(2100000000+p.id*7919).slice(0,10)}
 function dcsHarita(kab,tam){var T=TIP[S.tip],D=koltukDolu(),Tk=koltuklar(S.tip),harf=[];T.eg.forEach(function(g,i){if(i)harf.push(" ");g.forEach(function(x){harf.push(x)})});var out=[ucusBas()+"   "+(kab==="C"?"BUSINESS":kab==="Y"?"ECONOMY":"ALL"),"      "+harf.join(" ")];
  for(var r=T.biz[0];r<=T.eko[1];r++){if(T.atla.indexOf(r)>=0||(r>T.biz[1]&&r<T.eko[0]))continue;var biz=r<=T.biz[1];if(kab==="C"&&!biz||kab==="Y"&&biz)continue;var varH={};(biz?T.bg:T.eg).forEach(function(g){g.forEach(function(x){varH[x]=1})});
   out.push("  "+String(r).padStart(2,"0")+"  "+harf.map(function(h){if(h===" ")return" ";var k=r+h;if(!varH[h]||T.yok.indexOf(k)>=0)return" ";if(D[k])return D[k].brd?"B":"V";if(S.dig[k])return"*";if(S.blk[k])return tam?(S.blk[k]==="son"?"/":"X"):".";return"."}).join(" ")+(r===T.biz[0]?"   C":r===T.eko[0]?"   Y":""))}
@@ -470,7 +470,7 @@ function bosIlk(biz){return bosKoltuk(biz)[0]||""}
 
 /* uçuş çağırma ve günlük liste */
 kd("DM","DM · DM/T1 · DM/T2","günlük uçuşlar (T1 dış hat · T2 iç hat)",/^DM(?:\/T([12]))?$/,function(m){var ic=icHat();if(m[1]==="1"&&ic||m[1]==="2"&&!ic)return{ekran:["DM/T"+m[1]+"  "+TARIH+" "+S.dep,"","NO FLIGHTS IN SIMULATION"]};var V=aktif();return{ekran:["DM"+(m[1]?"/T"+m[1]:"")+"  "+TARIH+" "+S.dep,"","FLT     DEST STD  TYPE GATE  VIP CKIN BRD","TK"+(noS(S.no)+"    ").slice(0,6)+S.arr+"  "+String(S.std||"----").replace(":","").padStart(4,"0")+" "+(TIP[S.tip].ad+"    ").slice(0,4)+" "+(String(S.kapi)+"     ").slice(0,5)+" "+String(V.length).padStart(3)+" "+String(V.filter(function(p){return p.ci}).length).padStart(4)+" "+String(V.filter(function(p){return p.brd}).length).padStart(3),"","*"+noS(S.no)+" ILE UCUSU ACIN (UC)"]}},"");
-function ciInfo(etk){var T=TIP[S.tip],K=koltuklar(S.tip),D=koltukDolu(),pad=function(x,n){return String(x).padStart(n)},sa=function(x){return String(x||"----").replace(":","").padStart(4,"0")};
+function ciInfo(etk){var T=TIP[S.tip],K=koltuklar(S.tip),D=koltukDolu(),pad=function(x,n){return String(x).padStart(n)},sa=function(x){return S.canli&&(!x||x==="0000")?"----":String(x||"----").replace(":","").padStart(4,"0")};
  var cb=K.filter(bizMi),cy=K.filter(function(k){return!bizMi(k)}),V=aktif();
  function say(f){var c=0,y=0;V.forEach(function(p){if(f(p))p.sinif==="C"?c++:y++});return[c,y]}
  var dc=0,dy=0;Object.keys(S.dig).forEach(function(k){bizMi(k)?dc++:dy++});
@@ -480,7 +480,7 @@ function ciInfo(etk){var T=TIP[S.tip],K=koltuklar(S.tip),D=koltukDolu(),pad=func
  var tp={B738:"73H",A321:"32Q",A350:"359"}[S.tip]||TIP[S.tip].ad,no="TK"+noS(S.no).padStart(4,"0");
  var Z=[no+"  "+TARIH+" "+S.dep+"  CHECK IN INFORMATION  "+sa(S.std)+"/"+sa(S.std)+"  "+S.kapi];
  if(V.some(function(p){return/VIP/.test(sade(p.not))}))Z.push("** FIRST ROW FOR VIP **   CFG: 00F/"+String(cb.length).padStart(2,"0")+"C/"+String(cy.length).padStart(3,"0")+"Y");
- Z.push("TYPE  "+tp+"  CFG  0F "+cb.length+"C "+cy.length+"Y   REGN "+reg,"LTA   LTD   STN   BOOKED      ACCEPTED    ON SBY     AVAILABLE",
+ Z.push("TYPE  "+tp+"  CFG  0F "+cb.length+"C "+cy.length+"Y"+(S.canli?"":"   REGN "+reg),"LTA   LTD   STN   BOOKED      ACCEPTED    ON SBY     AVAILABLE",
   "      "+sa(S.std)+"  "+S.dep+"                                        0/"+pad(bos(cb),3)+"/"+pad(bos(cy),3),
   sa(S.sta)+"        "+S.arr+"   0/"+pad(bk[0],3)+"/"+pad(bk[1],3)+"  0/"+pad(ac[0],3)+"/"+pad(ac[1],3)+"  0/"+pad(sb[0],2)+"/"+pad(sb[1],2)+"   Z/  Z/  Z/");
  var br=V.filter(function(p){return p.brd}).length;Z.push("",(S.brdAcik?"BOARDING OPEN  ":"")+"BOARDED "+br+"   OFFLOAD "+S.pax.filter(function(p){return p.off}).length+(S.mod==="UC"?"   MODE UC":""));
@@ -525,7 +525,12 @@ kd("DLAPIS",".apis","APIS girilmemiş yolcular",/^\.APIS$/,function(){if(icHat()
 kd("DLTR",".i/tot · .o.tot · .i//esb","transit ve devam eden yolcular",/^\.(?:I\/TOT|O\.TOT|I\/\/[A-Z]{3})$/,function(m){return{ekran:[ucusBas()+"  "+m[0],"","NO ITEMS · SIMULASYONDA TRANSFER YOLCU YOK"]}},"");
 
 /* bilet (ETK) */
-function etkEkran(p){var c=p.sinif==="C",T=p.brd?"L - LIFTED":p.ci?"C - CHECKED IN":"O - OPEN FOR USE",yil=String(BUGUN.getFullYear()).slice(2),ic=icHat(),bf=(c?9000:3000)+p.id*37%900,tx=Math.round(bf*0.12*100)/100,cu=ic?"TRY":"USD";
+function etkCanli(p){var T=p.off?"O - OPEN FOR USE (OFFLOAD)":p.brd?"L - LIFTED":p.ci?"C - CHECKED IN":"O - OPEN FOR USE",yil=String(BUGUN.getFullYear()).slice(2),no="TK"+noS(S.no).padStart(4,"0"),t=etkNo(p);
+ var Z=["ELECTRONIC TICKET DISPLAY","","QUICK CHECK VERISINDEN · BILET VE UCRET BILGISI GELMEZ","------------------------------------------------------------",
+  "PAX NAME          :"+p.soy+"/"+p.ad+".","TICKET NUMBERS    :"+(t?t+"/":"-"),"PNR REFERENCE     :-"+(p.gk?"   GRUP "+p.gk:""),"BOOKING CLASS     :"+(p.sk||p.sinif)+"  CABIN "+p.sinif,
+  "------------------------------------------------------------","CPN  1 "+T+"      "+no+" "+S.dep+S.arr+" "+TARIH+yil+" TK","   "+S.dep+" "+S.arr+" "+no+" "+(S.std&&S.std!=="0000"?S.std.replace(/(\d\d)(\d\d)/,"$1:$2"):"--:--")+"    D "+TARIH+yil];
+ if(p.koltuk)Z.push("   SEAT "+k3(p.koltuk)+(p.ci?"  SEC "+secYaz(p):""));if(p.inf)Z.push("","INF "+p.inf+"  "+(p.itkt?"ETKT "+p.itkt:"NO INF TICKET"));return{ekran:Z}}
+function etkEkran(p){if(S.canli)return etkCanli(p);var c=p.sinif==="C",T=p.brd?"L - LIFTED":p.ci?"C - CHECKED IN":"O - OPEN FOR USE",yil=String(BUGUN.getFullYear()).slice(2),ic=icHat(),bf=(c?9000:3000)+p.id*37%900,tx=Math.round(bf*0.12*100)/100,cu=ic?"TRY":"USD";
  var Z=["ELECTRONIC TICKET DISPLAY","","ITINERARY RECEIPT PRINTED :0 TIMES","------------------------------------------------------------",
   "PAX NAME          :"+p.soy+"/"+p.ad.replace(/\s+/g,"")+" ADT","TICKET NUMBERS    :"+etkNo(p)+"/","ISSUED ON         :"+TARIH+yil+(ic?" DOMESTIC":" INTERNATIONAL"),"ISSUED BY         :TK "+S.dep+" SIMULASYON","PNR REFERENCE     :TK/"+pnrOf(p),"ORIGIN/DESTINATION:"+S.dep+"/"+S.arr,"ENDORSEMENT REST  :NONEND/TK ONLY",
   "------------------------------------------------------------",etkNo(p),"CPN  1 "+T+"      TK"+noS(S.no).padStart(4,"0")+" "+S.dep+S.arr+" "+TARIH+yil+" TK","   "+S.dep+" "+S.arr+" TK"+noS(S.no).padStart(4,"0")+" "+String(S.std||"0000").replace(/(\d\d)(\d\d)/,"$1:$2")+"    D "+TARIH+yil,"   OK  "+(c?"C":"Y")+"DENEME"+"                    "+(c?"2PC":"1PC"),
@@ -1084,7 +1089,7 @@ kom("KOD","SC*IST · SP*ESB · SA*TK · SN*TR · SP*/ESENBOGA","kod çözme (şe
 /* ---------- TROYA ekranları (gerçek ekran biçimi) ---------- */
 function soyKes(p){var s=p.soy.replace(/[^A-Z]/g,"");return s.length>8?s.slice(0,8)+"|"+p.ad[0]:(s+"         ").slice(0,9)+p.ad[0]}
 function adKes(p){var a=p.ad;return a.length>8?a.slice(0,8)+"|":(a+"         ").slice(0,9)}
-function bag(p){if(p.bg)return p.bg;return p.ci?((p.id%3)+"/"+(p.id%3?(p.id*7%20+5):0)):"0/0"}
+function bag(p){if(p.bg)return p.bg;if(S&&S.canli)return"-";return p.ci?((p.id%3)+"/"+(p.id%3?(p.id*7%20+5):0)):"0/0"}
 function ciByVip(){var L=sirali().filter(function(p){return!p.off}),c=sayim(L),out=[];
  L.forEach(function(p,i){var n=String(i+1)+".";out.push(("   "+n).slice(-4)+soyKes(p)+" "+S.arr+" "+p.sinif+" "+(p.ci?"*":"@")+"  "+((p.gk||"")+"    ").slice(0,4)+"  "+k3(p.koltuk)+"-"+(p.cins||"M")+" "+(bag(p)+"     ").slice(0,6)+"   "+adKes(p)+"6N      S K"+(opKod(p)?" OP":""))});
  out.push("END NAMES");EKR.baslik=S.no+"  "+TARIH+" "+S.dep+" **/CHECK-IN BY VIP/**     0  F "+c.c+"  C "+c.y+" Y";return out}
@@ -1339,11 +1344,12 @@ function tipOgren(K,ad){var R={};Object.keys(K||{}).forEach(function(k){var m=St
  return T}
 function canliKur(no,sessiz){var o=CQ[no];if(!o)return false;var u=ucusBilgi(no),hat=(u&&u.hat||"IST-???").split("-"),tad=u?(u.ad?sade(u.ad).replace(/^(AIRBUS|BOEING) /,""):u.tip||""):"";
  var T=tipOgren(o.k,tad||"QC");if(!T){T=JSON.parse(JSON.stringify(TIP.B738));T.ad=(tad||"B738")+" (kabin alınamadı)"}TIP.CANLI=T;
- var tr=S&&S.canli===no?S.trSira:"rical",el0=S&&S.canli===no&&typeof egElleAl==="function"?egElleAl():null,gl=u&&u.yon==="gelis",st=function(t){return/^\d{1,2}:\d{2}$/.test(t||"")?t.replace(":","").padStart(4,"0"):"0000"};
+ var ESK={};if(S&&S.canli===no)S.pax.forEach(function(p){if(p.qk)ESK[p.qk]=p});var tr=S&&S.canli===no?S.trSira:"rical",el0=S&&S.canli===no&&typeof egElleAl==="function"?egElleAl():null,gl=u&&u.yon==="gelis",st=function(t){return/^\d{1,2}:\d{2}$/.test(t||"")?t.replace(":","").padStart(4,"0"):"0000"};
  S={mod:"UA",acik:null,sen:"canli:"+no,canli:no,tip:"CANLI",no:no,dep:hat[0]||"IST",arr:hat[1]||"???",kapi:o.kapi||(u&&u.kapi)||"-",std:st(u&&u.kalkis),sta:st(u&&u.inis),pax:[],blk:{},dig:{},sira:1,fone:{},rmk:{},his:{},secNo:0,brdAcik:false,onay:null,trSira:tr,cv:o.v,cz:o.zaman,deg:0};AKT=null;PLAN=null;
  var var1={};koltuklar("CANLI").forEach(function(k){var1[k]=1});
  Object.keys(o.r).map(function(k){return o.r[k]}).sort(function(a,b){return(a.no||1e4)-(b.no||1e4)}).forEach(function(y){var k=kol(y.koltuk||"");if(!var1[k])k="";var dol=koltukDolu();if(k&&dol[k])k="";
-  var p={id:S.sira++,soy:sade(y.soyad).replace(/[^A-Z ]/g,"").trim()||"-",ad:sade(y.adBas||"").replace(/[^A-Z]/g,"")||"-",sinif:/^[A-Z]$/.test(y.sinif||"")?(y.sinif==="C"||y.sinif==="J"?"C":"Y"):"Y",koltuk:k,ci:!!y.ci&&!!k,cins:"M",not:sade(y.not||"")||"!VIP!",off:!!y.off,brd:false,pnr:"",gk:String(y.k||"").split("|")[2]||"",qno:y.no||0};
+  var p={id:S.sira++,soy:sade(y.soyad).replace(/[^A-Z ]/g,"").trim()||"-",ad:sade(y.adBas||"").replace(/[^A-Z]/g,"")||"-",sinif:/^[A-Z]$/.test(y.sinif||"")?(y.sinif==="C"||y.sinif==="J"?"C":"Y"):"Y",koltuk:k,ci:!!y.ci&&!!k,cins:"M",not:sade(y.not||"")||"!VIP!",off:!!y.off,brd:false,pnr:"",gk:String(y.k||"").split("|")[2]||"",qno:y.no||0,qk:y.k||"",sk:/^[A-Z]$/.test(y.sinif||"")?y.sinif:""};
+  var e=ESK[p.qk];if(e){["his","cm","gc","apis","bt","bg","ffp","tkt","itkt","salon","js","inf","ud","op","kar","opn"].forEach(function(a){if(e[a]!==undefined)p[a]=e[a]});if(e.koltuk!==p.koltuk&&p.koltuk)ph(p,"SEAT CHG "+(e.koltuk?k3(e.koltuk):"SBY")+" -> "+k3(p.koltuk)+" - QUICK CHECK");if(!e.ci&&p.ci)ph(p,"CHECKED IN "+k3(p.koltuk)+" - QUICK CHECK");if(!e.off&&p.off)ph(p,"OFFLOADED - QUICK CHECK")}else if(p.ci)ph(p,"CHECKED IN "+k3(p.koltuk)+" - QUICK CHECK (ILK VERI)");
   S.pax.push(p)});
  S.pax.forEach(function(p){if(p.ci)p.sec=++S.secNo});if(el0)egElleKoy(el0);
  var D=koltukDolu();Object.keys(o.k||{}).forEach(function(k){var kk2=kol(k),d=o.k[k];if(!var1[kk2]||D[kk2])return;if(d==="dolu")S.dig[kk2]=1;else if(d==="bloke")S.blk[kk2]="blk";else if(d==="soft")S.blk[kk2]="soft";else if(d==="bos-son")S.blk[kk2]="son"});

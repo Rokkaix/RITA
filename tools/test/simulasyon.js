@@ -62,6 +62,11 @@ const bb=await p.evaluate(()=>S.pax.filter(p=>p.ci&&p.koltuk&&!p.off).slice(0,2)
 ok('@q/z tümünü deboard',/2 PAX DEBOARDED/.test(await k('@q/z')));ok('@q/x boarding modunu kapatır',/CANCELLED/.test(await k('@q/x'))&&await p.evaluate(()=>!S.brdAcik));
 ok('no-rec check-in',/GULLE\/MRS[\s\S]*SEC/.test(await k('GULLE1F1/15ESB@')));ok('yazıcı çıktısı',/SENT TO PRINTER QIM74/.test(await k('t-qim74/pp/vac')));
 ok('UR modunda check-in komutu reddedilir',(await k('UR'),/INVALID ENTRY[\s\S]*UA/.test(await k('1/g'))));await k('UA');
+await p.evaluate(()=>{const Y=(n,s,k,c,ci)=>({no:n,soyad:s,adBas:'A',koltuk:k,sinif:c,ci:!!ci,not:'!VIP! ADALET BAKANI',k:s+'|A|G7'});window._cy=Y;canliAl({kaynak:'yerimi',tur:'tam',ucus:{no:'TK2140'},beklenen:1,yolcular:[Y(1,'DENEMEKAYA','02A','J')],koltuklar:Object.fromEntries(koltuklar('B738').map(k=>[k,'bos']))});canliKur('TK2140')});
+{const y1=await k('|denemekaya');ok('canlı kopyada SELECTED PAX gerçek veriden (rezervasyon sınıfı, grup, bilet yok)',/SELECTED PAX[\s\S]*J C[\s\S]*GRP G7[\s\S]*QUICK CHECK VERISINDE YOK/.test(y1));
+await k('1/c/salon');await p.evaluate(()=>{const Y=window._cy;canliAl({kaynak:'yerimi',tur:'tam',ucus:{no:'TK2140'},beklenen:1,yolcular:[Y(1,'DENEMEKAYA','01A','J',1)]});canliKur('TK2140',1)});
+const y2=await k('|denemekaya');ok('Quick Check güncellemesi geçmişe yazılır, simülasyon yorumu korunur',/SEAT CHG 02A -> 01A - QUICK CHECK[\s\S]*CHECKED IN 01A - QUICK CHECK/.test(y2)&&/ SALON/.test(y2));
+ok('canlı kopyada bilet ekranı uydurma bilet/ücret göstermez',(t=>/BOOKING CLASS\s*:J/.test(t)&&!/BASE FARE/.test(t)&&/C - CHECKED IN/.test(t))(await k('@4/-denemekaya')))}
 await p.evaluate(()=>baslat('ankara','B738'))}
 await p.evaluate(()=>{const q=px('DENEMEDOKUZ');q.koltuk='';q.ci=true;q.sec=++S.secNo;ciz()});const sq=await p.evaluate(()=>secYaz(px('DENEMEDOKUZ')));await k('@z/'+sq);await k('@y');ok('standby: güvenlik no ile offload',await p.evaluate(()=>px('DENEMEDOKUZ').off),sq);
 await k('RESET');
