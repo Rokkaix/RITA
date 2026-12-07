@@ -140,7 +140,7 @@ ok('RITA’ya gönder: uçuş ve VIP’ler RITA’da',r&&r.n>=18,JSON.stringify(
 ok('bakan korumasi bakana bağlanır (bakan yardımcısına değil)',r&&r.fidan>=1,JSON.stringify(r));
 await p.waitForFunction(()=>!!PLAN,null,{timeout:20000}).catch(()=>{});const pl=await p.evaluate(()=>PLAN&&{n:PLAN.rical.length,a:PLAN.adim.length,ilk:(PLAN.rical[0]||{}).sira,btn:(document.querySelector('#plan .adm button')||{}).textContent||''});
 ok('RITA planı simülasyona döner (rical sırası + adımlar)',pl&&pl.n>=15&&pl.ilk===2&&pl.a>0&&/^(UA · @c\/\d+[a-f]\*\d+[a-f]|UC · brx\/\d+[a-f])$/.test(pl.btn),JSON.stringify(pl));
-{const md=pl.btn.slice(0,2);if(md!=='UA')await k(md)}await p.fill('#kmt',pl.btn.slice(5));await p.press('#kmt','Enter');await p.waitForTimeout(3500);
+{const md=pl.btn.slice(0,2);if(md!=='UA')await k(md)}await p.fill('#kmt',pl.btn.slice(5));await p.press('#kmt','Enter');await p.waitForFunction(a=>PLAN&&PLAN.adim.length<a,pl.a,{timeout:12000}).catch(()=>{});
 const pl2=await p.evaluate(()=>PLAN&&PLAN.adim.length);ok('adım uygulanınca plan kendiliğinden güncellenir',pl2!=null&&pl2<pl.a,pl.a+' → '+pl2);
 const ara=async q=>{await p.evaluate(()=>cekAc('ara'));await p.fill('#ara',q);await p.waitForTimeout(300);return p.evaluate(()=>[...document.querySelectorAll('#sonuc .pk h4')].map(h=>h.textContent))};
 ok('arama: Boardlama nasıl yapılır',(await ara('Boardlama nasıl yapılır'))[0]==='Boarding (biniş) işlemi');
