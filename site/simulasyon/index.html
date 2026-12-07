@@ -140,6 +140,7 @@ main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);padding:12px 14px}
 .trm pre{margin:0;padding:10px 14px 4px;white-space:pre;min-height:430px;color:#33ff66;font:600 13.5px/1.36 "Courier New",Consolas,monospace;overflow-x:auto;background:#000}
 .trm pre .gi{color:#e8e8e8}
 .trm .alt{display:flex;align-items:center;gap:6px;padding:4px 14px 8px;background:#000}
+.trm .tus{display:none;flex:none;min-width:44px;height:36px;border:1px solid #3f6b2a;border-radius:6px;background:#0d1a08;color:#7cff4f;font:700 20px "Courier New",monospace;cursor:pointer;touch-action:manipulation}.trm .tus:active{background:#1d3311}@media(pointer:coarse),(max-width:760px){.trm .tus{display:block}}
 .trm .alt span{color:#e8e8e8;font:600 13.5px "Courier New",monospace}
 .trm input{flex:1;min-width:120px;background:transparent;border:0;border-radius:0;color:#fff;font:600 13.5px "Courier New",monospace;text-transform:uppercase;outline:0;padding:2px 0;min-height:24px;caret-color:#33ff66}
 .oia{display:flex;gap:18px;background:#1b1b1b;color:#9aa0a6;font:12px "Courier New",monospace;padding:3px 14px;border-top:1px solid #333}
@@ -225,7 +226,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <div class="eg-yap" id="eg-yap" hidden><textarea id="eg-txt" rows="7" spellcheck="false" aria-label="Quick Check verisi" placeholder="Quick Check VIP yolcu listesini (başlık satırıyla) ya da TROYA CHECK-IN BY VIP / COMMENTED PAX ekranını buraya yapıştırın"></textarea><div class="eg-db"><button type="button" id="eg-yuk">Yükle</button><button type="button" class="ik" id="eg-ekle">Sayfa ekle</button><button type="button" class="ik" id="eg-vaz">Vazgeç</button></div></div>
 <div class="eg-msj" id="eg-msj" role="status"></div>
 <div class="qcy-k" id="qcy-k" hidden></div></div>
-<div class="trm"><pre id="ekran"></pre><div class="alt"><span id="mdp">UA&gt;</span><input id="kmt" autocomplete="off" spellcheck="false" aria-label="Komut"></div><div class="oia"><b id="oia-m">UA</b><span id="oia-u"></span><span class="sg" id="oia-t"></span></div></div>
+<div class="trm"><pre id="ekran"></pre><div class="alt"><span id="mdp">UA&gt;</span><input id="kmt" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Komut"><button type="button" class="tus" id="tus-i" aria-label="Yolcu arama işareti ekle">|</button></div><div class="oia"><b id="oia-m">UA</b><span id="oia-u"></span><span class="sg" id="oia-t"></span></div></div>
 <div class="ipu" id="ipu"></div>
 </section>
 <section>
@@ -1812,5 +1813,6 @@ function klavuz(q){var g=sade(q).replace(/\s+/g,""),L=[],kay="";if(!g)return hat
  if(N.length){E=E.concat(["","TROYA KILAVUZU · "+sade(N[0].t)]).concat(N.slice(0,14).map(function(n){return n.l}));E.push("","KAYNAK: "+sade(N[0].g))}
  if(!E.length){if(!(typeof NOT!=="undefined"&&NOT.length)){var h=hata("NOT FOUND "+g);h.ip="Kılavuz notları kilitli. Yardım → “GOM ve TROYA notlarını aç” ile açıp yeniden deneyin.";return h}var h2=hata("NOT FOUND "+g);h2.ip="Bu komut veya parametre referans kılavuzunda tanımlı değildir.";return h2}
  return{ekran:["? "+g].concat(E.slice(1))}}
+(function(){var b=document.getElementById("tus-i"),k=document.getElementById("kmt");if(!b||!k)return;b.addEventListener("pointerdown",function(e){e.preventDefault()});b.addEventListener("click",function(){var a=k.selectionStart==null?k.value.length:k.selectionStart,z=k.selectionEnd==null?a:k.selectionEnd;k.value=k.value.slice(0,a)+"|"+k.value.slice(z);k.focus();k.setSelectionRange(a+1,a+1)})})();
 </script>
 </body></html>
