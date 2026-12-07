@@ -1377,7 +1377,7 @@ DERS=DERS.concat([
    {a:"Opsiyon (time limit) girin: saat 20:55, yarın.",k:function(){return"8C/2055/"+tf(ileri(1))},t:function(){return!!aR()&&aR().tl.length>0}},
    {a:"Received yazın.",k:"6PSGR",t:function(){return!!aR()&&!!aR().rcv}},
    {a:"Kaydedip tekrar görüntüleyin.",k:"E*R",t:function(){return!!aR()&&!!aR().pnr&&!AKT.deg},s:"Ekranın ikinci satırında PNR numarası çıktı."}]},
- {id:"rzkoltuk",t:"PNR’da koltuk değiştirme",k:"koltuk degistirme pnr 4g ap fax seat 41@ silme",am:"Kayıtlı PNR’daki koltuğu değiştirmek.",kr:"Koltuk Ap Fax sahasında durur. Önce eski koltuk satırı silinir (4n@), sonra yeni koltuk 4G ile alınır.",
+ {id:"rzkoltuk",t:"PNR’da koltuk değiştirme",k:"koltuk degistirme pnr 4g ap fax seat 41@ silme",am:"Kayıtlı PNR’daki koltuğu değiştirmek.",kr:"UR modunda PNR üzerinden: önce eski koltuk satırı silinir (4n@), sonra yeni koltuk 4G ile alınır. Check-in (UA) modunda bu gerekmez; koltuk @c/eski*yeni ile değişir.",
   kur:function(){var d=ileri(7),f=rzDirekt("IST","ESB",d)[2],s=segYap(f,"Y","HK",1),D=segDolu(s),T=TIP[segTip(s)],bos=koltuklar(segTip(s)).filter(function(k){return!D[k]&&!segBiz(s,k)}),pen=bos.filter(function(k){return/[AF]$/.test(k)}),es=bos.filter(function(k){return/C$/.test(k)&&+k.slice(0,-1)>12})[0]||bos[bos.length-1],yeni=pen[0]||bos[0];
    var p=rzOrnek({isim:[{soy:"DENEME",ad:[{ad:"AYSE",unv:"MRS"}],tip:""}],seg:[{f:f}],apf:[{yol:[1],seg:[1],m:"SEAT "+k3(es)+" HK1"},{yol:[1],seg:[],m:"OSITK VIP DENEME MV"}]});return{p:p,es:es,yeni:yeni}},
   ad:[{a:"PNR’ı numarasıyla çağırın.",k:function(){return"*"+DS.v.p},t:function(){return!!aR()&&aR().pnr===DS.v.p}},
