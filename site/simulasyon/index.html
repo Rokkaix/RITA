@@ -791,7 +791,10 @@ function canliAl(m){if(!m||typeof m!=="object"||m.kaynak!=="yerimi"||m.tur!=="ta
  m.yolcular.forEach(function(y){if(!y||!y.soyad)return;var k=y.no?"n"+y.no:"k"+y.k;o.r[k]=y});
  var bek=+m.beklenen||0;if(bek)o.bek=bek;if(o.bek){var n=Object.keys(o.r).length;if(n>o.bek)Object.keys(o.r).filter(function(k){return k.charAt(0)==="n"&&+k.slice(1)>o.bek}).forEach(function(k){delete o.r[k]})}
  if(m.koltuklar&&typeof m.koltuklar==="object"&&Object.keys(m.koltuklar).length>=12)o.k=m.koltuklar;o.zaman=Date.now();o.v=(o.v||0)+1;CQ[no]=o;senListe();
- if(S&&S.canli===no){if(!S.deg)canliKur(no,1);else canliBar()}}
+ if(S&&S.canli===no){if(!S.deg)canliKur(no,1);else canliBar()}
+ else if(!DS&&!(S&&S.canli&&S.deg)){canliKur(no);canliMsj(no)}
+ else{var g=$("eg-msj");if(g)g.textContent="Yeni Quick Check verisi: "+no+" · "+Object.keys(o.r).length+" VIP · açmak için “Quick Check verisini TROYA’ya aktar”"}}
+function canliMsj(no){var g=$("eg-msj"),o=CQ[no];if(g&&o)g.textContent="Canlı Quick Check · "+no+" · "+Object.keys(o.r).length+" VIP TROYA’ya aktarıldı · rical sırasıyla"+(o.bek?" · "+Object.keys(o.r).length+" / "+o.bek+" satır":"")+" · Quick Check’te sayfa değiştikçe güncellenir"}
 if(CBC){CBC.onmessage=function(e){canliAl(e.data)};try{CBC.postMessage({tur:"iste"})}catch(e){}}
 function canliIste(){if(CBC)try{CBC.postMessage({tur:"iste"})}catch(e){}}
 fetch("../data/ucuslar.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){LU=j&&j.ucuslar||{};if(S&&S.canli&&!S.deg)canliKur(S.canli,1)}).catch(function(){LU={}});
@@ -1110,7 +1113,7 @@ function egTur(e){return e.rol==="gelmez"?"gz":e.rol==="rical"?(e.ust?"ud":"rc")
 var EGTA={ud:"Üst düzey",rc:"Rical",es:"Eşi",bg:"Maiyet / koruma",il:"İlave VIP",gz:"Uçmayacak"};
 function qcyCiz(){var q=$("qcy-k");if(!q)return;var v=!!(S.egq||S.canli);q.hidden=!v;if(!v||q.childNodes.length)return;
  [["VIP","VIP listesi (rical sırası)"],["CPAX","Açıklamalı liste"],["RCL","Rical ve koltuk"],["*S1/ALL","Koltuk planı"]].forEach(function(c){var b=el("button","ik",c[1]);b.type="button";b.title=c[0];b.addEventListener("click",function(){var m=komMod(c[0]);if(m&&S.mod!==m)calistir(m);calistir(c[0]);$("kmt").focus()});q.appendChild(b)})}
-function egCiz(){var b=$("sk-egitim");if(!b||!S||!EGTA)return;qcyCiz();if(S.canli)$("eg-msj").textContent="";var A=ricalSira();EGA=A;var no={},n=0;A.forEach(function(e){if(e.rol!=="gelmez")no[e.p.id]=++n});
+function egCiz(){var b=$("sk-egitim");if(!b||!S||!EGTA)return;qcyCiz();if(S.canli)canliMsj(S.canli);var A=ricalSira();EGA=A;var no={},n=0;A.forEach(function(e){if(e.rol!=="gelmez")no[e.p.id]=++n});
  var ks=$("eg-kay");while(ks.firstChild)ks.removeChild(ks.firstChild);
  if(S.canli){var o=CQ[S.canli]||{};ks.appendChild(el("b","","Canlı Quick Check · "+S.no));ks.appendChild(el("span",""," · son veri "+(o.zaman?new Date(o.zaman).toTimeString().slice(0,8):"—")+(o.bek?" · "+Object.keys(o.r||{}).length+" / "+o.bek+" satır":"")+" · Quick Check’te sayfa değiştikçe kendiliğinden güncellenir"))}
  else if(S.egq){ks.appendChild(el("b","","Yapıştırılan veri · "+S.no));ks.appendChild(el("span",""," · "+S.pax.length+" VIP"))}
@@ -1151,7 +1154,9 @@ function egOynat(id,d){elleBaslat();var i=S.elle.indexOf(id);if(i<0||!sirayaTasi
 /* Sıra değişikliği canlı kopyanın kendiliğinden güncellenmesini durdurmaz */
 function egYenile(){var d=S.deg;ciz();if(S.canli){S.deg=d;canliBar()}}
 function egSec(id,kay){EGS=EGS===id&&!kay?0:id;egCiz();if(kay&&EGS){var k=document.querySelector('.egk[data-id="'+id+'"]');if(k&&k.scrollIntoView)k.scrollIntoView({block:"nearest",behavior:"smooth"})}}
-$("eg-ac").addEventListener("click",function(){var y=$("eg-yap");y.hidden=!y.hidden;if(!y.hidden)$("eg-txt").focus()});
+$("eg-ac").addEventListener("click",function(){var N=Object.keys(CQ).sort(function(a,b){return CQ[b].zaman-CQ[a].zaman});
+ if(N.length&&!(S&&S.canli===N[0])){DS=null;dersCiz();canliKur(N[0]);canliMsj(N[0]);$("eg-yap").hidden=true;return}
+ canliIste();var y=$("eg-yap");y.hidden=!y.hidden;if(!y.hidden){$("eg-msj").textContent=N.length?"":"Canlı veri yok: RITA sekmesi açıkken Quick Check’te yer imine dokunun, veri TROYA’ya kendiliğinden aktarılır. Ya da listeyi buraya yapıştırın.";$("eg-txt").focus()}});
 $("eg-vaz").addEventListener("click",function(){$("eg-yap").hidden=true;$("eg-txt").value="";$("eg-msj").textContent=""});
 function egYukle(ekle){var t=$("eg-txt").value,m=$("eg-msj");if(!t.trim()){m.textContent="Önce Quick Check verisini yapıştırın.";return}var o=qcAyristir(t),v=o.satir.filter(function(r){return r.vip}).length;
  if(!v){m.textContent="VIP satırı bulunamadı ("+o.satir.length+" satır okundu). Quick Check VIP listesini başlık satırıyla birlikte kopyalayın.";return}
