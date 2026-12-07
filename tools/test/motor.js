@@ -141,10 +141,10 @@ ok('güncel uçuşlardan ekle: 50 iç hat, 20 dış hat, 90 karışık (kalan ka
 const ky=await p.evaluate(()=>{const g=gunYerel(),eskiS=moSimdi,yed={per:D.PER,gor:D.GOR,pgn:D.PGN,opu:D.OPU,mox:D.MOX,moa:D.MOA,oph:D.OPH,lv:LIVE.ucuslar};moSimdi=()=>600;opsGun=g;
   D.PER=[];D.GOR=[];D.PGN={};D.OPU={};D.MOX={};D.OPH={};D.MOA=true;A.moKadroOlus();A.moSabitAta();
   const L={};for(let i=0;i<24;i++){const hm=moHm(1260+(i%6)*5),no='TK'+(6000+i);L['k'+i]={no,hat:'IST-LHR',kalkis:hm,yon:'gidis',zaman:g+'T'+hm+'+03:00',durum_kod:'S'}}
-  LIVE.ucuslar=L;delete LIVE._k;A.moGuncelEkle({k:'24'});const C=moCtx(g);tab='ops';moAdim='plan';render();const oz=(document.querySelector('.mo-oz')||{}).textContent||'';
-  const r={eks:C.J.filter(j=>moAt(C,j.f).length<j.b.n).length,cak:GOR().filter(a=>a.gun===g&&moCak(C,a.per,C.by[a.f])).length,oz:oz.slice(0,140)};
+  LIVE.ucuslar=L;delete LIVE._k;A.moGuncelEkle({k:'24'});const n1=OPU()[g].length;OPU()[g]=Object.values(L).map(u=>u.no+' '+u.hat+' '+u.kalkis);moPlanla(g);const C=moCtx(g);tab='ops';moAdim='plan';render();const oz=(document.querySelector('.mo-oz')||{}).textContent||'';
+  const r={n1,eks:C.J.filter(j=>moAt(C,j.f).length<j.b.n).length,cak:GOR().filter(a=>a.gun===g&&moCak(C,a.per,C.by[a.f])).length,oz:oz.slice(0,140)};
   moSimdi=eskiS;LIVE.ucuslar=yed.lv;delete LIVE._k;Object.assign(D,{PER:yed.per,GOR:yed.gor,PGN:yed.pgn,OPU:yed.opu,MOX:yed.mox,MOA:yed.moa,OPH:yed.oph});save();return r});
-ok('kadro yetmezse 16 uçuş atanır, 8 bekler, çakışma yok, neden yazılır',ky.eks===8&&ky.cak===0&&/personel yetmiyor/.test(ky.oz)&&/24 kişi gerekiyor/.test(ky.oz)&&/16 kişi var/.test(ky.oz),JSON.stringify(ky));
+ok('güncel eklemede personel yetmeyen uçuş eklenmez (16/24); elle eklenirse 8 bekler, neden yazılır',ky.n1===16&&ky.eks===8&&ky.cak===0&&/personel yetmiyor/.test(ky.oz)&&/24 kişi gerekiyor/.test(ky.oz)&&/16 kişi var/.test(ky.oz),JSON.stringify(ky));
 await p.evaluate(()=>{localStorage.setItem('x','1')});await p.reload();await p.waitForTimeout(900);
 ok('kalıcı: kadro görevleri ve uçuş bilgileri yenilemede kalır',await p.evaluate(()=>Object.keys(D.PGN||{}).length===1&&Object.keys(D.OPU||{}).length===1&&Object.keys(D.MOX||{}).length>=30&&PER().some(x=>x.ad==='Deneme Üç')));
 console.log('err',JSON.stringify(er));await b.close()})();

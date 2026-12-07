@@ -906,7 +906,7 @@ const RDB={collection:c=>({onSnapshot(cb){RL[c]=cb;if(RSTORE)rEmit(c);else rLoad
   add:d=>rWrite(c,'y'+Date.now().toString(36),d,'set')})};
 async function ritaDb(){return window.RITA_STANDALONE?RDB:null}
 /* yeni sürüm denetimi: açılışta, uygulama öne gelince ve 10 dakikada bir; yeni sürüm varsa yenilenir */
-const SURUM='RITA 34.29';let SURUM_YENI=false;
+const SURUM='RITA 34.30';let SURUM_YENI=false;
 async function surumBak(){if(!window.RITA_STANDALONE)return;try{const r=await fetch('./?sv='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const SURUM='([^']+)'/);
   if(m&&m[1]!==SURUM&&!SURUM_YENI){SURUM_YENI=true;try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
     const kos=()=>{if(!busy()){location.reload()}else setTimeout(kos,4000)};const b=document.createElement('div');b.className='surum-bar';b.innerHTML='<span>Yeni sürüm hazır ('+m[1]+'). Yenileniyor…</span><button type="button">Şimdi yenile</button>';b.querySelector('button').onclick=()=>location.reload();document.body.appendChild(b);setTimeout(kos,2500)}}catch(e){}}
@@ -3985,19 +3985,23 @@ Object.assign(A,{
  moSabitAta(){const g=opsGun,P=PGN()[g]=PGN()[g]||{},C=moCtx(g);['filling','masa'].forEach(r=>{let var_=PER().filter(x=>P[x.id]===r).length;
    PER().filter(x=>!P[x.id]).sort((a,b)=>moYuk(C,a.id).n-moYuk(C,b.id).n||moKidem(a)-moKidem(b)||(+a.ank||0)-(+b.ank||0)).forEach(x=>{if(var_<2){P[x.id]=r;var_++}})});
    const d=moPlanla(g);moLog(g,'2 Filling + 2 Masa belirlendi · '+d+' atama yeniden dağıtıldı');save();closeSheet();render();toast('Filling ve Masa belirlendi')},
- moGuncelAc(){window._moGT=window._moGT||'hepsi';const T=[['hepsi','İç ve dış hat'],['ic','İç hat'],['dis','Dış hat']];sheet('<h2>Güncel uçuşlardan ekle · '+esc(fmtD(opsGun))+'</h2><p class="sub">Henüz kalkmamış ve inmemiş uçuşlar, en yakın saatten başlayarak.</p>'
+ moGuncelAc(){window._moGT=window._moGT||'hepsi';const T=[['hepsi','İç ve dış hat'],['ic','İç hat'],['dis','Dış hat']];sheet('<h2>Güncel uçuşlardan ekle · '+esc(fmtD(opsGun))+'</h2><p class="sub">Henüz kalkmamış ve inmemiş uçuşlar, en yakın saatten başlayarak. Personel yetmeyen uçuş eklenmez.</p>'
    +'<div class="lbl">Hat</div><div class="row-btns" id="mo-gt">'+T.map(([v,l])=>'<button type="button" class="btn sm'+(window._moGT===v?' pri':'')+'" data-a="moGuncelTur" data-k="'+v+'">'+l+'</button>').join('')+'</div>'
    +'<p class="note" id="mo-go">'+moGuncelOzet()+'</p>'
    +'<label class="lbl" for="mo-gn">Uçuş sayısı</label><div class="row-btns">'+[50,70,90].map(n=>'<button type="button" class="btn" data-a="moGuncelEkle" data-k="'+n+'">'+n+' uçuş</button>').join('')+'</div>'
    +'<div class="row-btns" style="margin-top:8px"><input class="field mono" id="mo-gn" inputmode="numeric" placeholder="Sayı" style="max-width:110px"><button type="button" class="btn pri" data-a="moGuncelEkle">Ekle</button></div>')},
  moGuncelTur(d){window._moGT=d.k;document.querySelectorAll('#mo-gt .btn').forEach(b=>b.classList.toggle('pri',b.dataset.k===d.k));const o=$('mo-go');if(o)o.innerHTML=moGuncelOzet()},
  moGuncelEkle(d){const g=opsGun,n=Math.max(0,Math.min(500,parseInt(d.k||($('mo-gn')||{}).value,10)||0));if(!n)return toast('Uçuş sayısını yazın');
-  const tur=window._moGT||'hepsi',L=moGuncel(g,tur).filter(x=>!x.var).slice(0,n);if(!L.length)return toast('Eklenecek güncel uçuş yok');
-  const U=OPU()[g]=OPU()[g]||[];L.forEach(x=>{if(!U.includes(x.f))U.push(x.f);if(OPH()[g])OPH()[g]=OPH()[g].filter(f=>f!==x.f)});
-  let mo0=D.MOA===false;if(PER().length){D.MOA=true;const C=moCtx(g);moDoldur(C);moDengele(C)}else mo0=false;
-  const C1=moCtx(g),eS=C1.J.filter(j=>!j.ip&&moAt(C1,j.f).length<j.b.n).length,ad={hepsi:'iç ve dış hat',ic:'iç hat',dis:'dış hat'}[tur];
-  moLog(g,L.length+' güncel uçuş eklendi ('+ad+')');save();closeSheet();moAdim='ucus';render();
-  toast(L.length+' güncel uçuş eklendi · '+ad+(L.length<n?' · uygun uçuş bu kadar':'')+(eS?' · '+eS+' uçuş personel bekliyor':PER().length?' · hepsine personel atandı':'')+(mo0?' · otomatik atama açıldı':''))},
+  const tur=window._moGT||'hepsi';
+  /* personel varsa: yalnız o an çakışmasız personel verilebilen uçuş eklenir, boşta uçuş kalmaz */
+  const U=OPU()[g]=OPU()[g]||[],K=moGuncel(g,tur).filter(x=>!x.var),per=PER().length>0;let ek=0,atl=0;let mo0=D.MOA===false;if(per){D.MOA=true;moDoldur(moCtx(g))}else mo0=false;
+  for(const x of K){if(ek>=n)break;if(U.includes(x.f))continue;U.push(x.f);if(OPH()[g])OPH()[g]=OPH()[g].filter(f=>f!==x.f);if(!per){ek++;continue}
+    const C=moCtx(g),j=C.by[x.f];if(!j||j.ip){ek++;continue}const yeni=[];let k=j.b.n-moAt(C,x.f).length;while(k-->0){const o=moSec(C,j);if(!o)break;yeni.push(moEkle(C,j,o))}
+    if(moAt(C,x.f).length<j.b.n){D.GOR=GOR().filter(a=>!yeni.includes(a));U.splice(U.indexOf(x.f),1);atl++}else ek++}
+  if(!ek)return toast(atl?'Personel müsait değil: '+atl+' uçuş eklenemedi':'Eklenecek güncel uçuş yok');
+  if(per)moDengele(moCtx(g));const C1=moCtx(g),eS=C1.J.filter(j=>!j.ip&&moAt(C1,j.f).length<j.b.n).length,ad={hepsi:'iç ve dış hat',ic:'iç hat',dis:'dış hat'}[tur];
+  moLog(g,ek+' güncel uçuş eklendi ('+ad+')'+(atl?' · '+atl+' uçuş personel yetmediği için eklenmedi':''));save();closeSheet();moAdim='ucus';render();
+  toast(ek+' güncel uçuş eklendi · '+ad+(ek<n&&!atl?' · uygun uçuş bu kadar':'')+(atl?' · '+atl+' uçuş personel yetmediği için eklenmedi':'')+(eS?' · '+eS+' uçuş personel bekliyor':per?' · hepsine personel atandı':'')+(mo0?' · otomatik atama açıldı':''))},
  moUcusEkle(){sheet('<h2>Uçuş ekle · '+esc(fmtD(opsGun))+'</h2><p class="sub">Her satıra bir uçuş. Örnek: <b class="mono">TK2122 07:00 ESB 14 bakan</b> · <b class="mono">TK2125 ESB-IST 09:30 6 2vip</b> · rötar: <b class="mono">TK1986 15:00 (15:50)</b></p><textarea class="field mono" id="mo-ul" style="min-height:170px" placeholder="TK2122 07:00 ESB 14 bakan"></textarea><div class="row-btns" style="margin-top:10px"><button class="btn pri" data-a="moUcusKaydet" type="button">Ekle</button><label class="btn" style="cursor:pointer">Fotoğraftan oku<input type="file" id="mo-uf" accept="image/*" hidden></label></div><p class="note" id="mo-us"></p>')},
  moUcusKaydet(){const g=opsGun,r=moUcusOku(($('mo-ul')||{}).value,g),L=OPU()[g]=OPU()[g]||[];r.out.forEach(u=>{if(!L.includes(u.f))L.push(u.f);if(OPH()[g])OPH()[g]=OPH()[g].filter(f=>f!==u.f);const o=Object.assign({},MOX()[u.f]||{});if(u.pax!=null)o.pax=u.pax;if(u.vip!=null)o.vip=u.vip;if(u.bakan!=null)o.bakan=u.bakan;if(u.saat){if(u.saat===u.f.split(' ').pop())delete o.saat;else o.saat=u.saat}if(Object.keys(o).length)MOX()[u.f]=o;else delete MOX()[u.f]});
   if(!r.out.length)return toast('Uçuş okunamadı: '+(r.hata[0]||''));const rt=r.out.filter(u=>u.saat);let mo0=D.MOA===false;if(PER().length){D.MOA=true;if(!rt.length)moPlanla(g);else moDoldur(moCtx(g))}else mo0=false;const C1=moCtx(g),eS=C1.J.filter(j=>!j.ip&&moAt(C1,j.f).length<j.b.n).length;moLog(g,r.out.length+' uçuş eklendi'+(rt.length?' · '+rt.length+' rötar':''));save();closeSheet();moAdim='plan';render();toast(r.out.length+' uçuş işlendi'+(rt.length?' · '+rt.length+' rötar':'')+(eS?' · '+eS+' uçuş personel bekliyor':PER().length?' · hepsine personel atandı':'')+(mo0?' · otomatik atama açıldı':'')+(r.hata.length?' · okunamayan: '+r.hata.length:''));
