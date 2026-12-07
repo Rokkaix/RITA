@@ -45,6 +45,24 @@ await k('@z/12c');await k('VIP');ok('başka komut onayı iptal eder',/NOTHING TO
 ok('@q boarding başlamadan reddedilir',/BOARDING NOT STARTED/.test(await k('@q/3a')));
 await k('@q/b');await k('@y');const q1=await k('@q/3a/12c');ok('@q/b + @y + @q/koltuk boarding',/BOARDED/.test(q1)&&await p.evaluate(()=>px('KURTULMUS','NUMAN').brd&&px('AKGUL').brd),q1.split('\n').slice(2,4).join(' / '));
 ok('check-in yoksa boarding yok',/NOT CHECKED IN/.test(await k('@q/1f')));
+/* TROYA check-in ek komutları (kullanıcının listesi) */
+await p.evaluate(()=>baslat('ankara','B738'));
+{const sk=await p.evaluate(()=>px('SIMSEK').koltuk.toLowerCase()),sim=await p.evaluate(()=>noS(S.no));
+ok('!koltuk yolcuyu açar',/YOLCU BILGISI[\s\S]*SIMSEK/.test(await k('!'+sk)));
+await k('1/c/g/salon kapisi');await k('1/c/a/ozel ilgi');ok('1/c/g gate comment .gate listesinde',/SIMSEK[\s\S]*SALON KAPISI/.test(await k('.gate')));
+ok('APIS eksikken 1/app reddedilir',/APIS INCOMPLETE/.test(await k('1/app')));
+for(const c of['1/dob/27jul90','1/gen/m','1/nat/tur','1/ppt/u526486','1/doc/p','1/exp/22nov30'])await k(c);ok('APIS tamamlanınca 1/app onaylar',/APIS APPROVED/.test(await k('1/app')));
+ok('1/k ardışık bagaj etiketi',/2 TAG[\s\S]*TK123457/.test(await k('1/k/tk123456-7/esb')));
+ok('@c/u upgrade sınıfı C yapar, .x listesinde',/UPGRADED C/.test(await k('@c/u/'+sk+'*1a'))&&await p.evaluate(()=>px('SIMSEK').sinif==='C')&&/UPG/.test(await k('.x')));
+ok('@c/d business dışına reddedilir',/NOT Y CABIN/.test(await k('@c/d/1a*2a')));
+await k('@z/s/1a');await k('@y');ok('@z/s standby’a alır, @a listeler',await p.evaluate(()=>!px('SIMSEK').koltuk&&!px('SIMSEK').off)&&/STANDBY[\s\S]*SIMSEK/.test(await k('@a')));
+ok('@o/c/1 standby yolcuyu business’a alır',/SBY -> 0\d[A-F] C/.test(await k('@o/c/1')));
+ok('UC dışında *uçuş/tarih çalışmaz',/INVALID ENTRY/.test(await k('*'+sim+'/18JAN')));await k('UC');ok('UC’de *uçuş uçuşu açar',/FLIGHT OPEN/.test(await k('*'+sim)));await k('UA');
+const bb=await p.evaluate(()=>S.pax.filter(p=>p.ci&&p.koltuk&&!p.off).slice(0,2).map(p=>p.koltuk.toLowerCase()));await k('@q/b');await k('@y');ok('@q bitişik koltuklarla boarding',/BOARDED[\s\S]*BOARDED/.test(await k('@q/'+bb.join(''))));
+ok('@q/z tümünü deboard',/2 PAX DEBOARDED/.test(await k('@q/z')));ok('@q/x boarding modunu kapatır',/CANCELLED/.test(await k('@q/x'))&&await p.evaluate(()=>!S.brdAcik));
+ok('no-rec check-in',/GULLE\/MRS[\s\S]*SEC/.test(await k('GULLE1F1/15ESB@')));ok('yazıcı çıktısı',/SENT TO PRINTER QIM74/.test(await k('t-qim74/pp/vac')));
+ok('UR modunda check-in komutu reddedilir',(await k('UR'),/INVALID ENTRY[\s\S]*UA/.test(await k('1/g'))));await k('UA');
+await p.evaluate(()=>baslat('ankara','B738'))}
 await p.evaluate(()=>{const q=px('DENEMEDOKUZ');q.koltuk='';q.ci=true;q.sec=++S.secNo;ciz()});const sq=await p.evaluate(()=>secYaz(px('DENEMEDOKUZ')));await k('@z/'+sq);await k('@y');ok('standby: güvenlik no ile offload',await p.evaluate(()=>px('DENEMEDOKUZ').off),sq);
 await k('RESET');
 /* TROYA rezervasyon biçimi: PNR çağırma, Ap Fax, 4G koltuk, received/E, yeni PNR, listeler */
