@@ -906,7 +906,7 @@ const RDB={collection:c=>({onSnapshot(cb){RL[c]=cb;if(RSTORE)rEmit(c);else rLoad
   add:d=>rWrite(c,'y'+Date.now().toString(36),d,'set')})};
 async function ritaDb(){return window.RITA_STANDALONE?RDB:null}
 /* yeni sürüm denetimi: açılışta, uygulama öne gelince ve 10 dakikada bir; yeni sürüm varsa yenilenir */
-const SURUM='RITA 34.21';let SURUM_YENI=false;
+const SURUM='RITA 34.22';let SURUM_YENI=false;
 async function surumBak(){if(!window.RITA_STANDALONE)return;try{const r=await fetch('./?sv='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const SURUM='([^']+)'/);
   if(m&&m[1]!==SURUM&&!SURUM_YENI){SURUM_YENI=true;try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
     const kos=()=>{if(!busy()){location.reload()}else setTimeout(kos,4000)};const b=document.createElement('div');b.className='surum-bar';b.innerHTML='<span>Yeni sürüm hazır ('+m[1]+'). Yenileniyor…</span><button type="button">Şimdi yenile</button>';b.querySelector('button').onclick=()=>location.reload();document.body.appendChild(b);setTimeout(kos,2500)}}catch(e){}}
@@ -2761,6 +2761,7 @@ function qcEksik(s){if(!s||!s.bek)return'';const var_=new Set([...s.r.values()].
 const RBC=(()=>{try{return new BroadcastChannel('rita-qc')}catch(e){return null}})();
 if(RBC){RBC.onmessage=e=>{const m=e.data;if(!m||typeof m!=='object')return;
   if(m.kaynak==='yerimi'&&m._bc===1){yerimiAl(m);return}
+  if(m.tur==='iste')try{RBC.postMessage({kaynak:'rita',tur:'var',ucuslar:Object.keys(QCK.sy||{}),zaman:Date.now()})}catch(x){}
   if(m.tur==='iste'&&QCK.sy){Object.keys(QCK.sy).forEach(no=>{const s=QCK.sy[no],d=QCK.durum[no];if(!s||!d)return;const L=[...s.r.values()].map(y=>{const o=Object.assign({},y);delete o._sf;return o});
     try{RBC.postMessage({kaynak:'yerimi',tur:'tam',_bc:1,surum:3,ucus:{no,tarih:s.tarih},yolcular:L,koltuklar:d.koltuklar,beklenen:s.bek||0,zaman:Date.now()})}catch(x){}})}};
   try{RBC.postMessage({tur:'iste'})}catch(e){}}
