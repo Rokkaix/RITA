@@ -126,6 +126,17 @@ const ak=await p.evaluate(()=>{const g=gunYerel(),eskiS=moSimdi,yed={per:D.PER,g
   const C2=moCtx(g);r.eks2=C2.J.filter(j=>!j.ip&&moAt(C2,j.f).length<j.b.n).length;
   moSimdi=eskiS;Object.assign(D,{PER:yed.per,GOR:yed.gor,PGN:yed.pgn,OPU:yed.opu,MOX:yed.mox,MOA:yed.moa,OPH:yed.oph});save();return r});
 ok('akşam girilen 24 uçuş: geçmişler dahil hepsi atandı, çakışma yok, kimse boşta değil, yük eşit',ak.u===24&&ak.eks===0&&ak.cak===0&&ak.bos===0&&ak.moa===true&&ak.gecmis>=15&&ak.kilit&&ak.eks2===0&&/^(1|2)-2$/.test(ak.n),JSON.stringify(ak));
+/* güncel uçuşlardan toplu ekleme: yalnız henüz kalkmamış/inmemiş, yakın olan önce, sayı ve iç/dış hat süzgeci */
+const gu=await p.evaluate(()=>{const g=gunYerel(),eskiS=moSimdi,yed={gor:D.GOR,opu:D.OPU,mox:D.MOX,moa:D.MOA,oph:D.OPH,lv:LIVE.ucuslar};moSimdi=()=>720;opsGun=g;D.GOR=GOR().filter(a=>a.gun!==g);D.OPU={};D.OPH={};
+  const L={},H=['ESB','ADB','LHR','CDG','AYT','FRA'];for(let i=0,t=360;t<1380;t+=6,i++){const ge=i%2,h=H[i%H.length],no='TK'+(7000+i),hm=moHm(t);L['gu'+i]={no,hat:ge?h+'-IST':'IST-'+h,kalkis:hm,inis:hm,yon:ge?'gelis':'gidis',zaman:g+'T'+hm+'+03:00',durum_kod:'S'}}
+  L.ipt={no:'TK7999',hat:'IST-ESB',kalkis:'12:01',yon:'gidis',zaman:g+'T12:01+03:00',durum_kod:'C'};L.ucu={no:'TK7998',hat:'IST-ADB',kalkis:'12:02',tahmini:'11:50',yon:'gidis',zaman:g+'T12:02+03:00',durum_kod:'S'};
+  LIVE.ucuslar=L;delete LIVE._k;tab='ops';A.moGuncelAc();const r={pen:!!$('mo-gn')};A.moGuncelTur({k:'ic'});A.moGuncelEkle({k:'50'});
+  let F=OPU()[g]||[];r.n=F.length;r.ic=F.every(f=>trApt(hatOf(f).replace(/-?IST-?/,'')));r.gecmis=F.filter(f=>dkOf(f)<720).length;r.ipt=F.some(f=>/TK7999/.test(f));r.rot=F.some(f=>/TK7998/.test(f));
+  r.ilk=F.map(dkOf).sort((a,b)=>a-b)[0];
+  A.moGuncelAc();A.moGuncelTur({k:'dis'});$('mo-gn').value='20';A.moGuncelEkle({});F=OPU()[g];r.n2=F.length;r.dis=F.slice(50).every(f=>!trApt(hatOf(f).replace(/-?IST-?/,'')));
+  A.moGuncelAc();A.moGuncelTur({k:'hepsi'});A.moGuncelEkle({k:'90'});r.n3=OPU()[g].length;r.tekrar=new Set(OPU()[g]).size===OPU()[g].length;closeSheet();
+  moSimdi=eskiS;LIVE.ucuslar=yed.lv;delete LIVE._k;Object.assign(D,{GOR:yed.gor,OPU:yed.opu,MOX:yed.mox,MOA:yed.moa,OPH:yed.oph});save();return r});
+ok('güncel uçuşlardan ekle: 50 iç hat, 20 dış hat, 90 karışık (kalan kadar); geçmiş, iptal ve kalkmış yok, tekrar yok',gu.pen&&gu.n===50&&gu.ic&&gu.gecmis===0&&!gu.ipt&&!gu.rot&&gu.ilk>=720&&gu.ilk<=730&&gu.n2===70&&gu.dis&&gu.n3===110&&gu.tekrar,JSON.stringify(gu));
 await p.evaluate(()=>{localStorage.setItem('x','1')});await p.reload();await p.waitForTimeout(900);
 ok('kalıcı: kadro görevleri ve uçuş bilgileri yenilemede kalır',await p.evaluate(()=>Object.keys(D.PGN||{}).length===1&&Object.keys(D.OPU||{}).length===1&&Object.keys(D.MOX||{}).length>=30&&PER().some(x=>x.ad==='Deneme Üç')));
 console.log('err',JSON.stringify(er));await b.close()})();
