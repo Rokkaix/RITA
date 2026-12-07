@@ -169,7 +169,7 @@ const rj=await rita.evaluate(()=>yerimiAl({kaynak:'yerimi',tur:'tam',demo:1,suru
 ok('RITA, simülasyon/deneme sayfasından gerçek uçuş numarasıyla gelen veriyi reddeder',rj===false);
 /* Rical eğitimi: yapıştırılan Quick Check / TROYA verisi, VIP süzme, rical sırası, kartlar, canlı sayfa birikimi */
 const eg=await q.evaluate(()=>{baslat('ankara','B738');const H=['#','Pnr','GK','Klt','CT','Güv','CI','S','Yolcu Soyadı','Ad','Bgj','C'],L=[H.join('\t')];S.pax.forEach((x,i)=>L.push([i+1,'AB'+(100+i)+'C','',x.koltuk?k3(x.koltuk):'','','',x.ci?'✔':'',x.sinif,x.soy,x.ad,'2/46',x.not+(i===0?' PRIO WCHR':'')].join('\t')));L.push(['99','ZZ999X','','29C','','','','Y','NORMAL','YOLCU','1/20','CAM KENARI'].join('\t'));
- const tsv='TK2122 Yolcu Listesi\n'+L.join('\n'),tr=EKR.baslik+'\n'+cPax().join('\n'),o=qcAyristir(tsv);egKur(o,0);skAc('egitim');const r={v:o.satir.filter(x=>x.vip).length,top:o.satir.length,dig:!!S.dig['29C'],ssr:S.pax[0].ssr.join(','),etk:S.pax[0].etk.length,kart:document.querySelectorAll('.egk').length,harita:document.querySelectorAll('.egs').length,ilk:EGA[0].p.soy+':'+EGA[0].rol+':'+EGA[0].rank};
+ const tsv='TK2122 Yolcu Listesi\n'+L.join('\n'),tr=EKR.baslik+'\n'+cPax().join('\n'),o=qcAyristir(tsv);egKur(o,0);skAc('egitim');const r={v:o.satir.filter(x=>x.vip).length,top:o.satir.length,dig:!!S.dig['29C'],ssr:S.pax[0].ssr.join(','),etk:S.pax[0].etk.length,kart:document.querySelectorAll('.egk').length,harita:document.querySelectorAll('.egs').length,ilk:EGA[0].p.soy+':'+EGA[0].rol+':'+EGA[0].rank};r.trs=S.trSira;r.ekr=$('ekran').textContent;calistir('|'+S.pax.filter(x=>x.soy===EGA[0].p.soy&&x===EGA[0].p)[0].koltuk);r.di=$('ekran').textContent;calistir('RCL');r.rcl=$('ekran').textContent;r.btn=!$('qcy-k').hidden&&!!document.querySelector('section .qcy #eg-ac');
  const t=qcAyristir(tr);r.tr=t.satir.length+':'+t.satir[0].soy+':'+t.satir[0].koltuk+':'+/MV/.test(t.satir[0].not);
  const ilk=EGA[2].p.id;egOynat(ilk,-1);r.tasi=EGA[1].p.id===ilk;return r});
 ok('rical eğitimi: Quick Check tablosundan yalnız VIP alınır',eg.v===eg.top-1&&eg.dig,JSON.stringify(eg));
@@ -177,6 +177,9 @@ ok('rical eğitimi: SSR ve bagaj etiketi okunur',eg.ssr.indexOf('WCHR')>=0&&eg.e
 ok('rical eğitimi: kart ve kuşbakışı harita rical sırasıyla',eg.kart===eg.v&&eg.harita>=eg.v-2&&eg.ilk==='KURTULMUS:rical:2',eg.ilk);
 ok('rical eğitimi: TROYA COMMENTED PAX ayrıştırılır',/^\d+:AGRALI:1F:true$/.test(eg.tr),eg.tr);
 ok('rical eğitimi: elle sıra değişir',eg.tasi);
+ok('rical eğitimi: Quick Check verisi TROYA ekranında rical sırasıyla',eg.trs==='rical'&&/CHECK-IN BY VIP[\s\S]*\n  1\.KURTULMU/.test(eg.ekr)&&eg.btn,eg.ekr.slice(0,200));
+ok('rical eğitimi: TROYA yolcu bilgisinde rical, koltuk, bağlılar',/RICAL     : 1\. SIRA · MADDE 2/.test(eg.di)&&/KOLTUK    : .*BUSINESS/.test(eg.di)&&/BAGLILAR/.test(eg.di),eg.di);
+ok('rical eğitimi: RCL ekranı rical sırası ve koltuk konumu',/RICAL SIRASI[\s\S]*1\.KURTULMUS\/[\s\S]*R2 UST/.test(eg.rcl),eg.rcl.slice(0,300));
 const egc=await q.evaluate(()=>{const Y=(n,s,k,nt,c,ci)=>({no:n,soyad:s,adBas:'A',koltuk:k,sinif:c||'Y',ci:!!ci,not:nt,k:s+'|A|'});canliAl({kaynak:'yerimi',tur:'tam',ucus:{no:'TK2140'},beklenen:4,yolcular:[Y(1,'KAYA','02A','!VIP! ADALET BAKANI','C'),Y(2,'KAYA','02B','!VIP! ADALET BAKANI ESI','C')],koltuklar:Object.fromEntries(koltuklar('B738').map(k=>[k,'bos']))});canliKur('TK2140');skAc('egitim');
  egOynat(EGA[1].p.id,-1);const a=EGA.map(e=>e.p.soy+':'+e.rol).join(' ');canliAl({kaynak:'yerimi',tur:'tam',ucus:{no:'TK2140'},beklenen:4,yolcular:[Y(3,'DEMIR','07C','!VIP! ADALET BAKANI KORUMASI','Y',1),Y(4,'SAHIN','08D','!VIP! SIVAS MV')]});
  return{a:a,b:EGA.map(e=>e.p.soy+':'+e.rol).join(' '),kay:document.getElementById('eg-kay').textContent}});

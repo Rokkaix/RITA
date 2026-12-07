@@ -28,7 +28,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;pad
 .gec{max-height:150px;overflow:auto;font:12px/1.5 "Courier New",monospace;background:#fafafa;border:1px solid var(--ln);border-radius:6px;padding:6px 8px;margin-top:8px}
 .gec div{white-space:pre-wrap}.gec .qc{color:#1d4ed8}.gec .hata{color:#b42318}.gec .rita{color:var(--crim)}
 /* Rical eğitimi */
-.eg-ust{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.eg-kay{font-size:12px;color:var(--mut);display:flex;gap:4px;flex-wrap:wrap;align-items:center}.eg-kay b{color:var(--nv)}.eg-kay button{padding:2px 8px;min-height:26px;font-size:12px}
+.eg-ust{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.qcy{margin-bottom:8px}.qcy .eg-yap{margin-top:8px}.qcy .eg-msj:empty{display:none}.qcy-k{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.qcy-k button{font-size:12px;padding:4px 9px}.eg-kay{font-size:12px;color:var(--mut);display:flex;gap:4px;flex-wrap:wrap;align-items:center}.eg-kay b{color:var(--nv)}.eg-kay button{padding:2px 8px;min-height:26px;font-size:12px}
 .eg-yap textarea{width:100%;font:12px/1.4 "Courier New",monospace;border:1px solid var(--ln);border-radius:6px;padding:8px;resize:vertical}.eg-db{display:flex;gap:6px;margin-top:6px}
 .eg-msj{font-size:12px;color:var(--nv);margin:4px 0 8px;min-height:1px}
 .eg-hw{border:1px solid var(--ln);border-radius:8px;padding:8px;background:#fafbfc;margin-bottom:10px}
@@ -221,6 +221,10 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <main>
 <section>
 <div class="kutu ders" id="ders" hidden><div id="ders-i"></div></div>
+<div class="kutu qcy"><div class="eg-ust"><button type="button" id="eg-ac">Quick Check verisini TROYA’ya aktar</button><div class="eg-kay" id="eg-kay"></div></div>
+<div class="eg-yap" id="eg-yap" hidden><textarea id="eg-txt" rows="7" spellcheck="false" aria-label="Quick Check verisi" placeholder="Quick Check VIP yolcu listesini (başlık satırıyla) ya da TROYA CHECK-IN BY VIP / COMMENTED PAX ekranını buraya yapıştırın"></textarea><div class="eg-db"><button type="button" id="eg-yuk">Yükle</button><button type="button" class="ik" id="eg-ekle">Sayfa ekle</button><button type="button" class="ik" id="eg-vaz">Vazgeç</button></div></div>
+<div class="eg-msj" id="eg-msj" role="status"></div>
+<div class="qcy-k" id="qcy-k" hidden></div></div>
 <div class="trm"><pre id="ekran"></pre><div class="alt"><span id="mdp">UA&gt;</span><input id="kmt" autocomplete="off" spellcheck="false" aria-label="Komut"></div><div class="oia"><b id="oia-m">UA</b><span id="oia-u"></span><span class="sg" id="oia-t"></span></div></div>
 <div class="ipu" id="ipu"></div>
 </section>
@@ -234,9 +238,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <div class="lej"><span><i style="background:rgb(236,236,236)"></i>Boş</span><span><i style="background:rgb(31,58,120)"></i>Dolu</span><span><i style="background:rgb(165,165,165)"></i>En son verilecek</span><span><i style="background:rgb(242,150,60)"></i>Soft bloke</span><span><i style="background:rgb(60,60,60)"></i>Hard bloke</span><span><i style="background:#fff;box-shadow:inset 0 0 0 2px #d4a017"></i>VIP</span></div></div>
 <div class="sk" id="sk-plan2" hidden><div class="rsl" id="rsl"></div><div class="plan" id="plan"><div class="yok">RITA’ya gönderildikten sonra plan burada görünür.</div></div></div>
 <div class="sk" id="sk-not" hidden><div id="notu"></div></div>
-<div class="sk" id="sk-egitim" hidden><div class="eg-ust"><button type="button" id="eg-ac">Quick Check-in verisi yükle</button><div class="eg-kay" id="eg-kay"></div></div>
-<div class="eg-yap" id="eg-yap" hidden><textarea id="eg-txt" rows="7" spellcheck="false" aria-label="Quick Check verisi" placeholder="Quick Check VIP yolcu listesini (başlık satırıyla) ya da TROYA CHECK-IN BY VIP / COMMENTED PAX ekranını buraya yapıştırın"></textarea><div class="eg-db"><button type="button" id="eg-yuk">Yükle</button><button type="button" class="ik" id="eg-ekle">Sayfa ekle</button><button type="button" class="ik" id="eg-vaz">Vazgeç</button></div></div>
-<div class="eg-msj" id="eg-msj" role="status"></div>
+<div class="sk" id="sk-egitim" hidden>
 <div class="eg-hw"><div class="eg-map" id="eg-map"></div><div class="eg-lej"><span><i class="t-ud"></i>Üst düzey</span><span><i class="t-rc"></i>Rical</span><span><i class="t-es"></i>Eşi</span><span><i class="t-bg"></i>Maiyet / koruma</span><span><i class="t-il"></i>İlave VIP</span><span><i class="dl"></i>Dolu (VIP değil)</span><span><i class="bl"></i>Bloke</span><span><i></i>Boş</span></div></div>
 <div class="eg-kart" id="eg-kart"></div></div>
 </div>
@@ -410,7 +412,14 @@ kom("BR","br/12a","bloke et · UC modunda",/^BR\/(\S+)$/,function(m){var k=kol(m
 var MODAD={UA:"CHECK-IN",UC:"UCUS KONTROL",UR:"REZERVASYON"};
 function modYaz(){var e=$("mdp");if(e&&S)e.textContent=(S.mod||"UA")+">"}
 kom("MOD","UA · UC · UR","mod degistir (adini yazip Enter)",/^(UA|UC|UR)$/,function(m){S.mod=m[1];S.onay=null;return{ekran:[m[1]+"  "+MODAD[m[1]]+" MODU","","YARDIM: bu moddaki komutlar"]}},"mod");
-function yolcuBilgi(p){S.acik=p;return{ekran:["YOLCU BILGISI","",numara(p)+"."+p.soy+"/"+p.ad+"   "+p.sinif+"   "+(p.koltuk?k3(p.koltuk):"SBY"),"CHECK-IN  : "+(p.ci?"EVET  SEC "+secYaz(p):"YOK"),"BOARDING  : "+(p.brd?"EVET":"YOK")+(p.off?"   OFFLOAD":""),"VIP SALON : "+(p.salon?"GELDI "+p.salon:"-"),"ACIKLAMA  : "+p.not].concat(opSatir(p)?["OPERASYON : "+opSatir(p)]:[]).concat(["","1/Y  VIP SALONA GELDI (UA)"])}}
+function yolcuBilgi(p){S.acik=p;return{ekran:["YOLCU BILGISI","",numara(p)+"."+p.soy+"/"+p.ad+"   "+p.sinif+"   "+(p.koltuk?k3(p.koltuk):"SBY"),"CHECK-IN  : "+(p.ci?"EVET  SEC "+secYaz(p):"YOK"),"BOARDING  : "+(p.brd?"EVET":"YOK")+(p.off?"   OFFLOAD":""),"VIP SALON : "+(p.salon?"GELDI "+p.salon:"-"),"ACIKLAMA  : "+p.not].concat(opSatir(p)?["OPERASYON : "+opSatir(p)]:[]).concat(ricalBilgi(p)).concat(["","1/Y  VIP SALONA GELDI (UA)"])}}
+function sar(t,w){var o=[],l="";String(t).split(" ").forEach(function(x){if(l&&(l+" "+x).length>w){o.push(l);l=x}else l=l?l+" "+x:x});if(l)o.push(l);return o}
+function ricalBilgi(p){var A=ricalSira();EGA=A;var n=0,e=null,no=0;A.forEach(function(x){if(x.rol!=="gelmez")n++;if(x.p===p){e=x;no=x.rol==="gelmez"?0:n}});if(!e)return[];var Z=[],ek="            ";
+ Z.push("RICAL     : "+(no?no+". SIRA":"SIRA DISI")+" · "+(e.rol==="rical"?"MADDE "+e.rank+" "+sade(MADDE[e.rank]||"")+(e.ust?" · UST DUZEY":""):sade(EGTA[egTur(e)])));
+ var g=sade(egGerekce(e)).replace(/^BASKENT PROTOKOL LISTESI .*?TANINDI\. ?/,"");if(g)sar(g.split(/; |\. (?=[A-Z])/)[0].replace(/\.$/,""),52).slice(0,2).forEach(function(x){Z.push(ek+x)});
+ Z.push("KOLTUK    : "+sade(egKoltuk(p).k).replace(/ · /g," / "));
+ var BL=A.filter(function(x){return x.bas===e});if(e.bas)Z.push("BAGLI     : RICAL "+e.bas.p.soy+"/"+e.bas.p.ad+" "+(e.bas.p.koltuk?k3(e.bas.p.koltuk):"---"));else if(BL.length)sar(BL.map(function(x){return sade(EGTA[egTur(x)]).split(" ")[0]+" "+x.p.soy+" "+(x.p.koltuk?k3(x.p.koltuk):"---")}).join(", "),52).slice(0,3).forEach(function(x,i){Z.push((i?ek:"BAGLILAR  : ")+x)});
+ Z.push("BAGAJ     : "+bag(p)+((p.etk||[]).length?"  "+p.etk.map(function(x){return sade(x).split(":")[0]}).join(" "):""));var ss=(p.ssr||[]);if(ss.length)Z.push("SSR       : "+ss.join(" "));return Z}
 kom("DI","|simsek · |12f","yolcu bilgisi (| + soyad ya da koltuk; Shift + \\)",/^\|\s*(?:(\d{1,2}[A-K])|([A-Z]{2,}))$/,function(m){var L;if(m[1]){var k=kol(m[1]);L=sirali().filter(function(p){return p.koltuk===k&&!p.off});if(!L.length)return hata("NO PAX "+k3(k))}else{var t=m[2];L=sirali().filter(function(p){return p.soy.indexOf(t)===0});if(!L.length)return hata("NO PAX "+t)}if(L.length===1)return yolcuBilgi(L[0]);return{ekran:L.map(function(p){return numara(p)+"."+p.soy+"/"+p.ad+" "+p.sinif+" "+(p.koltuk?k3(p.koltuk):"SBY")+(p.ci?" CKIN SEC "+secYaz(p):"")+(p.brd?" BRD":"")+(p.off?" OFFL":"")+"  "+p.not}).concat(["","BIRDEN COK YOLCU · KOLTUKLA ACIN: |"+(L[0].koltuk||"12f").toLowerCase()])}},"dcs");
 kom("DVIP",".vip","VIP listesi · salona gelenler saatiyle",/^\.VIP$/,function(){var L=sirali().filter(function(p){return!p.off}),out=[],g=0;L.forEach(function(p,i){if(p.salon)g++;out.push((("   "+(i+1)+".").slice(-4)+p.soy+"/"+p.ad+"                        ").slice(0,26)+" "+p.sinif+" "+(p.koltuk?k3(p.koltuk):"SBY")+" "+(p.ci?"CKIN":"    ")+"  "+(p.salon?"SALON "+p.salon:"-"))});return{ekran:[S.no+"  "+TARIH+" "+S.dep+" .VIP   SALONA GELEN "+g+" / "+L.length,"  NO SOYAD/AD               S KLT CKIN  SALON"].concat(out)}},"dcs");
 kom("D1Y","1/y","yolcu bilgisindeyken: VIP salona geldi",/^1\/Y$/,function(){var p=S.acik;if(!p)return hata("ONCE YOLCU BILGISINI ACIN · ORNEK |SIMSEK");if(p.off)return hata("PASSENGER OFFLOADED");if(p.salon)return hata("ZATEN GELDI "+p.salon);p.salon=new Date().toTimeString().slice(0,5);return{ekran:["OK","",numara(p)+"."+p.soy+"/"+p.ad+"  VIP SALONA GELDI "+p.salon],degisti:1}},"dcs");
@@ -755,6 +764,10 @@ function yazdir(tur){var y=$("yzd");while(y.firstChild)y.removeChild(y.firstChil
 kom("SIRA","SIRA R · SIRA A · SIRA 5 2","TROYA listesi rical (R) ya da alfabetik (A) · yolcuyu rical sırasında taşı",/^SIRA(?:\s+(R|A)|\s+(\d{1,3})\s+(\d{1,3}))?$/,function(m){if(m[1]){S.trSira=m[1]==="R"?"rical":"alfa";return{ekran:ciByVip(),baslik:"VIP",degisti:1}}
  if(m[2]){var p=sirali()[+m[2]-1];if(!p)return hata("NO PAX "+m[2]);elleBaslat();var i=S.elle.indexOf(p.id);if(!sirayaTasi(p.id,+m[3]-1))return{ekran:["OK","",p.soy+"/"+p.ad+" ZATEN "+m[3]+". SIRADA"]};return{ekran:["OK","",p.soy+"/"+p.ad+"  RICAL SIRASI "+(i+1)+" -> "+m[3]],degisti:1}}
  return{ekran:["RICAL SIRASI  ("+(S.trSira==="rical"?"TROYA RICAL DUZENINDE":"TROYA ALFABETIK")+")",""].concat(ricalSira().map(function(e,i){return(("   "+(i+1)+".").slice(-4)+(e.p.soy+"/"+e.p.ad+"                         ").slice(0,24)+" "+(e.rol==="rical"?("R"+e.rank+"   ").slice(0,5):e.rol==="gelmez"?"---  ":e.bas?"  >  ":"ILV  ")+(e.p.koltuk?k3(e.p.koltuk):"---")+" "+e.p.sinif+"  "+sade(rolAd(e)).slice(0,30))}))}});
+kom("RCL","RCL","rical sırası, madde ve koltuk (Quick Check verisi)",/^RCL$/,function(){var A=ricalSira();EGA=A;if(!A.length)return hata("NO PAX");var n=0,Z=["RICAL SIRASI   "+S.no+"   "+(S.canli?"CANLI QUICK CHECK":S.egq?"QUICK CHECK VERISI":"SIMULASYON"),""];
+ A.forEach(function(e){var p=e.p,g=e.rol==="gelmez",nn=g?"--":String(++n);Z.push(("   "+nn+".").slice(-4)+(p.soy+"/"+p.ad+"                         ").slice(0,24)+" "+p.sinif+" "+(p.koltuk?k3(p.koltuk):"---")+"  "+(e.rol==="rical"?"R"+e.rank+(e.ust?" UST":""):g?"UCMAZ":sade(EGTA[egTur(e)]).split(" ")[0]));
+  Z.push("      "+((e.rol==="rical"?sade(MADDE[e.rank]||notSade(p.not)):e.rol==="es"?"ESI · "+e.bas.p.soy:sade(rolAd(e)))+"                            ").slice(0,28)+" "+(p.koltuk?sade(egKoltuk(p).k).split(" · ").slice(1).join(" "):"KOLTUK YOK").slice(0,36))});
+ Z.push("","|SOYAD  YOLCU BILGISI VE GEREKCE");return{ekran:Z}});
 kom("OPS","OPS 5 APRN/REFK · OPS 5 X","operasyon notu (APRN apron aracı · REFK refakatçi · BGJO bagaj öncelikli · SALN salon)",/^OPS\s+(\d{1,3})(?:\s+([A-Z\/]+))?$/,function(m){var p=sirali()[+m[1]-1];if(!p)return hata("NO PAX "+m[1]);
  if(m[2]){if(m[2]==="X"){p.op=[];gecmis("RITA · "+p.soy+"/"+p.ad+" operasyon notları silindi","rita")}else{var K=m[2].split("/").filter(Boolean),G=OPK.map(function(x){return x[0]}),y=K.filter(function(k){return G.indexOf(k)<0});if(y.length)return hata("INVALID CODE "+y.join("/")+" · APRN REFK BGJO SALN");K.forEach(function(k){if((p.op||[]).indexOf(k)<0)opDegis(p,k,true)})}}
  return{ekran:[numara(p)+"."+p.soy+"/"+p.ad+"  "+(p.koltuk?k3(p.koltuk):"SBY"),"",opSatir(p)||"OPS YOK"].concat((p.op||[]).map(function(k){return"  "+k+"  "+sade(opAd(k))})),degisti:1}});
@@ -795,7 +808,7 @@ function tipOgren(K,ad){var R={};Object.keys(K||{}).forEach(function(k){var m=St
  return T}
 function canliKur(no,sessiz){var o=CQ[no];if(!o)return false;var u=ucusBilgi(no),hat=(u&&u.hat||"IST-???").split("-"),tad=u?(u.ad?sade(u.ad).replace(/^(AIRBUS|BOEING) /,""):u.tip||""):"";
  var T=tipOgren(o.k,tad||"QC");if(!T){T=JSON.parse(JSON.stringify(TIP.B738));T.ad=(tad||"B738")+" (kabin alınamadı)"}TIP.CANLI=T;
- var tr=S&&S.trSira,el0=S&&S.canli===no&&typeof egElleAl==="function"?egElleAl():null,gl=u&&u.yon==="gelis",st=function(t){return/^\d{1,2}:\d{2}$/.test(t||"")?t.replace(":","").padStart(4,"0"):"0000"};
+ var tr=S&&S.canli===no?S.trSira:"rical",el0=S&&S.canli===no&&typeof egElleAl==="function"?egElleAl():null,gl=u&&u.yon==="gelis",st=function(t){return/^\d{1,2}:\d{2}$/.test(t||"")?t.replace(":","").padStart(4,"0"):"0000"};
  S={mod:"UA",acik:null,sen:"canli:"+no,canli:no,tip:"CANLI",no:no,dep:hat[0]||"IST",arr:hat[1]||"???",kapi:o.kapi||(u&&u.kapi)||"-",std:st(u&&u.kalkis),sta:st(u&&u.inis),pax:[],blk:{},dig:{},sira:1,fone:{},rmk:{},his:{},secNo:0,brdAcik:false,onay:null,trSira:tr,cv:o.v,cz:o.zaman,deg:0};AKT=null;PLAN=null;
  var var1={};koltuklar("CANLI").forEach(function(k){var1[k]=1});
  Object.keys(o.r).map(function(k){return o.r[k]}).sort(function(a,b){return(a.no||1e4)-(b.no||1e4)}).forEach(function(y){var k=kol(y.koltuk||"");if(!var1[k])k="";var dol=koltukDolu();if(k&&dol[k])k="";
@@ -1064,7 +1077,7 @@ function egTip(L){var mx=0,gen=false;L.forEach(function(r){var m=String(r.koltuk
 function egKur(o,ekle){var eski=ekle&&S&&S.egq&&(!o.no||!S.no||o.no===S.no)?S.pax.map(function(p){return{soy:p.soy,ad:p.ad,koltuk:p.koltuk,sinif:p.sinif,ci:p.ci,brd:p.brd,off:p.off,bg:p.bg,not:p.not,pnr:p.pnr,gk:p.gk,ssr:p.ssr,etk:p.etk,vip:true,ham:""}}):[];
  var dig0=ekle&&S&&S.egq?Object.keys(S.dig||{}):[],key=function(r){return r.soy+"|"+(r.ad||"").charAt(0)+"|"+(r.pnr||r.koltuk||"")},M={};eski.concat(o.satir.filter(function(r){return r.vip})).forEach(function(r){M[key(r)]=Object.assign(M[key(r)]||{},r)});
  var V=Object.keys(M).map(function(k){return M[k]}),tip=egTip(V.concat(o.satir)),el0=ekle&&S&&S.egq?egElleAl():null;
- S={mod:"UA",acik:null,sen:"qc",egq:1,tip:tip,no:o.no||(ekle&&S&&S.no)||"TK0000",dep:"IST",arr:"ESB",kapi:"-",std:"0000",sta:"0000",pax:[],blk:{},dig:{},sira:1,fone:{},rmk:{},his:{},secNo:0,brdAcik:false,onay:null};AKT=null;PLAN=null;
+ S={mod:"UA",acik:null,sen:"qc",egq:1,tip:tip,no:o.no||(ekle&&S&&S.no)||"TK0000",dep:"IST",arr:"ESB",kapi:"-",std:"0000",sta:"0000",pax:[],blk:{},dig:{},sira:1,fone:{},rmk:{},his:{},secNo:0,brdAcik:false,onay:null,trSira:"rical"};AKT=null;PLAN=null;
  var var1={};koltuklar(tip).forEach(function(k){var1[k]=1});
  V.forEach(function(r){var k=var1[r.koltuk]?r.koltuk:"";if(k&&koltukDolu()[k])k="";var bz=k?bizMi(k):false;
   S.pax.push({id:S.sira++,soy:r.soy.replace(/[^A-Z ]/g,"").trim()||"-",ad:(r.ad||"-").replace(/[^A-Z ]/g,"").trim()||"-",sinif:r.sinif||(bz?"C":"Y"),koltuk:k,ci:!!r.ci&&!!k,brd:!!r.brd,cins:"M",not:r.not||"!VIP!",off:!!r.off,pnr:r.pnr||"",gk:r.gk||"",bg:r.bg||"",ssr:r.ssr||[],etk:r.etk||[],qno:r.no||0})});
@@ -1095,7 +1108,9 @@ function egGerekce(e,n){var r=e.rank;if(e.rol==="gelmez")return e.neden+": bu ka
  var es=EGA.filter(function(x){return x.rol==="rical"&&x.rank===r&&x!==e});if(es.length)t+=" Aynı maddede "+es.length+" kişi daha var: aralarında koltuk sırası (önden arkaya) esas alınır.";return t}
 function egTur(e){return e.rol==="gelmez"?"gz":e.rol==="rical"?(e.ust?"ud":"rc"):e.rol==="es"?"es":e.rol==="bagli"?"bg":"il"}
 var EGTA={ud:"Üst düzey",rc:"Rical",es:"Eşi",bg:"Maiyet / koruma",il:"İlave VIP",gz:"Uçmayacak"};
-function egCiz(){var b=$("sk-egitim");if(!b||!S||!EGTA)return;if(S.canli)$("eg-msj").textContent="";var A=ricalSira();EGA=A;var no={},n=0;A.forEach(function(e){if(e.rol!=="gelmez")no[e.p.id]=++n});
+function qcyCiz(){var q=$("qcy-k");if(!q)return;var v=!!(S.egq||S.canli);q.hidden=!v;if(!v||q.childNodes.length)return;
+ [["VIP","VIP listesi (rical sırası)"],["CPAX","Açıklamalı liste"],["RCL","Rical ve koltuk"],["*S1/ALL","Koltuk planı"]].forEach(function(c){var b=el("button","ik",c[1]);b.type="button";b.title=c[0];b.addEventListener("click",function(){var m=komMod(c[0]);if(m&&S.mod!==m)calistir(m);calistir(c[0]);$("kmt").focus()});q.appendChild(b)})}
+function egCiz(){var b=$("sk-egitim");if(!b||!S||!EGTA)return;qcyCiz();if(S.canli)$("eg-msj").textContent="";var A=ricalSira();EGA=A;var no={},n=0;A.forEach(function(e){if(e.rol!=="gelmez")no[e.p.id]=++n});
  var ks=$("eg-kay");while(ks.firstChild)ks.removeChild(ks.firstChild);
  if(S.canli){var o=CQ[S.canli]||{};ks.appendChild(el("b","","Canlı Quick Check · "+S.no));ks.appendChild(el("span",""," · son veri "+(o.zaman?new Date(o.zaman).toTimeString().slice(0,8):"—")+(o.bek?" · "+Object.keys(o.r||{}).length+" / "+o.bek+" satır":"")+" · Quick Check’te sayfa değiştikçe kendiliğinden güncellenir"))}
  else if(S.egq){ks.appendChild(el("b","","Yapıştırılan veri · "+S.no));ks.appendChild(el("span",""," · "+S.pax.length+" VIP"))}
@@ -1141,7 +1156,7 @@ $("eg-vaz").addEventListener("click",function(){$("eg-yap").hidden=true;$("eg-tx
 function egYukle(ekle){var t=$("eg-txt").value,m=$("eg-msj");if(!t.trim()){m.textContent="Önce Quick Check verisini yapıştırın.";return}var o=qcAyristir(t),v=o.satir.filter(function(r){return r.vip}).length;
  if(!v){m.textContent="VIP satırı bulunamadı ("+o.satir.length+" satır okundu). Quick Check VIP listesini başlık satırıyla birlikte kopyalayın.";return}
  if(ekle&&S&&S.egq&&o.no&&S.no&&o.no!==S.no){m.textContent="Bu veri "+o.no+" uçuşuna ait; açık eğitim uçuşu "+S.no+". Yeni yükleyin.";return}
- var n=egKur(o,ekle);m.textContent=v+" VIP alındı · "+(o.satir.length-v)+" normal yolcu dahil edilmedi"+(o.bos?" · "+o.bos+" satır okunamadı":"")+" · eğitim uçuşunda "+n+" VIP";$("eg-txt").value="";$("eg-yap").hidden=true;skAc("egitim")}
+ var n=egKur(o,ekle);m.textContent=v+" VIP alındı · "+(o.satir.length-v)+" normal yolcu dahil edilmedi"+(o.bos?" · "+o.bos+" satır okunamadı":"")+" · TROYA’da rical sırasıyla "+n+" VIP · |SOYAD ile yolcu bilgisi";$("eg-txt").value="";$("eg-yap").hidden=true;skAc("egitim")}
 $("eg-yuk").addEventListener("click",function(){egYukle(0)});$("eg-ekle").addEventListener("click",function(){egYukle(1)});
 if(S)egCiz();
 
