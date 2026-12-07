@@ -131,8 +131,8 @@ ok('TROYA düzenini uygula: TROYA ve Quick Check listesi rical sırasıyla',/ 1\
 await q.click('#rsl tbody tr:nth-child(1) button[aria-label^="Aşağı"]');await q.waitForTimeout(100);
 const r2=await q.$$eval('#rsl tbody tr td.ad',t=>t.slice(0,2).map(x=>x.textContent));
 ok('▼ ile elle sıra, TROYA numarası da değişir',r2[0]==='KURTULMUS DENEME'&&r2[1]==='KURTULMUS NUMAN'&&/ 1\.KURTULMU\|D/.test(await q.textContent('#ekran'))&&/rical sırası 1 → 2/.test(await q.textContent('#gec')),r2.join(','));
-await q.dragAndDrop('#rsl tbody tr:nth-child(6)','#rsl tbody tr:nth-child(1)');await q.waitForTimeout(150);
-ok('sürükle bırak ile sıra',(await q.$eval('#rsl tbody tr td.ad',x=>x.textContent))==='FIDAN HAKAN');
+const s6=await q.$eval('#rsl tbody tr:nth-child(6) td.ad',x=>x.textContent);await q.dragAndDrop('#rsl tbody tr:nth-child(6)','#rsl tbody tr:nth-child(1)');await q.waitForTimeout(150);
+ok('sürükle bırak ile sıra',(await q.$eval('#rsl tbody tr td.ad',x=>x.textContent))===s6,s6);
 await kq('SIRA A');ok('SIRA A alfabetik TROYA',/ 1\.AGRALI/.test(await q.textContent('#ekran')));
 await q.click('#rsl button:has-text("Elle sırayı sıfırla")');await kq('SIRA R');
 const bos=await q.evaluate(()=>bosKoltuk(false)[2]);await q.click('.sek button[data-sk=liste]');await q.click('#liste tr:nth-child(1) td:nth-child(9)');await q.click('#liste tr:nth-child(1) td:nth-child(4)');await q.fill('#liste .hd-in',bos);await q.press('#liste .hd-in','Enter');await q.waitForTimeout(150);
@@ -167,5 +167,19 @@ ok('değişiklik yapılmışsa yeni veri üzerine yazmaz, Güncelle önerir',awa
 await q.click('#cnb button');await q.waitForTimeout(200);ok('Güncelle Quick Check’in son hâlini açar',await q.evaluate(()=>S.pax[2].koltuk==='15D'));
 const rj=await rita.evaluate(()=>yerimiAl({kaynak:'yerimi',tur:'tam',demo:1,surum:3,ucus:{no:'TK2122',tarih:'06DEC'},yolcular:[{no:1,soyad:'SAHTE',adBas:'X',koltuk:'1A',not:'!VIP!',k:'SAHTE|X|'}],beklenen:1,zaman:Date.now()}));
 ok('RITA, simülasyon/deneme sayfasından gerçek uçuş numarasıyla gelen veriyi reddeder',rj===false);
+/* Rical eğitimi: yapıştırılan Quick Check / TROYA verisi, VIP süzme, rical sırası, kartlar, canlı sayfa birikimi */
+const eg=await q.evaluate(()=>{baslat('ankara','B738');const H=['#','Pnr','GK','Klt','CT','Güv','CI','S','Yolcu Soyadı','Ad','Bgj','C'],L=[H.join('\t')];S.pax.forEach((x,i)=>L.push([i+1,'AB'+(100+i)+'C','',x.koltuk?k3(x.koltuk):'','','',x.ci?'✔':'',x.sinif,x.soy,x.ad,'2/46',x.not+(i===0?' PRIO WCHR':'')].join('\t')));L.push(['99','ZZ999X','','29C','','','','Y','NORMAL','YOLCU','1/20','CAM KENARI'].join('\t'));
+ const tsv='TK2122 Yolcu Listesi\n'+L.join('\n'),tr=EKR.baslik+'\n'+cPax().join('\n'),o=qcAyristir(tsv);egKur(o,0);skAc('egitim');const r={v:o.satir.filter(x=>x.vip).length,top:o.satir.length,dig:!!S.dig['29C'],ssr:S.pax[0].ssr.join(','),etk:S.pax[0].etk.length,kart:document.querySelectorAll('.egk').length,harita:document.querySelectorAll('.egs').length,ilk:EGA[0].p.soy+':'+EGA[0].rol+':'+EGA[0].rank};
+ const t=qcAyristir(tr);r.tr=t.satir.length+':'+t.satir[0].soy+':'+t.satir[0].koltuk+':'+/MV/.test(t.satir[0].not);
+ const ilk=EGA[2].p.id;egOynat(ilk,-1);r.tasi=EGA[1].p.id===ilk;return r});
+ok('rical eğitimi: Quick Check tablosundan yalnız VIP alınır',eg.v===eg.top-1&&eg.dig,JSON.stringify(eg));
+ok('rical eğitimi: SSR ve bagaj etiketi okunur',eg.ssr.indexOf('WCHR')>=0&&eg.etk===1,eg.ssr);
+ok('rical eğitimi: kart ve kuşbakışı harita rical sırasıyla',eg.kart===eg.v&&eg.harita>=eg.v-2&&eg.ilk==='KURTULMUS:rical:2',eg.ilk);
+ok('rical eğitimi: TROYA COMMENTED PAX ayrıştırılır',/^\d+:AGRALI:1F:true$/.test(eg.tr),eg.tr);
+ok('rical eğitimi: elle sıra değişir',eg.tasi);
+const egc=await q.evaluate(()=>{const Y=(n,s,k,nt,c,ci)=>({no:n,soyad:s,adBas:'A',koltuk:k,sinif:c||'Y',ci:!!ci,not:nt,k:s+'|A|'});canliAl({kaynak:'yerimi',tur:'tam',ucus:{no:'TK2140'},beklenen:4,yolcular:[Y(1,'KAYA','02A','!VIP! ADALET BAKANI','C'),Y(2,'KAYA','02B','!VIP! ADALET BAKANI ESI','C')],koltuklar:Object.fromEntries(koltuklar('B738').map(k=>[k,'bos']))});canliKur('TK2140');skAc('egitim');
+ egOynat(EGA[1].p.id,-1);const a=EGA.map(e=>e.p.soy+':'+e.rol).join(' ');canliAl({kaynak:'yerimi',tur:'tam',ucus:{no:'TK2140'},beklenen:4,yolcular:[Y(3,'DEMIR','07C','!VIP! ADALET BAKANI KORUMASI','Y',1),Y(4,'SAHIN','08D','!VIP! SIVAS MV')]});
+ return{a:a,b:EGA.map(e=>e.p.soy+':'+e.rol).join(' '),kay:document.getElementById('eg-kay').textContent}});
+ok('rical eğitimi: canlı Quick Check 2. sayfa gelince kendiliğinden eklenir, elle sıra korunur',/^KAYA:es /.test(egc.b)&&/DEMIR:bagli/.test(egc.b)&&/SAHIN:rical/.test(egc.b)&&egc.b.split(' ').length===4&&/4 \/ 4 satır/.test(egc.kay),egc.a+' → '+egc.b);
 await q.close()}
 console.log('err',er);await b.close()})();
