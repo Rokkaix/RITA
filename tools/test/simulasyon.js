@@ -67,6 +67,8 @@ await p.evaluate(()=>{const Y=(n,s,k,c,ci)=>({no:n,soyad:s,adBas:'A',koltuk:k,si
 await k('1/c/salon');await p.evaluate(()=>{const Y=window._cy;canliAl({kaynak:'yerimi',tur:'tam',ucus:{no:'TK2140'},beklenen:1,yolcular:[Y(1,'DENEMEKAYA','01A','J',1)]});canliKur('TK2140',1)});
 const y2=await k('|denemekaya');ok('Quick Check güncellemesi geçmişe yazılır, simülasyon yorumu korunur',/SEAT CHG 02A -> 01A - QUICK CHECK[\s\S]*CHECKED IN 01A - QUICK CHECK/.test(y2)&&/ SALON/.test(y2));
 ok('canlı kopyada bilet ekranı uydurma bilet/ücret göstermez',(t=>/BOOKING CLASS\s*:J/.test(t)&&!/BASE FARE/.test(t)&&/C - CHECKED IN/.test(t))(await k('@4/-denemekaya')))}
+await p.evaluate(()=>baslat('ankara','B738'));await k('|akgul');ok('@4/1 açık yolcunun biletini açar',/ELECTRONIC TICKET DISPLAY[\s\S]*AKGUL/.test(await k('@4/1')));
+{const t=await p.evaluate(()=>etkNo(px('AKGUL')));await k('UR');ok('UR *ET-/bilet no ve *ET-//tarih*hat-soyad',/AKGUL/.test(await k('*et-/'+t))&&/AKGUL/.test(await k('*et-//07dec*'+(await p.evaluate(()=>S.dep+S.arr)).toLowerCase()+'-akgul')));await k('UA');ok('EX//ET-H bilet geçmişi',/ETKT HISTORY/.test(await k('ex//et-h/'+t)))}
 await p.evaluate(()=>baslat('ankara','B738'))}
 await p.evaluate(()=>{const q=px('DENEMEDOKUZ');q.koltuk='';q.ci=true;q.sec=++S.secNo;ciz()});const sq=await p.evaluate(()=>secYaz(px('DENEMEDOKUZ')));await k('@z/'+sq);await k('@y');ok('standby: güvenlik no ile offload',await p.evaluate(()=>px('DENEMEDOKUZ').off),sq);
 await k('RESET');
