@@ -906,7 +906,7 @@ const RDB={collection:c=>({onSnapshot(cb){RL[c]=cb;if(RSTORE)rEmit(c);else rLoad
   add:d=>rWrite(c,'y'+Date.now().toString(36),d,'set')})};
 async function ritaDb(){return window.RITA_STANDALONE?RDB:null}
 /* yeni sürüm denetimi: açılışta, uygulama öne gelince ve 10 dakikada bir; yeni sürüm varsa yenilenir */
-const SURUM='RITA 34.28';let SURUM_YENI=false;
+const SURUM='RITA 34.29';let SURUM_YENI=false;
 async function surumBak(){if(!window.RITA_STANDALONE)return;try{const r=await fetch('./?sv='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const SURUM='([^']+)'/);
   if(m&&m[1]!==SURUM&&!SURUM_YENI){SURUM_YENI=true;try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
     const kos=()=>{if(!busy()){location.reload()}else setTimeout(kos,4000)};const b=document.createElement('div');b.className='surum-bar';b.innerHTML='<span>Yeni sürüm hazır ('+m[1]+'). Yenileniyor…</span><button type="button">Şimdi yenile</button>';b.querySelector('button').onclick=()=>location.reload();document.body.appendChild(b);setTimeout(kos,2500)}}catch(e){}}
@@ -2202,6 +2202,9 @@ function moTablo(C){if(!C.J.length)return'<p class="empty">Bu gün için uçuş 
   return ch+(gec?'<button type="button" class="mo-gc" data-a="moGc">'+(gG?'Geçen uçuşları gizle':'Geçen '+gec+' uçuşu göster')+'</button>':'')
    +(L.length?'':'<p class="empty">Bu süzgeçte uçuş yok.</p>')+'<div class="mo-tl" role="list" aria-label="Günün uçuşları">'+L.map(j=>{const h=Math.floor(((j.t%1440)+1440)%1440/60),bas=h!==sa?(sa=h,'<div class="mo-sa" role="presentation">'+String(h).padStart(2,'0')+':00</div>'):'';return bas+(()=>{const A=moAt(C,j.f),ek=!j.ip&&A.length<j.b.n,ad=A.map(a=>(PER().find(x=>x.id===a.per)||{}).ad||'—').join(', ');
     return'<div class="mo-tr'+(j.ip?' ip':j.bit?' bt':'')+(opsF===j.f?' sel':'')+'" role="listitem"><button type="button" class="mo-ta" data-a="moRadarAc" data-k="'+esc(j.f)+'"><span class="t">'+moHm(j.t)+(Math.abs(j.t-dkOf(j.f))>=5?'<i>'+esc(j.f.split(' ').pop())+'</i>':'')+'</span><span class="no">'+esc(flNo(j.f))+'</span><span class="sh">'+esc(sehirOf(j.f)||hatOf(j.f)||'')+' · '+(j.ge?'Geliş':'Gidiş')+(j.b.kritik?' <b class="kr">'+(j.b.bakan?'Bakan':'12+')+'</b>':'')+'</span><span class="pe'+(ek?' e':'')+'">'+(j.ip?'İptal':ek?'Eksik '+A.length+'/'+j.b.n:esc(ad)||(j.bit?'Geçti':''))+'</span></button><button type="button" class="mo-tx" data-a="moSil" data-k="'+esc(j.f)+'" aria-label="'+esc(flNo(j.f))+' uçuşunu çıkar" title="Listeden çıkar">✕</button></div>'})()}).join('')+'</div>'}
+/* yoğunluk: aynı anda gereken personel (görev penceresi + 10 dk ara); kadroyu aşan aralık */
+function moTepe(C,H){const J=C.J.filter(j=>!j.ip);if(!J.length)return null;const a=Math.min(...J.map(j=>j.s))-5,b=Math.max(...J.map(j=>j.e))+5;let pk=0,pt=0,s=null,e=null;
+  for(let t=a;t<b;t++){let n=0;J.forEach(j=>{if(j.s-5<=t&&t<j.e+5)n+=j.b.n});if(n>pk){pk=n;pt=t}if(n>H){if(s==null)s=t;e=t+1}}return{n:pk,t:pt,s,e}}
 function vOps(){{const sin=new Date(Date.now()-7*864e5).toISOString().slice(0,10),n=GOR().length;D.GOR=GOR().filter(a=>a.gun>=sin);if(D.GOR.length!==n){OSY.oto=1;try{save()}finally{OSY.oto=0}}}
   if(opsGun===gunYerel())moDenetle(opsGun,1);
   const C=moCtx(opsGun),K=moKadro(opsGun),eks=C.J.filter(j=>!j.ip&&moAt(C,j.f).length<j.b.n),cak=GOR().filter(a=>a.gun===opsGun&&C.by[a.f]&&!C.by[a.f].ip&&moCak(C,a.per,C.by[a.f])).length,L=(MOL()[opsGun]||[]).slice(0,3);
@@ -2209,7 +2212,7 @@ function vOps(){{const sin=new Date(Date.now()-7*864e5).toISOString().slice(0,10
   if(!moAdim)moAdim=!PER().length?'per':!nU?'ucus':'plan';
   const N=H.map(x=>moYuk(C,x.id).n),ort=H.length?Math.min(...N)+'–'+Math.max(...N):'',ok_=nU&&!eks.length&&!cak;
   const durum=!PER().length?['!','Önce personeli girin','Personel adımında “Toplu ekle” ile listeyi bir kez yapıştırın']:!nU?['!','Uçuş ekleyin','Uçuşlar adımında “+ Uçuş listesi” ile günün uçuşlarını yapıştırın']
-    :cak?['!',cak+' çakışma var','Görev listesinde kırmızı uçuşa dokunun, kişiyi değiştirin']:eks.length?['!',eks.length+' uçuş personel bekliyor','Görev listesinin başında “Atama bekleyen” uçuşlar']
+    :cak?['!',cak+' çakışma var','Görev listesinde kırmızı uçuşa dokunun, kişiyi değiştirin']:eks.length?(()=>{const T=moTepe(C,H.length);return T&&T.n>H.length?['!',eks.length+' uçuş çakışmasız atanamıyor: personel yetmiyor',moHm(T.s)+'–'+moHm(T.e)+' arası aynı anda '+T.n+' kişi gerekiyor, uçak takipte '+H.length+' kişi var. Bu uçuşlar ancak '+(T.n-H.length)+' kişi daha eklenirse ya da uçuş listeden çıkarılırsa atanır.']:['!',eks.length+' uçuş personel bekliyor','Görev listesinin başında “Atama bekleyen” uçuşlar']})()
     :['✓',nU+' uçuşun hepsine personel atandı',H.length+' kişi uçak takipte · kişi başı '+ort+' görev · çakışma yok'];
   {const is=C.J.filter(j=>!j.ip).reduce((t,j)=>t+j.b.n,0),ih=Math.ceil(is/MO.gMax);if(H.length&&H.length<ih)durum[3]=is+' görev · kişi başı 7’yi aşmaması için '+ih+' kişi gerekir ('+(ih-H.length)+' kişi daha)'}
   const ad=(k,n,b,a)=>'<button type="button" class="'+(moAdim===k?'on':'')+(/bekliyor|çakışma/.test(a)?' uy':'')+'" data-a="moAdim" data-k="'+k+'" aria-pressed="'+(moAdim===k)+'">'+b+' <small>'+a+'</small></button>';
