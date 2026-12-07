@@ -33,8 +33,8 @@ await k('UR');ok('UR modunda br/ çalışmaz',/UC modunda/.test(await k('br/30a'
 {const v0=await k('.vip');ok('.vip listesi (UA)',/\.VIP/.test(v0)&&/SALONA GELEN 0 \//.test(v0));
 ok('1/y yolcu bilgisi açılmadan reddedilir',/NO PAX DISPLAYED/.test(await k('1/y')));
 const pb=await k('|simsek');const g1=await k('1/y');await k('.vip');const v1=await p.evaluate(()=>EKR.sat.join('\n'));
-ok('|soyad + 1/y: VIP salona geldi, .vip listesinde saatiyle',/YOLCU BILGISI/.test(pb)&&/VIP SALONA GELDI \d\d:\d\d/.test(g1)&&/SIMSEK\/MEHMET.*SALON \d\d:\d\d/.test(v1)&&/SALONA GELEN 1 \//.test(v1));}
-{const pk=await p.evaluate(()=>px('SIMSEK').koltuk.toLowerCase());ok('| + koltuk yolcu bilgisini açar',/YOLCU BILGISI[\s\S]*SIMSEK/.test(await k('|'+pk)));ok('I tek başına yine ignore',/TRANSACTION IGNORED|NO TRANSACTION/.test(await k('I')));}
+ok('|soyad + 1/y: VIP salona geldi, .vip listesinde saatiyle',/SELECTED PAX/.test(pb)&&/VIP SALONA GELDI \d\d:\d\d/.test(g1)&&/SIMSEK\/MEHMET.*SALON \d\d:\d\d/.test(v1)&&/SALONA GELEN 1 \//.test(v1));}
+{const pk=await p.evaluate(()=>px('SIMSEK').koltuk.toLowerCase());ok('| + koltuk yolcu bilgisini açar',/SELECTED PAX[\s\S]*SIMSEK/.test(await k('|'+pk)));ok('I tek başına yine ignore',/TRANSACTION IGNORED|NO TRANSACTION/.test(await k('I')));}
 ok('@c yıldızsız reddedilir',/YILDIZ \(\*\) EKSIK/.test(await k('@c/9d 2e'))&&/YILDIZ/.test(await k('@c/9d-2e')));
 const bz=await p.evaluate(()=>bosKoltuk(true)[0].toLowerCase());const c1=await k('@c/'+(await p.evaluate(()=>px('SIMSEK').koltuk.toLowerCase()))+'*'+bz);
 ok('@c/eski*yeni koltuk değiştirir',/OK/.test(c1)&&await p.evaluate(b=>px('SIMSEK').koltuk.toLowerCase()===b,bz),c1.split('\n').slice(0,3).join(' / '));
@@ -48,7 +48,7 @@ ok('check-in yoksa boarding yok',/NOT CHECKED IN/.test(await k('@q/1f')));
 /* TROYA check-in ek komutları (kullanıcının listesi) */
 await p.evaluate(()=>baslat('ankara','B738'));
 {const sk=await p.evaluate(()=>px('SIMSEK').koltuk.toLowerCase()),sim=await p.evaluate(()=>noS(S.no));
-ok('!koltuk yolcuyu açar',/YOLCU BILGISI[\s\S]*SIMSEK/.test(await k('!'+sk)));
+ok('!koltuk yolcuyu açar',/SELECTED PAX[\s\S]*SIMSEK/.test(await k('!'+sk)));
 await k('1/c/g/salon kapisi');await k('1/c/a/ozel ilgi');ok('1/c/g gate comment .gate listesinde',/SIMSEK[\s\S]*SALON KAPISI/.test(await k('.gate')));
 ok('APIS eksikken 1/app reddedilir',/APIS INCOMPLETE/.test(await k('1/app')));
 for(const c of['1/dob/27jul90','1/gen/m','1/nat/tur','1/ppt/u526486','1/doc/p','1/exp/22nov30'])await k(c);ok('APIS tamamlanınca 1/app onaylar',/APIS APPROVED/.test(await k('1/app')));
