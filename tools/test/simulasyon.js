@@ -53,6 +53,7 @@ await k('YARDIM');const y0=await p.evaluate(()=>EKR.sat.join('\n'));ok('YARDIM m
 await k('UR');const pn=await k('*'+U+'IST-SIMSEK');ok('PNR soyadla çağrılır, VIP Ap Fax görünür',/1\.1SIMSEK\/MEHMETMR/.test(pn)&&/SSR OTHS TK VIP HAZINE VE MALIYE BAKANI/.test(pn));
 ok('4G dolu koltuk: 04 OCCUPIED',/04 SEAT 12C OCCUPIED/.test(await k('4G12C')));
 ok('4G başka kabin: 05 NOT AVAILABLE',/05 SEAT 1A NOT AVAILABLE/.test(await k('4G1A')));
+{const sa=await k('4GW');const ix=(sa.match(/CANCEL (4\d+@)/)||[])[1];ok('koltuğu olan yolcuda 4G: önce koltuk satırı silinir',/SEAT ALREADY ASSIGNED/.test(sa)&&!!ix,sa.split('\n').slice(0,3).join(' / '));if(ix)await k(ix)}
 await k('4GW');ok('received yoksa kaydedilmez',/NEED RCVD\/RLOC/.test(await k('E')));
 await k('6PSGR');const er1=await k('ER');const ys=await p.evaluate(()=>S.pax.find(x=>x.soy==='SIMSEK').koltuk);
 ok('ER ile kaydedilir, koltuk Quick Check’e yansır',/^[0-9]+[AF]$/.test(ys)&&ys!=='9D'&&er1.includes('SEAT '+ys.padStart(3,'0')),ys);
@@ -67,7 +68,22 @@ ok('yeni PNR kaydedilir, Quick Check listesine VIP olarak düşer',/^OK [A-Z2-9]
 ok('LV listesi yeni yolcuyu gösterir',/DENEMEYENI\/ALIMR/.test(await k('LV')+await k('MD')));
 ok('LC başka uçuş: NO FLIGHT',/NO ACCESS/.test(await k('LCTK9981/'+T)));
 ok('*S1/ALL koltuk planı (bloke X)',/\*S1\/ALL/.test(await k('*S1/ALL'))&&/ 04 .*X X/.test(await k('*S1/ALL')));
-ok('kod çözme',/ANKARA ESENBOGA/.test(await k('SP*ESB'))&&/ESB$/m.test(await k('SP*/ESENBOGA')));
+ok('kod çözme (kitap biçimi)',/ESB ESENBOGA/.test(await k('SP*ESB'))&&/P ESB ESENBOGA\s+\*ANK/.test(await k('SP*/ESENBOGA'))&&/TK\/THY TURKISH AIRLINES\.TR/.test(await k('SA*TK'))&&/NO CITY FACTS/.test(await k('SF*ATH')));
+/* rezervasyon motoru: availability → satış → PNR → E*R, married, divide, CSS, koltuk satırı, queue */
+{const T7=await p.evaluate(()=>tf(ileri(7))),T1=await p.evaluate(()=>tf(ileri(1)));
+const av=await k('A'+T7+'ISTESB');ok('availability satırları ve sınıflar',/ 1 IST ESB /.test(av)&&/TK2120/.test(av)&&/ Y\d/.test(av),av.split('\n').slice(1,4).join(' | '));
+ok('N1Y1 segment HS',/ HS1 /.test(await k('N1Y1')));await k('-1DENEME/ALIMR');ok('hatalı isim @',/@$/m.test(await k('-1DENEME/ALI')));
+await k('9T*0212 000 00 00');ok('opsiyon dakikası 55',/DAKIKA 55/.test(await k('8C/2000/'+T1)));await k('8C/2055/'+T1);await k('6PSGR');const er=await k('E*R');
+const kod=(er.match(/ (\w{6})\s*$/m)||[])[1];ok('E*R kaydeder, segment HK',/ HK1 /.test(er)&&!!kod&&await p.evaluate(c=>!!RZ.kayit[c],kod),kod);
+ok('koltuk alındı, ikinci 4G reddedilir',(await k('4G'+'W'),/SEAT ALREADY ASSIGNED/.test(await k('4GA'))));
+await k('I');ok('*PNR çağırma ve *H geçmiş',/DENEME\/ALIMR/.test(await k('*'+kod))&&/AS TK/.test(await k('*H')));
+ok('ST tarife (rezervasyon modunda)',/ISTESB/.test(await k('ST'+T7+'ISTESB'))&&/TK2120/.test(await ek()));
+ok('LC eğitim uçuşu listesi',/DENEME\/ALIMR/.test(await k('LCTK'+(await p.evaluate(c=>RZ.kayit[c].seg[0].no,kod))+'/'+T7)));
+ok('başka uçuşta liste yine NO ACCESS',/NO ACCESS/.test(await k('LCTK1993/'+T7)));
+await p.evaluate(()=>{const d=ileri(9),f1=rzDirekt('ESB','IST',d)[0],f2=rzDirekt('IST','FRA',d)[0];window._mp=rzOrnek({isim:[{soy:'DENEMEM',ad:[{ad:'CAN',unv:'MR'}],tip:''}],seg:[{f:f1,m:{g:1,i:1},x:'X'},{f:f2,m:{g:1,i:2}}]})});
+await k('*'+await p.evaluate(()=>window._mp));ok('married grupta tek segment iptal edilmez',/PARTIAL CANCELLATION IS NOT ALLOWED FOR THIS MARRY GROUP/.test(await k('X1')));await k('I');
+ok('oturum yoksa rezervasyon komutu reddedilir',(await k('BSO'),/NOT SIGNED IN/.test(await k('*R')))&&(await k('BSIA1234AP/SU'),/A-IN/.test(await k('BM'))));
+}
 ok('PMB sayım',/TTL\s+\d+/.test(await k('PMB'+U+'-B')));
 ok('arama: PNR kartı',(await (async()=>{await p.route('https://rita-bildirim.rita-8c559a.workers.dev/**',r=>r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify({kod:'S',yon:'gidis',tescil:'TC-LSA',kalkis:{apt:'IST',plan:'10:00',tahmini:'10:25',tur:'Estimated',kapi:'G2B'},inis:{apt:'ESB',plan:'11:10',tahmini:'11:32',tur:'Estimated'},kapi:'G2B'})}));
 await k('*1993');await p.waitForTimeout(700);{const c=await ek();ok('*1993 canlı uçuş kartı',/UCUS KODU\s+TK1993/.test(c)&&/IST - ESB/.test(c)&&/10:00 \/ 11:10/.test(c)&&/GECIKMELI \+25 DK/.test(c)&&/G2B/.test(c)&&/TC-LSA/.test(c),c.split('\n').slice(1,8).join(' | '))}
