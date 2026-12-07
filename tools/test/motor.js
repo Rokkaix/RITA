@@ -12,6 +12,7 @@ const r=await p.evaluate(()=>{const d=new Date(Date.now()+864e5),g=d.getFullYear
     T.push(no+' '+(ge?h.slice(0,3):h.slice(4))+' '+s+' '+(i%5===0?'14':i%7===0?'4 2vip':'3')+(i%6===0||i===5?' bakan':'')+(ge?' gelis':''));LIVE.ucuslar['x'+i]={no,hat:h,kalkis:s,zaman:new Date().toISOString()}}
   delete LIVE._k;
   const o=moUcusOku(T.join('\n'),g);R.oku=o.out.length+'/'+o.hata.length;OPU()[g]=o.out.map(u=>u.f);o.out.forEach(u=>{const m={};if(u.pax!=null)m.pax=u.pax;if(u.vip!=null)m.vip=u.vip;if(u.bakan!=null)m.bakan=u.bakan;MOX()[u.f]=m});
+  {const C0=moCtx(g);R.kural=C0.J.filter(j=>j.b.n!==1).length+'/'+C0.J.filter(j=>j.b.oner2).length+'/'+C0.J.filter(j=>j.b.pax>=12).length+'/'+C0.J.filter(j=>(j.b.bakan||j.b.vip>1)&&j.b.n===1).length;C0.J.filter(j=>j.b.oner2).slice(0,3).forEach(j=>{MOX()[j.f].n=2})}
   R.d=moPlanla(g);const C=moCtx(g);
   R.eksik=C.J.filter(j=>moAt(C,j.f).length<j.b.n).length;
   R.cak=GOR().filter(a=>a.gun===g&&moCak(C,a.per,C.by[a.f])).length;
@@ -31,7 +32,8 @@ ok('her uçuşa gereken sayıda personel',r.eksik===0,'eksik '+r.eksik);
 ok('hiçbir personelde saat çakışması yok',r.cak===0,r.cak);
 ok('filling ve masa personeline uçuş verilmedi',r.sabit===0);
 ok('iş yükü dengeli (en az / en çok uçuş farkı ≤ 2)',(([a,b])=>b-a<=2)(r.yuk.split('-').map(Number)),r.yuk);
-ok('2 personelli uçuşlarda kıdemli var',r.iki>0&&r.ikiK===r.iki,r.ikiK+'/'+r.iki);
+ok('2 personel yalnız onayla: onaysız hepsi 1, 12+ yolcuda öneri, bakan/2 VIP tek kişi',/^0\/(\d+)\/\1\/[1-9]/.test(r.kural),r.kural);
+ok('onaylı 2 personelli uçuşlarda kıdemli var',r.iki===3&&r.ikiK===r.iki,r.ikiK+'/'+r.iki);
 ok('pencere: gidiş 12+ yolcu 75 dk, standart 70 dk, teslim -20; bakanlı geliş -10, +55 dk',r.pen==='75,70,-20,10,55',r.pen);
 ok('kapı girilse de görev penceresi değişmez',r.kapi===true);
 ok('görev dakikası dengeli (en az / en çok fark ≤ 60 dk)',(([a,b])=>b-a<=60)(r.dk.split('-').map(Number)),r.dk);
@@ -59,7 +61,7 @@ ok('gönderim kodu yok (WhatsApp, bildirim, görev kartı)',await p.evaluate(()=
 await p.evaluate(()=>{tab='ops';moAdim='plan';window._moGt=0;render()});await p.waitForTimeout(300);
 const ek=await p.evaluate(()=>{const r={adim:document.querySelectorAll('.mo-st button').length,kart:document.querySelectorAll('.mo-kc').length,sat:document.querySelectorAll('.mo-kc .mo-u').length,oz:!!document.querySelector('.mo-oz')};
   A.moGt();r.bl=document.querySelectorAll('.mg-b').length;r.gr=document.querySelectorAll('.mg-r').length;A.moGt();A.moAdim({k:'ucus'});r.tr=document.querySelectorAll('.mo-tl .mo-tr').length;A.moAdim({k:'per'});r.per=document.querySelectorAll('#per-l .mo-pl').length;A.moAdim({k:'ucus'});return r});
-ok('3 adımlı ekran: durum, görev listesi kartları, zaman çizelgesi, uçuş tablosu, personel',ek.adim===3&&ek.oz&&ek.kart>=16&&ek.sat>=40&&ek.bl>=40&&ek.gr>=22&&ek.tr===30&&ek.per>=20,JSON.stringify(ek));
+ok('3 adımlı ekran: durum, görev listesi kartları, zaman çizelgesi, uçuş tablosu, personel',ek.adim===3&&ek.oz&&ek.kart>=16&&ek.sat>=33&&ek.bl>=33&&ek.gr>=22&&ek.tr===30&&ek.per>=20,JSON.stringify(ek));
 if(process.env.SHOT)await p.screenshot({path:process.env.SHOT+'/mo1.png',fullPage:false});
 await p.click('.mo-tl .mo-ta >> nth=0');await p.waitForTimeout(300);
 const rd=await p.evaluate(()=>({n:document.querySelectorAll('#ops-sec .mo-ri').length,sk:[...document.querySelectorAll('#ops-sec .mo-sk b')].map(b=>parseInt(b.textContent))}));
@@ -79,7 +81,7 @@ const tp=await p.evaluate(()=>{const n0=PER().length;A.moPerToplu();$('pt-l').va
   const x2=PER().find(x=>x.ad==='Deneme Kişi İki'),x3=PER().find(x=>x.ad==='Deneme Üç');return{n:PER().length-n0,kd:!!(x2&&x2.kd&&x2.ank===3),masa:!!(x3&&moRol(x3.id,opsGun)==='masa'&&x3.sic==='12345')}});
 ok('toplu personel ekleme: 3 kişi, tecrübe/Ankara/masa/sicil okundu, tekrar ve tek kelime atlandı',tp.n===3&&tp.kd&&tp.masa,JSON.stringify(tp));
 /* rötar yazımı: TK… 15:00 (15:50) → çakışan atama için öneri, onaysız değişmez */
-const rt=await p.evaluate(()=>{const g=opsGun,C=moCtx(g);let a=null,b=null;for(const x of PER()){const L=GOR().filter(z=>z.gun===g&&z.per===x.id&&C.by[z.f]&&!C.by[z.f].bas).map(z=>[z,C.by[z.f]]).sort((p,q)=>p[1].s-q[1].s);for(let i=0;i+1<L.length;i++){if(!MOX()[L[i][1].f]||!MOX()[L[i][1].f].saat){a=L[i];b=L[i+1];break}}if(a)break}
+const rt=await p.evaluate(()=>{const g=opsGun,C=moCtx(g);let a=null,b=null;for(const x of PER()){const L=GOR().filter(z=>z.gun===g&&z.per===x.id&&C.by[z.f]&&!C.by[z.f].bas).map(z=>[z,C.by[z.f]]).sort((p,q)=>p[1].s-q[1].s);for(let i=0;i+1<L.length;i++){if((!MOX()[L[i][1].f]||!MOX()[L[i][1].f].saat)&&(!a||L[i+1][1].s-L[i][1].e<b[1].s-a[1].e)){a=L[i];b=L[i+1]}}}
   const j=a[1],yeni=moHm(j.t+(b[1].s-j.e)+20),sat=flNo(j.f)+' '+hatOf(j.f)+' '+j.f.split(' ').pop()+' ('+yeni+')',per=a[0].per;
   A.moUcusEkle();$('mo-ul').value=sat;A.moUcusKaydet();const O=window._moO,r={sat,acik:!!O,satir:O?O.R.some(x=>x.id===a[0].id&&x.eski===per):false,degismedi:a[0].per===per,saat:(MOX()[j.f]||{}).saat===yeni};
   A.moOnerUygula();const C2=moCtx(g);r.cozuldu=!moCak(C2,a[0].per,C2.by[j.f])&&a[0].per!==per;r.cak=GOR().filter(z=>z.gun===g&&C2.by[z.f]&&moCak(C2,z.per,C2.by[z.f])).length;return r});
@@ -104,7 +106,7 @@ const yg=await p.evaluate(()=>{const g0=opsGun,d=new Date(Date.now()+2*864e5),g=
   moPlanla(g);const C=moCtx(g),N=PER().filter(x=>moRol(x.id,g)==='havuz').map(x=>moYuk(C,x.id).n);
   const r={u:o.out.length,k:N.length,n:Math.min(...N)+'-'+Math.max(...N),eks:C.J.filter(j=>moAt(C,j.f).length<j.b.n).length,cak:GOR().filter(a=>a.gun===g&&moCak(C,a.per,C.by[a.f])).length};
   delete PGN()[g];delete OPU()[g];D.GOR=GOR().filter(a=>a.gun!==g);opsGun=g0;return r});
-ok('yoğun gün: 12 kişiye 53 uçuş, herkes 5–7 görev, eksik ve çakışma yok',yg.k===12&&yg.u===53&&(([a,b])=>a>=5&&b<=7)(yg.n.split('-').map(Number))&&yg.eks===0&&yg.cak===0,JSON.stringify(yg));
+ok('yoğun gün: 12 kişiye 53 uçuş, dengeli (fark en çok 1, en çok 7 görev), eksik ve çakışma yok',yg.k===12&&yg.u===53&&(([a,b])=>b-a<=1&&b<=7)(yg.n.split('-').map(Number))&&yg.eks===0&&yg.cak===0,JSON.stringify(yg));
 const fl=await p.evaluate(()=>{moAdim='ucus';tab='ops';render();const n=k=>{A.moFl({k});return document.querySelectorAll('.mo-tl .mo-tr').length};const r={hep:n('hep'),gi:n('gi'),ge:n('ge'),ank:n('ank'),sa:document.querySelectorAll('.mo-sa').length};A.moFl({k:'hep'});r.top=r.gi+r.ge===r.hep;return r});
 ok('uçuş listesi süzgeci (gidiş/geliş/Ankara) ve saat başlıkları',fl.top&&fl.ank>0&&fl.ank<fl.hep&&fl.sa>3,JSON.stringify(fl));
 const pt=await p.evaluate(()=>{const n0=PER().length,g0=GOR().length;A.moPerTemizle();A.moPerTemizleYap();const r={bos:PER().length===0&&GOR().length===0,toplu:!!$('pt-l')};undoFn();r.geri=PER().length===n0&&GOR().length===g0;closeSheet();return r});
@@ -145,11 +147,15 @@ const ky=await p.evaluate(()=>{const g=gunYerel(),eskiS=moSimdi,yed={per:D.PER,g
   const r={n1,eks:C.J.filter(j=>moAt(C,j.f).length<j.b.n).length,cak:GOR().filter(a=>a.gun===g&&moCak(C,a.per,C.by[a.f])).length,oz:oz.slice(0,140)};
   /* ortak atama açık: kimse boşta kalmaz, 24 uçuşun hepsi atanır; ortak görevler en az yüklüye, çakışma sayılmaz */
   delete D.MOP;moPlanla(g);const C2=moCtx(g),H2=PER().filter(x=>moRol(x.id,g)==='havuz'),N2=H2.map(x=>moYuk(C2,x.id).n);r.pEks=C2.J.filter(j=>moAt(C2,j.f).length<j.b.n).length;r.pOrt=GOR().filter(a=>a.gun===g&&a.ort).length;r.pYuk=Math.min(...N2)+'-'+Math.max(...N2);
-  render();r.pOz=((document.querySelector('.mo-oz')||{}).textContent||'').slice(0,90);r.pEt=document.querySelectorAll('.mo-u.o .og').length;
+  render();r.pOz=((document.querySelector('.mo-oz')||{}).textContent||'').slice(0,90);r.pEt=document.querySelectorAll('.mo-u .og').length+(/ortak/i.test(document.querySelector('#view').textContent)?1:0);
   const ac=document.getElementById('mo-pay');ac.checked=false;ac.dispatchEvent(new Event('change',{bubbles:true}));r.kapat=GOR().filter(a=>a.gun===g&&a.ort).length===0&&D.MOP===false;delete D.MOP;
   moSimdi=eskiS;LIVE.ucuslar=yed.lv;delete LIVE._k;Object.assign(D,{PER:yed.per,GOR:yed.gor,PGN:yed.pgn,OPU:yed.opu,MOX:yed.mox,MOA:yed.moa,OPH:yed.oph});save();return r});
-ok('ortak atama: 16 kişiye 24 eşzamanlı uçuş, eksik yok, 8 ortak görev, yük 1-2, etiketli; kapatınca kalkar',ky.pEks===0&&ky.pOrt===8&&ky.pYuk==='1-2'&&/ortak görev/.test(ky.pOz)&&ky.pEt>=8&&ky.kapat,JSON.stringify(ky));
+ok('personel yetmezse de ata: 16 kişiye 24 eşzamanlı uçuş, eksik yok, 8 ikinci görev, yük 1-2, "Ortak" yazısı yok; kapatınca kalkar',ky.pEks===0&&ky.pOrt===8&&ky.pYuk==='1-2'&&/hepsine personel atandı/.test(ky.pOz)&&ky.pEt===0&&ky.kapat,JSON.stringify(ky));
 ok('güncel eklemede personel yetmeyen uçuş eklenmez (16/24); elle eklenirse 8 bekler, neden yazılır',ky.n1===16&&ky.eks===8&&ky.cak===0&&/personel yetmiyor/.test(ky.oz)&&/24 kişi gerekiyor/.test(ky.oz)&&/16 kişi var/.test(ky.oz),JSON.stringify(ky));
 await p.evaluate(()=>{localStorage.setItem('x','1')});await p.reload();await p.waitForTimeout(900);
 ok('kalıcı: kadro görevleri ve uçuş bilgileri yenilemede kalır',await p.evaluate(()=>Object.keys(D.PGN||{}).length===1&&Object.keys(D.OPU||{}).length===1&&Object.keys(D.MOX||{}).length>=30&&PER().some(x=>x.ad==='Deneme Üç')));
+const o2=await p.evaluate(()=>{const g=opsGun;D.MOA=true;const T='TK7701 ESB 15:00 14\nTK7702 ADB 15:10 3 2vip bakan';const o=moUcusOku(T,g);(OPU()[g]=OPU()[g]||[]).push(...o.out.map(u=>u.f));o.out.forEach(u=>{MOX()[u.f]={pax:u.pax,vip:u.vip,bakan:u.bakan}});moPlanla(g);const f=o.out[0].f,f2=o.out[1].f;let C=moCtx(g);const r={a1:moAt(C,f).length,b1:moAt(C,f2).length,on:C.by[f].b.oner2};
+  tab='ops';opsF=f;render();const bt=document.querySelector('[data-a=mo2Onay]');r.btn=!!bt;if(bt)bt.click();C=moCtx(g);r.n=C.by[f].b.n;r.a2=moAt(C,f).length;r.ok=!!document.querySelector('.mo-2.ok');
+  const gb=document.querySelector('[data-a=mo2Geri]');if(gb)gb.click();C=moCtx(g);r.a3=moAt(C,f).length;r.n3=C.by[f].b.n;return r});
+ok('12+ yolcu: önce 1 personel + onay düğmesi; onaylayınca 2, geri alınca 1; bakan+2 VIP uçuşu 1 personel',o2.a1===1&&o2.b1===1&&o2.on&&o2.btn&&o2.n===2&&o2.a2===2&&o2.ok&&o2.a3===1&&o2.n3===1,JSON.stringify(o2));
 console.log('err',JSON.stringify(er));await b.close()})();
