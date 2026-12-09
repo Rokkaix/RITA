@@ -44,7 +44,7 @@ TESTLER = [
     ('Uçak takip motoru', 'motor.js', 150, lambda o: 'err []' in o and 'HATA' not in o and o.count('OK ') >= 32),
     ('Uçak takip eşitleme', 'esitle.js', 90, lambda o: 'HATA' not in o and o.count('OK ') >= 7),
     ('Simülasyon', 'simulasyon.js', 180, lambda o: 'err []' in o and 'HATA' not in o and o.count('OK ') >= 12),
-    ('Karşılama fotoğrafı', 'karsilama.js', 300, lambda o: 'err []' in o and o.count('isim okundu') >= 2 and '3A Veli Can' in o),
+    ('Karşılama fotoğrafı', 'karsilama.js', 300, lambda o: 'err []' in o and o.count('isim okundu') >= 2 and '3A Veli Can' in o and 'oto tamam' in o),
 ]
 
 

@@ -8,7 +8,24 @@ await g.screenshot({path:SP+'/krqc.png'});
 await g.setViewportSize({width:900,height:300});await g.setContent('<body style="background:#000;color:#3f3;font:16px monospace;margin:20px;white-space:pre">TK2125 29NOV IST ESB  PAX BY GROUP\n 1.1YILMAZ/AHMET MR   12C\n 2.1KAYA/AYSE MRS     12D\n 3.1DEMIR/MEHMET ALI MR 13A\n 4.1CELIK/FATMA MS    13B</body>');await g.screenshot({path:SP+'/krtr.png'});
 const p=await b.newPage({viewport:{width:1280,height:900}});const er=[];p.on('pageerror',e=>er.push(e.message));
 await p.addInitScript(()=>{try{localStorage.setItem('rita-kur-x','1')}catch(e){}});await p.goto(BASE+'/');await p.waitForTimeout(900);await p.evaluate(()=>{enter('admin');D.KRS={ad:'',l:[]};tab='kars';render()});await p.waitForTimeout(300);
-for(const f of ['krtr.png','krqc.png']){await p.evaluate(()=>{const i=document.getElementById('kr-in');if(i)i.value=''});await p.setInputFiles('#kr-ff',SP+'/'+f);await p.waitForFunction(()=>/okundu|okunamadı|Okunamadı/.test(document.getElementById('kr-fd').textContent),null,{timeout:120000});
- console.log(f,'|',await p.textContent('#kr-fd'));console.log('  kutu:',JSON.stringify(await p.inputValue('#kr-in')))}
-await p.click('[data-a="krEkle"]');await p.waitForTimeout(300);await p.evaluate(()=>{document.getElementById('kr-gz').hidden=false});await p.fill('#kr-in','Veli Can 3A\n24 F Hasan Er\nSeda Ak\n07B Nur Ay');await p.click('[data-a="krEkle"]');await p.waitForTimeout(300);console.log('liste (ekran sırası):',await p.evaluate(()=>[...document.querySelectorAll('#kr-l .kt')].map(r=>r.querySelector('.kt-k').textContent+' '+r.querySelector('.kt-n>span:last-child').textContent).join(' | ')));
+let dlg=0;p.on('dialog',d=>{dlg++;d.dismiss()});
+const liste=()=>p.evaluate(()=>[...document.querySelectorAll('#kr-l .kt')].map(r=>r.querySelector('.kt-k').textContent+' '+r.querySelector('.kt-n>span:last-child').textContent).join(' | '));
+for(const f of ['krtr.png','krqc.png']){await p.setInputFiles('#kr-ff',SP+'/'+f);await p.waitForFunction(()=>/okundu|okunamadı|Okunamadı/.test(document.getElementById('kr-fd').textContent),null,{timeout:120000});
+ console.log(f,'|',await p.textContent('#kr-fd'));console.log('  liste:',await liste())}
+/* çok satırlı yapıştırma doğrudan eklenir (koltuk ayrılır) */
+const yap=t=>p.evaluate(t=>{const q=document.getElementById('kr-q'),dt=new DataTransfer();dt.setData('text/plain',t);q.dispatchEvent(new ClipboardEvent('paste',{clipboardData:dt,bubbles:true,cancelable:true}))},t);
+await yap('Veli Can 3A\n24 F Hasan Er\nSeda Ak\n07B Nur Ay\nMehmet Kaya 30C');await p.waitForTimeout(300);console.log('liste (ekran sırası):',await liste());
+/* soyadla aramada otomatik Geldi */
+const durum=()=>p.evaluate(()=>Object.fromEntries(D.KRS.l.map(x=>[x.n,x.g?1:0])));const yaz=async t=>{await p.fill('#kr-q','');await p.click('#kr-q');await p.keyboard.type(t,{delay:30});await p.waitForTimeout(900)};
+const T=[];const ok=(a,b)=>{T.push(b?'ok':'HATA');console.log((b?'ok   ':'HATA ')+a)};
+ok('kutucuk var ve açık',await p.isChecked('#kr-oto'));
+await yaz('can');let d=await durum();ok('tek soyad (Can) → Geldi',d['Veli Can']===1);ok('arama temizlendi',await p.inputValue('#kr-q')==='');
+await yaz('kaya');d=await durum();ok('aynı soyad iki kişi (Kaya) → işaretlenmez',!Object.keys(d).some(n=>/Kaya/.test(n)&&d[n]));ok('liste daraldı',(await p.$$('#kr-l .kt')).length===2);
+await p.keyboard.type(' mehmet',{delay:30});await p.waitForTimeout(900);d=await durum();ok('soyad + ad tam eşleşme → Geldi',d['Mehmet Kaya']===1);
+await yaz('nu');d=await durum();ok('yarım yazım (nu) → işaretlenmez',d['Nur Ay']===0);
+await p.click('.kr-oto');ok('kutucuk kapandı',!(await p.isChecked('#kr-oto')));await yaz('er');d=await durum();ok('kutucuk kapalı → işaretlenmez',d['Hasan Er']===0);
+await p.click('.kr-oto');await p.fill('#kr-q','');
+ok('onay paneli yok',!(await p.$('#kr-onay'))&&!(await p.$('.kr-op'))&&!(await p.$('#kr-gz')));
+await p.evaluate(()=>A.krTemizle());await p.waitForTimeout(200);ok('temizle onay sormadan',dlg===0&&(await p.evaluate(()=>D.KRS.l.length))===0);
+console.log('oto',T.every(x=>x==='ok')?'tamam':'HATA');
 await p.screenshot({path:SP+'/krf.png'});console.log('err',er);await b.close()})();
