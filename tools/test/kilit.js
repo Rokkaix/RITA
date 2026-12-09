@@ -26,9 +26,10 @@ await p.evaluate(()=>A.planKilit());await p.waitForTimeout(300);console.log('5) 
 // elle sil
 await p.click('[data-a="sdSil"] >> nth=0');await p.waitForTimeout(200);console.log('6) eşi silindi:',await yer());await p.click('#toast-b');await p.waitForTimeout(200);console.log('   geri:',await yer());
 // karşılama
-await p.evaluate(()=>{tab='kars';render()});await p.waitForTimeout(300);await p.click('[data-a="krVip"]');await p.waitForTimeout(300);
+const krUc=async()=>{await p.click('[data-a="krMenu"]');await p.waitForTimeout(150);const f=await p.evaluate(()=>D.cur);await p.click('#sheet [data-a="krVip"][data-k="'+f+'"]');await p.waitForTimeout(300)};
+await p.evaluate(()=>{tab='kars';render()});await p.waitForTimeout(300);await krUc();
 console.log('7) karşılama:',await p.evaluate(()=>D.KRS.l.map(x=>x.n+' ('+x.e+')').join(' | ')),'ad:',await p.evaluate(()=>D.KRS.ad));
-await p.click('[data-a="krVip"]');await p.waitForTimeout(300);console.log('   ikinci basış sayı:',await p.evaluate(()=>D.KRS.l.length));
+await krUc();console.log('   ikinci basış sayı:',await p.evaluate(()=>D.KRS.l.length));
 await p.screenshot({path:OUT+'/f34_kars.png'});
 // kayıt sızıntı kontrolü
 const ls=await p.evaluate(()=>localStorage.getItem('priora'));const m=ls.match(/.{50}(kaya m|g1|yilmaz e|demir h).{30}/gi)||[];console.log('8) localStorage QC adı sayısı:',m.length,m.join(' || '),'EK kaydı:',/Ayşe Çiftçi/.test(ls));
