@@ -23,6 +23,13 @@ await yaz('can');let d=await durum();ok('tek soyad (Can) → Geldi',d['Veli Can'
 await yaz('kaya');d=await durum();ok('aynı soyad iki kişi (Kaya) → işaretlenmez',!Object.keys(d).some(n=>/Kaya/.test(n)&&d[n]));ok('liste daraldı',(await p.$$('#kr-l .kt')).length===2);
 await p.keyboard.type(' mehmet',{delay:30});await p.waitForTimeout(900);d=await durum();ok('soyad + ad tam eşleşme → Geldi',d['Mehmet Kaya']===1);
 await yaz('nu');d=await durum();ok('yarım yazım (nu) → işaretlenmez',d['Nur Ay']===0);
+/* kısaltılmış soyad: blt → Bulut, adn → iki Aydın (işaretlenmez), adn s → Selin Aydın, ozt → Öztürk */
+await yap('Selin Aydın 11D\nMehmet Aydın 12A\nKemal Bulut 5C');await p.waitForTimeout(300);
+await yaz('blt');d=await durum();ok('kısaltma (blt) → Kemal Bulut Geldi',d['Kemal Bulut']===1);
+await yaz('adn');d=await durum();ok('kısaltma (adn) iki Aydın → işaretlenmez',!d['Selin Aydın']&&!d['Mehmet Aydın']);ok('iki Aydın listede, yönlendirme yazısı',(await p.$$('#kr-l .kt')).length===2&&/baş harfini/.test(await p.textContent('#kr-hz')));
+await p.keyboard.type(' s',{delay:30});await p.waitForTimeout(1100);d=await durum();ok('adn s → Selin Aydın Geldi',d['Selin Aydın']===1&&!d['Mehmet Aydın']);
+await yaz('aydn');d=await durum();ok('aydn → kalan tek Aydın (Mehmet) Geldi',d['Mehmet Aydın']===1);
+await yaz('ozt');d=await durum();ok('soyad başı (ozt) → Zeynep Ozturk Geldi',d['Zeynep Ozturk']===1);
 await p.click('.kr-oto');ok('kutucuk kapandı',!(await p.isChecked('#kr-oto')));await yaz('er');d=await durum();ok('kutucuk kapalı → işaretlenmez',d['Hasan Er']===0);
 await p.click('.kr-oto');await p.fill('#kr-q','');
 ok('onay paneli yok',!(await p.$('#kr-onay'))&&!(await p.$('.kr-op'))&&!(await p.$('#kr-gz')));

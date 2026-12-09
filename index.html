@@ -930,7 +930,7 @@ const RDB={collection:c=>({onSnapshot(cb){RL[c]=cb;if(RSTORE)rEmit(c);else rLoad
   add:d=>rWrite(c,'y'+Date.now().toString(36),d,'set')})};
 async function ritaDb(){return window.RITA_STANDALONE?RDB:null}
 /* yeni sürüm denetimi: açılışta, uygulama öne gelince ve 10 dakikada bir; yeni sürüm varsa yenilenir */
-const SURUM='RITA 34.37';let SURUM_YENI=false;
+const SURUM='RITA 34.38';let SURUM_YENI=false;
 async function surumBak(){if(!window.RITA_STANDALONE)return;try{const r=await fetch('./?sv='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const SURUM='([^']+)'/);
   if(m&&m[1]!==SURUM&&!SURUM_YENI){SURUM_YENI=true;try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
     const kos=()=>{if(!busy()){location.reload()}else setTimeout(kos,4000)};const b=document.createElement('div');b.className='surum-bar';b.innerHTML='<span>Yeni sürüm hazır ('+m[1]+'). Yenileniyor…</span><button type="button">Şimdi yenile</button>';b.querySelector('button').onclick=()=>location.reload();document.body.appendChild(b);setTimeout(kos,2500)}}catch(e){}}
@@ -1414,9 +1414,11 @@ function krKc(x,lv){const im=x.n+'|'+(x.e||'')+'|'+(x.pn||'')+'|'+(x.ro||'')+'|'
 function krKel(x){return krKc(x).w}
 function krZincir(t,W,i){if(!t)return true;for(let j=i;j<W.length;j++){const w=W[j];for(let n=Math.min(t.length,w.length);n>=1;n--)if(w.charCodeAt(n-1)===t.charCodeAt(n-1)&&w.startsWith(t.slice(0,n))&&krZincir(t.slice(n),W,j+1))return true}return false}
 function krLev1(a,b){if(a===b)return true;const la=a.length,lb=b.length;if(Math.abs(la-lb)>1)return false;let i=0,j=0,d=0;while(i<la&&j<lb){if(a[i]===b[j]){i++;j++;continue}if(++d>1)return false;if(la>lb)i++;else if(lb>la)j++;else{i++;j++}}return d+(la-i)+(lb-j)<=1}
+/* kısaltma: aynı baş harf ve harfler sırayla (adn, aydn → aydın; blt → bulut) */
+function krAlt(t,k){if(t.length<3||t[0]!==k[0]||t.length>k.length)return false;let j=1;for(let i=1;i<k.length&&j<t.length;i++)if(k[i]===t[j])j++;return j===t.length}
 function krPuan(x,T,lv){const c=krKc(x,lv),W=c.w,kt=String(x.k||'').toLowerCase();let s=0;
   for(const w of T){let p=0;if(/^\d{1,2}[a-k]?$/.test(w)){if(kt&&(kt===w||kt.replace(/[a-k]$/,'')===w))p=5}
-    else if(W.includes(w))p=4;else if(T.length===1&&w.length>=2&&c.i===w)p=3.6;else if(W.some(k=>k.startsWith(w)))p=3;else if(w.length>=6&&W.some(k=>k.length>=5&&w.startsWith(k)))p=2.5;else if(w.length>=2&&krZincir(w,W,0))p=2;else if(w.length>=3&&c.s.replace(/ /g,'').includes(w))p=1.5;else if(w.length>=4&&W.some(k=>k.length>=w.length-1&&(krLev1(w,k)||krLev1(w,k.slice(0,w.length)))))p=1;else if(w.length>=3&&c.e.some(k=>k.startsWith(w)))p=.8;
+    else if(W.includes(w))p=4;else if(T.length===1&&w.length>=2&&c.i===w)p=3.6;else if(W.some(k=>k.startsWith(w)))p=3;else if(w.length>=6&&W.some(k=>k.length>=5&&w.startsWith(k)))p=2.5;else if(w.length>=2&&krZincir(w,W,0))p=2;else if(W.some(k=>krAlt(w,k)))p=1.8;else if(w.length>=3&&c.s.replace(/ /g,'').includes(w))p=1.5;else if(w.length>=4&&W.some(k=>k.length>=w.length-1&&(krLev1(w,k)||krLev1(w,k.slice(0,w.length)))))p=1;else if(w.length>=3&&c.e.some(k=>k.startsWith(w)))p=.8;
     if(!p)return 0;s+=p}return s}
 function krEsle(x,T){return!T.length||krPuan(x,T)>0}
 /* Karşılama ad soyad tahmini: bugünkü uçuşların yolcuları (koltuğuyla), rehber (rical, kurumsal, TBMM) ve sık kullanılan Türkçe ve yabancı ad/soyadlar */
@@ -1446,12 +1448,15 @@ function krOneri(q){const T=toks(q);if(!T.length||T.join('').length<2)return[];c
 function krOnHtml(){const T=toks(KRQ);if(T.length&&KR().l.some(x=>krPuan(x,T)>0)){window._krOn=[];return''}const O=window._krOn=krOneri(KRQ);if(!O.length)return'';return'<div class="kr-on" role="listbox" aria-label="Ad soyad önerileri">'+O.map((o,i)=>'<button type="button" role="option" data-a="krOnEkle" data-i="'+i+'"><b>'+esc(o.n)+'</b><small>'+esc(o.z)+'</small><i>Ekle</i></button>').join('')+'</div>'}
 function krOnYenile(){const e=$('kr-onw');if(e)e.innerHTML=krOnHtml()}
 /* Hızlı giriş (kalabalıkta): aramaya yazıp Enter → tek bekleyen kişi bulunursa GELDİ işaretlenir; kimse bulunmazsa yazılan ad (koltukla) eklenir */
-/* Soyadla aramada otomatik Geldi: yazılan her kelime kişinin ad/soyad kelimesi (ya da koltuğu), soyadı yazılmış ve bekleyenlerden yalnız bir kişi uyuyorsa */
+/* Soyadla aramada otomatik Geldi: soyad tam ya da kısaltılmış (aydn, adn, ayd) yazılmış, diğer kelimeler adın başı ya da koltuk, bekleyenlerden yalnız bir kişi uyuyorsa; aynı soyadlı birden çok kişide adın baş harfi eklenir (aydn s) */
 const krOtoAcik=()=>{try{return localStorage.getItem('rita-kr-oto')!=='0'}catch(e){return true}};
 function krOtoBul(v){const T=toks(v);if(!T.length||T.length>4)return null;const L=KR().l.filter(x=>!x.g&&krPuan(x,T)>0);if(L.length!==1)return null;const x=L[0],W=krKel(x),s=W[W.length-1]||'',kt=String(x.k||'').toLowerCase();
-  const kes=(w,k)=>k.length===8&&w.length>8&&w.startsWith(k),tam=w=>W.includes(w)||W.some(k=>kes(w,k))||(!!kt&&(w===kt||w===kt.replace(/^0/,'')));
-  return s.length>=2&&T.every(tam)&&T.some(w=>w===s||kes(w,s))?x:null}
-function krOtoPlan(q){clearTimeout(window._krOT);if(!krOtoAcik())return;const v=q.value;window._krOT=setTimeout(()=>{const q2=$('kr-q');if(!q2||q2.value!==v||tab!=='kars'||!krOtoAcik())return;const x=krOtoBul(v);if(x)A.krTik({k:x.id,q:1})},550)}
+  const kes=(w,k)=>k.length===8&&w.length>8&&w.startsWith(k),esit=(w,k)=>w===k||kes(w,k),kisa=(w,k)=>esit(w,k)||(w.length>=3&&(k.startsWith(w)||krAlt(w,k)||(w.length>=4&&krLev1(w,k)))),
+    kol=w=>!!kt&&(w===kt||w===kt.replace(/^0/,''));
+  const si=T.findIndex(w=>kisa(w,s));if(s.length<2||si<0)return null;
+  if(!T.every((w,i)=>i===si||kol(w)||W.slice(0,-1).some(k=>k.startsWith(w)||kisa(w,k))||kisa(w,s)))return null;
+  return{x,tam:T.every(w=>kol(w)||W.some(k=>esit(w,k)))}}
+function krOtoPlan(q){clearTimeout(window._krOT);if(!krOtoAcik())return;const v=q.value,r=krOtoBul(v);if(!r)return;window._krOT=setTimeout(()=>{const q2=$('kr-q');if(!q2||q2.value!==v||tab!=='kars'||!krOtoAcik())return;const r2=krOtoBul(v);if(r2)A.krTik({k:r2.x.id,q:1})},r.tam?550:800)}
 function krHizli(){clearTimeout(window._krOT);const q=$('kr-q');if(!q)return;const v=q.value.trim();if(!v)return;const T=toks(v),L=KR().l.filter(x=>krEsle(x,T)),B=L.filter(x=>!x.g);
   const bitir=m=>{q.value='';KRQ='';krYenile();q.focus({preventScroll:true});m&&toast(m[0],m[1])};
   if(B.length===1)return A.krTik({k:B[0].id,q:1});
@@ -1465,7 +1470,7 @@ const KRSRL=[['kol','Koltuk sırası'],['ric','Rical sırası'],['dur','Durum'],
 function krHzHtml(){const T=toks(KRQ);if(!T.length)return'';const L=KR().l.filter(x=>krPuan(x,T)>0),B=L.filter(x=>!x.g);
   if(!L.length)return'<div class="kr-hz"><span>Listede yok · eklemek için Ekle</span></div>';
   if(B.length===1){const x=B[0];return'<div class="kr-hz"><button class="btn" type="button" data-a="krTik" data-k="'+x.id+'">Geldi · '+esc(x.n)+(x.k?' · '+esc(x.k):'')+'</button>'+(L.length>1?'<span>'+L.length+' sonuç</span>':'')+'</div>'}
-  return'<div class="kr-hz"><span>'+L.length+' sonuç'+(B.length<L.length?' · '+(L.length-B.length)+' geldi':'')+'</span></div>'}
+  return'<div class="kr-hz"><span>'+(B.length>1?B.length+' kişi uyuyor · adın baş harfini ekleyin':L.length+' sonuç')+(B.length<L.length?' · '+(L.length-B.length)+' geldi':'')+'</span></div>'}
 function krAgHtml(){if(!localStorageVar('rita-kes'))return'';const off=typeof navigator!=='undefined'&&navigator.onLine===false;if(!off&&!KSY.hata)return'';return'<div class="kr-ag" role="status">'+(off?'İnternet yok':'Eşitleme bağlantısı yok')+' · işlemler bu cihazda saklanıyor, bağlantı gelince eşitlenir</div>'}
 function krSonHtml(){const s=KRSON;if(!s||Date.now()-s.z>300000)return'';return'<div class="kr-sn"><span>Son: '+esc(s.m)+'</span><button type="button" data-a="krSonGeri">Geri al</button></div>'}
 function krSon(m,f){KRSON={m,f,z:Date.now()};const e=$('kr-sn');if(e)e.innerHTML=krSonHtml()}
