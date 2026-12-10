@@ -56,6 +56,11 @@ ok('“Simülasyona geç” düğmesi',await sim.evaluate(()=>{document.getEleme
 /* kayıt yok */
 const kayit=await Promise.all([rita,rita2,sim].map(pg=>pg.evaluate(()=>{try{save&&save()}catch(e){}return/DNALP|DNPEK/i.test(JSON.stringify(localStorage)+JSON.stringify(sessionStorage))})));
 ok('yolcu adı hiçbir depoda yok',kayit.every(x=>!x),JSON.stringify(kayit));
+/* gerçek TROYA'da yazılan komut simülasyonda görünür */
+await R.evaluate(()=>trKomutKaydet('.VIP','CHECK-IN BY VIP'));await sim.waitForTimeout(400);
+const kmt=await sim.evaluate(()=>{skAc('troya');return{d:document.getElementById('gtr-d').textContent,t:document.getElementById('ct-sl').textContent}});
+ok('gerçek TROYA’da yazılan komut: durum satırında ve SON KOMUTLAR listesinde',/son komut \.VIP/.test(kmt.d)&&/\.VIP[\s\S]*Var/.test(kmt.t),JSON.stringify(kmt).slice(0,200));
+await sim.evaluate(()=>skAc('liste'));
 /* Bağlantıyı kes → RITA'da izleme durur */
 await sim.click('#gtr-b');
 ok('Bağlantıyı kes: RITA izlemesi durdu',await bekle(R,()=>!TZ.on,5000)&&await sim.evaluate(()=>!GT.on&&/Gerçek TROYA’yı bağla/.test(document.getElementById('gtr-b').textContent)));
