@@ -1,5 +1,5 @@
 /* RITA otomatik kontrolü — ortak bilgisayar: yalnız resmî adreste çalışır, her cihaz varsayılan ortak ("Bu cihaz bana ait" işaretlenmezse),
-   oturum anahtarı yalnız bellekte (sekme kopyası / kapatıp geri açma giriş ister), veriler şifreli, giriş yokken veri okunmaz,
+   oturum anahtarı yalnız bellekte (hiçbir depoya, diske yazılmaz; sekme kopyası, kapatıp geri açma ve yenileme şifre ister), veriler şifreli, giriş yokken veri okunmaz,
    girişsiz sekmeye gelen yer imi verisi yalnız giriş yapılmış sekmeye iletilir, hatalı giriş bekletmesi, kilitte tüm sekmeler,
    simülasyon ve RITA Canlı kapanır, komut defteri şifreli veride, "bana ait" yapılınca veri geri gelir.
    Deneme şifresi yalnız bu testte (D.cred), uydurma adlar. Depoya yazmaz. */
@@ -27,25 +27,26 @@ ok('ortak cihazda şifre alanı tarayıcıya kaydedilmez (maskeli düz alan, oto
 await A.check('#lg-bana');
 await gir(A,SIF,1);
 await A.waitForTimeout(800);
-const a1=await A.evaluate(()=>({r:role,o:localStorage.getItem('rita-ortak'),sf:(JSON.parse(localStorage.getItem(KEY)||'{}')||{})._sf,vk:!!VKR,gh:ghTok(),kr:KR().l.map(x=>x.n).join(','),u:$('lg-u').value}));
+const a1=await A.evaluate(()=>({r:role,o:localStorage.getItem('rita-ortak'),sf:(JSON.parse(localStorage.getItem(KEY)||'{}')||{})._sf,vk:!!VK&&VK.extractable===false,gh:ghTok(),kr:KR().l.map(x=>x.n).join(','),u:$('lg-u').value}));
 ok('giriş (ortak): veriler şifreli, anahtar bellekte, kullanıcı adı alanı temizlendi',a1.r==='admin'&&a1.o==='1'&&a1.sf===1&&a1.vk&&a1.gh==='ghp_DENEMEANAHTAR'&&/Gizliad/.test(a1.kr)&&a1.u==='',JSON.stringify(a1));
 const s1=await ss(A);
 ok('sekme deposunda anahtar yok (oturum anahtarı ve eşitleme anahtarı yalnız bellekte)',!/rita-vk|rita-kes/.test(s1)&&await A.evaluate(()=>!localStorage.getItem('rita-kes')&&!!KESM),s1.slice(0,160));
 let L=await ls(A);ok('kalıcı kayıtta ad ve anahtar yok',!/Gizliad|Gizliper|ghp_DENEME|rita-oturum"/.test(L)&&!/"rita-gh"|"rita-tani"/.test(L),L.slice(0,200));
 await A.evaluate(()=>{KR().l.push({n:'Ikinciad Gizlisoy',k:'4B',i:'x2'});save()});await A.waitForTimeout(600);L=await ls(A);
 ok('yeni kayıt da şifreli',!/Ikinciad/.test(L)&&/_sf/.test(L));
-/* aynı sekme yenilenince giriş sormaz; devredilen anahtar hemen silinir */
+/* ortakta yenileme de şifre ister; sekme deposunda hiçbir şey kalmaz */
 await A.reload();await A.waitForTimeout(2500);
-ok('aynı sekme yenilenince oturum sürer, devir kaydı silinir',await A.evaluate(()=>role==='admin'&&KR().l.length===2&&!sessionStorage.getItem('rita-vk')&&!!KESM));
+ok('ortakta yenileme şifre ister, sekme deposu boş',await A.evaluate(()=>role===null&&!$('login').hidden&&!JSON.stringify(D).includes('Gizliad')&&!/rita-/.test(JSON.stringify(Object.assign({},sessionStorage)))),await ss(A));
+await gir(A,SIF);
 const sw=await A.evaluate(async()=>navigator.serviceWorker?(await navigator.serviceWorker.getRegistrations()).length:0);
 ok('ortak cihazda servis çalışanı ve önbellek yok',sw===0&&await A.evaluate(async()=>!window.caches||(await caches.keys()).length===0),sw);
 /* sekme kopyası (window.open, oturum deposu kopyalanır): giriş ister */
 const [P2]=await Promise.all([ctx.waitForEvent('page'),A.evaluate(()=>{window.open(location.href,'_blank')})]);P2.on('pageerror',e=>er.push('KOPYA2: '+e.message));await P2.waitForTimeout(2500);
 ok('kopyalanan sekme giriş ister',await P2.evaluate(()=>role===null&&!$('login').hidden&&!JSON.stringify(D).includes('Gizliad')));await P2.close();
-/* kapatılıp geri açılan sekme (eski devir kaydı) giriş ister */
+/* sekmeden ayrılırken (pagehide) hiçbir anahtar yazılmaz */
 const A2=await yeni();await gir(A2,SIF);
-await A2.evaluate(()=>{const v=VKR;role=null;sessionStorage.setItem('rita-vk',JSON.stringify({k:v,e:'',t:Date.now()-15000}))});await A2.reload();await A2.waitForTimeout(2500);
-ok('kapatılıp geç açılan sekme giriş ister (anahtar 10 sn geçerli)',await A2.evaluate(()=>role===null&&!$('login').hidden&&!sessionStorage.getItem('rita-vk')&&!JSON.stringify(D).includes('Gizliad')));await A2.close();
+await A2.evaluate(()=>window.dispatchEvent(new PageTransitionEvent('pagehide',{persisted:false})));
+ok('sekmeden ayrılırken anahtar yazılmaz',await A2.evaluate(()=>role==='admin'&&!/rita-vk|rita-kes|rita-oturum/.test(JSON.stringify(Object.assign({},sessionStorage)))),await ss(A2));await A2.close();
 /* başka sekme: giriş yok, bellekte veri yok; yer imi verisi yalnız giriş yapılmış sekmeye iletilir */
 const B=await yeni();await B.waitForTimeout(1500);
 const b1=await B.evaluate(()=>({r:role,lg:!$('login').hidden,d:JSON.stringify(D).includes('Gizliad'),c:!$('lg-bana').checked,t:$('lg-p').type}));
@@ -91,5 +92,18 @@ L=await ls(A);
 ok('"Bana ait": veri ve anahtar bu cihazda düz, işaret 0',/Gizliad/.test(L)&&/ghp_DENEMEANAHTAR/.test(L)&&/"rita-ortak":"0"/.test(L)&&!/"_sf"/.test(L));
 const C=await yeni();await C.waitForTimeout(1500);
 ok('bana ait cihazda oturum hatırlanır (yeni sekme)',await C.evaluate(()=>role==='admin'&&KR().l.length===2));
+{const fs=require('fs'),os=require('os'),path=require('path'),dir=fs.mkdtempSync(path.join(os.tmpdir(),'rita-profil-'));
+ const pc=await chromium.launchPersistentContext(dir,{viewport:{width:1100,height:800}});const P=pc.pages()[0]||await pc.newPage();P.on('pageerror',e=>er.push('PROFIL: '+e.message));
+ await P.goto(BASE+'/');await P.waitForTimeout(1000);await P.evaluate(async s=>{D.cred=await sha('ubay|'+ADMIN_USER+'|'+s);D.KRS={ad:'',l:[{n:'Profilad Gizli',k:'2A',i:'p1'}]};save()},SIF);await P.reload();await P.waitForTimeout(1000);
+ await gir(P,SIF,1);await P.waitForTimeout(800);
+ /* anahtarın ham hâli testte ayrıca türetilir (uygulamadaki anahtar dışa aktarılamaz) */
+ const raw=await P.evaluate(async s=>{const te=new TextEncoder(),b=await crypto.subtle.importKey('raw',te.encode('ubay|'+ADMIN_USER+'|'+s),'PBKDF2',false,['deriveKey']);const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:te.encode('rita-yerel|'+SFB.s),iterations:200000,hash:'SHA-256'},b,{name:'AES-GCM',length:256},true,['encrypt']);return sfB64(await crypto.subtle.exportKey('raw',k))},SIF);
+ const giris=await P.evaluate(()=>role==='admin'&&!!(JSON.parse(localStorage.getItem(KEY)||'{}')||{})._sf);
+ await P.close();await pc.close();
+ const tum=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?tum(path.join(d,e.name)):[path.join(d,e.name)]);
+ const ara=[Buffer.from(raw,'utf8'),Buffer.from(raw,'utf16le')],bul=tum(dir).filter(f=>{try{const x=fs.readFileSync(f);return ara.some(a=>x.includes(a))}catch(e){return false}});
+ const ad=tum(dir).filter(f=>{try{const x=fs.readFileSync(f);return x.includes(Buffer.from('Profilad','utf8'))||x.includes(Buffer.from('Profilad','utf16le'))}catch(e){return false}});
+ ok('gerçek profil: Çıkış yapmadan sekme kapatılınca anahtar ve ad diskte yok',giris&&raw.length===44&&!bul.length&&!ad.length,(bul.concat(ad).map(f=>path.relative(dir,f)).join(', '))||'temiz');
+ fs.rmSync(dir,{recursive:true,force:true})}
 ok('sayfa hatası yok',!er.length,er.join(' | ').slice(0,300));
 await b.close()})();

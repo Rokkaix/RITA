@@ -853,33 +853,27 @@ let D=fresh();
    Giriş yapılmadan veri okunmaz, yer imi verisi alınmaz, simülasyona veri gitmez. */
 /* varsayılan: her cihaz ortak sayılır; "Bu cihaz bana ait" işaretlenen cihazda oturum hatırlanır (rita-ortak=0) */
 const ORTAK0=!/^(localhost|127\.0\.0\.1)$/.test(location.hostname),ORTAK=()=>{try{const f=localStorage.getItem('rita-ortak');return f==='1'||(f!=='0'&&ORTAK0)}catch(e){return true}};
-/* ortak cihazda anahtarlar YALNIZ bellekte (VK, VKR, KESM): sekme kopyalanınca ya da kapatılıp geri açılınca taşınmaz.
-   Sayfa yenilenirken pagehide anında kısa süreli devredilir (rita-vk, 10 sn), yeni sayfa okur okumaz siler. */
-let VK=null,VKR='',KESM='',SFB=null,_sfN=0,_sfP=Promise.resolve();
+/* ortak cihazda anahtarlar YALNIZ bellekte (VK, KESM): hiçbir depoya yazılmaz (sekme deposu da kapanışta diske gider);
+   sekme kopyası, kapatılıp geri açılan sekme ve yenileme şifre ister */
+let VK=null,KESM='',SFB=null,_sfN=0,_sfP=Promise.resolve();
 const kesAl=()=>{if(ORTAK())return KESM;try{return localStorage.getItem('rita-kes')||''}catch(e){return''}},kesYaz=v=>{if(ORTAK()){KESM=v;return}try{localStorage.setItem('rita-kes',v)}catch(e){}},kesSil0=()=>{KESM='';try{localStorage.removeItem('rita-kes');sessionStorage.removeItem('rita-kes')}catch(e){}};
-try{sessionStorage.removeItem('rita-kes')}catch(e){}
-addEventListener('pagehide',()=>{try{if(VKR&&role==='admin'&&ORTAK())sessionStorage.setItem('rita-vk',JSON.stringify({k:VKR,e:KESM,t:Date.now()}))}catch(e){}});
-addEventListener('pageshow',e=>{if(e.persisted)try{sessionStorage.removeItem('rita-vk')}catch(x){}});
+try{['rita-kes','rita-vk','rita-hata'].forEach(k=>sessionStorage.removeItem(k));if(ORTAK())sessionStorage.removeItem('rita-oturum')}catch(e){}
 const sfB64=a=>{a=new Uint8Array(a);let t='';for(let i=0;i<a.length;i+=32768)t+=String.fromCharCode.apply(null,a.subarray(i,i+32768));return btoa(t)},sfBin=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
 async function sfAnahtar(p,salt){const te=new TextEncoder(),b=await crypto.subtle.importKey('raw',te.encode('ubay|'+ADMIN_USER+'|'+p),'PBKDF2',false,['deriveKey']);
-  return crypto.subtle.deriveKey({name:'PBKDF2',salt:te.encode('rita-yerel|'+salt),iterations:200000,hash:'SHA-256'},b,{name:'AES-GCM',length:256},true,['encrypt','decrypt'])}
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt:te.encode('rita-yerel|'+salt),iterations:200000,hash:'SHA-256'},b,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
 async function sfCoz(o,k){const d=await crypto.subtle.decrypt({name:'AES-GCM',iv:sfBin(o.iv)},k,sfBin(o.c));return JSON.parse(new TextDecoder().decode(d))}
 function sfYaz(js){if(!VK||!SFB)return;const n=++_sfN,k=VK,salt=SFB.s;_sfP=_sfP.then(async()=>{if(n!==_sfN)return;const iv=crypto.getRandomValues(new Uint8Array(12)),c=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(js));
   if(n!==_sfN)return;localStorage.setItem(KEY,JSON.stringify({_sf:1,s:salt,iv:sfB64(iv),c:sfB64(c)}))}).catch(()=>{toast('Kayıt yazılamadı')})}
-async function sfOturumYaz(){try{VKR=VK?sfB64(await crypto.subtle.exportKey('raw',VK)):''}catch(e){VKR=''}}
 /* şifreli veriyi açar ve yükler; açılan veri bellekte, sayfa her kilitlenişte yeniden yüklenir */
 function sfYukle(o,k){VK=k;D=fresh();load(o);try{OSY.h=osH()}catch(e){}acilisTemiz()}
-async function sfOturumAc(){let r=null;try{r=JSON.parse(sessionStorage.getItem('rita-vk')||'null')}catch(e){}try{sessionStorage.removeItem('rita-vk')}catch(e){}
-  const y=r&&Date.now()-(+r.t||0);if(!r||typeof r.k!=='string'||!(y>=0&&y<10000)||!SFB)return false;
-  try{const k=await crypto.subtle.importKey('raw',sfBin(r.k),{name:'AES-GCM'},true,['encrypt','decrypt']);sfYukle(await sfCoz(SFB,k),k);VKR=r.k;if(typeof r.e==='string')KESM=r.e;return true}catch(e){return false}}
 async function ortakAc(p){const salt=sfB64(crypto.getRandomValues(new Uint8Array(16))),k=await sfAnahtar(p,salt);VK=k;SFB={s:salt};
   try{const g=localStorage.getItem('rita-gh');if(g)D.GH=g;const t=localStorage.getItem('rita-tani');if(t)D.TNI=t;localStorage.setItem('rita-ortak','1')}catch(e){}save();await _sfP;
   let ok=false;try{ok=!!JSON.parse(localStorage.getItem(KEY)||'{}')._sf}catch(e){}
   if(!ok){try{localStorage.removeItem('rita-ortak')}catch(e){}VK=null;SFB=null;delete D.GH;delete D.TNI;save();toast('Ortak bilgisayar modu açılamadı');return false}
   try{['rita-gh','rita-tani','rita-oturum'].forEach(x=>localStorage.removeItem(x));const kk=localStorage.getItem('rita-kes');if(kk){KESM=kk;localStorage.removeItem('rita-kes')}}catch(e){}
-  await sfOturumYaz();oturumYaz();return true}
+  return true}
 function ortakKapat(){if(!VK)return;try{localStorage.setItem('rita-ortak','0');if(D.GH)localStorage.setItem('rita-gh',D.GH);if(D.TNI)localStorage.setItem('rita-tani',D.TNI);if(KESM)localStorage.setItem('rita-kes',KESM);['rita-vk','rita-oturum','rita-kes'].forEach(x=>sessionStorage.removeItem(x))}catch(e){}
-  KESM='';VKR='';delete D.GH;delete D.TNI;_sfN++;VK=null;SFB=null;save();oturumYaz()}
+  KESM='';delete D.GH;delete D.TNI;_sfN++;VK=null;SFB=null;save();oturumYaz()}
 /* hatalı giriş: 5 denemeden sonra bekleme (30 sn, her seferinde iki katı, en çok 15 dk) */
 const gyAl=()=>{try{return JSON.parse(localStorage.getItem('rita-gy')||'{}')||{}}catch(e){return{}}},gyYaz=o=>{try{o?localStorage.setItem('rita-gy',JSON.stringify(o)):localStorage.removeItem('rita-gy')}catch(e){}};
 function gyHata(){const o=gyAl();o.n=(o.n||0)+1;if(o.n>=5)o.t=Date.now()+Math.min(900,30*2**(o.n-5))*1000;gyYaz(o)}
@@ -989,7 +983,7 @@ async function ritaDb(){return window.RITA_STANDALONE?RDB:null}
 const SURUM='RITA 34.43';let SURUM_YENI=false;
 async function surumBak(){if(!window.RITA_STANDALONE)return;try{const r=await fetch('./?sv='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const SURUM='([^']+)'/);
   if(m&&m[1]!==SURUM&&!SURUM_YENI){SURUM_YENI=true;try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
-    const kos=()=>{if(!busy()){location.reload()}else setTimeout(kos,4000)};const b=document.createElement('div');b.className='surum-bar';b.innerHTML='<span>Yeni sürüm hazır ('+m[1]+'). Yenileniyor…</span><button type="button">Şimdi yenile</button>';b.querySelector('button').onclick=()=>location.reload();document.body.appendChild(b);setTimeout(kos,2500)}}catch(e){}}
+    const ot=()=>ORTAK()&&role,kos=()=>{if(ot())return;if(!busy()){location.reload()}else setTimeout(kos,4000)};const b=document.createElement('div');b.className='surum-bar';b.innerHTML='<span>Yeni sürüm hazır ('+m[1]+'). '+(ot()?'Yenileyince şifre sorulur.':'Yenileniyor…')+'</span><button type="button">'+(ot()?'Yenile':'Şimdi yenile')+'</button>';b.querySelector('button').onclick=()=>location.reload();document.body.appendChild(b);setTimeout(kos,2500)}}catch(e){}}
 if(window.RITA_STANDALONE){surumBak();setInterval(surumBak,10*60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)surumBak()})}
 if(window.RITA_STANDALONE){setInterval(rLoad,5*60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)rLoad()})}
 /* ---------- Görev değişikliği takibi ---------- */
@@ -2942,7 +2936,7 @@ function ymIlet(m){if(!RBC)return;const ilet=()=>{try{RBC.postMessage(Object.ass
   if(Date.now()-RVAR<60000)return ilet();try{RBC.postMessage({tur:'ping'})}catch(x){}setTimeout(()=>{if(Date.now()-RVAR<3000)ilet();else if(m.tur==='tam')$('lgerr').textContent='Quick Check verisi alınmadı. Giriş yapıp Quick Check’te yer imine yeniden dokunun.'},500)}
 if(RBC){RBC.onmessage=e=>{const m=e.data;if(!m||typeof m!=='object')return;
   if(!isAdmin()){if(m.kaynak==='rita'&&m.tur==='var')RVAR=Date.now();if(m.kaynak==='rita'&&m.tur==='kilit')RVAR=0;return}
-  if(m.kaynak==='rita'&&m.tur==='kilit'){if(ORTAK())logout();return}
+  if(m.kaynak==='rita'&&m.tur==='kilit'){if(ORTAK()&&!m.yanit)logout(1);return}
   if(m.tur==='ping'){try{RBC.postMessage({kaynak:'rita',tur:'var',zaman:Date.now()})}catch(x){}return}
   if(m.tur==='ogren-iste'){tkdYay();return}if(m.tur==='ogren-sil'){D.TKD={};save();tkdYay();return}if(m.tur==='ogren-geri'){tkdAl(m.o,0);return}if(m.tur==='ogren-ekle'){tkdAl(m.o,1);return}
   if(m.kaynak==='yerimi'&&m._bc===1){if(m.tur==='nabiz'||m.tur==='kapandi')ymNabiz(m);else yerimiAl(m);return}
@@ -3344,6 +3338,7 @@ function trKomutKaydet(ham,bas){const tz=TZ,m=trKomutMaske(ham),tur=trKomutTur(m
   try{if(RBC){RBC.postMessage({kaynak:'rita',tur:'troya-komut',komut:ham,k:m,ktur:tur,ekran:bas||'',zaman:t});tkdYay()}}catch(e){}}
 /* komut defteri (maskeli): RITA verisinde durur (ortak cihazda şifreli); simülasyon yalnız giriş açıkken görür */
 function tkdKirp(){const O=D.TKD||{},K=Object.keys(O);if(K.length>300)K.sort((a,b)=>(O[a].t||0)-(O[b].t||0)).slice(0,K.length-300).forEach(a=>delete O[a])}
+function tkdGoc(){try{const o=JSON.parse(localStorage.getItem('rita-sim-ogren')||'null');if(o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length)tkdAl(o,1);localStorage.removeItem('rita-sim-ogren')}catch(e){}}
 function tkdYay(){try{RBC.postMessage({kaynak:'rita',tur:'ogren',o:D.TKD||{}})}catch(e){}}
 function tkdAl(o,ekle){if(!o||typeof o!=='object'||Array.isArray(o))return;const R={};Object.keys(o).slice(0,300).forEach(k=>{const x=o[k];if(!x||typeof x.k!=='string'||x.k.length>80)return;const m=trKomutMaske(x.k);if(!m.trim())return;const e=ekle&&D.TKD&&D.TKD[m],n=Math.min(1e6,Math.max(1,+x.n|0));R[m]={k:m,n:e?e.n+n:n,tur:trKomutTur(m),t:+x.t||Date.now()};const ek=String(x.e||(e&&e.e)||'').slice(0,60);if(ek)R[m].e=trEkranMaske(ek)});
   D.TKD=ekle?Object.assign({},D.TKD||{},R):R;tkdKirp();save();tkdYay()}
@@ -3833,7 +3828,7 @@ const A={
  upNew(){sheet('<h2>Upgrade unvanı ekle</h2><label class="lbl" for="f-t">Unvan</label><input class="field" id="f-t" placeholder="Örn. Cumhurbaşkanı Yardımcısı ve Eşi"><div class="row-btns" style="margin-top:14px"><button class="btn pri" data-a="upAdd" type="button">Ekle</button></div>')},
  upAdd(){const t=$('f-t').value.trim();if(!t)return toast('Unvan gerekli');D.U.push(t);touch();closeSheet();render();toast('Unvan eklendi')},
  eqDel(d){delete D.EQ[d.k];touch();render();toast('Eşdeğer kaldırıldı')},
- async secSave(){const p=$('np').value,l=parseInt($('lk').value);if(p){if(p.length<6)return toast('Şifre en az 6 karakter olmalı');D.cred=await sha('ubay|'+ADMIN_USER+'|'+p);if(VK){const salt=sfB64(crypto.getRandomValues(new Uint8Array(16)));VK=await sfAnahtar(p,salt);SFB={s:salt};await sfOturumYaz();try{RBC&&RBC.postMessage({kaynak:'rita',tur:'kilit'})}catch(e){}}}if(l>0)D.lock=l;save();$('np').value='';bump();toast('Güvenlik ayarları kaydedildi')},
+ async secSave(){const p=$('np').value,l=parseInt($('lk').value);if(p){if(p.length<6)return toast('Şifre en az 6 karakter olmalı');D.cred=await sha('ubay|'+ADMIN_USER+'|'+p);if(VK){const salt=sfB64(crypto.getRandomValues(new Uint8Array(16)));VK=await sfAnahtar(p,salt);SFB={s:salt};try{RBC&&RBC.postMessage({kaynak:'rita',tur:'kilit'})}catch(e){}}}if(l>0)D.lock=l;save();$('np').value='';bump();toast('Güvenlik ayarları kaydedildi')},
  backup(){sheet('<h2>Yedek</h2><p class="sub">Bu metni kopyalayıp güvenli bir yere kaydedin.</p><textarea class="field" readonly id="cp">'+esc(JSON.stringify(Object.assign({},D,{GH:undefined,TNI:undefined})))+'</textarea><div class="row-btns" style="margin-top:10px"><button class="btn pri" data-a="backupCopy" type="button">Kopyala</button></div>')},
  backupCopy(){const t=$('cp');t.select();try{navigator.clipboard.writeText(t.value).then(()=>toast('Yedek kopyalandı'),()=>toast('Metni elle seçip kopyalayın'))}catch(e){toast('Metni elle seçip kopyalayın')}},
  restore(){sheet('<h2>Yedek yükle</h2><p class="sub">Aldığınız yedek metnini yapıştırın. Mevcut veriler bununla değişir.</p><textarea class="field" id="rs"></textarea><div class="row-btns" style="margin-top:10px"><button class="btn pri" data-a="restoreDo" type="button">Yükle</button></div>')},
@@ -3881,7 +3876,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('veil').hidden)c
 
 /* ---------- giriş ---------- */
 /* yönetici oturumu bu cihazda hatırlanır: sayfa yenilense ya da yeni sürüm yüklense de giriş tekrar sorulmaz; Çıkış ya da uzun hareketsizlikte biter */
-const OTURUM_SAAT=12,otDep=()=>ORTAK()?sessionStorage:localStorage,kilitDk=()=>ORTAK()?Math.min(+D.lock||10,60):Math.max(OTURUM_SAAT*60,D.lock||10),oturumYaz=()=>{try{if(role==='admin')otDep().setItem('rita-oturum',ORTAK()?JSON.stringify({t:Date.now(),m:kilitDk()}):String(Date.now()))}catch(e){}},oturumSil=()=>{try{localStorage.removeItem('rita-oturum');sessionStorage.removeItem('rita-oturum')}catch(e){}},oturumVar=()=>{try{const r=otDep().getItem('rita-oturum')||'';if(ORTAK()){const o=JSON.parse(r||'{}');return o.t>0&&Date.now()-o.t<(o.m||10)*60000}const t=+r||0;return t>0&&Date.now()-t<kilitDk()*60000}catch(e){return false}};
+const OTURUM_SAAT=12,kilitDk=()=>ORTAK()?Math.min(+D.lock||10,60):Math.max(OTURUM_SAAT*60,D.lock||10),oturumYaz=()=>{try{if(role==='admin'&&!ORTAK())localStorage.setItem('rita-oturum',String(Date.now()))}catch(e){}},oturumSil=()=>{try{localStorage.removeItem('rita-oturum');sessionStorage.removeItem('rita-oturum')}catch(e){}},oturumVar=()=>{if(ORTAK())return false;try{const t=+localStorage.getItem('rita-oturum')||0;return t>0&&Date.now()-t<kilitDk()*60000}catch(e){return false}};
 let lockT,_oyT=0,_sonHar=Date.now();function bump(){clearTimeout(lockT);if(role){_sonHar=Date.now();lockT=setTimeout(logout,kilitDk()*60000);if(Date.now()-_oyT>(ORTAK()?15000:30000)){_oyT=Date.now();oturumYaz()}}}
 /* bilgisayar uykudan dönünce ya da sekmeye dönülünce süre dolduysa kilitlenir */
 const surDoldu=()=>role&&Date.now()-_sonHar>kilitDk()*60000;setInterval(()=>{if(surDoldu())logout()},20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&surDoldu())logout()});
@@ -3891,9 +3886,9 @@ function showLogin(){role=null;closeSheet();$('app').hidden=true;$('login').hidd
 /* ortak cihazda tarayıcı şifreyi ve kullanıcı adını kaydetmesin: şifre alanı maskeli düz metin, otomatik doldurma kapalı */
 function lgAlan(){const o=!$('lg-bana').checked,p=$('lg-p'),u=$('lg-u'),gz=o&&!!(window.CSS&&CSS.supports&&CSS.supports('-webkit-text-security','disc'));p.type=gz?'text':'password';p.classList.toggle('gz',gz);p.setAttribute('autocomplete',o?'off':'current-password');u.setAttribute('autocomplete',o?'off':'username');$('lgform').setAttribute('autocomplete',o?'off':'on');['autocapitalize','autocorrect'].forEach(a=>p.setAttribute(a,'off'));p.spellcheck=false}
 $('lg-bana').addEventListener('change',lgAlan);
-async function logout(){const ac=!!role;cekmeceKapat();oturumSil();ksSil();try{localStorage.removeItem('rita-pk');sessionStorage.removeItem('rita-vk');sessionStorage.removeItem('rita-don')}catch(e){}try{if(RBC)RBC.postMessage({kaynak:'rita',tur:'kilit'})}catch(e){}
-  try{if(TZ.on)trIzDur(1)}catch(e){}VKR='';KESM='';showLogin();if(!ac)return;try{await _sfP}catch(e){}VK=null;location.reload()}
-function enter(r){if(r!=='admin'&&!MISAFIR_GIRIS)return showLogin();role=r;$('login').hidden=true;$('app').hidden=false;tab='ucus';bump();render();
+async function logout(yanit){const ac=!!role;cekmeceKapat();oturumSil();ksSil();try{localStorage.removeItem('rita-pk');sessionStorage.removeItem('rita-vk');sessionStorage.removeItem('rita-don')}catch(e){}try{if(RBC)RBC.postMessage(yanit===1?{kaynak:'rita',tur:'kilit',yanit:1}:{kaynak:'rita',tur:'kilit'})}catch(e){}
+  try{if(TZ.on)trIzDur(1)}catch(e){}KESM='';showLogin();if(!ac)return;try{await _sfP}catch(e){}VK=null;location.reload()}
+function enter(r){if(r!=='admin'&&!MISAFIR_GIRIS)return showLogin();role=r;if(r==='admin'&&(VK||!ORTAK()))setTimeout(tkdGoc,0);$('login').hidden=true;$('app').hidden=false;tab='ucus';bump();render();
   /* hız: ilk aramada donma olmasın — rical upgrade eşleştirmesi ve rehber dizini boşta önceden hazırlanır */
   const bos=window.requestIdleCallback||(f=>setTimeout(f,300));bos(()=>{try{ricalUp();c9of({n:''})}catch(e){}})}
 let _lgIs=0;$('lgform').addEventListener('submit',async e=>{e.preventDefault();if(_lgIs)return;const u=$('lg-u').value.trim().toLowerCase(),p=$('lg-p').value;
@@ -3902,7 +3897,7 @@ let _lgIs=0;$('lgform').addEventListener('submit',async e=>{e.preventDefault();i
   const yanlis=()=>{gyHata();$('lgerr').textContent='Kullanıcı adı veya şifre hatalı.';$('lgform').classList.add('hata');$('lg-p').select()};
   _lgIs=1;$('lgerr').textContent='';try{
   if(SFB&&SFB.c){if(u!==ADMIN_USER)return yanlis();let o=null,k=null;try{k=await sfAnahtar(p,SFB.s);o=await sfCoz(SFB,k)}catch(err){return yanlis()}
-    sfYukle(o,k);gyYaz(null);if($('lg-bana').checked)ortakKapat();else{await sfOturumYaz();try{localStorage.setItem('rita-ortak','1')}catch(err){}}enter('admin');oturumYaz();ksTuret(p).catch(()=>{});if(ORTAK())$('lg-u').value='';toast('Yönetici olarak giriş yapıldı');return}
+    sfYukle(o,k);gyYaz(null);if($('lg-bana').checked)ortakKapat();else try{localStorage.setItem('rita-ortak','1')}catch(err){}enter('admin');oturumYaz();ksTuret(p).catch(()=>{});if(ORTAK())$('lg-u').value='';toast('Yönetici olarak giriş yapıldı');return}
   let h='';try{h=await sha('ubay|'+u+'|'+p)}catch(err){$('lgerr').textContent='Bu tarayıcı güvenli girişi desteklemiyor.';return}
   if(u===ADMIN_USER&&h===(D.cred||ADMIN_HASH)){gyYaz(null);const oc=!$('lg-bana').checked;if(oc){if(!(await ortakAc(p)))return}else try{localStorage.setItem('rita-ortak','0')}catch(err){}enter('admin');ksTuret(p).catch(()=>{});if(oc)$('lg-u').value='';toast('Yönetici olarak giriş yapıldı')}else yanlis()}
   finally{_lgIs=0}});
@@ -4030,8 +4025,8 @@ function yazdirHtml(){const O=ordered(),any=assigned(),ac=acOf(D.cur),now=new Da
    +'<table><thead><tr><th>#</th><th>Koltuk</th><th>Ad Soyad / Unvan</th><th>Refakat</th><th>Maiyet</th><th>Bagaj</th><th>Not</th></tr></thead><tbody>'+r+'</tbody></table>'
    +'<p class="pf">Kurum içi kullanım içindir · Rical sırası Başkent Protokol Listesi’ne göredir · © Yakup KAYABAŞ</p>'}
 /* ---------- sistem durumu ve hata kaydı ---------- */
-/* hata kaydı: ortak cihazda yalnız bu sekmede (sessionStorage) */
-const HATA_K='rita-hata',HATA_CL=new Set(),hataDep=()=>{try{return ORTAK()?sessionStorage:localStorage}catch(e){return sessionStorage}};try{if(ORTAK())localStorage.removeItem(HATA_K)}catch(e){}
+/* hata kaydı: ortak cihazda yalnız bellekte */
+const HATA_K='rita-hata',HATA_CL=new Set(),HMEM={},hataMem={getItem:k=>HMEM[k]||null,setItem:(k,v)=>{HMEM[k]=String(v)},removeItem:k=>{delete HMEM[k]}},hataDep=()=>{try{return ORTAK()?hataMem:localStorage}catch(e){return hataMem}};try{if(ORTAK())localStorage.removeItem(HATA_K)}catch(e){}
 function hataEkle(m){try{if(!/^Eklenti:/.test(String(m))&&HATA_CL.size<3&&!HATA_CL.has(String(m))&&typeof isAdmin==='function'&&isAdmin()&&ghTok()){HATA_CL.add(String(m));setTimeout(()=>isEkle('hata','RITA program hatası ('+SURUM+'): '+String(m).slice(0,300)+' · sayfa: '+(typeof tab!=='undefined'?tab:'?'),'').catch(()=>{}),2000)}}catch(e){}try{const st=hataDep(),L=JSON.parse(st.getItem(HATA_K)||'[]');L.unshift({t:new Date().toISOString(),m:String(m).slice(0,300),s:SURUM});st.setItem(HATA_K,JSON.stringify(L.slice(0,30)))}catch(e){}}
 window.addEventListener('error',e=>hataEkle((e.message||'hata')+(e.lineno?' @'+e.lineno:'')));window.addEventListener('unhandledrejection',e=>hataEkle('işlem: '+((e.reason&&e.reason.message)||e.reason)));
 function durumHtml2(){let H=[];try{H=JSON.parse(hataDep().getItem(HATA_K)||'[]')}catch(e){}const fs=fotoSay();
@@ -4323,7 +4318,7 @@ Object.assign(A,{
 });
 function acilisTemiz(){if(D.F.some(f=>/^ÖRNEK/.test(f)))ornekKaldir();{const pad=D.F.filter(f=>/^TK0\d/.test(flNo(f)));if(pad.length){pad.forEach(f=>{['P','S','C','FA','FT','SH','KD','ACX'].forEach(x=>{if(D[x])delete D[x][f]});if(D.AC)delete D.AC[flNo(f)]});D.F=D.F.filter(f=>!pad.includes(f));if(pad.includes(D.cur))D.cur=D.F[0]||'';save()}}if(D.rmig){Object.values(D.P).forEach(L=>L.forEach(p=>{const x=people().find(y=>nk(y.n)===nk(p.n));if(x){p.rank=x.r;if(!p.up&&x.u)p.up=x.u}}));delete D.rmig;save()}}
 dbInit();sfInit();load();try{OSY.h=osH()}catch(e){}setTimeout(()=>{if(role==='admin'&&!!kesAl())osCek()},1500);acilisTemiz();try{localStorage.removeItem('rita-pk')}catch(e){}if(/^#(g|gk|p)=/.test(location.hash))history.replaceState(null,'',location.pathname);{let dn=null;try{dn=JSON.parse(sessionStorage.getItem('rita-don')||'null');sessionStorage.removeItem('rita-don')}catch(e){}const gec=dn&&dn.r==='admin'&&dn.t>Date.now(),gir=()=>{enter('admin');if(gec&&dn.tab&&dn.tab!=='ucus'){tab=dn.tab;render()}};
-  if(SFB&&SFB.c){showLogin();if(gec||oturumVar())sfOturumAc().then(ok=>{if(ok)gir();else{oturumSil();try{sessionStorage.removeItem('rita-vk')}catch(e){}}});else try{sessionStorage.removeItem('rita-vk')}catch(e){}}
+  if(SFB&&SFB.c)showLogin();
   else if(!ORTAK()&&(gec||oturumVar()))gir();else showLogin()}window.addEventListener('hashchange',()=>{if(/^#(gk?|p)=/.test(location.hash))gorevAc()});
 
 </script>
