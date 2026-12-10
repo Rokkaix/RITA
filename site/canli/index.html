@@ -85,9 +85,12 @@ td{border-bottom:1px solid var(--line);padding:6px;vertical-align:top}
 .kural td input{width:100%}
 .gizli{display:none}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:10px}
+.kapi{position:fixed;inset:0;z-index:9999;background:var(--night);color:#e8eef8;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center}
+.kapi[hidden]{display:none}.kapi b{display:block;font-size:16px;letter-spacing:.04em;margin-bottom:6px}.kapi a{display:inline-block;margin-top:14px;padding:9px 18px;border:1px solid #8aa2c8;border-radius:6px;color:#fff;text-decoration:none}
 </style>
 </head>
 <body>
+<div id="kapi" class="kapi" role="alertdialog" aria-label="RITA girişi gerekli"><div><b>RITA GİRİŞİ GEREKLİ</b>RITA Canlı, aynı tarayıcıda RITA’ya giriş yapılmışken açılır.<br><a href="../">RITA’yı aç</a></div></div>
 <header>
   <div><h1>RITA</h1><div class="alt">Canlı · Quick Check okuyucu</div></div>
   <span class="sp"></span>
@@ -169,6 +172,8 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:10px}
 
 <script>
 "use strict";
+try { ["rita-vk", "rita-oturum", "rita-kes", "rita-don"].forEach((k) => sessionStorage.removeItem(k)); } catch (e) {}
+if(!(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)||(location.hostname==="rokkaix.github.io"&&/^\/rita\//i.test(location.pathname)))){document.documentElement.innerHTML="";throw new Error("RITA")}
 /* ============================ Yardımcılar ============================ */
 const $ = (id) => document.getElementById(id);
 /* DOM öğesi oluştur: yazılar her zaman textContent / metin düğümü olarak eklenir (innerHTML yok) */
@@ -261,9 +266,31 @@ window.addEventListener("message", (e) => {
   if (e.source !== window || e.origin !== location.origin) return;       /* yalnız bu pencere */
   const m = e.data;
   if (!m || m.kaynak !== "eklenti") return;
+  if (KAPI) return;                                                       /* RITA'da giriş yoksa hiçbir veri işlenmez */
   if (!mesajGecerli(m)) { console.warn("[RITA Canlı] geçersiz mesaj yok sayıldı", m && m.tur); return; }
   isle(m);
 });
+
+/* ============================ Giriş şartı ============================ */
+/* Sayfa yalnız aynı tarayıcıda RITA'da giriş yapılmışken çalışır: RITA yalnız girişliyken "var" cevabı verir.
+   RITA kilitlenir, çıkış yapılır ya da 90 sn ses gelmezse bellekteki tüm veri silinir. */
+let KAPI = true, ritaSon = 0;
+const KBC = (() => { try { return new BroadcastChannel("rita-qc"); } catch (e) { return null; } })();
+function kapiCiz() { $("kapi").hidden = !KAPI; }
+function ritaPing() { if (KBC) try { KBC.postMessage({ tur: "ping" }); } catch (e) {} }
+function kapiAc() { if (!KAPI) return; KAPI = false; kapiCiz(); }
+function kapiKapa() {
+  ritaSon = 0; KAPI = true; kapiCiz();
+  if (demoAcik) { demoAcik = false; demoDurdur(); $("demoBtn").setAttribute("aria-pressed", "false"); $("demoBtn").textContent = "Demo modu"; }
+  UCUSLAR.clear(); akis = []; secili = ""; sonMesaj = 0; eklentiGeldi = false; baglantiKoptu = false; hepsiniCiz();
+}
+if (KBC) KBC.onmessage = (e) => {
+  const m = e.data; if (!m || typeof m !== "object" || m.kaynak !== "rita") return;
+  if (m.tur === "kilit") { kapiKapa(); return; }
+  ritaSon = Date.now(); kapiAc();
+};
+setInterval(() => { if (KAPI || Date.now() - ritaSon > 20000) ritaPing(); if (!KAPI && Date.now() - ritaSon > 90000) kapiKapa(); }, 5000);
+document.addEventListener("visibilitychange", () => { if (document.hidden) return; ritaPing(); setTimeout(() => { if (!KAPI && Date.now() - ritaSon > 90000) kapiKapa(); }, 1500); });
 
 function anahtar(m) { return m.ucus && m.ucus.no ? m.ucus.no + " / " + (m.ucus.tarih || "") : "Sekme " + m.sekme; }
 function ucusKaydi(m) {
@@ -577,6 +604,7 @@ $("demoBtn").addEventListener("click", () => {
 setInterval(durumCiz, 1000);
 kuralCiz();
 hepsiniCiz();
+kapiCiz(); ritaPing();
 </script>
 </body>
 </html>

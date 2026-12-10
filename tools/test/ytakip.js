@@ -15,6 +15,8 @@ const say=async P=>P.evaluate(()=>{const s=(QCK.sy||{}).TK2190;const f=D.F.find(
 {const ctx=await ortam();const qc=await ctx.newPage();qc.on('pageerror',e=>er.push('dq:'+e.message));qc.on('dialog',d=>{er.push('uyarı:'+d.message());d.accept()});
  await qc.goto('https://rokkaix.github.io/RITA/yerimi/deneme.html');await qc.waitForTimeout(400);
  const pop=ctx.waitForEvent('page');await qc.click('#calistir');const R=await pop;R.on('pageerror',e=>er.push('R:'+e.message));await R.waitForLoadState();await R.waitForTimeout(2500);await R.evaluate(()=>enter('admin'));await R.waitForTimeout(800);
+ /* giriş yokken gelen veri alınmaz: girişten sonra yer imine yeniden dokunulur */
+ await qc.bringToFront();await qc.click('#calistir');await R.waitForTimeout(2500);
  const no=await R.evaluate(()=>Object.keys(QCK.sy||{})[0]);
  await R.evaluate(()=>{tab='rical';render()});
  await qc.bringToFront();await qc.click('a[data-p="2"]');await qc.waitForTimeout(2600);await qc.click('a[data-p="3"]');await qc.waitForTimeout(2600);

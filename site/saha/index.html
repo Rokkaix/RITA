@@ -31,6 +31,7 @@ a{color:var(--mut);font-size:13px;display:inline-block;margin-top:14px}
   <a href="../">‹ RITA'ya dön</a>
 </form>
 <script>
+if(!(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)||(location.hostname==="rokkaix.github.io"&&/^\/rita\//i.test(location.pathname)))){document.documentElement.innerHTML="";throw new Error("RITA")}
 (function(){
   var A='rita-saha-p',f=document.getElementById('f'),pw=document.getElementById('pw'),h=document.getElementById('h'),b=document.getElementById('b');
   var b64=function(s){var x=atob(s),u=new Uint8Array(x.length);for(var i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return u};
@@ -52,6 +53,10 @@ a{color:var(--mut);font-size:13px;display:inline-block;margin-top:14px}
   f.addEventListener('submit',function(ev){ev.preventDefault();if(pw.value)ac(pw.value,false)});
   /* her açılışta parola sorulur; eski sürümün cihazda bıraktığı kayıt silinir */
   try{localStorage.removeItem(A)}catch(e){}
+  /* RITA'dan gelinmişse oturum anahtarı bu sekmede kalmasın; ortak cihazda tarayıcı parolayı kaydetmesin */
+  try{sessionStorage.removeItem('rita-vk')}catch(e){}
+  var bana=false;try{var fl=localStorage.getItem('rita-ortak');bana=fl==='0'||(!fl&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname))}catch(e){}
+  if(!bana){pw.setAttribute('autocomplete','off');if(window.CSS&&CSS.supports&&CSS.supports('-webkit-text-security','disc')){pw.type='text';pw.style.webkitTextSecurity='disc';pw.setAttribute('autocapitalize','off');pw.spellcheck=false}}
   pw.focus();
 })();
 </script>

@@ -221,7 +221,9 @@ table.rs td.dr.tm,table.rs td.ok{color:var(--ok);font-weight:700}table.rs td.dg{
 .cnb{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;background:#ecfdf3;border:1px solid #a6e3bf;border-radius:6px;padding:6px 10px;margin-bottom:8px;font-size:12px;color:#14532d}.cnb[hidden]{display:none}.cnb button{font-size:12px;padding:3px 10px;min-height:26px;margin-left:auto}
 button:disabled{opacity:.45;cursor:not-allowed}
 @media print{body.yzd-on>*:not(#yzd){display:none!important}body.yzd-on #yzd{display:block;font:12px Arial,sans-serif;color:#000}#yzd h1{font-size:15px;margin:0 0 10px}#yzd pre{white-space:pre-wrap;font:11.5px "Courier New",monospace}#yzd .kart{break-inside:avoid;border:1px solid #999}#yzd .kartlar{grid-template-columns:1fr 1fr}}
-</style></head><body>
+.kapi{position:fixed;inset:0;z-index:9999;background:#0b1830;color:#e8eef8;display:flex;align-items:center;justify-content:center;padding:16px;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center}
+.kapi[hidden]{display:none}.kapi b{display:block;font-size:16px;letter-spacing:.04em;margin-bottom:6px}.kapi a{display:inline-block;margin-top:14px;padding:9px 18px;border:1px solid #8aa2c8;border-radius:6px;color:#fff;text-decoration:none}
+</style></head><body><div id="kapi" class="kapi" role="alertdialog" aria-label="RITA girişi gerekli"><div><b>RITA GİRİŞİ GEREKLİ</b>Simülasyon, aynı tarayıcıda RITA’ya giriş yapılmışken açılır.<br><a href="../">RITA’yı aç</a></div></div>
 <div class="ust"><b>RITA · SİMÜLASYON</b>
 <div class="sag"><select id="senaryo" aria-label="Senaryo"></select><button class="ik" type="button" data-cek="ders">Dersler</button><button class="ik" type="button" data-cek="ara">Yardım</button><button class="ik" type="button" data-cek="sen">Senaryo</button><button class="ik" id="sifirla" type="button">Sıfırla</button><button id="ritaya" type="button">RITA’ya gönder</button></div></div>
 <main>
@@ -273,6 +275,9 @@ button:disabled{opacity:.45;cursor:not-allowed}
 </div></div>
 <script>
 "use strict";
+/* RITA oturum anahtarları bu sekmeye kopyalanmış olabilir: hemen silinir */
+try{["rita-vk","rita-oturum","rita-kes","rita-don"].forEach(function(k){sessionStorage.removeItem(k)})}catch(e){}
+if(!(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)||(location.hostname==="rokkaix.github.io"&&/^\/rita\//i.test(location.pathname)))){document.documentElement.innerHTML="";throw new Error("RITA")}
 var AY=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"],BUGUN=new Date(),TARIH=String(BUGUN.getDate()).padStart(2,"0")+AY[BUGUN.getMonth()];
 function $(i){return document.getElementById(i)}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
@@ -1331,32 +1336,42 @@ function canliAl(m){if(!m||typeof m!=="object"||m.kaynak!=="yerimi"||m.tur!=="ta
  else if(!DS&&!(S&&S.canli&&S.deg)){canliKur(no);canliMsj(no)}
  else{var g=$("eg-msj");if(g)g.textContent="Yeni Quick Check verisi: "+no+" · "+Object.keys(o.r).length+" VIP · açmak için “Quick Check verisini TROYA’ya aktar”"}}
 function canliMsj(no){var g=$("eg-msj"),o=CQ[no];if(g&&o)g.textContent="Canlı Quick Check · "+no+" · "+Object.keys(o.r).length+" VIP TROYA’ya aktarıldı · rical sırasıyla"+(o.bek?" · "+Object.keys(o.r).length+" / "+o.bek+" satır":"")+" · Quick Check’te sayfa değiştikçe güncellenir"}
-var RITAV=0;
-if(CBC){CBC.onmessage=function(e){var m=e.data;if(!m||typeof m!=="object")return;if(m.kaynak==="rita"&&m.tur==="kilit"){RITAV=0;canliSil();return}if(m.kaynak==="rita"||(m.kaynak==="yerimi"&&m._bc===1))RITAV=Date.now();if(m.kaynak==="rita"&&m.tur==="var"){bagDurum();return}if(m&&m.kaynak==="rita"&&(m.tur==="troya-ekran"||m.tur==="troya-komut")){RITAV=Date.now();ctAl(m);return}canliAl(m);bagDurum()};try{CBC.postMessage({tur:"iste"})}catch(e){}}
-setInterval(function(){if(!Object.keys(CQ).length)canliIste();bagDurum()},5000);
+var RITAV=0,KAPI=1;
+/* giriş şartı: simülasyon yalnız aynı tarayıcıda RITA'da giriş yapılmışken açılır (RITA yalnız girişliyken cevap verir) */
+function kapiCiz(){var k=$("kapi");if(k)k.hidden=!KAPI;var i=$("kmt");if(i)i.disabled=!!KAPI}
+function kapiAc(){if(!KAPI)return;KAPI=0;kapiCiz();ogrenGoc();try{CBC.postMessage({kaynak:"sim",tur:"ogren-iste"})}catch(e){}canliIste()}
+function kapiKapa(){RITAV=0;if(!KAPI){KAPI=1;kapiCiz()}canliSil()}
+function ritaPing(){if(CBC)try{CBC.postMessage({tur:"ping"})}catch(e){}}
+kapiCiz();
+if(CBC){CBC.onmessage=function(e){var m=e.data;if(!m||typeof m!=="object")return;if(m.kaynak==="rita"&&m.tur==="kilit"){kapiKapa();return}if(m.kaynak==="rita"||(m.kaynak==="yerimi"&&m._bc===1)){RITAV=Date.now();kapiAc()}else return;if(m.tur==="var"){bagDurum();return}if(m.tur==="ogren"){ogrenGel(m.o);return}if(m.tur==="plan"){if(S&&m.no===S.no){PLAN=m;planCiz();dersKontrol("",{})}return}if(m.tur==="troya-ekran"||m.tur==="troya-komut"){ctAl(m);return}canliAl(m);bagDurum()};ritaPing()}
+setInterval(function(){if(KAPI||Date.now()-RITAV>20000)ritaPing();if(!KAPI&&Date.now()-RITAV>90000)kapiKapa();if(!KAPI&&!Object.keys(CQ).length)canliIste();bagDurum()},5000);
+document.addEventListener("visibilitychange",function(){if(document.hidden)return;ritaPing();setTimeout(function(){if(!KAPI&&Date.now()-RITAV>90000)kapiKapa()},1500)});
 /* canlı veri yalnız RITA'da giriş açıkken kalır: RITA kilitlenir ya da kapanırsa simülasyondaki canlı veri silinir */
 function canliVar(){return Object.keys(CQ).length||CT.e.length||(S&&S.canli)}
-function canliSil(){var v=canliVar();CQ={};CT.e=[];CT.i=0;CT.yeni=0;CT.son=null;CT.sab={};if(S&&S.canli)baslat("ankara");senListe();ctCiz();bagDurum();if(v){var g=$("eg-msj");if(g)g.textContent="RITA oturumu kapandı · canlı veri silindi"}}
-setInterval(function(){if(!canliVar())return;if(CBC)try{CBC.postMessage({tur:"ping"})}catch(e){}if(RITAV&&Date.now()-RITAV>120000)canliSil()},30000);setTimeout(bagDurum,1500);
+function canliSil(){var v=canliVar();CQ={};CT.e=[];CT.i=0;CT.yeni=0;CT.son=null;CT.sab={};CT.og={};CT.geri=null;if(S&&S.canli)baslat("ankara");senListe();ctCiz();bagDurum();if(v){var g=$("eg-msj");if(g)g.textContent="RITA oturumu kapandı · canlı veri silindi"}}
+setTimeout(bagDurum,1500);
 function bagDurum(){var b=$("qc-bag");if(!b)return;var n=Object.keys(CQ).length,r=Date.now()-RITAV<12000;b.className="qc-bag "+(n?"ok":r?"bk":"yk");
  b.textContent=n?"Canlı veri geliyor":r?"RITA bağlı · Quick Check’te yer imine dokunun":"RITA sekmesi bulunamadı · RITA’yı açın (açıksa F5) ya da yer imi verisini Ctrl + V ile yapıştırın"}
 /* yer imi verisi panodan (yer imi RITA'ya ulaşamayınca veriyi panoya kopyalar) */
-function ymMetin(t){if(!/^\s*\{[\s\S]*"kaynak"\s*:\s*"yerimi"/.test(t||""))return false;if(Date.now()-RITAV>15000){if(CBC)try{CBC.postMessage({tur:"ping"})}catch(e){}setTimeout(function(){if(Date.now()-RITAV<3000)ymMetin(t);else $("eg-msj").textContent="Canlı veri için önce RITA’da giriş yapın (aynı tarayıcıda)."},800);return true}var m;try{m=JSON.parse(t)}catch(e){return false}if(!m||m.tur!=="tam"||!m.ucus||!Array.isArray(m.yolcular))return false;
+function ymMetin(t){if(!/^\s*\{[\s\S]*"kaynak"\s*:\s*"yerimi"/.test(t||""))return false;if(KAPI||Date.now()-RITAV>15000){ritaPing();setTimeout(function(){if(!KAPI&&Date.now()-RITAV<3000)ymMetin(t);else $("eg-msj").textContent="Canlı veri için önce RITA’da giriş yapın (aynı tarayıcıda)."},800);return true}var m;try{m=JSON.parse(t)}catch(e){return false}if(!m||m.tur!=="tam"||!m.ucus||!Array.isArray(m.yolcular))return false;
  var no=tkNoS(m.ucus.no);if(m.demo===1||/^TK99\d\d$/.test(no)){$("eg-msj").textContent="Bu veri deneme sayfasından; gerçek Quick Check’te yer imine dokunun.";return true}
  canliAl(m);if(!(S&&S.canli===no)){DS=null;dersCiz();canliKur(no)}canliMsj(no);$("eg-yap").hidden=true;bagDurum();return true}
 document.addEventListener("paste",function(e){var t=e.clipboardData&&e.clipboardData.getData("text/plain");if(t&&ymMetin(t))e.preventDefault()});
 function canliIste(){if(CBC)try{CBC.postMessage({tur:"iste"})}catch(e){}}
 /* Canlı TROYA: RITA'da "TROYA ekranını izle" açıkken gerçek TROYA ekranı (yalnız bellek) ve yazılan komutlar gelir.
    Komutlar maskeli (ad X, uzun numara #) olarak bu tarayıcıda komut defterine yazılır; simülasyonda karşılığı olmayanlar "Yeni". */
-var CT={e:[],i:0,yeni:0,sab:{},son:null,geri:null};
-function ogrenOku(){try{var o=JSON.parse(localStorage.getItem("rita-sim-ogren")||"{}");return o&&typeof o==="object"&&!Array.isArray(o)?o:{}}catch(e){return{}}}
-function ogrenYaz(o){try{localStorage.setItem("rita-sim-ogren",JSON.stringify(o))}catch(e){}}
+var CT={e:[],i:0,yeni:0,sab:{},son:null,geri:null,og:{},goc:0};
+/* komut defteri RITA verisinde durur (ortak cihazda şifreli); burada yalnız bellekte görünür */
+function ogrenOku(){return CT.og||{}}
+function ogrenGel(o){CT.og=o&&typeof o==="object"&&!Array.isArray(o)?o:{};if(CT.goc===1){CT.goc=2;try{localStorage.removeItem("rita-sim-ogren")}catch(e){}}ctCiz()}
+function ritaGonder(m){m.kaynak="sim";if(CBC)try{CBC.postMessage(m)}catch(e){}}
+/* önceki sürümde bu tarayıcıda biriken defter bir kez RITA'ya taşınır, sonra buradan silinir */
+function ogrenGoc(){if(CT.goc)return;var o=null;try{o=JSON.parse(localStorage.getItem("rita-sim-ogren")||"null")}catch(e){}if(o&&typeof o==="object"&&!Array.isArray(o)&&Object.keys(o).length){CT.goc=1;ritaGonder({tur:"ogren-ekle",o:o})}else{CT.goc=2;try{localStorage.removeItem("rita-sim-ogren")}catch(e){}}}
 function ctMaske(k){return sade(k).replace(/\d{5,}/g,function(d){return d.replace(/\d/g,"#")}).slice(0,80)}
 function ctAl(m){var t=+m.zaman||Date.now();
  if(m.tur==="troya-ekran"){if(typeof m.metin!=="string"||!m.metin)return;var x={metin:m.metin.slice(0,6000),maske:String(m.maske||"").slice(0,6000),baslik:String(m.baslik||"").slice(0,60),no:/^TK\d{1,5}$/.test(m.no||"")?m.no:"",t:t};
   if(CT.e[0]&&CT.e[0].metin===x.metin){CT.e[0].t=t;ctCiz();return}CT.e.unshift(x);if(CT.e.length>20)CT.e.length=20;if(CT.i)CT.i=Math.min(CT.i+1,CT.e.length-1);if(SK!=="troya")CT.yeni++;ctCiz();return}
- if(typeof m.k!=="string"||!m.k.trim()||m.k.length>80)return;var k=ctMaske(m.k),tur=String(m.ktur||"").slice(0,10),O=ogrenOku(),o=O[k]||{k:k,n:0};o.n++;o.tur=tur;o.t=t;if(m.ekran)o.e=String(m.ekran).slice(0,60);O[k]=o;
- var K=Object.keys(O);if(K.length>300){K.sort(function(a,b){return(O[a].t||0)-(O[b].t||0)});K.slice(0,K.length-300).forEach(function(a){delete O[a]})}ogrenYaz(O);
+ if(typeof m.k!=="string"||!m.k.trim()||m.k.length>80)return;var k=ctMaske(m.k);
  var e0=CT.e[0];if(e0&&Math.abs(t-e0.t)<20000&&(!m.ekran||e0.baslik===m.ekran))CT.sab[k]=e0.maske.replace(/(\n\s*\)?\s*)+$/,"");
  CT.son={k:typeof m.komut==="string"?sade(m.komut).slice(0,80):k,t:t};ctCiz()}
 /* öğrenilen komut deseni: ad (X) harf, numara ve koltuk rakamı serbest */
@@ -1376,7 +1391,7 @@ $("ct-o").addEventListener("click",function(){if(CT.i<CT.e.length-1){CT.i++;ctCi
 $("ct-s").addEventListener("click",function(){if(CT.i>0){CT.i--;ctCiz()}});
 $("ct-kl").addEventListener("click",function(e){var td=e.target.closest("td[data-k]");if(!td)return;var i=$("kmt");i.value=td.dataset.k;i.focus();ipucu2("Adı (X) ve numarayı (#) simülasyondaki yolcuya göre değiştirip Enter’a basın.")});
 $("ct-kp").addEventListener("click",function(){var O=ogrenOku(),t=Object.keys(O).map(function(k){var o=O[k];return k+"\t"+o.n+"\t"+(o.e||"")+"\t"+(ctSimde(k)?"var":"yeni")}).join("\n");try{navigator.clipboard.writeText("KOMUT\tKEZ\tSONRAKI EKRAN\tSIMULASYON\n"+t);$("ct-ks").textContent="Kopyalandı"}catch(e){}});
-$("ct-kt").addEventListener("click",function(){if(CT.geri){ogrenYaz(CT.geri.o);CT.geri=null;clearTimeout(CT.gt)}else{CT.geri={o:ogrenOku()};ogrenYaz({});CT.gt=setTimeout(function(){CT.geri=null;ctCiz()},8000)}ctCiz()});
+$("ct-kt").addEventListener("click",function(){if(KAPI)return;if(CT.geri){CT.og=CT.geri.o;ritaGonder({tur:"ogren-geri",o:CT.geri.o});CT.geri=null;clearTimeout(CT.gt)}else{CT.geri={o:ogrenOku()};CT.og={};ritaGonder({tur:"ogren-sil"});CT.gt=setTimeout(function(){CT.geri=null;ctCiz()},8000)}ctCiz()});
 setInterval(function(){if(SK==="troya"&&CT.e.length)ctCiz()},15000);
 
 fetch("../data/ucuslar.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){LU=j&&j.ucuslar||{};if(S&&S.canli&&!S.deg)canliKur(S.canli,1)}).catch(function(){LU={}});

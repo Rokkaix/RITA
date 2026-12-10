@@ -60,8 +60,8 @@ ok('Canlı TROYA: önceki ekranlar ‹',await q.evaluate(()=>{document.getElemen
 const rr=sv.r.join('\n');
 ok('komut defteri: 5 komut, sonraki ekranlarıyla',sv.r.length===5&&/^\.VIP \| 1 \| COMMENTED PAX \| Var/m.test(rr)&&/^\|XXXXX \| 1 \| SELECTED PAX \| Var/m.test(rr)&&/^@C\/12F\*8A \| 1 \| SELECTED PAX \| Var/m.test(rr),rr.replace(/\n/g,' ; '));
 ok('komut defteri: G1* simülasyonda yok → Yeni',/^G1\* \| 1 \| .* \| Yeni$/m.test(rr));
-const ls=await q.evaluate(()=>localStorage.getItem('rita-sim-ogren')||'');
-ok('kalıcı kayıtta ad yok (yalnız maskeli komut)',ls.length>10&&!/DNALP|DNBOR|DNCAN/.test(ls)&&!/ABCD12/.test(ls),ls.slice(0,160));
+const ls=await p.evaluate(()=>{const o=JSON.parse(localStorage.getItem(KEY)||'{}');return JSON.stringify(o.TKD||{})+'\n'+localStorage.getItem(KEY)});
+ok('komut defteri RITA verisinde (yalnız maskeli komut, ad yok); simülasyonda kayıt yok',/@C\/12F\*8A/.test(ls)&&!/DNALP|DNBOR|DNCAN/.test(ls)&&!/ABCD12/.test(ls)&&await q.evaluate(()=>!localStorage.getItem('rita-sim-ogren')),ls.slice(0,160));
 /* simülasyonda öğrenilen komut: örnek ekran */
 const sk=await q.evaluate(()=>{const i=document.getElementById('kmt');i.value='G1*';i.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));return{e:document.getElementById('ekran').innerText,ip:document.getElementById('ipu').innerText}});
 ok('simülasyonda G1*: gerçek TROYA örnek ekranı (adlar X)',/GERCEK TROYA ORNEK EKRAN/.test(sk.e)&&/NAV ONLOAD\s+1 XXXXX 0\/0 SBY/.test(sk.e)&&!/DNBOR/.test(sk.e)&&!/^\)$/m.test(sk.e)&&/1 kez/.test(sk.ip),sk.e.slice(0,140).replace(/\n/g,' / ')+' · '+sk.ip);
@@ -69,8 +69,8 @@ ok('simülasyonda G1*: gerçek TROYA örnek ekranı (adlar X)',/GERCEK TROYA ORN
 await q.evaluate(()=>{const t=[...document.querySelectorAll('#ct-kl td[data-k]')].find(x=>x.dataset.k==='|XXXXX');t.click()});
 ok('deftere dokununca komut kutusuna gelir',await q.evaluate(()=>document.getElementById('kmt').value==='|XXXXX'));
 /* Temizle + Geri al */
-await q.click('#ct-kt');const t1=await q.evaluate(()=>document.querySelectorAll('#ct-kl td[data-k]').length);await q.click('#ct-kt');const t2=await q.evaluate(()=>document.querySelectorAll('#ct-kl td[data-k]').length);
-ok('Temizle ve Geri al',t1===0&&t2===5,t1+' / '+t2);
+await q.click('#ct-kt');await q.waitForTimeout(400);const t1=await q.evaluate(()=>document.querySelectorAll('#ct-kl td[data-k]').length),r1=await p.evaluate(()=>Object.keys(D.TKD||{}).length);await q.click('#ct-kt');await q.waitForTimeout(400);const t2=await q.evaluate(()=>document.querySelectorAll('#ct-kl td[data-k]').length),r2=await p.evaluate(()=>Object.keys(D.TKD||{}).length);
+ok('Temizle ve Geri al (RITA verisinde de)',t1===0&&t2===5&&r1===0&&r2===5,t1+' / '+t2+' · RITA '+r1+' / '+r2);
 await p.evaluate(()=>A.trIzDur());
 ok('sayfa hatası yok',!er.length,er.join(' | ').slice(0,300));
 await b.close()})();
