@@ -287,6 +287,7 @@ function kapiKapa() {
 if (KBC) KBC.onmessage = (e) => {
   const m = e.data; if (!m || typeof m !== "object" || m.kaynak !== "rita") return;
   if (m.tur === "kilit") { kapiKapa(); return; }
+  if (m.tur !== "var") return;
   ritaSon = Date.now(); kapiAc();
 };
 setInterval(() => { if (KAPI || Date.now() - ritaSon > 20000) ritaPing(); if (!KAPI && Date.now() - ritaSon > 90000) kapiKapa(); }, 5000);
