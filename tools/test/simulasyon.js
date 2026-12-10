@@ -195,7 +195,7 @@ await rita.evaluate(([Y,K])=>yerimiAl({kaynak:'yerimi',tur:'tam',surum:3,ucus:{n
 const q=await ctx.newPage();q.on('dialog',d=>d.accept());await q.goto('https://rokkaix.github.io/RITA/simulasyon/');await q.waitForTimeout(1500);
 const op=await q.$$eval('#senaryo optgroup[data-canli] option',o=>o.map(x=>x.value));ok('açık RITA’daki Quick Check verisi simülasyonda seçilebilir',op.includes('canli:TK2122'),op.join(','));
 await q.selectOption('#senaryo','canli:TK2122');await q.waitForTimeout(300);
-const e=await q.textContent('#ekran');ok('canlı kopya TROYA ekranında (.VIP ve .Q/VIP kendiliğinden)',/TK2122/.test(e)&&/\.Q\/!VIP/.test(e)&&/DENEMEKAN\/A/.test(e)&&/01A/.test(e)&&/Otomatik · \.VIP[\s\S]*Otomatik · \.Q\/VIP/.test(await q.textContent('#gec')),e.split('\n').slice(1,4).join(' / '));
+const e=await q.textContent('#ekran');ok('canlı kopya TROYA ekranında (.VIP ve .Q/VIP kendiliğinden)',/TK2122/.test(e)&&/\.Q\/!VIP/.test(e)&&/DENEMEKAN\/A/.test(e)&&/01A/.test(e)&&/Otomatik · \.Q\/VIP[\s\S]*Otomatik · \.VIP/.test(await q.textContent('#gec')),e.split('\n').slice(1,4).join(' / '));
 const st=await q.evaluate(()=>[TIP.CANLI.biz.join('-'),TIP.CANLI.eko.join('-'),TIP.CANLI.yok.join(','),!!S.dig['5B'],S.blk['2A'],S.blk['6A'],S.blk['6F'],S.pax.length,document.getElementById('ritaya').disabled,!document.getElementById('cnb').hidden]);
 ok('kabin düzeni ve koltuk durumları Quick Check haritasından',st[0]==='1-4'&&st[1]==='5-30'&&st[2]==='8A'&&st[3]&&st[4]==='blk'&&st[5]==='soft'&&st[6]==='son'&&st[7]===3,JSON.stringify(st));
 ok('canlı kopyada RITA’ya gönder kapalı, CANLI KOPYA şeridi açık',st[8]&&st[9]);
