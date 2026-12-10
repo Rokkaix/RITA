@@ -42,6 +42,7 @@ TESTLER = [
     ('TROYA ekranını izle', 'trizle.js', 240, lambda o: 'HATA' not in o and o.count('OK ') >= 15),
     ('TROYA komut defteri', 'trkomut.js', 240, lambda o: 'HATA' not in o and o.count('OK ') >= 18),
     ('Simülasyonda gerçek TROYA', 'simtroya.js', 240, lambda o: 'err []' in o and 'HATA' not in o and o.count('OK ') >= 23),
+    ('Dış bağlantı yalnız girişle', 'disbag.js', 120, lambda o: 'HATA' not in o and o.count('OK ') >= 10),
     ('Ortak bilgisayar', 'ortak.js', 300, lambda o: 'HATA' not in o and o.count('OK ') >= 29),
     ('40 kişilik 4 sayfa', 'qc40.js', 180, lambda o: 'err []' in o and 'HATA' not in o and o.count('OK ') >= 4),
     ('Anlık değişiklik ve giriş doğrulama', 'anlik.js', 90, lambda o: 'err []' in o and 'HATA' not in o and o.count('OK ') >= 12),

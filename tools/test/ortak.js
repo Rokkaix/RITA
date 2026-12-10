@@ -30,7 +30,7 @@ await A.waitForTimeout(800);
 const a1=await A.evaluate(()=>({r:role,o:localStorage.getItem('rita-ortak'),sf:(JSON.parse(localStorage.getItem(KEY)||'{}')||{})._sf,vk:!!VK&&VK.extractable===false,gh:ghTok(),kr:KR().l.map(x=>x.n).join(','),u:$('lg-u').value}));
 ok('giriş (ortak): veriler şifreli, anahtar bellekte, kullanıcı adı alanı temizlendi',a1.r==='admin'&&a1.o==='1'&&a1.sf===1&&a1.vk&&a1.gh==='ghp_DENEMEANAHTAR'&&/Gizliad/.test(a1.kr)&&a1.u==='',JSON.stringify(a1));
 const s1=await ss(A);
-ok('sekme deposunda anahtar yok (oturum anahtarı ve eşitleme anahtarı yalnız bellekte)',!/rita-vk|rita-kes/.test(s1)&&await A.evaluate(()=>!localStorage.getItem('rita-kes')&&!!KESM),s1.slice(0,160));
+ok('sekme deposunda anahtar yok (oturum anahtarı yalnız bellekte, eşitleme girişte açılmaz)',!/rita-vk|rita-kes/.test(s1)&&await A.evaluate(()=>!localStorage.getItem('rita-kes')&&!KESM),s1.slice(0,160));
 let L=await ls(A);ok('kalıcı kayıtta ad ve anahtar yok',!/Gizliad|Gizliper|ghp_DENEME|rita-oturum"/.test(L)&&!/"rita-gh"|"rita-tani"/.test(L),L.slice(0,200));
 await A.evaluate(()=>{KR().l.push({n:'Ikinciad Gizlisoy',k:'4B',i:'x2'});save()});await A.waitForTimeout(600);L=await ls(A);
 ok('yeni kayıt da şifreli',!/Ikinciad/.test(L)&&/_sf/.test(L));

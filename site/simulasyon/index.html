@@ -1911,9 +1911,10 @@ function canliSorgu(no){var gun=gunYerel(),yaz=function(L,ip){if(GIRDI&&sade(GIR
    TIPK=x?(x.ad?sade(x.ad).replace(/^(AIRBUS|BOEING) /,""):x.tip||""):"";var ts=x&&Date.parse(x.durum_zaman||x.kontrol||"");if(!x||!ts||Date.now()-ts>30*60000)return null;var h=(x.hat||"-").split("-"),gl=x.yon==="gelis";
    return canliKart(no,{kod:x.durum_kod,durum:x.durum,yon:x.yon,kalkis:{apt:h[0],plan:x.kalkis,tahmini:gl?"":x.tahmini},inis:{apt:h[1],plan:x.inis,tahmini:gl?x.tahmini:""},kapi:x.kapi,bant:x.bant,tip:x.ad?sade(x.ad).replace(/^(AIRBUS|BOEING) /,""):x.tip},"RITA UCUS LISTESI",new Date(ts).toTimeString().slice(0,5))}).catch(function(){return null})};
  var ctl=window.AbortController?new AbortController():null;setTimeout(function(){if(ctl)ctl.abort()},8000);
- fetch(BURL+"/ucus?no="+no+"&gun="+gun+"&yon=gidis",ctl?{signal:ctl.signal}:{}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(d){
+ disFetch(BURL+"/ucus?no="+no+"&gun="+gun+"&yon=gidis",ctl?{signal:ctl.signal}:{}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(d){
   if(d&&!d.hata&&d.kalkis&&(d.kalkis.plan||d.inis.plan)){d.yon=(d.inis.apt==="IST"&&d.kalkis.apt!=="IST")?"gelis":"gidis";return yerel().then(function(){d.tip=TIPK;yaz(canliKart(no,d,"FLIGHTSTATS",new Date().toTimeString().slice(0,5)))})}
   return yerel().then(function(L){if(L)yaz(L);else yaz([no+"  "+TARIH,"UCUS VERISI SU ANDA ALINAMADI"],"Bu uçuşa ait güncel kayıt şu an alınamadı. Eski ya da tahmini saat gösterilmez.")})})}
+function disFetch(u,o){return KAPI?Promise.reject(new Error("giris")):fetch(u,o)}
 var TIPK="";var BURL="https://rita-bildirim.rita-8c559a.workers.dev";
 function klavuz(q){var g=sade(q).replace(/\s+/g,""),L=[],kay="";if(!g)return hata("FORMAT");
  var bas=function(c){c=sade(c).replace(/\s+/g,"");return c&&(c.indexOf(g)===0||g.indexOf(c)===0&&c.length>=2)};
