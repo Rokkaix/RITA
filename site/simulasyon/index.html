@@ -1332,12 +1332,16 @@ function canliAl(m){if(!m||typeof m!=="object"||m.kaynak!=="yerimi"||m.tur!=="ta
  else{var g=$("eg-msj");if(g)g.textContent="Yeni Quick Check verisi: "+no+" · "+Object.keys(o.r).length+" VIP · açmak için “Quick Check verisini TROYA’ya aktar”"}}
 function canliMsj(no){var g=$("eg-msj"),o=CQ[no];if(g&&o)g.textContent="Canlı Quick Check · "+no+" · "+Object.keys(o.r).length+" VIP TROYA’ya aktarıldı · rical sırasıyla"+(o.bek?" · "+Object.keys(o.r).length+" / "+o.bek+" satır":"")+" · Quick Check’te sayfa değiştikçe güncellenir"}
 var RITAV=0;
-if(CBC){CBC.onmessage=function(e){var m=e.data;if(m&&m.kaynak==="rita"&&m.tur==="var"){RITAV=Date.now();bagDurum();return}if(m&&m.kaynak==="rita"&&(m.tur==="troya-ekran"||m.tur==="troya-komut")){RITAV=Date.now();ctAl(m);return}canliAl(m);bagDurum()};try{CBC.postMessage({tur:"iste"})}catch(e){}}
-setInterval(function(){if(!Object.keys(CQ).length)canliIste();bagDurum()},5000);setTimeout(bagDurum,1500);
+if(CBC){CBC.onmessage=function(e){var m=e.data;if(!m||typeof m!=="object")return;if(m.kaynak==="rita"&&m.tur==="kilit"){RITAV=0;canliSil();return}if(m.kaynak==="rita"||(m.kaynak==="yerimi"&&m._bc===1))RITAV=Date.now();if(m.kaynak==="rita"&&m.tur==="var"){bagDurum();return}if(m&&m.kaynak==="rita"&&(m.tur==="troya-ekran"||m.tur==="troya-komut")){RITAV=Date.now();ctAl(m);return}canliAl(m);bagDurum()};try{CBC.postMessage({tur:"iste"})}catch(e){}}
+setInterval(function(){if(!Object.keys(CQ).length)canliIste();bagDurum()},5000);
+/* canlı veri yalnız RITA'da giriş açıkken kalır: RITA kilitlenir ya da kapanırsa simülasyondaki canlı veri silinir */
+function canliVar(){return Object.keys(CQ).length||CT.e.length||(S&&S.canli)}
+function canliSil(){var v=canliVar();CQ={};CT.e=[];CT.i=0;CT.yeni=0;CT.son=null;CT.sab={};if(S&&S.canli)baslat("ankara");senListe();ctCiz();bagDurum();if(v){var g=$("eg-msj");if(g)g.textContent="RITA oturumu kapandı · canlı veri silindi"}}
+setInterval(function(){if(!canliVar())return;if(CBC)try{CBC.postMessage({tur:"ping"})}catch(e){}if(RITAV&&Date.now()-RITAV>120000)canliSil()},30000);setTimeout(bagDurum,1500);
 function bagDurum(){var b=$("qc-bag");if(!b)return;var n=Object.keys(CQ).length,r=Date.now()-RITAV<12000;b.className="qc-bag "+(n?"ok":r?"bk":"yk");
  b.textContent=n?"Canlı veri geliyor":r?"RITA bağlı · Quick Check’te yer imine dokunun":"RITA sekmesi bulunamadı · RITA’yı açın (açıksa F5) ya da yer imi verisini Ctrl + V ile yapıştırın"}
 /* yer imi verisi panodan (yer imi RITA'ya ulaşamayınca veriyi panoya kopyalar) */
-function ymMetin(t){if(!/^\s*\{[\s\S]*"kaynak"\s*:\s*"yerimi"/.test(t||""))return false;var m;try{m=JSON.parse(t)}catch(e){return false}if(!m||m.tur!=="tam"||!m.ucus||!Array.isArray(m.yolcular))return false;
+function ymMetin(t){if(!/^\s*\{[\s\S]*"kaynak"\s*:\s*"yerimi"/.test(t||""))return false;if(Date.now()-RITAV>15000){if(CBC)try{CBC.postMessage({tur:"ping"})}catch(e){}setTimeout(function(){if(Date.now()-RITAV<3000)ymMetin(t);else $("eg-msj").textContent="Canlı veri için önce RITA’da giriş yapın (aynı tarayıcıda)."},800);return true}var m;try{m=JSON.parse(t)}catch(e){return false}if(!m||m.tur!=="tam"||!m.ucus||!Array.isArray(m.yolcular))return false;
  var no=tkNoS(m.ucus.no);if(m.demo===1||/^TK99\d\d$/.test(no)){$("eg-msj").textContent="Bu veri deneme sayfasından; gerçek Quick Check’te yer imine dokunun.";return true}
  canliAl(m);if(!(S&&S.canli===no)){DS=null;dersCiz();canliKur(no)}canliMsj(no);$("eg-yap").hidden=true;bagDurum();return true}
 document.addEventListener("paste",function(e){var t=e.clipboardData&&e.clipboardData.getData("text/plain");if(t&&ymMetin(t))e.preventDefault()});
