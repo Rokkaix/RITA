@@ -1,29 +1,8 @@
 {
-"guncelleme": "2026-12-13T23:22+03:00",
+"guncelleme": "2026-12-13T23:29+03:00",
 "kaynak": "FlightStats",
 "kalkis": "IST",
 "ucuslar": {
-"TK2011-G-20261213": {
-"no": "TK2011",
-"yon": "gelis",
-"hat": "ASR-IST",
-"sehir": "Kayseri",
-"kalkis": "11:25",
-"dep_saat": "09:45",
-"inis": "11:25",
-"zaman": "2026-12-13T11:25+03:00",
-"tip": "73H",
-"ad": "Boeing 737-800 (winglets) Passenger/BBJ2",
-"kontrol": "2026-12-13T09:51+03:00",
-"durum": "Havada",
-"durum_kod": "A",
-"gecikme": 0,
-"tahmini": "11:23",
-"kapi": "",
-"terminal": "",
-"bant": "4A",
-"durum_zaman": "2026-12-13T09:51+03:00"
-},
 "TK559-G-20261213": {
 "no": "TK559",
 "yon": "gelis",
@@ -108,26 +87,6 @@
 "bant": "4B",
 "durum_zaman": "2026-12-13T09:51+03:00"
 },
-"TK976-20261213": {
-"no": "TK976",
-"yon": "gidis",
-"hat": "IST-ECN",
-"sehir": "Ercan",
-"kalkis": "11:35",
-"inis": "12:15",
-"zaman": "2026-12-13T11:35+03:00",
-"tip": "320",
-"ad": "Airbus A320",
-"kontrol": "2026-12-13T09:51+03:00",
-"durum": "Planlandı",
-"durum_kod": "S",
-"gecikme": 0,
-"tahmini": "11:25",
-"kapi": "A5A",
-"terminal": "",
-"bant": "",
-"durum_zaman": "2026-12-13T09:51+03:00"
-},
 "TK1957-20261213": {
 "no": "TK1957",
 "yon": "gidis",
@@ -144,6 +103,26 @@
 "gecikme": 0,
 "tahmini": "11:25",
 "kapi": "F19",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T09:51+03:00"
+},
+"TK976-20261213": {
+"no": "TK976",
+"yon": "gidis",
+"hat": "IST-ECN",
+"sehir": "Ercan",
+"kalkis": "11:35",
+"inis": "12:15",
+"zaman": "2026-12-13T11:35+03:00",
+"tip": "320",
+"ad": "Airbus A320",
+"kontrol": "2026-12-13T09:51+03:00",
+"durum": "Planlandı",
+"durum_kod": "S",
+"gecikme": 0,
+"tahmini": "11:25",
+"kapi": "A5A",
 "terminal": "",
 "bant": "",
 "durum_zaman": "2026-12-13T09:51+03:00"
@@ -213,26 +192,6 @@
 "bant": "",
 "durum_zaman": "2026-12-13T09:51+03:00"
 },
-"TK1665-20261213": {
-"no": "TK1665",
-"yon": "gidis",
-"hat": "IST-HAM",
-"sehir": "Hamburg",
-"kalkis": "11:45",
-"inis": "13:05",
-"zaman": "2026-12-13T11:45+03:00",
-"tip": "737",
-"ad": "Boeing 737 Passenger",
-"kontrol": "2026-12-13T09:51+03:00",
-"durum": "Planlandı",
-"durum_kod": "S",
-"gecikme": 0,
-"tahmini": "11:35",
-"kapi": "A1H",
-"terminal": "",
-"bant": "",
-"durum_zaman": "2026-12-13T09:51+03:00"
-},
 "TK1525-20261213": {
 "no": "TK1525",
 "yon": "gidis",
@@ -275,26 +234,6 @@
 "bant": "",
 "durum_zaman": "2026-12-13T09:51+03:00"
 },
-"TK1847-20261213": {
-"no": "TK1847",
-"yon": "gidis",
-"hat": "IST-ATH",
-"sehir": "Athens",
-"kalkis": "11:45",
-"inis": "12:15",
-"zaman": "2026-12-13T11:45+03:00",
-"tip": "73H",
-"ad": "Boeing 737-800 (winglets) Passenger/BBJ2",
-"kontrol": "2026-12-13T09:51+03:00",
-"durum": "Planlandı",
-"durum_kod": "S",
-"gecikme": 0,
-"tahmini": "11:35",
-"kapi": "B7A",
-"terminal": "",
-"bant": "",
-"durum_zaman": "2026-12-13T09:51+03:00"
-},
 "TK617-20261213": {
 "no": "TK617",
 "yon": "gidis",
@@ -331,6 +270,46 @@
 "gecikme": 0,
 "tahmini": "11:35",
 "kapi": "G3H",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T09:51+03:00"
+},
+"TK1847-20261213": {
+"no": "TK1847",
+"yon": "gidis",
+"hat": "IST-ATH",
+"sehir": "Athens",
+"kalkis": "11:45",
+"inis": "12:15",
+"zaman": "2026-12-13T11:45+03:00",
+"tip": "73H",
+"ad": "Boeing 737-800 (winglets) Passenger/BBJ2",
+"kontrol": "2026-12-13T09:51+03:00",
+"durum": "Planlandı",
+"durum_kod": "S",
+"gecikme": 0,
+"tahmini": "11:35",
+"kapi": "B7A",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T09:51+03:00"
+},
+"TK1665-20261213": {
+"no": "TK1665",
+"yon": "gidis",
+"hat": "IST-HAM",
+"sehir": "Hamburg",
+"kalkis": "11:45",
+"inis": "13:05",
+"zaman": "2026-12-13T11:45+03:00",
+"tip": "737",
+"ad": "Boeing 737 Passenger",
+"kontrol": "2026-12-13T09:51+03:00",
+"durum": "Planlandı",
+"durum_kod": "S",
+"gecikme": 0,
+"tahmini": "11:35",
+"kapi": "A1H",
 "terminal": "",
 "bant": "",
 "durum_zaman": "2026-12-13T09:51+03:00"
@@ -1285,26 +1264,6 @@
 "bant": "",
 "durum_zaman": "2026-12-13T12:16+03:00"
 },
-"TK1725-20261213": {
-"no": "TK1725",
-"yon": "gidis",
-"hat": "IST-BER",
-"sehir": "Berlin",
-"kalkis": "12:45",
-"inis": "13:35",
-"zaman": "2026-12-13T12:45+03:00",
-"tip": "32Q",
-"ad": "Airbus A321neo",
-"kontrol": "2026-12-13T12:16+03:00",
-"durum": "Planlandı",
-"durum_kod": "S",
-"gecikme": 0,
-"tahmini": "12:45",
-"kapi": "A1A",
-"terminal": "",
-"bant": "",
-"durum_zaman": "2026-12-13T12:16+03:00"
-},
 "TK1943-20261213": {
 "no": "TK1943",
 "yon": "gidis",
@@ -1323,26 +1282,6 @@
 "gecikme": 0,
 "tahmini": "12:35",
 "kapi": "F4B",
-"terminal": "",
-"bant": "",
-"durum_zaman": "2026-12-13T12:16+03:00"
-},
-"TK1913-20261213": {
-"no": "TK1913",
-"yon": "gidis",
-"hat": "IST-ZRH",
-"sehir": "Zurich",
-"kalkis": "12:45",
-"inis": "13:45",
-"zaman": "2026-12-13T12:45+03:00",
-"tip": "32Q",
-"ad": "Airbus A321neo",
-"kontrol": "2026-12-13T12:16+03:00",
-"durum": "Planlandı",
-"durum_kod": "S",
-"gecikme": 0,
-"tahmini": "12:45",
-"kapi": "A2A",
 "terminal": "",
 "bant": "",
 "durum_zaman": "2026-12-13T12:16+03:00"
@@ -1383,6 +1322,46 @@
 "gecikme": 0,
 "tahmini": "12:45",
 "kapi": "G11B",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T12:16+03:00"
+},
+"TK1725-20261213": {
+"no": "TK1725",
+"yon": "gidis",
+"hat": "IST-BER",
+"sehir": "Berlin",
+"kalkis": "12:45",
+"inis": "13:35",
+"zaman": "2026-12-13T12:45+03:00",
+"tip": "32Q",
+"ad": "Airbus A321neo",
+"kontrol": "2026-12-13T12:16+03:00",
+"durum": "Planlandı",
+"durum_kod": "S",
+"gecikme": 0,
+"tahmini": "12:45",
+"kapi": "A1A",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T12:16+03:00"
+},
+"TK1913-20261213": {
+"no": "TK1913",
+"yon": "gidis",
+"hat": "IST-ZRH",
+"sehir": "Zurich",
+"kalkis": "12:45",
+"inis": "13:45",
+"zaman": "2026-12-13T12:45+03:00",
+"tip": "32Q",
+"ad": "Airbus A321neo",
+"kontrol": "2026-12-13T12:16+03:00",
+"durum": "Planlandı",
+"durum_kod": "S",
+"gecikme": 0,
+"tahmini": "12:45",
+"kapi": "A2A",
 "terminal": "",
 "bant": "",
 "durum_zaman": "2026-12-13T12:16+03:00"
@@ -2587,26 +2566,6 @@
 "bant": "",
 "durum_zaman": "2026-12-13T13:05+03:00"
 },
-"TK9-20261213": {
-"no": "TK9",
-"yon": "gidis",
-"hat": "IST-LAX",
-"sehir": "Los Angeles",
-"kalkis": "13:50",
-"inis": "16:35",
-"zaman": "2026-12-13T13:50+03:00",
-"tip": "77W",
-"ad": "Boeing 777-300ER",
-"kontrol": "2026-12-13T13:05+03:00",
-"durum": "Planlandı",
-"durum_kod": "S",
-"gecikme": 0,
-"tahmini": "13:50",
-"kapi": "D10",
-"terminal": "",
-"bant": "",
-"durum_zaman": "2026-12-13T13:05+03:00"
-},
 "TK79-20261213": {
 "no": "TK79",
 "yon": "gidis",
@@ -2623,6 +2582,26 @@
 "gecikme": 0,
 "tahmini": "13:40",
 "kapi": "D8",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T13:05+03:00"
+},
+"TK9-20261213": {
+"no": "TK9",
+"yon": "gidis",
+"hat": "IST-LAX",
+"sehir": "Los Angeles",
+"kalkis": "13:50",
+"inis": "16:35",
+"zaman": "2026-12-13T13:50+03:00",
+"tip": "77W",
+"ad": "Boeing 777-300ER",
+"kontrol": "2026-12-13T13:05+03:00",
+"durum": "Planlandı",
+"durum_kod": "S",
+"gecikme": 0,
+"tahmini": "13:50",
+"kapi": "D10",
 "terminal": "",
 "bant": "",
 "durum_zaman": "2026-12-13T13:05+03:00"
@@ -2921,6 +2900,26 @@
 "bant": "",
 "durum_zaman": "2026-12-13T13:05+03:00"
 },
+"TK1985-20261213": {
+"no": "TK1985",
+"yon": "gidis",
+"hat": "IST-LHR",
+"sehir": "London",
+"kalkis": "13:55",
+"inis": "14:55",
+"zaman": "2026-12-13T13:55+03:00",
+"tip": "359",
+"ad": "Airbus A350-900",
+"kontrol": "2026-12-13T13:05+03:00",
+"durum": "Planlandı",
+"durum_kod": "S",
+"gecikme": 0,
+"tahmini": "13:45",
+"kapi": "D7",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T13:05+03:00"
+},
 "TK1317-20261213": {
 "no": "TK1317",
 "yon": "gidis",
@@ -2959,26 +2958,6 @@
 "gecikme": 0,
 "tahmini": "13:55",
 "kapi": "D17",
-"terminal": "",
-"bant": "",
-"durum_zaman": "2026-12-13T13:05+03:00"
-},
-"TK1985-20261213": {
-"no": "TK1985",
-"yon": "gidis",
-"hat": "IST-LHR",
-"sehir": "London",
-"kalkis": "13:55",
-"inis": "14:55",
-"zaman": "2026-12-13T13:55+03:00",
-"tip": "359",
-"ad": "Airbus A350-900",
-"kontrol": "2026-12-13T13:05+03:00",
-"durum": "Planlandı",
-"durum_kod": "S",
-"gecikme": 0,
-"tahmini": "13:45",
-"kapi": "D7",
 "terminal": "",
 "bant": "",
 "durum_zaman": "2026-12-13T13:05+03:00"
@@ -3130,6 +3109,26 @@
 "bant": "",
 "durum_zaman": "2026-12-13T13:05+03:00"
 },
+"TK2326-20261213": {
+"no": "TK2326",
+"yon": "gidis",
+"hat": "IST-ADB",
+"sehir": "Izmir",
+"kalkis": "14:00",
+"inis": "15:10",
+"zaman": "2026-12-13T14:00+03:00",
+"tip": "73H",
+"ad": "Boeing 737-800 (winglets) Passenger/BBJ2",
+"kontrol": "2026-12-13T13:05+03:00",
+"durum": "Planlandı",
+"durum_kod": "S",
+"gecikme": 0,
+"tahmini": "13:50",
+"kapi": "G1H",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T13:05+03:00"
+},
 "TK2264-20261213": {
 "no": "TK2264",
 "yon": "gidis",
@@ -3186,26 +3185,6 @@
 "gecikme": 0,
 "tahmini": "14:00",
 "kapi": "B9B",
-"terminal": "",
-"bant": "",
-"durum_zaman": "2026-12-13T13:05+03:00"
-},
-"TK2326-20261213": {
-"no": "TK2326",
-"yon": "gidis",
-"hat": "IST-ADB",
-"sehir": "Izmir",
-"kalkis": "14:00",
-"inis": "15:10",
-"zaman": "2026-12-13T14:00+03:00",
-"tip": "73H",
-"ad": "Boeing 737-800 (winglets) Passenger/BBJ2",
-"kontrol": "2026-12-13T13:05+03:00",
-"durum": "Planlandı",
-"durum_kod": "S",
-"gecikme": 0,
-"tahmini": "13:50",
-"kapi": "G1H",
 "terminal": "",
 "bant": "",
 "durum_zaman": "2026-12-13T13:05+03:00"
@@ -3648,26 +3627,6 @@
 "bant": "1A",
 "durum_zaman": "2026-12-13T13:05+03:00"
 },
-"TK191-20261213": {
-"no": "TK191",
-"yon": "gidis",
-"hat": "IST-DFW",
-"sehir": "Dallas",
-"kalkis": "14:25",
-"inis": "18:25",
-"zaman": "2026-12-13T14:25+03:00",
-"tip": "789",
-"ad": "Boeing 787-9",
-"kontrol": "2026-12-13T13:05+03:00",
-"durum": "Planlandı",
-"durum_kod": "S",
-"gecikme": 0,
-"tahmini": "14:15",
-"kapi": "D11",
-"terminal": "",
-"bant": "",
-"durum_zaman": "2026-12-13T13:05+03:00"
-},
 "TK1849-20261213": {
 "no": "TK1849",
 "yon": "gidis",
@@ -3704,6 +3663,26 @@
 "gecikme": 0,
 "tahmini": "14:25",
 "kapi": "F6B",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T13:05+03:00"
+},
+"TK191-20261213": {
+"no": "TK191",
+"yon": "gidis",
+"hat": "IST-DFW",
+"sehir": "Dallas",
+"kalkis": "14:25",
+"inis": "18:25",
+"zaman": "2026-12-13T14:25+03:00",
+"tip": "789",
+"ad": "Boeing 787-9",
+"kontrol": "2026-12-13T13:05+03:00",
+"durum": "Planlandı",
+"durum_kod": "S",
+"gecikme": 0,
+"tahmini": "14:15",
+"kapi": "D11",
 "terminal": "",
 "bant": "",
 "durum_zaman": "2026-12-13T13:05+03:00"
@@ -4098,26 +4077,6 @@
 "bant": "",
 "durum_zaman": "2026-12-13T14:47+03:00"
 },
-"TK33-20261213": {
-"no": "TK33",
-"yon": "gidis",
-"hat": "IST-IAH",
-"sehir": "Houston",
-"kalkis": "14:50",
-"inis": "19:05",
-"zaman": "2026-12-13T14:50+03:00",
-"tip": "77W",
-"ad": "Boeing 777-300ER",
-"kontrol": "2026-12-13T14:47+03:00",
-"durum": "Planlandı",
-"durum_kod": "S",
-"gecikme": 0,
-"tahmini": "14:50",
-"kapi": "F1",
-"terminal": "",
-"bant": "",
-"durum_zaman": "2026-12-13T14:47+03:00"
-},
 "TK1021-20261213": {
 "no": "TK1021",
 "yon": "gidis",
@@ -4138,22 +4097,22 @@
 "bant": "",
 "durum_zaman": "2026-12-13T14:47+03:00"
 },
-"TK201-20261213": {
-"no": "TK201",
+"TK33-20261213": {
+"no": "TK33",
 "yon": "gidis",
-"hat": "IST-DEN",
-"sehir": "Denver",
-"kalkis": "14:55",
-"inis": "17:25",
-"zaman": "2026-12-13T14:55+03:00",
-"tip": "789",
-"ad": "Boeing 787-9",
+"hat": "IST-IAH",
+"sehir": "Houston",
+"kalkis": "14:50",
+"inis": "19:05",
+"zaman": "2026-12-13T14:50+03:00",
+"tip": "77W",
+"ad": "Boeing 777-300ER",
 "kontrol": "2026-12-13T14:47+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
-"tahmini": "14:55",
-"kapi": "F8",
+"tahmini": "14:50",
+"kapi": "F1",
 "terminal": "",
 "bant": "",
 "durum_zaman": "2026-12-13T14:47+03:00"
@@ -4194,6 +4153,26 @@
 "gecikme": 0,
 "tahmini": "14:55",
 "kapi": "F9A",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T14:47+03:00"
+},
+"TK201-20261213": {
+"no": "TK201",
+"yon": "gidis",
+"hat": "IST-DEN",
+"sehir": "Denver",
+"kalkis": "14:55",
+"inis": "17:25",
+"zaman": "2026-12-13T14:55+03:00",
+"tip": "789",
+"ad": "Boeing 787-9",
+"kontrol": "2026-12-13T14:47+03:00",
+"durum": "Planlandı",
+"durum_kod": "S",
+"gecikme": 0,
+"tahmini": "14:55",
+"kapi": "F8",
 "terminal": "",
 "bant": "",
 "durum_zaman": "2026-12-13T14:47+03:00"
@@ -4422,22 +4401,22 @@
 "bant": "",
 "durum_zaman": "2026-12-13T14:47+03:00"
 },
-"TK126-20261213": {
-"no": "TK126",
+"TK62-20261213": {
+"no": "TK62",
 "yon": "gidis",
-"hat": "IST-JED",
-"sehir": "Jeddah",
+"hat": "IST-KUL",
+"sehir": "Kuala Lumpur",
 "kalkis": "15:20",
-"inis": "19:00",
+"inis": "06:35",
 "zaman": "2026-12-13T15:20+03:00",
-"tip": "333",
-"ad": "Airbus A330-300",
+"tip": "359",
+"ad": "Airbus A350-900",
 "kontrol": "2026-12-13T14:47+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
 "tahmini": "15:20",
-"kapi": "F17",
+"kapi": "D14",
 "terminal": "",
 "bant": "",
 "durum_zaman": "2026-12-13T14:47+03:00"
@@ -4462,22 +4441,22 @@
 "bant": "",
 "durum_zaman": "2026-12-13T14:47+03:00"
 },
-"TK62-20261213": {
-"no": "TK62",
+"TK126-20261213": {
+"no": "TK126",
 "yon": "gidis",
-"hat": "IST-KUL",
-"sehir": "Kuala Lumpur",
+"hat": "IST-JED",
+"sehir": "Jeddah",
 "kalkis": "15:20",
-"inis": "06:35",
+"inis": "19:00",
 "zaman": "2026-12-13T15:20+03:00",
-"tip": "359",
-"ad": "Airbus A350-900",
+"tip": "333",
+"ad": "Airbus A330-300",
 "kontrol": "2026-12-13T14:47+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
 "tahmini": "15:20",
-"kapi": "D14",
+"kapi": "F17",
 "terminal": "",
 "bant": "",
 "durum_zaman": "2026-12-13T14:47+03:00"
@@ -4588,26 +4567,6 @@
 "bant": "",
 "durum_zaman": "2026-12-13T14:47+03:00"
 },
-"TK1971-20261213": {
-"no": "TK1971",
-"yon": "gidis",
-"hat": "IST-LHR",
-"sehir": "London",
-"kalkis": "15:25",
-"inis": "16:20",
-"zaman": "2026-12-13T15:25+03:00",
-"tip": "77W",
-"ad": "Boeing 777-300ER",
-"kontrol": "2026-12-13T14:47+03:00",
-"durum": "Planlandı",
-"durum_kod": "S",
-"gecikme": 10,
-"tahmini": "15:35",
-"kapi": "D13",
-"terminal": "",
-"bant": "",
-"durum_zaman": "2026-12-13T14:47+03:00"
-},
 "TK1313-20261213": {
 "no": "TK1313",
 "yon": "gidis",
@@ -4624,6 +4583,26 @@
 "gecikme": 0,
 "tahmini": "15:25",
 "kapi": "F13A",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T14:47+03:00"
+},
+"TK1971-20261213": {
+"no": "TK1971",
+"yon": "gidis",
+"hat": "IST-LHR",
+"sehir": "London",
+"kalkis": "15:25",
+"inis": "16:20",
+"zaman": "2026-12-13T15:25+03:00",
+"tip": "77W",
+"ad": "Boeing 777-300ER",
+"kontrol": "2026-12-13T14:47+03:00",
+"durum": "Planlandı",
+"durum_kod": "S",
+"gecikme": 10,
+"tahmini": "15:35",
+"kapi": "D13",
 "terminal": "",
 "bant": "",
 "durum_zaman": "2026-12-13T14:47+03:00"
@@ -4648,26 +4627,6 @@
 "bant": "",
 "durum_zaman": "2026-12-13T14:47+03:00"
 },
-"TK1753-20261213": {
-"no": "TK1753",
-"yon": "gidis",
-"hat": "IST-OSL",
-"sehir": "Oslo",
-"kalkis": "15:25",
-"inis": "17:25",
-"zaman": "2026-12-13T15:25+03:00",
-"tip": "32R",
-"ad": "Airbus A320 Short Range",
-"kontrol": "2026-12-13T14:47+03:00",
-"durum": "Planlandı",
-"durum_kod": "S",
-"gecikme": 0,
-"tahmini": "15:15",
-"kapi": "F4A",
-"terminal": "",
-"bant": "",
-"durum_zaman": "2026-12-13T14:47+03:00"
-},
 "TK50-20261213": {
 "no": "TK50",
 "yon": "gidis",
@@ -4684,6 +4643,26 @@
 "gecikme": 0,
 "tahmini": "15:15",
 "kapi": "D9",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T14:47+03:00"
+},
+"TK1753-20261213": {
+"no": "TK1753",
+"yon": "gidis",
+"hat": "IST-OSL",
+"sehir": "Oslo",
+"kalkis": "15:25",
+"inis": "17:25",
+"zaman": "2026-12-13T15:25+03:00",
+"tip": "32R",
+"ad": "Airbus A320 Short Range",
+"kontrol": "2026-12-13T14:47+03:00",
+"durum": "Planlandı",
+"durum_kod": "S",
+"gecikme": 0,
+"tahmini": "15:15",
+"kapi": "F4A",
 "terminal": "",
 "bant": "",
 "durum_zaman": "2026-12-13T14:47+03:00"
@@ -5214,26 +5193,6 @@
 "bant": "",
 "durum_zaman": "2026-12-13T14:47+03:00"
 },
-"TK1809-20261213": {
-"no": "TK1809",
-"yon": "gidis",
-"hat": "IST-LYS",
-"sehir": "Lyon",
-"kalkis": "15:45",
-"inis": "17:10",
-"zaman": "2026-12-13T15:45+03:00",
-"tip": "73H",
-"ad": "Boeing 737-800 (winglets) Passenger/BBJ2",
-"kontrol": "2026-12-13T14:47+03:00",
-"durum": "Planlandı",
-"durum_kod": "S",
-"gecikme": 0,
-"tahmini": "15:35",
-"kapi": "A8A",
-"terminal": "",
-"bant": "",
-"durum_zaman": "2026-12-13T14:47+03:00"
-},
 "TK35-20261213": {
 "no": "TK35",
 "yon": "gidis",
@@ -5250,6 +5209,26 @@
 "gecikme": 0,
 "tahmini": "15:35",
 "kapi": "F7",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T14:47+03:00"
+},
+"TK1809-20261213": {
+"no": "TK1809",
+"yon": "gidis",
+"hat": "IST-LYS",
+"sehir": "Lyon",
+"kalkis": "15:45",
+"inis": "17:10",
+"zaman": "2026-12-13T15:45+03:00",
+"tip": "73H",
+"ad": "Boeing 737-800 (winglets) Passenger/BBJ2",
+"kontrol": "2026-12-13T14:47+03:00",
+"durum": "Planlandı",
+"durum_kod": "S",
+"gecikme": 0,
+"tahmini": "15:35",
+"kapi": "A8A",
 "terminal": "",
 "bant": "",
 "durum_zaman": "2026-12-13T14:47+03:00"
@@ -5294,6 +5273,26 @@
 "bant": "",
 "durum_zaman": "2026-12-13T14:47+03:00"
 },
+"TK1799-20261213": {
+"no": "TK1799",
+"yon": "gidis",
+"hat": "IST-GOT",
+"sehir": "Gothenburg",
+"kalkis": "15:45",
+"inis": "17:20",
+"zaman": "2026-12-13T15:45+03:00",
+"tip": "73J",
+"ad": "Boeing 737-900 (winglets) Passenger/BBJ3",
+"kontrol": "2026-12-13T14:47+03:00",
+"durum": "Planlandı",
+"durum_kod": "S",
+"gecikme": 0,
+"tahmini": "15:35",
+"kapi": "B18A",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T14:47+03:00"
+},
 "TK966-20261213": {
 "no": "TK966",
 "yon": "gidis",
@@ -5330,26 +5329,6 @@
 "gecikme": 0,
 "tahmini": "15:45",
 "kapi": "B9A",
-"terminal": "",
-"bant": "",
-"durum_zaman": "2026-12-13T14:47+03:00"
-},
-"TK1799-20261213": {
-"no": "TK1799",
-"yon": "gidis",
-"hat": "IST-GOT",
-"sehir": "Gothenburg",
-"kalkis": "15:45",
-"inis": "17:20",
-"zaman": "2026-12-13T15:45+03:00",
-"tip": "73J",
-"ad": "Boeing 737-900 (winglets) Passenger/BBJ3",
-"kontrol": "2026-12-13T14:47+03:00",
-"durum": "Planlandı",
-"durum_kod": "S",
-"gecikme": 0,
-"tahmini": "15:35",
-"kapi": "B18A",
 "terminal": "",
 "bant": "",
 "durum_zaman": "2026-12-13T14:47+03:00"
@@ -5667,26 +5646,6 @@
 "bant": "21B",
 "durum_zaman": "2026-12-13T15:49+03:00"
 },
-"TK2330-20261213": {
-"no": "TK2330",
-"yon": "gidis",
-"hat": "IST-ADB",
-"sehir": "Izmir",
-"kalkis": "16:00",
-"inis": "17:10",
-"zaman": "2026-12-13T16:00+03:00",
-"tip": "73H",
-"ad": "Boeing 737-800 (winglets) Passenger/BBJ2",
-"kontrol": "2026-12-13T15:49+03:00",
-"durum": "Planlandı",
-"durum_kod": "S",
-"gecikme": 0,
-"tahmini": "16:00",
-"kapi": "G4A",
-"terminal": "",
-"bant": "",
-"durum_zaman": "2026-12-13T15:49+03:00"
-},
 "TK2162-20261213": {
 "no": "TK2162",
 "yon": "gidis",
@@ -5725,6 +5684,26 @@
 "gecikme": 0,
 "tahmini": "16:00",
 "kapi": "A8B",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T15:49+03:00"
+},
+"TK2330-20261213": {
+"no": "TK2330",
+"yon": "gidis",
+"hat": "IST-ADB",
+"sehir": "Izmir",
+"kalkis": "16:00",
+"inis": "17:10",
+"zaman": "2026-12-13T16:00+03:00",
+"tip": "73H",
+"ad": "Boeing 737-800 (winglets) Passenger/BBJ2",
+"kontrol": "2026-12-13T15:49+03:00",
+"durum": "Planlandı",
+"durum_kod": "S",
+"gecikme": 0,
+"tahmini": "16:00",
+"kapi": "G4A",
 "terminal": "",
 "bant": "",
 "durum_zaman": "2026-12-13T15:49+03:00"
@@ -6638,6 +6617,26 @@
 "bant": "4B",
 "durum_zaman": "2026-12-13T15:49+03:00"
 },
+"TK1505-20261213": {
+"no": "TK1505",
+"yon": "gidis",
+"hat": "IST-NUE",
+"sehir": "Nuremberg",
+"kalkis": "17:00",
+"inis": "17:50",
+"zaman": "2026-12-13T17:00+03:00",
+"tip": "32Q",
+"ad": "Airbus A321neo",
+"kontrol": "2026-12-13T15:49+03:00",
+"durum": "Planlandı",
+"durum_kod": "S",
+"gecikme": 0,
+"tahmini": "16:50",
+"kapi": "B12B",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T15:49+03:00"
+},
 "TK2332-20261213": {
 "no": "TK2332",
 "yon": "gidis",
@@ -6674,26 +6673,6 @@
 "gecikme": 0,
 "tahmini": "17:00",
 "kapi": "F4A",
-"terminal": "",
-"bant": "",
-"durum_zaman": "2026-12-13T15:49+03:00"
-},
-"TK1505-20261213": {
-"no": "TK1505",
-"yon": "gidis",
-"hat": "IST-NUE",
-"sehir": "Nuremberg",
-"kalkis": "17:00",
-"inis": "17:50",
-"zaman": "2026-12-13T17:00+03:00",
-"tip": "32Q",
-"ad": "Airbus A321neo",
-"kontrol": "2026-12-13T15:49+03:00",
-"durum": "Planlandı",
-"durum_kod": "S",
-"gecikme": 0,
-"tahmini": "16:50",
-"kapi": "B12B",
 "terminal": "",
 "bant": "",
 "durum_zaman": "2026-12-13T15:49+03:00"
@@ -6742,22 +6721,22 @@
 "bant": "2B",
 "durum_zaman": "2026-12-13T15:49+03:00"
 },
-"TK334-20261213": {
-"no": "TK334",
+"TK20-20261213": {
+"no": "TK20",
 "yon": "gidis",
-"hat": "IST-GYD",
-"sehir": "Baku",
+"hat": "IST-ICN",
+"sehir": "Seoul",
 "kalkis": "17:05",
-"inis": "21:00",
+"inis": "08:55",
 "zaman": "2026-12-13T17:05+03:00",
-"tip": "7M9",
-"ad": "Boeing 737MAX 9 Passenger",
+"tip": "77W",
+"ad": "Boeing 777-300ER",
 "kontrol": "2026-12-13T17:04+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
-"tahmini": "17:01",
-"kapi": "E1",
+"tahmini": "17:05",
+"kapi": "F19",
 "terminal": "",
 "bant": "",
 "durum_zaman": "2026-12-13T17:04+03:00"
@@ -6802,22 +6781,22 @@
 "bant": "",
 "durum_zaman": "2026-12-13T17:04+03:00"
 },
-"TK20-20261213": {
-"no": "TK20",
+"TK334-20261213": {
+"no": "TK334",
 "yon": "gidis",
-"hat": "IST-ICN",
-"sehir": "Seoul",
+"hat": "IST-GYD",
+"sehir": "Baku",
 "kalkis": "17:05",
-"inis": "08:55",
+"inis": "21:00",
 "zaman": "2026-12-13T17:05+03:00",
-"tip": "77W",
-"ad": "Boeing 777-300ER",
+"tip": "7M9",
+"ad": "Boeing 737MAX 9 Passenger",
 "kontrol": "2026-12-13T17:04+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
-"tahmini": "17:05",
-"kapi": "F19",
+"tahmini": "17:01",
+"kapi": "E1",
 "terminal": "",
 "bant": "",
 "durum_zaman": "2026-12-13T17:04+03:00"
@@ -7347,26 +7326,6 @@
 "bant": "5B",
 "durum_zaman": "2026-12-13T17:18+03:00"
 },
-"TK535-20261213": {
-"no": "TK535",
-"yon": "gidis",
-"hat": "IST-OUA",
-"sehir": "Ouagadougou",
-"kalkis": "17:45",
-"inis": "21:55",
-"zaman": "2026-12-13T17:45+03:00",
-"tip": "7M8",
-"ad": "Boeing 737MAX 8 Passenger",
-"kontrol": "2026-12-13T17:42+03:00",
-"durum": "Planlandı",
-"durum_kod": "S",
-"gecikme": 0,
-"tahmini": "17:45",
-"kapi": "A7B",
-"terminal": "",
-"bant": "",
-"durum_zaman": "2026-12-13T17:42+03:00"
-},
 "TK1395-20261213": {
 "no": "TK1395",
 "yon": "gidis",
@@ -7387,26 +7346,6 @@
 "bant": "",
 "durum_zaman": "2026-12-13T17:42+03:00"
 },
-"TK1769-20261213": {
-"no": "TK1769",
-"yon": "gidis",
-"hat": "IST-PRG",
-"sehir": "Prague",
-"kalkis": "17:45",
-"inis": "18:25",
-"zaman": "2026-12-13T17:45+03:00",
-"tip": "32Q",
-"ad": "Airbus A321neo",
-"kontrol": "2026-12-13T17:42+03:00",
-"durum": "Planlandı",
-"durum_kod": "S",
-"gecikme": 0,
-"tahmini": "17:45",
-"kapi": "A7A",
-"terminal": "",
-"bant": "",
-"durum_zaman": "2026-12-13T17:42+03:00"
-},
 "TK1765-20261213": {
 "no": "TK1765",
 "yon": "gidis",
@@ -7423,6 +7362,26 @@
 "gecikme": 0,
 "tahmini": "17:45",
 "kapi": "A8B",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T17:42+03:00"
+},
+"TK1769-20261213": {
+"no": "TK1769",
+"yon": "gidis",
+"hat": "IST-PRG",
+"sehir": "Prague",
+"kalkis": "17:45",
+"inis": "18:25",
+"zaman": "2026-12-13T17:45+03:00",
+"tip": "32Q",
+"ad": "Airbus A321neo",
+"kontrol": "2026-12-13T17:42+03:00",
+"durum": "Planlandı",
+"durum_kod": "S",
+"gecikme": 0,
+"tahmini": "17:45",
+"kapi": "A7A",
 "terminal": "",
 "bant": "",
 "durum_zaman": "2026-12-13T17:42+03:00"
@@ -7505,6 +7464,26 @@
 "gecikme": 0,
 "tahmini": "17:45",
 "kapi": "B5B",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T17:42+03:00"
+},
+"TK535-20261213": {
+"no": "TK535",
+"yon": "gidis",
+"hat": "IST-OUA",
+"sehir": "Ouagadougou",
+"kalkis": "17:45",
+"inis": "21:55",
+"zaman": "2026-12-13T17:45+03:00",
+"tip": "7M8",
+"ad": "Boeing 737MAX 8 Passenger",
+"kontrol": "2026-12-13T17:42+03:00",
+"durum": "Planlandı",
+"durum_kod": "S",
+"gecikme": 0,
+"tahmini": "17:45",
+"kapi": "A7B",
 "terminal": "",
 "bant": "",
 "durum_zaman": "2026-12-13T17:42+03:00"
@@ -7737,6 +7716,26 @@
 "bant": "",
 "durum_zaman": "2026-12-13T17:42+03:00"
 },
+"TK2170-20261213": {
+"no": "TK2170",
+"yon": "gidis",
+"hat": "IST-ESB",
+"sehir": "Ankara",
+"kalkis": "18:00",
+"inis": "19:10",
+"zaman": "2026-12-13T18:00+03:00",
+"tip": "32N",
+"ad": "Airbus A320neo",
+"kontrol": "2026-12-13T17:42+03:00",
+"durum": "Planlandı",
+"durum_kod": "S",
+"gecikme": 0,
+"tahmini": "18:00",
+"kapi": "G2B",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T17:42+03:00"
+},
 "TK2334-20261213": {
 "no": "TK2334",
 "yon": "gidis",
@@ -7773,26 +7772,6 @@
 "gecikme": 0,
 "tahmini": "18:00",
 "kapi": "F8B",
-"terminal": "",
-"bant": "",
-"durum_zaman": "2026-12-13T17:42+03:00"
-},
-"TK2170-20261213": {
-"no": "TK2170",
-"yon": "gidis",
-"hat": "IST-ESB",
-"sehir": "Ankara",
-"kalkis": "18:00",
-"inis": "19:10",
-"zaman": "2026-12-13T18:00+03:00",
-"tip": "32N",
-"ad": "Airbus A320neo",
-"kontrol": "2026-12-13T17:42+03:00",
-"durum": "Planlandı",
-"durum_kod": "S",
-"gecikme": 0,
-"tahmini": "18:00",
-"kapi": "G2B",
 "terminal": "",
 "bant": "",
 "durum_zaman": "2026-12-13T17:42+03:00"
@@ -13077,9 +13056,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "9",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-LHF",
-"tahmini_tur": "Actual"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1786-G-20261213": {
 "no": "TK1786",
@@ -13102,9 +13079,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "21B",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JTP",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1356-G-20261213": {
 "no": "TK1356",
@@ -13127,9 +13102,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "10",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JHP",
-"tahmini_tur": "Actual"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1776-G-20261213": {
 "no": "TK1776",
@@ -13150,9 +13123,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "12",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JVZ",
-"tahmini_tur": "Actual"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1810-G-20261213": {
 "no": "TK1810",
@@ -13173,9 +13144,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "18A",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JVI",
-"tahmini_tur": "Actual"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1676-G-20261213": {
 "no": "TK1676",
@@ -13196,9 +13165,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "16",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JST",
-"tahmini_tur": "Actual"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1910-G-20261213": {
 "no": "TK1910",
@@ -13219,9 +13186,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JOG",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1926-G-20261213": {
 "no": "TK1926",
@@ -13242,9 +13207,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "17",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JSD",
-"tahmini_tur": "Actual"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1396-G-20261213": {
 "no": "TK1396",
@@ -13265,9 +13228,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "12",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JHL",
-"tahmini_tur": "Actual"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK654-G-20261213": {
 "no": "TK654",
@@ -13290,9 +13251,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "18B",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JRN",
-"tahmini_tur": "Actual"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1368-G-20261213": {
 "no": "TK1368",
@@ -13313,9 +13272,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "15",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JZH",
-"tahmini_tur": "Actual"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1346-G-20261213": {
 "no": "TK1346",
@@ -13336,9 +13293,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "21A",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-LTF",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1528-G-20261213": {
 "no": "TK1528",
@@ -13359,9 +13314,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "25",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JTA",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1664-G-20261213": {
 "no": "TK1664",
@@ -13384,9 +13337,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "24",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JSV",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1506-G-20261213": {
 "no": "TK1506",
@@ -13407,9 +13358,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "21A",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JRY",
-"tahmini_tur": "Actual"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK321-G-20261213": {
 "no": "TK321",
@@ -13430,9 +13379,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "10",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-LCO",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK119-G-20261213": {
 "no": "TK119",
@@ -13453,9 +13400,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "16",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JYP",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1424-G-20261213": {
 "no": "TK1424",
@@ -13476,9 +13421,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "20B",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JVG",
-"tahmini_tur": "Actual"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1800-G-20261213": {
 "no": "TK1800",
@@ -13499,9 +13442,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "10",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JYA",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1920-G-20261213": {
 "no": "TK1920",
@@ -13522,9 +13463,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "20A",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JNO",
-"tahmini_tur": "Actual"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1636-G-20261213": {
 "no": "TK1636",
@@ -13545,9 +13484,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "21B",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-LTH",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1766-G-20261213": {
 "no": "TK1766",
@@ -13568,9 +13505,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "23B",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-LRH",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1384-G-20261213": {
 "no": "TK1384",
@@ -13591,9 +13526,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-LTD",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1888-G-20261213": {
 "no": "TK1888",
@@ -13614,9 +13547,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "25",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JRB",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1068-G-20261213": {
 "no": "TK1068",
@@ -13637,9 +13568,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "11",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JLZ",
-"tahmini_tur": "Actual"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1706-G-20261213": {
 "no": "TK1706",
@@ -13660,9 +13589,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "20B",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-LPA",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1880-G-20261213": {
 "no": "TK1880",
@@ -13685,9 +13612,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "18A",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-LPY",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1760-G-20261213": {
 "no": "TK1760",
@@ -13708,9 +13633,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-LRF",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1452-G-20261213": {
 "no": "TK1452",
@@ -13731,9 +13654,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "23B",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-LPM",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1300-G-20261213": {
 "no": "TK1300",
@@ -13754,9 +13675,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "24",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JYN",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1306-G-20261213": {
 "no": "TK1306",
@@ -13777,9 +13696,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-LYB",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1970-G-20261213": {
 "no": "TK1970",
@@ -13800,9 +13717,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-LSY",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1764-G-20261213": {
 "no": "TK1764",
@@ -13823,9 +13738,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-LPE",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1796-G-20261213": {
 "no": "TK1796",
@@ -13846,9 +13759,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "16",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-LPR",
-"tahmini_tur": "Actual"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1856-G-20261213": {
 "no": "TK1856",
@@ -13869,9 +13780,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "8",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JSL",
-"tahmini_tur": "Actual"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1954-G-20261213": {
 "no": "TK1954",
@@ -13892,9 +13801,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JNI",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1940-G-20261213": {
 "no": "TK1940",
@@ -13915,9 +13822,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JNE",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1876-G-20261213": {
 "no": "TK1876",
@@ -13938,9 +13843,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "23A",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-LTA",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK650-G-20261214": {
 "no": "TK650",
@@ -13961,9 +13864,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-LCM",
-"tahmini_tur": "Actual"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1978-G-20261214": {
 "no": "TK1978",
@@ -13984,9 +13885,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-LCT",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1410-G-20261214": {
 "no": "TK1410",
@@ -14009,9 +13908,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JRS",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1816-G-20261214": {
 "no": "TK1816",
@@ -14032,9 +13929,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-LTK",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1770-G-20261214": {
 "no": "TK1770",
@@ -14055,9 +13950,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "43",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-LPC",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1864-G-20261214": {
 "no": "TK1864",
@@ -14080,9 +13973,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JTN",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1326-G-20261214": {
 "no": "TK1326",
@@ -14103,9 +13994,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-LPT",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1064-G-20261214": {
 "no": "TK1064",
@@ -14126,9 +14015,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JYG",
-"tahmini_tur": "Actual"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK963-G-20261214": {
 "no": "TK963",
@@ -14149,9 +14036,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JPR",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1046-G-20261214": {
 "no": "TK1046",
@@ -14172,9 +14057,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-LLS",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1996-G-20261214": {
 "no": "TK1996",
@@ -14195,9 +14078,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-LTN",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1314-G-20261214": {
 "no": "TK1314",
@@ -14218,9 +14099,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JSY",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1084-G-20261214": {
 "no": "TK1084",
@@ -14241,9 +14120,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JSE",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1348-G-20261214": {
 "no": "TK1348",
@@ -14266,9 +14143,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JRU",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK272-G-20261214": {
 "no": "TK272",
@@ -14289,9 +14164,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JHV",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK335-G-20261214": {
 "no": "TK335",
@@ -14314,9 +14187,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JHS",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK827-G-20261214": {
 "no": "TK827",
@@ -14337,9 +14208,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-LPD",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1038-G-20261214": {
 "no": "TK1038",
@@ -14360,9 +14229,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JSK",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1030-G-20261214": {
 "no": "TK1030",
@@ -14383,9 +14250,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JTF",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1894-G-20261214": {
 "no": "TK1894",
@@ -14406,9 +14271,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JVU",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1860-G-20261214": {
 "no": "TK1860",
@@ -14429,8 +14292,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK416-G-20261214": {
 "no": "TK416",
@@ -14451,9 +14313,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JNL",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1998-G-20261214": {
 "no": "TK1998",
@@ -14474,9 +14334,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-LSS",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1724-G-20261214": {
 "no": "TK1724",
@@ -14497,9 +14355,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-LSM",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1140-G-20261214": {
 "no": "TK1140",
@@ -14520,9 +14376,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JYC",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1372-G-20261214": {
 "no": "TK1372",
@@ -14543,9 +14397,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JIO",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1026-G-20261214": {
 "no": "TK1026",
@@ -14566,9 +14418,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JPM",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1078-G-20261214": {
 "no": "TK1078",
@@ -14589,9 +14439,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JZG",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1088-G-20261214": {
 "no": "TK1088",
@@ -14614,9 +14462,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JPP",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1020-G-20261214": {
 "no": "TK1020",
@@ -14637,9 +14483,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JZE",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1006-G-20261214": {
 "no": "TK1006",
@@ -14660,32 +14504,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JVR",
-"tahmini_tur": "Estimated"
-},
-"TK1244-G-20261214": {
-"no": "TK1244",
-"yon": "gelis",
-"hat": "STN-IST",
-"sehir": "London",
-"kalkis": "00:20",
-"dep_saat": "17:20",
-"inis": "00:20",
-"zaman": "2026-12-14T00:20+03:00",
-"tip": "32Q",
-"ad": "Airbus A321neo",
-"kontrol": "2026-12-13T23:22+03:00",
-"durum": "Havada",
-"durum_kod": "A",
-"gecikme": 0,
-"tahmini": "00:17",
-"kapi": "",
-"terminal": "",
-"bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-LSK",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1754-G-20261214": {
 "no": "TK1754",
@@ -14706,9 +14525,28 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JSN",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
+},
+"TK1244-G-20261214": {
+"no": "TK1244",
+"yon": "gelis",
+"hat": "STN-IST",
+"sehir": "London",
+"kalkis": "00:20",
+"dep_saat": "17:20",
+"inis": "00:20",
+"zaman": "2026-12-14T00:20+03:00",
+"tip": "32Q",
+"ad": "Airbus A321neo",
+"kontrol": "2026-12-13T23:22+03:00",
+"durum": "Havada",
+"durum_kod": "A",
+"gecikme": 0,
+"tahmini": "00:17",
+"kapi": "",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK695-G-20261214": {
 "no": "TK695",
@@ -14731,9 +14569,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JSB",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1870-G-20261214": {
 "no": "TK1870",
@@ -14756,9 +14592,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JYM",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1056-G-20261214": {
 "no": "TK1056",
@@ -14779,9 +14613,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JTR",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1846-G-20261214": {
 "no": "TK1846",
@@ -14802,9 +14634,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JTO",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1828-G-20261214": {
 "no": "TK1828",
@@ -14825,9 +14655,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JIT",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK2183-G-20261214": {
 "no": "TK2183",
@@ -14848,9 +14676,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JRE",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK2021-G-20261214": {
 "no": "TK2021",
@@ -14871,9 +14697,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JPH",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK127-G-20261214": {
 "no": "TK127",
@@ -14894,9 +14718,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JNK",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK2431-G-20261214": {
 "no": "TK2431",
@@ -14917,9 +14739,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-LLC",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK1972-G-20261214": {
 "no": "TK1972",
@@ -14940,9 +14760,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JJV",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK2471-G-20261214": {
 "no": "TK2471",
@@ -14963,9 +14781,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JTE",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK744-20261214": {
 "no": "TK744",
@@ -14983,8 +14799,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": ""
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK2190-20261214": {
 "no": "TK2190",
@@ -15004,8 +14819,7 @@
 "kapi": "G8A",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK2185-G-20261214": {
 "no": "TK2185",
@@ -15026,8 +14840,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK2541-G-20261214": {
 "no": "TK2541",
@@ -15048,9 +14861,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JPL",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK696-20261214": {
 "no": "TK696",
@@ -15070,8 +14881,7 @@
 "kapi": "B6A",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK407-20261214": {
 "no": "TK407",
@@ -15091,8 +14901,7 @@
 "kapi": "D1",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK750-20261214": {
 "no": "TK750",
@@ -15112,8 +14921,7 @@
 "kapi": "D10",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK571-20261214": {
 "no": "TK571",
@@ -15133,8 +14941,7 @@
 "kapi": "A1F",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK352-20261214": {
 "no": "TK352",
@@ -15154,8 +14961,7 @@
 "kapi": "B2",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK96-20261214": {
 "no": "TK96",
@@ -15175,9 +14981,7 @@
 "kapi": "F18",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tescil": "TC-JIT",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK356-20261214": {
 "no": "TK356",
@@ -15197,8 +15001,7 @@
 "kapi": "B18A",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK344-20261214": {
 "no": "TK344",
@@ -15218,8 +15021,7 @@
 "kapi": "A1B",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK635-20261214": {
 "no": "TK635",
@@ -15239,8 +15041,7 @@
 "kapi": "F1A",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK762-20261214": {
 "no": "TK762",
@@ -15260,8 +15061,7 @@
 "kapi": "D14",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK405-20261214": {
 "no": "TK405",
@@ -15281,8 +15081,7 @@
 "kapi": "A1D",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK726-20261214": {
 "no": "TK726",
@@ -15302,8 +15101,7 @@
 "kapi": "D15",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK501-20261214": {
 "no": "TK501",
@@ -15323,8 +15121,7 @@
 "kapi": "B14",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK828-20261214": {
 "no": "TK828",
@@ -15344,8 +15141,7 @@
 "kapi": "B3A",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK72-20261214": {
 "no": "TK72",
@@ -15365,8 +15161,7 @@
 "kapi": "B17",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK144-20261214": {
 "no": "TK144",
@@ -15384,8 +15179,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK98-20261214": {
 "no": "TK98",
@@ -15405,8 +15199,7 @@
 "kapi": "F17",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK68-20261214": {
 "no": "TK68",
@@ -15426,8 +15219,7 @@
 "kapi": "A11",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK2237-G-20261214": {
 "no": "TK2237",
@@ -15448,8 +15240,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK84-20261214": {
 "no": "TK84",
@@ -15469,8 +15260,7 @@
 "kapi": "F14",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK368-20261214": {
 "no": "TK368",
@@ -15490,8 +15280,7 @@
 "kapi": "F5A",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK70-20261214": {
 "no": "TK70",
@@ -15511,8 +15300,7 @@
 "kapi": "A1H",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK964-20261214": {
 "no": "TK964",
@@ -15532,8 +15320,7 @@
 "kapi": "A6A",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK60-20261214": {
 "no": "TK60",
@@ -15553,8 +15340,7 @@
 "kapi": "D16",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK54-20261214": {
 "no": "TK54",
@@ -15574,8 +15360,7 @@
 "kapi": "D7",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK26-20261214": {
 "no": "TK26",
@@ -15595,8 +15380,7 @@
 "kapi": "A9",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK2839-G-20261214": {
 "no": "TK2839",
@@ -15617,8 +15401,7 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK324-20261214": {
 "no": "TK324",
@@ -15638,8 +15421,7 @@
 "kapi": "B3B",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK66-20261214": {
 "no": "TK66",
@@ -15659,8 +15441,7 @@
 "kapi": "D17",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK181-20261214": {
 "no": "TK181",
@@ -15680,8 +15461,7 @@
 "kapi": "D8",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK300-20261214": {
 "no": "TK300",
@@ -15701,8 +15481,7 @@
 "kapi": "A1E",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK24-20261214": {
 "no": "TK24",
@@ -15722,8 +15501,7 @@
 "kapi": "B16",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK44-20261214": {
 "no": "TK44",
@@ -15743,8 +15521,7 @@
 "kapi": "A1A",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK42-20261214": {
 "no": "TK42",
@@ -15764,8 +15541,7 @@
 "kapi": "A1G",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK2354-20261214": {
 "no": "TK2354",
@@ -15785,8 +15561,7 @@
 "kapi": "G6B",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK2192-20261214": {
 "no": "TK2192",
@@ -15806,8 +15581,7 @@
 "kapi": "G9B",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK172-20261214": {
 "no": "TK172",
@@ -15827,8 +15601,7 @@
 "kapi": "B13",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK2444-20261214": {
 "no": "TK2444",
@@ -15841,6 +15614,8 @@
 "tip": "32N",
 "ad": "Airbus A320neo",
 "kontrol": "2026-12-13T23:22+03:00",
+"onceki_tip": "320",
+"degisti": "2026-12-13T23:22+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -15848,10 +15623,7 @@
 "kapi": "G3J",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"onceki_tip": "320",
-"degisti": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK2474-20261214": {
 "no": "TK2474",
@@ -15861,6 +15633,8 @@
 "kalkis": "02:05",
 "inis": "03:45",
 "zaman": "2026-12-14T02:05+03:00",
+"tip": "73H",
+"ad": "Boeing 737-800 (winglets) Passenger/BBJ2",
 "kontrol": "2026-12-13T23:22+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
@@ -15869,10 +15643,7 @@
 "kapi": "G10A",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tip": "73H",
-"ad": "Boeing 737-800 (winglets) Passenger/BBJ2",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK176-20261214": {
 "no": "TK176",
@@ -15892,8 +15663,7 @@
 "kapi": "A1C",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK698-20261214": {
 "no": "TK698",
@@ -15913,8 +15683,7 @@
 "kapi": "F12A",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK88-20261214": {
 "no": "TK88",
@@ -15934,8 +15703,7 @@
 "kapi": "D12",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK338-20261214": {
 "no": "TK338",
@@ -15955,8 +15723,7 @@
 "kapi": "A2A",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK157-20261214": {
 "no": "TK157",
@@ -15976,8 +15743,7 @@
 "kapi": "D9",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK164-20261214": {
 "no": "TK164",
@@ -15997,8 +15763,7 @@
 "kapi": "F16",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK692-20261214": {
 "no": "TK692",
@@ -16008,6 +15773,8 @@
 "kalkis": "02:15",
 "inis": "03:40",
 "zaman": "2026-12-14T02:15+03:00",
+"tip": "332",
+"ad": "Airbus A330-200",
 "kontrol": "2026-12-13T23:22+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
@@ -16016,10 +15783,7 @@
 "kapi": "F17",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tip": "332",
-"ad": "Airbus A330-200",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK90-20261214": {
 "no": "TK90",
@@ -16039,8 +15803,7 @@
 "kapi": "F15",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK376-20261214": {
 "no": "TK376",
@@ -16060,8 +15823,7 @@
 "kapi": "A10B",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK56-20261214": {
 "no": "TK56",
@@ -16081,8 +15843,7 @@
 "kapi": "D6",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK419-20261214": {
 "no": "TK419",
@@ -16102,8 +15863,7 @@
 "kapi": "B15",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK734-20261214": {
 "no": "TK734",
@@ -16123,8 +15883,7 @@
 "kapi": "D13",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK86-20261214": {
 "no": "TK86",
@@ -16144,8 +15903,7 @@
 "kapi": "B12",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK162-20261214": {
 "no": "TK162",
@@ -16165,8 +15923,7 @@
 "kapi": "B9",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK198-20261214": {
 "no": "TK198",
@@ -16186,8 +15943,7 @@
 "kapi": "B4",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK846-20261214": {
 "no": "TK846",
@@ -16207,8 +15963,7 @@
 "kapi": "C1",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T23:22+03:00",
-"tahmini_tur": "Estimated"
+"durum_zaman": "2026-12-13T23:22+03:00"
 },
 "TK510-20261214": {
 "no": "TK510",
@@ -16220,15 +15975,16 @@
 "zaman": "2026-12-14T03:30+03:00",
 "tip": "73H",
 "ad": "Boeing 737-800 (winglets) Passenger/BBJ2",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
-"tahmini": "03:30",
-"kapi": "A8A",
+"tahmini": "03:20",
+"kapi": "D2",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK1956-G-20261214": {
 "no": "TK1956",
@@ -16241,7 +15997,7 @@
 "zaman": "2026-12-14T03:50+03:00",
 "tip": "73J",
 "ad": "Boeing 737-900 (winglets) Passenger/BBJ3",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -16249,7 +16005,9 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tescil": "TC-JYE",
+"tahmini_tur": "Estimated"
 },
 "TK845-G-20261214": {
 "no": "TK845",
@@ -16262,7 +16020,7 @@
 "zaman": "2026-12-14T03:50+03:00",
 "tip": "73J",
 "ad": "Boeing 737-900 (winglets) Passenger/BBJ3",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -16270,7 +16028,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK363-G-20261214": {
 "no": "TK363",
@@ -16283,15 +16042,17 @@
 "zaman": "2026-12-14T04:15+03:00",
 "tip": "32Q",
 "ad": "Airbus A321neo",
-"kontrol": "2026-12-13T20:40+03:00",
-"durum": "Planlandı",
-"durum_kod": "S",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum": "Havada",
+"durum_kod": "A",
 "gecikme": 0,
 "tahmini": "04:15",
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tescil": "TC-LUP",
+"tahmini_tur": "Estimated"
 },
 "TK400-G-20261214": {
 "no": "TK400",
@@ -16304,7 +16065,7 @@
 "zaman": "2026-12-14T04:45+03:00",
 "tip": "73H",
 "ad": "Boeing 737-800 (winglets) Passenger/BBJ2",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -16312,7 +16073,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK410-G-20261214": {
 "no": "TK410",
@@ -16325,7 +16087,7 @@
 "zaman": "2026-12-14T04:50+03:00",
 "tip": "32B",
 "ad": "Airbus A321 (sharklets)",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -16333,7 +16095,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK2193-G-20261214": {
 "no": "TK2193",
@@ -16346,7 +16109,7 @@
 "zaman": "2026-12-14T05:10+03:00",
 "tip": "73J",
 "ad": "Boeing 737-900 (winglets) Passenger/BBJ3",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -16354,7 +16117,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK656-G-20261214": {
 "no": "TK656",
@@ -16367,7 +16131,7 @@
 "zaman": "2026-12-14T05:15+03:00",
 "tip": "32Q",
 "ad": "Airbus A321neo",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -16375,7 +16139,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK2355-G-20261214": {
 "no": "TK2355",
@@ -16388,15 +16153,16 @@
 "zaman": "2026-12-14T05:15+03:00",
 "tip": "321",
 "ad": "Airbus A321",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
-"tahmini": "05:15",
+"tahmini": "05:05",
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK163-G-20261214": {
 "no": "TK163",
@@ -16409,7 +16175,7 @@
 "zaman": "2026-12-14T05:20+03:00",
 "tip": "359",
 "ad": "Airbus A350-900",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Havada",
 "durum_kod": "A",
 "gecikme": 31,
@@ -16417,7 +16183,9 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tescil": "TC-LGS",
+"tahmini_tur": "Estimated"
 },
 "TK177-G-20261214": {
 "no": "TK177",
@@ -16430,7 +16198,7 @@
 "zaman": "2026-12-14T05:20+03:00",
 "tip": "359",
 "ad": "Airbus A350-900",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Havada",
 "durum_kod": "A",
 "gecikme": 25,
@@ -16438,7 +16206,9 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tescil": "TC-LHK",
+"tahmini_tur": "Estimated"
 },
 "TK173-G-20261214": {
 "no": "TK173",
@@ -16451,7 +16221,7 @@
 "zaman": "2026-12-14T05:25+03:00",
 "tip": "333",
 "ad": "Airbus A330-300",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Havada",
 "durum_kod": "A",
 "gecikme": 20,
@@ -16459,7 +16229,9 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tescil": "TC-JOI",
+"tahmini_tur": "Estimated"
 },
 "TK735-G-20261214": {
 "no": "TK735",
@@ -16472,15 +16244,17 @@
 "zaman": "2026-12-14T05:25+03:00",
 "tip": "333",
 "ad": "Airbus A330-300",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Havada",
 "durum_kod": "A",
 "gecikme": 0,
-"tahmini": "05:25",
+"tahmini": "05:04",
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tescil": "TC-LNE",
+"tahmini_tur": "Estimated"
 },
 "TK45-G-20261214": {
 "no": "TK45",
@@ -16493,7 +16267,7 @@
 "zaman": "2026-12-14T05:30+03:00",
 "tip": "359",
 "ad": "Airbus A350-900",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Havada",
 "durum_kod": "A",
 "gecikme": 0,
@@ -16501,7 +16275,9 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tescil": "TC-LHB",
+"tahmini_tur": "Estimated"
 },
 "TK1984-G-20261214": {
 "no": "TK1984",
@@ -16514,7 +16290,7 @@
 "zaman": "2026-12-14T05:30+03:00",
 "tip": "32Q",
 "ad": "Airbus A321neo",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -16522,7 +16298,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK359-G-20261214": {
 "no": "TK359",
@@ -16535,7 +16312,7 @@
 "zaman": "2026-12-14T05:30+03:00",
 "tip": "32R",
 "ad": "Airbus A320 Short Range",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -16543,7 +16320,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK165-G-20261214": {
 "no": "TK165",
@@ -16556,7 +16334,7 @@
 "zaman": "2026-12-14T05:35+03:00",
 "tip": "359",
 "ad": "Airbus A350-900",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Havada",
 "durum_kod": "A",
 "gecikme": 47,
@@ -16564,7 +16342,9 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tescil": "TC-LGC",
+"tahmini_tur": "Estimated"
 },
 "TK849-G-20261214": {
 "no": "TK849",
@@ -16577,7 +16357,7 @@
 "zaman": "2026-12-14T05:35+03:00",
 "tip": "73J",
 "ad": "Boeing 737-900 (winglets) Passenger/BBJ3",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -16585,7 +16365,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK67-G-20261214": {
 "no": "TK67",
@@ -16598,7 +16379,7 @@
 "zaman": "2026-12-14T05:40+03:00",
 "tip": "359",
 "ad": "Airbus A350-900",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Havada",
 "durum_kod": "A",
 "gecikme": 0,
@@ -16606,7 +16387,9 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tescil": "TC-LHG",
+"tahmini_tur": "Estimated"
 },
 "TK137-G-20261214": {
 "no": "TK137",
@@ -16619,7 +16402,7 @@
 "zaman": "2026-12-14T05:40+03:00",
 "tip": "32Q",
 "ad": "Airbus A321neo",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -16627,7 +16410,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK809-G-20261214": {
 "no": "TK809",
@@ -16640,7 +16424,7 @@
 "zaman": "2026-12-14T05:40+03:00",
 "tip": "73H",
 "ad": "Boeing 737-800 (winglets) Passenger/BBJ2",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -16648,7 +16432,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK813-G-20261214": {
 "no": "TK813",
@@ -16661,7 +16446,7 @@
 "zaman": "2026-12-14T05:40+03:00",
 "tip": "333",
 "ad": "Airbus A330-300",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -16669,7 +16454,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK199-G-20261214": {
 "no": "TK199",
@@ -16682,7 +16468,7 @@
 "zaman": "2026-12-14T05:45+03:00",
 "tip": "77W",
 "ad": "Boeing 777-300ER",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Havada",
 "durum_kod": "A",
 "gecikme": 0,
@@ -16690,7 +16476,9 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tescil": "TC-LJD",
+"tahmini_tur": "Estimated"
 },
 "TK85-G-20261214": {
 "no": "TK85",
@@ -16703,7 +16491,7 @@
 "zaman": "2026-12-14T05:45+03:00",
 "tip": "77W",
 "ad": "Boeing 777-300ER",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Havada",
 "durum_kod": "A",
 "gecikme": 33,
@@ -16711,7 +16499,9 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tescil": "TC-JJM",
+"tahmini_tur": "Estimated"
 },
 "TK158-G-20261214": {
 "no": "TK158",
@@ -16724,15 +16514,17 @@
 "zaman": "2026-12-14T05:45+03:00",
 "tip": "789",
 "ad": "Boeing 787-9",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Havada",
 "durum_kod": "A",
 "gecikme": 0,
-"tahmini": "05:15",
+"tahmini": "05:24",
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tescil": "TC-LLH",
+"tahmini_tur": "Estimated"
 },
 "TK317-G-20261214": {
 "no": "TK317",
@@ -16745,7 +16537,7 @@
 "zaman": "2026-12-14T05:45+03:00",
 "tip": "7M8",
 "ad": "Boeing 737MAX 8 Passenger",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -16753,7 +16545,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK687-G-20261214": {
 "no": "TK687",
@@ -16766,7 +16559,7 @@
 "zaman": "2026-12-14T05:45+03:00",
 "tip": "32Q",
 "ad": "Airbus A321neo",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -16774,7 +16567,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK87-G-20261214": {
 "no": "TK87",
@@ -16787,15 +16581,17 @@
 "zaman": "2026-12-14T05:50+03:00",
 "tip": "789",
 "ad": "Boeing 787-9",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Havada",
 "durum_kod": "A",
 "gecikme": 0,
-"tahmini": "05:50",
+"tahmini": "05:12",
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tescil": "TC-LLG",
+"tahmini_tur": "Estimated"
 },
 "TK25-G-20261214": {
 "no": "TK25",
@@ -16808,7 +16604,7 @@
 "zaman": "2026-12-14T05:50+03:00",
 "tip": "789",
 "ad": "Boeing 787-9",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Havada",
 "durum_kod": "A",
 "gecikme": 0,
@@ -16816,7 +16612,9 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tescil": "TC-LLE",
+"tahmini_tur": "Estimated"
 },
 "TK57-G-20261214": {
 "no": "TK57",
@@ -16829,7 +16627,7 @@
 "zaman": "2026-12-14T05:50+03:00",
 "tip": "359",
 "ad": "Airbus A350-900",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Havada",
 "durum_kod": "A",
 "gecikme": 0,
@@ -16837,7 +16635,9 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tescil": "TC-LGB",
+"tahmini_tur": "Estimated"
 },
 "TK55-G-20261214": {
 "no": "TK55",
@@ -16850,7 +16650,7 @@
 "zaman": "2026-12-14T05:50+03:00",
 "tip": "359",
 "ad": "Airbus A350-900",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Havada",
 "durum_kod": "A",
 "gecikme": 5,
@@ -16858,7 +16658,9 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tescil": "TC-LGM",
+"tahmini_tur": "Estimated"
 },
 "TK91-G-20261214": {
 "no": "TK91",
@@ -16871,15 +16673,17 @@
 "zaman": "2026-12-14T05:55+03:00",
 "tip": "77W",
 "ad": "Boeing 777-300ER",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Havada",
 "durum_kod": "A",
 "gecikme": 0,
-"tahmini": "05:55",
+"tahmini": "05:19",
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tescil": "TC-JJT",
+"tahmini_tur": "Estimated"
 },
 "TK73-G-20261214": {
 "no": "TK73",
@@ -16892,7 +16696,7 @@
 "zaman": "2026-12-14T05:55+03:00",
 "tip": "77W",
 "ad": "Boeing 777-300ER",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Havada",
 "durum_kod": "A",
 "gecikme": 2,
@@ -16900,7 +16704,9 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tescil": "TC-JJE",
+"tahmini_tur": "Estimated"
 },
 "TK69-G-20261214": {
 "no": "TK69",
@@ -16913,15 +16719,17 @@
 "zaman": "2026-12-14T05:55+03:00",
 "tip": "333",
 "ad": "Airbus A330-300",
-"kontrol": "2026-12-13T20:40+03:00",
-"durum": "Planlandı",
-"durum_kod": "S",
-"gecikme": 137,
-"tahmini": "08:12",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum": "Havada",
+"durum_kod": "A",
+"gecikme": 157,
+"tahmini": "08:32",
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tescil": "TC-JNZ",
+"tahmini_tur": "Estimated"
 },
 "TK227-G-20261214": {
 "no": "TK227",
@@ -16934,7 +16742,7 @@
 "zaman": "2026-12-14T05:55+03:00",
 "tip": "789",
 "ad": "Boeing 787-9",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Havada",
 "durum_kod": "A",
 "gecikme": 0,
@@ -16942,7 +16750,9 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tescil": "TC-LLU",
+"tahmini_tur": "Estimated"
 },
 "TK43-G-20261214": {
 "no": "TK43",
@@ -16955,15 +16765,17 @@
 "zaman": "2026-12-14T05:55+03:00",
 "tip": "359",
 "ad": "Airbus A350-900",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Havada",
 "durum_kod": "A",
-"gecikme": 0,
-"tahmini": "05:55",
+"gecikme": 15,
+"tahmini": "06:10",
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tescil": "TC-LGZ",
+"tahmini_tur": "Estimated"
 },
 "TK2445-G-20261214": {
 "no": "TK2445",
@@ -16974,9 +16786,9 @@
 "dep_saat": "04:25",
 "inis": "05:55",
 "zaman": "2026-12-14T05:55+03:00",
-"tip": "320",
-"ad": "Airbus A320",
-"kontrol": "2026-12-13T20:40+03:00",
+"tip": "32N",
+"ad": "Airbus A320neo",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -16984,7 +16796,10 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"onceki_tip": "320",
+"degisti": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK303-G-20261214": {
 "no": "TK303",
@@ -16997,7 +16812,7 @@
 "zaman": "2026-12-14T06:00+03:00",
 "tip": "32B",
 "ad": "Airbus A321 (sharklets)",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -17005,7 +16820,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK965-G-20261214": {
 "no": "TK965",
@@ -17018,7 +16834,7 @@
 "zaman": "2026-12-14T06:05+03:00",
 "tip": "32Q",
 "ad": "Airbus A321neo",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -17026,7 +16842,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK27-G-20261214": {
 "no": "TK27",
@@ -17039,7 +16856,7 @@
 "zaman": "2026-12-14T06:10+03:00",
 "tip": "77W",
 "ad": "Boeing 777-300ER",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Havada",
 "durum_kod": "A",
 "gecikme": 0,
@@ -17047,7 +16864,9 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tescil": "TC-JJF",
+"tahmini_tur": "Estimated"
 },
 "TK71-G-20261214": {
 "no": "TK71",
@@ -17060,7 +16879,7 @@
 "zaman": "2026-12-14T06:10+03:00",
 "tip": "77W",
 "ad": "Boeing 777-300ER",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Havada",
 "durum_kod": "A",
 "gecikme": 0,
@@ -17068,7 +16887,9 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tescil": "TC-JJS",
+"tahmini_tur": "Estimated"
 },
 "TK61-G-20261214": {
 "no": "TK61",
@@ -17081,7 +16902,7 @@
 "zaman": "2026-12-14T06:10+03:00",
 "tip": "359",
 "ad": "Airbus A350-900",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Havada",
 "durum_kod": "A",
 "gecikme": 0,
@@ -17089,7 +16910,9 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tescil": "TC-LHC",
+"tahmini_tur": "Estimated"
 },
 "TK286-G-20261214": {
 "no": "TK286",
@@ -17102,7 +16925,7 @@
 "zaman": "2026-12-14T06:10+03:00",
 "tip": "73H",
 "ad": "Boeing 737-800 (winglets) Passenger/BBJ2",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -17110,7 +16933,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK387-G-20261214": {
 "no": "TK387",
@@ -17123,7 +16947,7 @@
 "zaman": "2026-12-14T06:10+03:00",
 "tip": "73J",
 "ad": "Boeing 737-900 (winglets) Passenger/BBJ3",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -17131,7 +16955,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK412-G-20261214": {
 "no": "TK412",
@@ -17144,7 +16969,7 @@
 "zaman": "2026-12-14T06:15+03:00",
 "tip": "333",
 "ad": "Airbus A330-300",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -17152,7 +16977,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK404-G-20261214": {
 "no": "TK404",
@@ -17165,7 +16991,7 @@
 "zaman": "2026-12-14T06:15+03:00",
 "tip": "32B",
 "ad": "Airbus A321 (sharklets)",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -17173,7 +16999,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK2475-G-20261214": {
 "no": "TK2475",
@@ -17186,7 +17013,7 @@
 "zaman": "2026-12-14T06:15+03:00",
 "tip": "73H",
 "ad": "Boeing 737-800 (winglets) Passenger/BBJ2",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -17194,7 +17021,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK151-G-20261214": {
 "no": "TK151",
@@ -17207,7 +17035,7 @@
 "zaman": "2026-12-14T06:20+03:00",
 "tip": "73J",
 "ad": "Boeing 737-900 (winglets) Passenger/BBJ3",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -17215,7 +17043,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK89-G-20261214": {
 "no": "TK89",
@@ -17228,15 +17057,17 @@
 "zaman": "2026-12-14T06:25+03:00",
 "tip": "77W",
 "ad": "Boeing 777-300ER",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Havada",
 "durum_kod": "A",
 "gecikme": 0,
-"tahmini": "06:09",
+"tahmini": "06:19",
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tescil": "TC-LJG",
+"tahmini_tur": "Estimated"
 },
 "TK4-G-20261214": {
 "no": "TK4",
@@ -17249,15 +17080,17 @@
 "zaman": "2026-12-14T06:25+03:00",
 "tip": "77W",
 "ad": "Boeing 777-300ER",
-"kontrol": "2026-12-13T20:40+03:00",
-"durum": "Planlandı",
-"durum_kod": "S",
-"gecikme": 25,
-"tahmini": "06:50",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum": "Havada",
+"durum_kod": "A",
+"gecikme": 66,
+"tahmini": "07:31",
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tescil": "TC-JJK",
+"tahmini_tur": "Estimated"
 },
 "TK773-G-20261214": {
 "no": "TK773",
@@ -17270,7 +17103,7 @@
 "zaman": "2026-12-14T06:25+03:00",
 "tip": "32Q",
 "ad": "Airbus A321neo",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -17278,7 +17111,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK323-G-20261214": {
 "no": "TK323",
@@ -17291,7 +17125,7 @@
 "zaman": "2026-12-14T06:30+03:00",
 "tip": "32Q",
 "ad": "Airbus A321neo",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -17299,7 +17133,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK337-G-20261214": {
 "no": "TK337",
@@ -17312,7 +17147,7 @@
 "zaman": "2026-12-14T06:30+03:00",
 "tip": "32Q",
 "ad": "Airbus A321neo",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -17320,7 +17155,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK311-G-20261214": {
 "no": "TK311",
@@ -17333,7 +17169,7 @@
 "zaman": "2026-12-14T06:35+03:00",
 "tip": "789",
 "ad": "Boeing 787-9",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Havada",
 "durum_kod": "A",
 "gecikme": 0,
@@ -17341,7 +17177,9 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tescil": "TC-LLN",
+"tahmini_tur": "Estimated"
 },
 "TK626-G-20261214": {
 "no": "TK626",
@@ -17354,7 +17192,7 @@
 "zaman": "2026-12-14T06:35+03:00",
 "tip": "333",
 "ad": "Airbus A330-300",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -17362,7 +17200,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK355-G-20261214": {
 "no": "TK355",
@@ -17375,7 +17214,7 @@
 "zaman": "2026-12-14T06:35+03:00",
 "tip": "32Q",
 "ad": "Airbus A321neo",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -17383,7 +17222,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK624-G-20261214": {
 "no": "TK624",
@@ -17396,7 +17236,7 @@
 "zaman": "2026-12-14T06:35+03:00",
 "tip": "333",
 "ad": "Airbus A330-300",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -17404,7 +17244,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK577-G-20261214": {
 "no": "TK577",
@@ -17417,7 +17258,7 @@
 "zaman": "2026-12-14T06:35+03:00",
 "tip": "32Q",
 "ad": "Airbus A321neo",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -17425,7 +17266,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK781-G-20261214": {
 "no": "TK781",
@@ -17438,7 +17280,7 @@
 "zaman": "2026-12-14T06:35+03:00",
 "tip": "7M8",
 "ad": "Boeing 737MAX 8 Passenger",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -17446,7 +17288,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK141-G-20261214": {
 "no": "TK141",
@@ -17459,7 +17302,7 @@
 "zaman": "2026-12-14T06:35+03:00",
 "tip": "73J",
 "ad": "Boeing 737-900 (winglets) Passenger/BBJ3",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -17467,7 +17310,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK829-G-20261214": {
 "no": "TK829",
@@ -17480,7 +17324,7 @@
 "zaman": "2026-12-14T06:35+03:00",
 "tip": "32Q",
 "ad": "Airbus A321neo",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -17488,7 +17332,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK677-G-20261214": {
 "no": "TK677",
@@ -17501,7 +17346,7 @@
 "zaman": "2026-12-14T06:50+03:00",
 "tip": "7M8",
 "ad": "Boeing 737MAX 8 Passenger",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -17509,7 +17354,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK592-G-20261214": {
 "no": "TK592",
@@ -17522,7 +17368,7 @@
 "zaman": "2026-12-14T06:55+03:00",
 "tip": "7M8",
 "ad": "Boeing 737MAX 8 Passenger",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 14,
@@ -17530,7 +17376,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK630-G-20261214": {
 "no": "TK630",
@@ -17543,7 +17390,7 @@
 "zaman": "2026-12-14T06:55+03:00",
 "tip": "7M8",
 "ad": "Boeing 737MAX 8 Passenger",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -17551,7 +17398,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK597-G-20261214": {
 "no": "TK597",
@@ -17564,15 +17412,16 @@
 "zaman": "2026-12-14T06:55+03:00",
 "tip": "7M8",
 "ad": "Boeing 737MAX 8 Passenger",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
-"gecikme": 0,
-"tahmini": "06:55",
+"gecikme": 16,
+"tahmini": "07:11",
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK775-G-20261214": {
 "no": "TK775",
@@ -17585,7 +17434,7 @@
 "zaman": "2026-12-14T06:55+03:00",
 "tip": "32Q",
 "ad": "Airbus A321neo",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -17593,7 +17442,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK255-G-20261214": {
 "no": "TK255",
@@ -17606,7 +17456,7 @@
 "zaman": "2026-12-14T06:55+03:00",
 "tip": "32Q",
 "ad": "Airbus A321neo",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -17614,7 +17464,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK761-G-20261214": {
 "no": "TK761",
@@ -17627,7 +17478,7 @@
 "zaman": "2026-12-14T06:55+03:00",
 "tip": "333",
 "ad": "Airbus A330-300",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -17635,7 +17486,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK779-G-20261214": {
 "no": "TK779",
@@ -17648,7 +17500,7 @@
 "zaman": "2026-12-14T06:55+03:00",
 "tip": "32Q",
 "ad": "Airbus A321neo",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -17656,7 +17508,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK422-G-20261214": {
 "no": "TK422",
@@ -17669,7 +17522,7 @@
 "zaman": "2026-12-14T06:55+03:00",
 "tip": "32B",
 "ad": "Airbus A321 (sharklets)",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -17677,7 +17530,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK697-G-20261214": {
 "no": "TK697",
@@ -17690,7 +17544,7 @@
 "zaman": "2026-12-14T06:55+03:00",
 "tip": "32Q",
 "ad": "Airbus A321neo",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -17698,7 +17552,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK2122-20261214": {
 "no": "TK2122",
@@ -17710,15 +17565,16 @@
 "zaman": "2026-12-14T07:00+03:00",
 "tip": "321",
 "ad": "Airbus A321",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
 "tahmini": "07:00",
-"kapi": "G4A",
+"kapi": "G11B",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK2536-20261214": {
 "no": "TK2536",
@@ -17730,15 +17586,16 @@
 "zaman": "2026-12-14T07:00+03:00",
 "tip": "73J",
 "ad": "Boeing 737-900 (winglets) Passenger/BBJ3",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
-"tahmini": "07:00",
+"tahmini": "06:50",
 "kapi": "G4B",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK2826-20261214": {
 "no": "TK2826",
@@ -17750,15 +17607,16 @@
 "zaman": "2026-12-14T07:00+03:00",
 "tip": "73H",
 "ad": "Boeing 737-800 (winglets) Passenger/BBJ2",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
-"tahmini": "07:00",
-"kapi": "",
+"tahmini": "06:50",
+"kapi": "G1E",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK2310-20261214": {
 "no": "TK2310",
@@ -17770,15 +17628,16 @@
 "zaman": "2026-12-14T07:00+03:00",
 "tip": "73H",
 "ad": "Boeing 737-800 (winglets) Passenger/BBJ2",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
-"tahmini": "07:00",
+"tahmini": "06:50",
 "kapi": "G1G",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK451-G-20261214": {
 "no": "TK451",
@@ -17791,7 +17650,7 @@
 "zaman": "2026-12-14T07:00+03:00",
 "tip": "7M8",
 "ad": "Boeing 737MAX 8 Passenger",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -17799,7 +17658,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK869-G-20261214": {
 "no": "TK869",
@@ -17812,7 +17672,7 @@
 "zaman": "2026-12-14T07:00+03:00",
 "tip": "32Q",
 "ad": "Airbus A321neo",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -17820,7 +17680,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK2220-20261214": {
 "no": "TK2220",
@@ -17832,15 +17693,16 @@
 "zaman": "2026-12-14T07:05+03:00",
 "tip": "32Q",
 "ad": "Airbus A321neo",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
-"tahmini": "07:05",
+"tahmini": "06:55",
 "kapi": "G1H",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK2452-20261214": {
 "no": "TK2452",
@@ -17852,15 +17714,16 @@
 "zaman": "2026-12-14T07:05+03:00",
 "tip": "32N",
 "ad": "Airbus A320neo",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
-"tahmini": "07:05",
-"kapi": "G2B",
+"tahmini": "06:55",
+"kapi": "G1F",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK2032-20261214": {
 "no": "TK2032",
@@ -17870,17 +17733,20 @@
 "kalkis": "07:05",
 "inis": "08:20",
 "zaman": "2026-12-14T07:05+03:00",
-"tip": "320",
-"ad": "Airbus A320",
-"kontrol": "2026-12-13T20:40+03:00",
+"tip": "32A",
+"ad": "Airbus A320 (sharklets)",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
-"tahmini": "07:05",
+"tahmini": "06:55",
 "kapi": "G3H",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"onceki_tip": "320",
+"degisti": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK186-G-20261214": {
 "no": "TK186",
@@ -17893,15 +17759,17 @@
 "zaman": "2026-12-14T07:10+03:00",
 "tip": "789",
 "ad": "Boeing 787-9",
-"kontrol": "2026-12-13T20:40+03:00",
-"durum": "Planlandı",
-"durum_kod": "S",
-"gecikme": 13,
-"tahmini": "07:23",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum": "Havada",
+"durum_kod": "A",
+"gecikme": 0,
+"tahmini": "07:09",
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tescil": "TC-LLP",
+"tahmini_tur": "Estimated"
 },
 "TK188-G-20261214": {
 "no": "TK188",
@@ -17914,15 +17782,17 @@
 "zaman": "2026-12-14T07:10+03:00",
 "tip": "789",
 "ad": "Boeing 787-9",
-"kontrol": "2026-12-13T20:40+03:00",
-"durum": "Planlandı",
-"durum_kod": "S",
-"gecikme": 0,
-"tahmini": "07:10",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum": "Havada",
+"durum_kod": "A",
+"gecikme": 26,
+"tahmini": "07:36",
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tescil": "TC-LMF",
+"tahmini_tur": "Estimated"
 },
 "TK371-G-20261214": {
 "no": "TK371",
@@ -17935,7 +17805,7 @@
 "zaman": "2026-12-14T07:10+03:00",
 "tip": "32Q",
 "ad": "Airbus A321neo",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -17943,7 +17813,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK2674-20261214": {
 "no": "TK2674",
@@ -17955,15 +17826,16 @@
 "zaman": "2026-12-14T07:25+03:00",
 "tip": "320",
 "ad": "Airbus A320",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
-"tahmini": "07:25",
-"kapi": "G7B",
+"tahmini": "07:15",
+"kapi": "G3J",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK851-20261214": {
 "no": "TK851",
@@ -17975,15 +17847,16 @@
 "zaman": "2026-12-14T07:25+03:00",
 "tip": "7M8",
 "ad": "Boeing 737MAX 8 Passenger",
-"kontrol": "2026-12-13T20:50+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
-"tahmini": "07:25",
+"tahmini": "07:15",
 "kapi": "A10A",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:50+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK842-20261214": {
 "no": "TK842",
@@ -17995,15 +17868,16 @@
 "zaman": "2026-12-14T07:25+03:00",
 "tip": "73H",
 "ad": "Boeing 737-800 (winglets) Passenger/BBJ2",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
 "tahmini": "07:25",
-"kapi": "",
+"kapi": "E4",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK2806-20261214": {
 "no": "TK2806",
@@ -18015,15 +17889,16 @@
 "zaman": "2026-12-14T07:25+03:00",
 "tip": "73H",
 "ad": "Boeing 737-800 (winglets) Passenger/BBJ2",
-"kontrol": "2026-12-13T20:40+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
-"tahmini": "07:25",
-"kapi": "G3J",
+"tahmini": "07:15",
+"kapi": "G7B",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:40+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK2602-20261214": {
 "no": "TK2602",
@@ -18035,7 +17910,7 @@
 "zaman": "2026-12-14T07:30+03:00",
 "tip": "319",
 "ad": "Airbus A319",
-"kontrol": "2026-12-13T20:50+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -18043,7 +17918,8 @@
 "kapi": "G5B",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:50+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK2848-20261214": {
 "no": "TK2848",
@@ -18055,7 +17931,7 @@
 "zaman": "2026-12-14T07:30+03:00",
 "tip": "32B",
 "ad": "Airbus A321 (sharklets)",
-"kontrol": "2026-12-13T20:50+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -18063,7 +17939,8 @@
 "kapi": "G11A",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:50+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK2242-20261214": {
 "no": "TK2242",
@@ -18075,7 +17952,7 @@
 "zaman": "2026-12-14T07:30+03:00",
 "tip": "320",
 "ad": "Airbus A320",
-"kontrol": "2026-12-13T20:50+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -18083,7 +17960,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:50+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK2408-20261214": {
 "no": "TK2408",
@@ -18095,7 +17973,7 @@
 "zaman": "2026-12-14T07:35+03:00",
 "tip": "321",
 "ad": "Airbus A321",
-"kontrol": "2026-12-13T20:50+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -18103,7 +17981,8 @@
 "kapi": "G5A",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:50+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK1145-20261214": {
 "no": "TK1145",
@@ -18115,7 +17994,7 @@
 "zaman": "2026-12-14T07:35+03:00",
 "tip": "73J",
 "ad": "Boeing 737-900 (winglets) Passenger/BBJ3",
-"kontrol": "2026-12-13T20:50+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -18123,7 +18002,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:50+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK2010-20261214": {
 "no": "TK2010",
@@ -18135,7 +18015,7 @@
 "zaman": "2026-12-14T07:35+03:00",
 "tip": "73H",
 "ad": "Boeing 737-800 (winglets) Passenger/BBJ2",
-"kontrol": "2026-12-13T20:50+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -18143,7 +18023,8 @@
 "kapi": "G6B",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:50+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK185-20261214": {
 "no": "TK185",
@@ -18155,7 +18036,7 @@
 "zaman": "2026-12-14T07:35+03:00",
 "tip": "789",
 "ad": "Boeing 787-9",
-"kontrol": "2026-12-13T20:50+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -18163,7 +18044,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:50+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK2504-20261214": {
 "no": "TK2504",
@@ -18175,7 +18057,7 @@
 "zaman": "2026-12-14T07:40+03:00",
 "tip": "319",
 "ad": "Airbus A319",
-"kontrol": "2026-12-13T20:50+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -18183,7 +18065,8 @@
 "kapi": "G10B",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:50+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK960-20261214": {
 "no": "TK960",
@@ -18195,7 +18078,7 @@
 "zaman": "2026-12-14T07:40+03:00",
 "tip": "7M8",
 "ad": "Boeing 737MAX 8 Passenger",
-"kontrol": "2026-12-13T20:50+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -18203,7 +18086,8 @@
 "kapi": "C2",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:50+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK2552-20261214": {
 "no": "TK2552",
@@ -18215,7 +18099,7 @@
 "zaman": "2026-12-14T07:45+03:00",
 "tip": "320",
 "ad": "Airbus A320",
-"kontrol": "2026-12-13T20:50+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -18223,7 +18107,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:50+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK2345-G-20261214": {
 "no": "TK2345",
@@ -18236,15 +18121,16 @@
 "zaman": "2026-12-14T07:45+03:00",
 "tip": "32Q",
 "ad": "Airbus A321neo",
-"kontrol": "2026-12-13T20:50+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
-"tahmini": "07:45",
+"tahmini": "07:35",
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:50+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK2191-G-20261214": {
 "no": "TK2191",
@@ -18257,7 +18143,7 @@
 "zaman": "2026-12-14T07:45+03:00",
 "tip": "73H",
 "ad": "Boeing 737-800 (winglets) Passenger/BBJ2",
-"kontrol": "2026-12-13T20:50+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -18265,7 +18151,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:50+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK1917-20261214": {
 "no": "TK1917",
@@ -18277,7 +18164,7 @@
 "zaman": "2026-12-14T07:55+03:00",
 "tip": "333",
 "ad": "Airbus A330-300",
-"kontrol": "2026-12-13T20:50+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -18285,7 +18172,8 @@
 "kapi": "",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:50+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK1821-20261214": {
 "no": "TK1821",
@@ -18294,7 +18182,19 @@
 "sehir": "Paris",
 "kalkis": "07:55",
 "inis": "09:35",
-"zaman": "2026-12-14T07:55+03:00"
+"zaman": "2026-12-14T07:55+03:00",
+"tip": "359",
+"ad": "Airbus A350-900",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "07:55",
+"tahmini_tur": "Estimated",
+"kapi": "B4",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK1857-20261214": {
 "no": "TK1857",
@@ -18303,7 +18203,19 @@
 "sehir": "Madrid",
 "kalkis": "07:55",
 "inis": "10:25",
-"zaman": "2026-12-14T07:55+03:00"
+"zaman": "2026-12-14T07:55+03:00",
+"tip": "32Q",
+"ad": "Airbus A321neo",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "07:55",
+"tahmini_tur": "Estimated",
+"kapi": "A2A",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK690-20261214": {
 "no": "TK690",
@@ -18312,7 +18224,19 @@
 "sehir": "Cairo",
 "kalkis": "07:55",
 "inis": "09:20",
-"zaman": "2026-12-14T07:55+03:00"
+"zaman": "2026-12-14T07:55+03:00",
+"tip": "32Q",
+"ad": "Airbus A321neo",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "07:55",
+"tahmini_tur": "Estimated",
+"kapi": "B7B",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK1449-20261214": {
 "no": "TK1449",
@@ -18321,7 +18245,19 @@
 "sehir": "Porto",
 "kalkis": "07:55",
 "inis": "09:55",
-"zaman": "2026-12-14T07:55+03:00"
+"zaman": "2026-12-14T07:55+03:00",
+"tip": "32Q",
+"ad": "Airbus A321neo",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "07:55",
+"tahmini_tur": "Estimated",
+"kapi": "",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK1975-20261214": {
 "no": "TK1975",
@@ -18330,7 +18266,19 @@
 "sehir": "Dublin",
 "kalkis": "07:55",
 "inis": "09:35",
-"zaman": "2026-12-14T07:55+03:00"
+"zaman": "2026-12-14T07:55+03:00",
+"tip": "32Q",
+"ad": "Airbus A321neo",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "07:55",
+"tahmini_tur": "Estimated",
+"kapi": "D4",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK378-20261214": {
 "no": "TK378",
@@ -18342,7 +18290,7 @@
 "zaman": "2026-12-14T07:55+03:00",
 "tip": "7M8",
 "ad": "Boeing 737MAX 8 Passenger",
-"kontrol": "2026-12-13T20:50+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
@@ -18350,7 +18298,8 @@
 "kapi": "A5A",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:50+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK830-20261214": {
 "no": "TK830",
@@ -18362,15 +18311,16 @@
 "zaman": "2026-12-14T07:55+03:00",
 "tip": "32B",
 "ad": "Airbus A321 (sharklets)",
-"kontrol": "2026-12-13T20:50+03:00",
+"kontrol": "2026-12-13T23:29+03:00",
 "durum": "Planlandı",
 "durum_kod": "S",
 "gecikme": 0,
-"tahmini": "07:55",
+"tahmini": "07:45",
 "kapi": "A1F",
 "terminal": "",
 "bant": "",
-"durum_zaman": "2026-12-13T20:50+03:00"
+"durum_zaman": "2026-12-13T23:29+03:00",
+"tahmini_tur": "Estimated"
 },
 "TK1369-20261214": {
 "no": "TK1369",
@@ -18379,7 +18329,19 @@
 "sehir": "Malta",
 "kalkis": "07:55",
 "inis": "08:30",
-"zaman": "2026-12-14T07:55+03:00"
+"zaman": "2026-12-14T07:55+03:00",
+"tip": "32Q",
+"ad": "Airbus A321neo",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "07:55",
+"tahmini_tur": "Estimated",
+"kapi": "",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK1297-20261214": {
 "no": "TK1297",
@@ -18388,7 +18350,19 @@
 "sehir": "Sevilla",
 "kalkis": "07:55",
 "inis": "10:40",
-"zaman": "2026-12-14T07:55+03:00"
+"zaman": "2026-12-14T07:55+03:00",
+"tip": "7M8",
+"ad": "Boeing 737MAX 8 Passenger",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "07:55",
+"tahmini_tur": "Estimated",
+"kapi": "",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK764-20261214": {
 "no": "TK764",
@@ -18397,7 +18371,19 @@
 "sehir": "Dubai",
 "kalkis": "07:55",
 "inis": "13:30",
-"zaman": "2026-12-14T07:55+03:00"
+"zaman": "2026-12-14T07:55+03:00",
+"tip": "32Q",
+"ad": "Airbus A321neo",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "07:55",
+"tahmini_tur": "Estimated",
+"kapi": "B7A",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK1373-20261214": {
 "no": "TK1373",
@@ -18406,7 +18392,19 @@
 "sehir": "Palermo",
 "kalkis": "08:00",
 "inis": "08:35",
-"zaman": "2026-12-14T08:00+03:00"
+"zaman": "2026-12-14T08:00+03:00",
+"tip": "32Q",
+"ad": "Airbus A321neo",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:00",
+"tahmini_tur": "Estimated",
+"kapi": "",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK1523-20261214": {
 "no": "TK1523",
@@ -18415,7 +18413,19 @@
 "sehir": "Dusseldorf",
 "kalkis": "08:00",
 "inis": "09:20",
-"zaman": "2026-12-14T08:00+03:00"
+"zaman": "2026-12-14T08:00+03:00",
+"tip": "32B",
+"ad": "Airbus A321 (sharklets)",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:00",
+"tahmini_tur": "Estimated",
+"kapi": "",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK1767-20261214": {
 "no": "TK1767",
@@ -18424,7 +18434,19 @@
 "sehir": "Prague",
 "kalkis": "08:00",
 "inis": "08:35",
-"zaman": "2026-12-14T08:00+03:00"
+"zaman": "2026-12-14T08:00+03:00",
+"tip": "32Q",
+"ad": "Airbus A321neo",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:00",
+"tahmini_tur": "Estimated",
+"kapi": "",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK2312-20261214": {
 "no": "TK2312",
@@ -18433,7 +18455,19 @@
 "sehir": "Izmir",
 "kalkis": "08:00",
 "inis": "09:10",
-"zaman": "2026-12-14T08:00+03:00"
+"zaman": "2026-12-14T08:00+03:00",
+"tip": "77W",
+"ad": "Boeing 777-300ER",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:00",
+"tahmini_tur": "Estimated",
+"kapi": "G1F",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK179-20261214": {
 "no": "TK179",
@@ -18442,7 +18476,19 @@
 "sehir": "Los Angeles",
 "kalkis": "08:00",
 "inis": "10:50",
-"zaman": "2026-12-14T08:00+03:00"
+"zaman": "2026-12-14T08:00+03:00",
+"tip": "789",
+"ad": "Boeing 787-9",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:00",
+"tahmini_tur": "Estimated",
+"kapi": "",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK1867-20261214": {
 "no": "TK1867",
@@ -18451,7 +18497,19 @@
 "sehir": "Venice",
 "kalkis": "08:00",
 "inis": "08:35",
-"zaman": "2026-12-14T08:00+03:00"
+"zaman": "2026-12-14T08:00+03:00",
+"tip": "32Q",
+"ad": "Airbus A321neo",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:00",
+"tahmini_tur": "Estimated",
+"kapi": "",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK2126-20261214": {
 "no": "TK2126",
@@ -18460,7 +18518,19 @@
 "sehir": "Ankara",
 "kalkis": "08:00",
 "inis": "09:10",
-"zaman": "2026-12-14T08:00+03:00"
+"zaman": "2026-12-14T08:00+03:00",
+"tip": "333",
+"ad": "Airbus A330-300",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:00",
+"tahmini_tur": "Estimated",
+"kapi": "G1E",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK1883-20261214": {
 "no": "TK1883",
@@ -18469,7 +18539,19 @@
 "sehir": "Vienna",
 "kalkis": "08:00",
 "inis": "08:20",
-"zaman": "2026-12-14T08:00+03:00"
+"zaman": "2026-12-14T08:00+03:00",
+"tip": "789",
+"ad": "Boeing 787-9",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:00",
+"tahmini_tur": "Estimated",
+"kapi": "",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK801-20261214": {
 "no": "TK801",
@@ -18478,7 +18560,19 @@
 "sehir": "Bogota",
 "kalkis": "08:05",
 "inis": "13:45",
-"zaman": "2026-12-14T08:05+03:00"
+"zaman": "2026-12-14T08:05+03:00",
+"tip": "359",
+"ad": "Airbus A350-900",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:05",
+"tahmini_tur": "Estimated",
+"kapi": "",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK1453-20261214": {
 "no": "TK1453",
@@ -18487,7 +18581,19 @@
 "sehir": "Naples",
 "kalkis": "08:05",
 "inis": "08:25",
-"zaman": "2026-12-14T08:05+03:00"
+"zaman": "2026-12-14T08:05+03:00",
+"tip": "73J",
+"ad": "Boeing 737-900 (winglets) Passenger/BBJ3",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:05",
+"tahmini_tur": "Estimated",
+"kapi": "",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK1061-20261214": {
 "no": "TK1061",
@@ -18496,7 +18602,19 @@
 "sehir": "Ljubljana",
 "kalkis": "08:05",
 "inis": "08:25",
-"zaman": "2026-12-14T08:05+03:00"
+"zaman": "2026-12-14T08:05+03:00",
+"tip": "73J",
+"ad": "Boeing 737-900 (winglets) Passenger/BBJ3",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:05",
+"tahmini_tur": "Estimated",
+"kapi": "",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK3-20261214": {
 "no": "TK3",
@@ -18505,7 +18623,19 @@
 "sehir": "New York",
 "kalkis": "08:05",
 "inis": "10:55",
-"zaman": "2026-12-14T08:05+03:00"
+"zaman": "2026-12-14T08:05+03:00",
+"tip": "77W",
+"ad": "Boeing 777-300ER",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:05",
+"tahmini_tur": "Estimated",
+"kapi": "D10",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK1981-20261214": {
 "no": "TK1981",
@@ -18514,7 +18644,19 @@
 "sehir": "London",
 "kalkis": "08:05",
 "inis": "09:10",
-"zaman": "2026-12-14T08:05+03:00"
+"zaman": "2026-12-14T08:05+03:00",
+"tip": "32Q",
+"ad": "Airbus A321neo",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:05",
+"tahmini_tur": "Estimated",
+"kapi": "A1K",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK1343-20261214": {
 "no": "TK1343",
@@ -18523,7 +18665,19 @@
 "sehir": "Edinburgh",
 "kalkis": "08:10",
 "inis": "09:40",
-"zaman": "2026-12-14T08:10+03:00"
+"zaman": "2026-12-14T08:10+03:00",
+"tip": "7M9",
+"ad": "Boeing 737MAX 9 Passenger",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:10",
+"tahmini_tur": "Estimated",
+"kapi": "",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK1587-20261214": {
 "no": "TK1587",
@@ -18532,7 +18686,19 @@
 "sehir": "Frankfurt",
 "kalkis": "08:10",
 "inis": "09:30",
-"zaman": "2026-12-14T08:10+03:00"
+"zaman": "2026-12-14T08:10+03:00",
+"tip": "32Q",
+"ad": "Airbus A321neo",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:10",
+"tahmini_tur": "Estimated",
+"kapi": "B8A",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK1081-20261214": {
 "no": "TK1081",
@@ -18541,7 +18707,19 @@
 "sehir": "Belgrade",
 "kalkis": "08:10",
 "inis": "08:00",
-"zaman": "2026-12-14T08:10+03:00"
+"zaman": "2026-12-14T08:10+03:00",
+"tip": "32B",
+"ad": "Airbus A321 (sharklets)",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:10",
+"tahmini_tur": "Estimated",
+"kapi": "F4A",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK1035-20261214": {
 "no": "TK1035",
@@ -18550,7 +18728,19 @@
 "sehir": "Budapest",
 "kalkis": "08:10",
 "inis": "08:15",
-"zaman": "2026-12-14T08:10+03:00"
+"zaman": "2026-12-14T08:10+03:00",
+"tip": "32Q",
+"ad": "Airbus A321neo",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:10",
+"tahmini_tur": "Estimated",
+"kapi": "",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK1265-20261214": {
 "no": "TK1265",
@@ -18559,7 +18749,19 @@
 "sehir": "Warsaw",
 "kalkis": "08:10",
 "inis": "08:40",
-"zaman": "2026-12-14T08:10+03:00"
+"zaman": "2026-12-14T08:10+03:00",
+"tip": "32Q",
+"ad": "Airbus A321neo",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:10",
+"tahmini_tur": "Estimated",
+"kapi": "",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK1073-20261214": {
 "no": "TK1073",
@@ -18568,7 +18770,19 @@
 "sehir": "Tirana",
 "kalkis": "08:10",
 "inis": "08:00",
-"zaman": "2026-12-14T08:10+03:00"
+"zaman": "2026-12-14T08:10+03:00",
+"tip": "73H",
+"ad": "Boeing 737-800 (winglets) Passenger/BBJ2",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:10",
+"tahmini_tur": "Estimated",
+"kapi": "",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK1873-20261214": {
 "no": "TK1873",
@@ -18577,7 +18791,19 @@
 "sehir": "Milan",
 "kalkis": "08:10",
 "inis": "09:05",
-"zaman": "2026-12-14T08:10+03:00"
+"zaman": "2026-12-14T08:10+03:00",
+"tip": "333",
+"ad": "Airbus A330-300",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:10",
+"tahmini_tur": "Estimated",
+"kapi": "B16",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK1393-20261214": {
 "no": "TK1393",
@@ -18586,7 +18812,19 @@
 "sehir": "Catania",
 "kalkis": "08:10",
 "inis": "08:35",
-"zaman": "2026-12-14T08:10+03:00"
+"zaman": "2026-12-14T08:10+03:00",
+"tip": "32Q",
+"ad": "Airbus A321neo",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:10",
+"tahmini_tur": "Estimated",
+"kapi": "",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK1843-20261214": {
 "no": "TK1843",
@@ -18595,7 +18833,19 @@
 "sehir": "Athens",
 "kalkis": "08:10",
 "inis": "08:40",
-"zaman": "2026-12-14T08:10+03:00"
+"zaman": "2026-12-14T08:10+03:00",
+"tip": "359",
+"ad": "Airbus A350-900",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:10",
+"tahmini_tur": "Estimated",
+"kapi": "",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK1353-20261214": {
 "no": "TK1353",
@@ -18604,7 +18854,19 @@
 "sehir": "Luxembourg",
 "kalkis": "08:15",
 "inis": "09:40",
-"zaman": "2026-12-14T08:15+03:00"
+"zaman": "2026-12-14T08:15+03:00",
+"tip": "7M8",
+"ad": "Boeing 737MAX 8 Passenger",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:15",
+"tahmini_tur": "Estimated",
+"kapi": "",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK1053-20261214": {
 "no": "TK1053",
@@ -18613,7 +18875,19 @@
 "sehir": "Zagreb",
 "kalkis": "08:15",
 "inis": "08:30",
-"zaman": "2026-12-14T08:15+03:00"
+"zaman": "2026-12-14T08:15+03:00",
+"tip": "32Q",
+"ad": "Airbus A321neo",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:15",
+"tahmini_tur": "Estimated",
+"kapi": "",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK1993-20261214": {
 "no": "TK1993",
@@ -18622,7 +18896,19 @@
 "sehir": "Manchester",
 "kalkis": "08:15",
 "inis": "09:40",
-"zaman": "2026-12-14T08:15+03:00"
+"zaman": "2026-12-14T08:15+03:00",
+"tip": "32Q",
+"ad": "Airbus A321neo",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:15",
+"tahmini_tur": "Estimated",
+"kapi": "A2B",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK1807-20261214": {
 "no": "TK1807",
@@ -18631,7 +18917,19 @@
 "sehir": "Lyon",
 "kalkis": "08:15",
 "inis": "09:40",
-"zaman": "2026-12-14T08:15+03:00"
+"zaman": "2026-12-14T08:15+03:00",
+"tip": "32Q",
+"ad": "Airbus A321neo",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:15",
+"tahmini_tur": "Estimated",
+"kapi": "",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK1881-20261214": {
 "no": "TK1881",
@@ -18640,7 +18938,19 @@
 "sehir": "Thessaloniki",
 "kalkis": "08:15",
 "inis": "08:40",
-"zaman": "2026-12-14T08:15+03:00"
+"zaman": "2026-12-14T08:15+03:00",
+"tip": "73J",
+"ad": "Boeing 737-900 (winglets) Passenger/BBJ3",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:15",
+"tahmini_tur": "Estimated",
+"kapi": "F6B",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK1047-20261214": {
 "no": "TK1047",
@@ -18649,7 +18959,19 @@
 "sehir": "Cluj-Napoca",
 "kalkis": "08:20",
 "inis": "09:00",
-"zaman": "2026-12-14T08:20+03:00"
+"zaman": "2026-12-14T08:20+03:00",
+"tip": "32Q",
+"ad": "Airbus A321neo",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:20",
+"tahmini_tur": "Estimated",
+"kapi": "",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK332-20261214": {
 "no": "TK332",
@@ -18658,7 +18980,19 @@
 "sehir": "Baku",
 "kalkis": "08:20",
 "inis": "12:15",
-"zaman": "2026-12-14T08:20+03:00"
+"zaman": "2026-12-14T08:20+03:00",
+"tip": "73H",
+"ad": "Boeing 737-800 (winglets) Passenger/BBJ2",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:20",
+"tahmini_tur": "Estimated",
+"kapi": "A1D",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK651-20261214": {
 "no": "TK651",
@@ -18667,7 +19001,19 @@
 "sehir": "Algiers",
 "kalkis": "08:20",
 "inis": "10:10",
-"zaman": "2026-12-14T08:20+03:00"
+"zaman": "2026-12-14T08:20+03:00",
+"tip": "32Q",
+"ad": "Airbus A321neo",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:10",
+"tahmini_tur": "Estimated",
+"kapi": "B18B",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK1027-20261214": {
 "no": "TK1027",
@@ -18676,7 +19022,19 @@
 "sehir": "Sofia",
 "kalkis": "08:20",
 "inis": "08:40",
-"zaman": "2026-12-14T08:20+03:00"
+"zaman": "2026-12-14T08:20+03:00",
+"tip": "32Q",
+"ad": "Airbus A321neo",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:20",
+"tahmini_tur": "Estimated",
+"kapi": "",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK1761-20261214": {
 "no": "TK1761",
@@ -18685,7 +19043,19 @@
 "sehir": "Helsinki",
 "kalkis": "08:20",
 "inis": "11:00",
-"zaman": "2026-12-14T08:20+03:00"
+"zaman": "2026-12-14T08:20+03:00",
+"tip": "32Q",
+"ad": "Airbus A321neo",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:20",
+"tahmini_tur": "Estimated",
+"kapi": "",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK1043-20261214": {
 "no": "TK1043",
@@ -18694,7 +19064,19 @@
 "sehir": "Bucharest",
 "kalkis": "08:20",
 "inis": "08:40",
-"zaman": "2026-12-14T08:20+03:00"
+"zaman": "2026-12-14T08:20+03:00",
+"tip": "789",
+"ad": "Boeing 787-9",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:20",
+"tahmini_tur": "Estimated",
+"kapi": "",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK1661-20261214": {
 "no": "TK1661",
@@ -18703,7 +19085,19 @@
 "sehir": "Hamburg",
 "kalkis": "08:20",
 "inis": "09:35",
-"zaman": "2026-12-14T08:20+03:00"
+"zaman": "2026-12-14T08:20+03:00",
+"tip": "32Q",
+"ad": "Airbus A321neo",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:20",
+"tahmini_tur": "Estimated",
+"kapi": "",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK1751-20261214": {
 "no": "TK1751",
@@ -18712,7 +19106,19 @@
 "sehir": "Oslo",
 "kalkis": "08:20",
 "inis": "10:10",
-"zaman": "2026-12-14T08:20+03:00"
+"zaman": "2026-12-14T08:20+03:00",
+"tip": "7M8",
+"ad": "Boeing 737MAX 8 Passenger",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:20",
+"tahmini_tur": "Estimated",
+"kapi": "",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK1553-20261214": {
 "no": "TK1553",
@@ -18721,7 +19127,19 @@
 "sehir": "Hanover",
 "kalkis": "08:20",
 "inis": "09:40",
-"zaman": "2026-12-14T08:20+03:00"
+"zaman": "2026-12-14T08:20+03:00",
+"tip": "32B",
+"ad": "Airbus A321 (sharklets)",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:20",
+"tahmini_tur": "Estimated",
+"kapi": "",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK1793-20261214": {
 "no": "TK1793",
@@ -18730,7 +19148,19 @@
 "sehir": "Stockholm",
 "kalkis": "08:20",
 "inis": "10:00",
-"zaman": "2026-12-14T08:20+03:00"
+"zaman": "2026-12-14T08:20+03:00",
+"tip": "32Q",
+"ad": "Airbus A321neo",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:20",
+"tahmini_tur": "Estimated",
+"kapi": "",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK1783-20261214": {
 "no": "TK1783",
@@ -18739,7 +19169,19 @@
 "sehir": "Copenhagen",
 "kalkis": "08:20",
 "inis": "09:40",
-"zaman": "2026-12-14T08:20+03:00"
+"zaman": "2026-12-14T08:20+03:00",
+"tip": "32Q",
+"ad": "Airbus A321neo",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:20",
+"tahmini_tur": "Estimated",
+"kapi": "C3",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK1755-20261214": {
 "no": "TK1755",
@@ -18748,7 +19190,19 @@
 "sehir": "Lisbon",
 "kalkis": "08:25",
 "inis": "10:35",
-"zaman": "2026-12-14T08:25+03:00"
+"zaman": "2026-12-14T08:25+03:00",
+"tip": "32Q",
+"ad": "Airbus A321neo",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:25",
+"tahmini_tur": "Estimated",
+"kapi": "F5B",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK1721-20261214": {
 "no": "TK1721",
@@ -18757,7 +19211,19 @@
 "sehir": "Berlin",
 "kalkis": "08:25",
 "inis": "09:25",
-"zaman": "2026-12-14T08:25+03:00"
+"zaman": "2026-12-14T08:25+03:00",
+"tip": "32Q",
+"ad": "Airbus A321neo",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:15",
+"tahmini_tur": "Estimated",
+"kapi": "",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK1445-20261214": {
 "no": "TK1445",
@@ -18766,7 +19232,19 @@
 "sehir": "Bari",
 "kalkis": "08:25",
 "inis": "08:30",
-"zaman": "2026-12-14T08:25+03:00"
+"zaman": "2026-12-14T08:25+03:00",
+"tip": "32B",
+"ad": "Airbus A321 (sharklets)",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:25",
+"tahmini_tur": "Estimated",
+"kapi": "A7B",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK1065-20261214": {
 "no": "TK1065",
@@ -18775,7 +19253,19 @@
 "sehir": "Constanta",
 "kalkis": "08:25",
 "inis": "08:40",
-"zaman": "2026-12-14T08:25+03:00"
+"zaman": "2026-12-14T08:25+03:00",
+"tip": "319",
+"ad": "Airbus A319",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:25",
+"tahmini_tur": "Estimated",
+"kapi": "A1D",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK1757-20261214": {
 "no": "TK1757",
@@ -18784,7 +19274,19 @@
 "sehir": "Riga",
 "kalkis": "08:30",
 "inis": "10:45",
-"zaman": "2026-12-14T08:30+03:00"
+"zaman": "2026-12-14T08:30+03:00",
+"tip": "7M8",
+"ad": "Boeing 737MAX 8 Passenger",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:30",
+"tahmini_tur": "Estimated",
+"kapi": "F13A",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK1303-20261214": {
 "no": "TK1303",
@@ -18793,7 +19295,19 @@
 "sehir": "Malaga",
 "kalkis": "08:30",
 "inis": "11:10",
-"zaman": "2026-12-14T08:30+03:00"
+"zaman": "2026-12-14T08:30+03:00",
+"tip": "32Q",
+"ad": "Airbus A321neo",
+"kontrol": "2026-12-13T23:29+03:00",
+"durum_kod": "S",
+"durum": "Planlandı",
+"gecikme": 0,
+"tahmini": "08:30",
+"tahmini_tur": "Estimated",
+"kapi": "",
+"terminal": "",
+"bant": "",
+"durum_zaman": "2026-12-13T23:29+03:00"
 },
 "TK1407-20261214": {
 "no": "TK1407",
@@ -19661,6 +20175,26 @@
 "dep_saat": "09:50",
 "inis": "11:20",
 "zaman": "2026-12-14T11:20+03:00"
+},
+"TK243-G-20261214": {
+"no": "TK243",
+"yon": "gelis",
+"hat": "JNB-IST",
+"sehir": "Johannesburg",
+"kalkis": "11:25",
+"dep_saat": "00:20",
+"inis": "11:25",
+"zaman": "2026-12-14T11:25+03:00"
+},
+"TK2011-G-20261214": {
+"no": "TK2011",
+"yon": "gelis",
+"hat": "ASR-IST",
+"sehir": "Kayseri",
+"kalkis": "11:25",
+"dep_saat": "09:45",
+"inis": "11:25",
+"zaman": "2026-12-14T11:25+03:00"
 }
 }
 }
